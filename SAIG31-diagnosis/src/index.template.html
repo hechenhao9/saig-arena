@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 AI 转型快速诊断 · 10 个问题，20 分钟</title>
+<meta name="description" content="10 个问题、20 分钟，生成一份带现状、3 个可落地智能体建议、工期与价格区间的诊断报告；本地规则引擎，可下载、可打印。样例企业均为虚构演示。">
+<style>/*__INLINE_CSS__*/</style>
+</head>
+<body data-view="home">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button class="brand" id="brandBtn" type="button" title="回到首页">
+      <span class="seal" id="brandSeal">诊</span>
+      <span class="brand-text">
+        <span class="brand-name" id="brandName">企业 AI 诊断</span>
+        <span class="brand-sub" id="brandSub">数命 SPU 社区 · OPC 市集 · T06</span>
+      </span>
+    </button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <button type="button" data-go="home" class="on">首页</button>
+      <button type="button" data-go="chat">开始诊断</button>
+      <button type="button" data-go="samples">样例报告</button>
+      <button type="button" data-go="price">价格依据</button>
+      <button type="button" data-go="diy">DIY 设置</button>
+      <button type="button" data-go="guide">使用说明</button>
+    </nav>
+    <div class="top-meta">
+      <span class="pill time hide" id="topTimer">00:00</span>
+      <button class="pill map-pill" id="btnMap" type="button" title="按 ? 打开功能地图">功能地图 <kbd>?</kbd></button>
+      <span class="pill"><span class="dot"></span>本地运行 · 不上传数据</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ 首页 ============================ -->
+<section id="view-home" class="view on">
+  <div class="wrap hero">
+    <div class="hero-main">
+      <div class="eyebrow">AI TRANSFORMATION DIAGNOSIS · 企业 AI 转型快速诊断</div>
+      <h1>十个问题，二十分钟，<br>拿到三张<em>能落地</em>的<br>智能体处方。</h1>
+      <p class="lead" id="heroLead">不聊概念。说清你的业务、资料、系统与预算，20 分钟内拿到一份能带走、能打印的诊断：10 项现状、3 个可落地的智能体建议、工期与价格区间，以及每个该由人把关的地方。</p>
+      <div class="company-field">
+        <label for="companyInput">贵司怎么称呼（可留空）</label>
+        <input id="companyInput" maxlength="24" placeholder="例：华辰精密部件" autocomplete="off">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-lg" id="btnStart" type="button">开始诊断 →</button>
+        <button class="btn btn-lg btn-ghost" type="button" data-go="samples">先看一份样例报告</button>
+        <button class="btn btn-lg btn-ghost" type="button" data-oneclick="pack">一键整包 ZIP</button>
+      </div>
+      <div class="hero-stats">
+        <span><b>10</b> 个问题，可点可打字</span>
+        <span><b>≤20</b> 分钟出报告（样例 67–92 秒）</span>
+        <span><b>3</b> 份样例报告，全部虚构</span>
+      </div>
+      <div id="homeImportNote" class="import-note"></div>
+      <button class="discover" id="todayDiscovery" type="button" title="点击看下一条发现；所有发现都可在功能地图里找到">
+        <span class="tag new">新</span>
+        <span class="discover-label">今天的新发现</span>
+        <span class="discover-text" id="discoveryText">正在加载…</span>
+        <span class="discover-no" id="discoveryNo">1 / 6</span>
+      </button>
+    </div>
+    <aside class="hero-side" id="homePresc" aria-label="样例处方预览"></aside>
+  </div>
+
+  <div class="wrap sec" style="padding-top:12px">
+    <div class="sec-head">
+      <div><div class="eyebrow">WHAT YOU GET</div><h2>不是一份问卷，是一张能拿去开的处方</h2></div>
+      <p>每个建议都拆到：为什么做、给谁用、入口、工作流、要准备的数据、首版不做什么、怎么验收、人天怎么算。价格区间写清口径与出处。</p>
+    </div>
+    <div class="home-strip">
+      <div class="step-card">
+        <div class="step-no">01</div>
+        <h3>说清 10 件事</h3>
+        <p>行业与规模、最想解决的痛点、月频次、资料在哪、平台与系统、数据边界、预算、谁能配合。每题点选或直接打字。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">02</div>
+        <h3>立刻生成报告</h3>
+        <p>本地规则引擎把回答拆成现状快照、起步评分、3 个智能体处方、人天拆分与预算闸门；不调用外部接口。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">03</div>
+        <h3>下载、打印、带走</h3>
+        <p>一键下载 Markdown，或打印 / 存为 PDF；报告自带口径、依据与红线，可直接拿去做内部讨论的底稿。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div><div class="eyebrow">THREE FICTIONAL CASES</div><h2>三家虚构企业，三种典型起点</h2></div>
+      <p>素材没有提供，我们虚构了 3 家典型企业；答案与报告均由同一套引擎生成，页面全部标注“虚构演示”。</p>
+    </div>
+    <div class="sample-grid" id="homeSamples"></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="price-strip">
+      <div>
+        <div class="eyebrow">HOW THE NUMBERS ARE MADE</div>
+        <h2>价格不是拍脑袋：<br>人天怎么拆、单价从哪来，都写给你看。</h2>
+        <p>参考价 = 人天 × ¥2,000–3,200/人天；工期 = 人天 ÷ 并行人数 ÷ 0.8 + 等待；月运行成本按任务量估算。低位对齐一篇公开报价算账示例，高位是写明的风险假设。</p>
+        <div class="btn-row"><button class="btn" type="button" data-go="price">看价格口径与 2 条依据 →</button></div>
+      </div>
+      <div class="formula">
+        7 块人天相加<br>× 综合单价 2,000–3,200 元<br>= 参考价格区间
+        <small>预算装不下时会直接拦你：收窄试点 10–15 人天，或先做 2–4 人天的范围澄清。</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 对话 ============================ -->
+<section id="view-chat" class="view">
+  <div class="wrap chat-layer">
+    <div class="chat-banner" id="chatBanner" style="display:none"></div>
+    <div class="chat-wrap">
+      <div class="chat-card">
+        <div class="chat-top">
+          <div>
+            <div class="chat-title" id="chatTitle">正在诊断</div>
+            <div class="chat-sub" id="chatSub">第 1 / 10 问 · 第一次回答开始计时</div>
+          </div>
+          <div class="btn-row">
+            <span class="pill time" id="chatTimer">00:00</span>
+            <button class="btn btn-sm btn-ghost" id="btnChatRestart" type="button">重新开始</button>
+          </div>
+        </div>
+        <div class="chat-progress"><i id="chatBar"></i></div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-ask" id="chatAsk"></div>
+      </div>
+      <aside class="side-card">
+        <div class="side-h"><b>实时画像</b><span class="tag" id="pfCount">0 / 10</span></div>
+        <div class="side-company" id="pfCompany">未命名企业</div>
+        <div id="pfRows"></div>
+        <div class="side-note">计时：第一次回答开始，生成报告停止；≤20 分钟为达成。<br>全部在本机浏览器计算，回答不上传到任何服务器。</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 报告 ============================ -->
+<section id="view-report" class="view">
+  <div class="wrap report-layer">
+    <div class="report-top" id="reportTop">
+      <span class="rep-banner" id="repBanner">诊断报告</span>
+      <div class="report-actions">
+        <button class="btn btn-sm" type="button" data-act="rediagnose">← 重新诊断</button>
+        <button class="btn btn-sm" type="button" data-act="download">下载 Markdown</button>
+        <button class="btn btn-sm" type="button" data-act="print">打印 / 存为 PDF</button>
+        <button class="btn btn-sm" type="button" data-act="copy">复制全文</button>
+        <button class="btn btn-sm btn-primary" type="button" data-oneclick="pack">一键整包 ZIP</button>
+      </div>
+    </div>
+    <div id="reportBody"></div>
+  </div>
+</section>
+
+<!-- ============================ 样例库 ============================ -->
+<section id="view-samples" class="view">
+  <div class="wrap page-head">
+    <div class="eyebrow">SAMPLE REPORTS · 全部虚构</div>
+    <h1>三份样例报告，<br>看同一套问题怎么长出三种答案。</h1>
+    <p class="lead">华辰精密部件、栖岸便利、清禾财税咨询都是虚构企业；每份报告都由本页的对话引擎生成，没有手工改写价格。</p>
+  </div>
+  <div class="wrap sec" style="padding-top:20px">
+    <div id="importedLibWrap" class="hide">
+      <div class="sec-head">
+        <div><div class="eyebrow">YOUR DATA · 你的数据</div><h2>导入的企业，也能直接看处方</h2></div>
+        <p>只在本机规则引擎里计算；点击任何一家打开诊断报告。数据只留在这台设备，关闭本页仍保留。</p>
+      </div>
+      <div class="sample-grid" id="importedLib"></div>
+      <div style="height:28px"></div>
+    </div>
+    <div class="lib-grid" id="sampleLib"></div>
+  </div>
+  <div class="wrap sec" style="padding-top:0">
+    <div class="panel">
+      <h3>样例也是可复跑的测试用例</h3>
+      <p>三家企业的 10 题答案、有效报告检查（3 个建议、价格与工期合法、不少于 2,000 字、无收益承诺词）在 <code>src/test-engine.mjs</code> 里自动校验；<code>scripts/make-samples.mjs</code> 重新导出 Markdown 与 PDF。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 价格依据 ============================ -->
+<section id="view-price" class="view">
+  <div class="wrap page-head price-hero">
+    <div class="eyebrow">PRICE BASIS · 价格区间怎么来的</div>
+    <h1>区间是算出来的，<br>不是报出来的。</h1>
+    <p class="lead">所有数字都在“本模型假设 + 公开口径校验”的范围里：每一项假设写明取值、用途和来源状态；真实签约前，请用报告里的人天拆分向供应商要正式报价。</p>
+    <p class="small" style="margin-top:10px"><span class="tag" id="priceModeTag">默认口径</span></p>
+    <div class="custom-note hide" id="priceCustomNote"></div>
+  </div>
+  <div class="wrap sec" style="padding-top:22px">
+    <div class="eq-grid">
+      <div class="eq-card">
+        <div class="lab">参考价格</div>
+        <div class="eq" id="eqPrice">人天 × ¥2,000–3,200</div>
+        <p id="eqPriceNote">低位对齐公开算账示例的 ¥2,000/人天；高位 = 低位 × 1.6，作为风险 / 驻场假设，需询价确认。</p>
+      </div>
+      <div class="eq-card">
+        <div class="lab">工期（工作日）</div>
+        <div class="eq" id="eqWork">人天 ÷ 并行人数 ÷ 0.8<br>＋ 等待 2–5 天</div>
+        <p id="eqWorkNote">低位按 2 人并行、高位按 1.5 人；0.8 是有效工时系数；等待是资料、账号、评审。</p>
+      </div>
+      <div class="eq-card">
+        <div class="lab">上线后月运行成本</div>
+        <div class="eq" id="eqRun">任务量 × ¥0.02–0.08<br>＋ ¥200–800 / 月</div>
+        <p id="eqRunNote">不含人工运维；月任务量按你的回答映射（如 100–500 次）。私有化部署的算力与模型许可另计。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>一、人天怎么拆：7 块相加，每块都能对上你的回答</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>人天块</th><th>怎么估</th><th>场景举例（区间）</th></tr></thead>
+          <tbody>
+            <tr><td>需求、工作流与交付</td><td>每个智能体有基础范围</td><td>知识库助手 5–8；报价助手 8–13；客服问答 6–10；资料整理 5–9；工单 / 线索 7–11；简报 6–9</td></tr>
+            <tr><td>资料整理与知识切片</td><td>按资料在哪取基础值，再乘该智能体的资料权重（0.5–1）</td><td>已整理知识库 1–2；在系统里 2–4；散落群聊/网盘 3–6；基本没有归档 4–8</td></tr>
+            <tr><td>平台入口</td><td>按协作平台取基础值，再乘入口权重（0.5–1）</td><td>企业微信 / 钉钉 / 飞书 / 网站 2–4；没有统一平台 3–6</td></tr>
+            <tr><td>系统对接</td><td>按系统能力取基础值，再乘系统权重（0.2–1）</td><td>无系统 0–1；只读接口 2–4；读写审批 4–7；有系统无接口 5–8</td></tr>
+            <tr><td>安全与部署</td><td>按数据边界取基础值</td><td>公有云 API 0–1；混合脱敏 1–3；必须私有化 4–8</td></tr>
+            <tr><td>评测集与回归</td><td>按每月发生次数取基础值</td><td>&lt;100 次 1–2；100–500 次 2–3；500–2000 次 3–5；&gt;2000 次 4–6</td></tr>
+            <tr><td>协作补位</td><td>按谁配合取基础值</td><td>业务 + IT 都有 0；缺一方 1–2；只有老板 / 不确定 2–3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">同一套回答下，7 块分别给出低位与高位；相加得到人天区间，再乘单价得到价格区间。高位不是“报高一点”，而是把接口不明、资料整理、私有化等风险按上限计入。</p>
+    </div>
+
+    <div class="panel">
+      <h3>二、两条公开依据（只作口径校验，不是报价承诺）</h3>
+      <div class="src">
+        <h4>1. AI 智能体怎么开发？开发报价和上线费用怎么算？<span class="tag ok">已读全文</span><span class="tag">腾讯云开发者社区 · 2026-12-03</span></h4>
+        <div class="u"><a href="https://cloud.tencent.com/developer/article/2800705" target="_blank" rel="noopener">https://cloud.tencent.com/developer/article/2800705</a></div>
+        <ul>
+          <li>文章用算账示例给出：项目估算 40 人天 × 综合单价 2,000 元/人天 = 8 万元；并强调这组数字只用于说明计算方法，实际询价还要确认税费、第三方服务、源码与运维。</li>
+          <li>文章示例：单次任务模型与工具成本 0.08 元，每月 3 万次 → 调用月费约 2,400 元；服务器和人工运维另计。</li>
+          <li>文章建议报价按“需求与原型、知识与流程、系统对接、评测与部署”拆分并标注预计人天。本工具的 7 块人天拆分正是这一思路的细化。</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h4>2. AI 代开发项目怎么报价？人天成本核算与边界条款实战指南<span class="tag warn">仅搜索摘要</span><span class="tag">CSDN</span></h4>
+        <div class="u"><a href="https://www.csdn.net/detail/weixin_28729331/162193" target="_blank" rel="noopener">https://www.csdn.net/detail/weixin_28729331/162193</a></div>
+        <ul>
+          <li>搜索摘要给出的报价公式：对外报价 = 预估人天 × 单日成本 × 报价系数（把风险和售后摊进去）。本报告采用同方向的“人天 × 单价”口径。</li>
+          <li>该页面未能读取全文，只用于印证“按人天计价”的行业口径；不引用它的具体数字。</li>
+        </ul>
+      </div>
+      <p class="small muted">抓取日期：2026-12-18。链接仅作出处标注；本工具离线运行时不加载这些页面。</p>
+    </div>
+
+    <div class="panel">
+      <h3>三、预算闸门：先看预算装不装得下，再谈做几个</h3>
+      <ul>
+        <li><b>预算未定（b0）</b>：先做 2–4 人天范围澄清（按现单价约 ¥4,000–12,800），把场景、接口清单和资料量定死，再决定是否立项。</li>
+        <li><b>30 万以上（b40）</b>：三个都可在范围内；若必须私有化，算力硬件与模型许可单独询价。</li>
+        <li><b>低位就装不下（fitLow = 0）</b>：两条路——把首版收窄成“单入口、只读、不接系统”的试点（约 10–15 人天，按现单价约 ¥2.0–4.8 万）；或先做 2–4 人天澄清会。不要硬塞三个。</li>
+        <li><b>高位超预算（fitHigh = 0）</b>：只签第 1 个的阶段合同，首版做减法（单入口、只读、不接系统）；第 2、3 个等验收后再谈。</li>
+        <li><b>部分覆盖 / 全覆盖</b>：分阶段签合同；先做第 1 个，验收通过再启动下一个。</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>四、假设清单（全部写明，方便你逐条质疑）</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>假设</th><th>取值</th><th>性质 / 依据</th></tr></thead>
+          <tbody>
+            <tr><td>综合单价</td><td>¥2,000–3,200 / 人天</td><td>低位对齐公开文章算账示例的 ¥2,000；高位为本模型 +60% 风险/驻场合价，需询价确认</td></tr>
+            <tr><td>单次模型与工具成本</td><td>¥0.02–0.08 / 次</td><td>¥0.08 来自公开文章示例；¥0.02 为本模型低值假设，未含缓存/批处理优化</td></tr>
+            <tr><td>基础服务</td><td>¥200–800 / 月</td><td>服务器与基础服务假设，实际按部署方式询价</td></tr>
+            <tr><td>并行人数 / 有效系数</td><td>2 → 1.5 人 / 0.8</td><td>本模型工期换算假设，不是公开数据</td></tr>
+            <tr><td>等待</td><td>2–5 个工作日</td><td>资料、账号、评审等待假设</td></tr>
+            <tr><td>收窄试点 / 范围澄清</td><td>10–15 / 2–4 人天</td><td>本模型的预算闸门建议；按现单价换算，不是报价</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>不含项</h4>
+      <p>算力硬件、模型许可、第三方 API 费用、长期驻场、企业内部人力成本、正式税费差异，以及私有化部署的 GPU / 服务器。以上均需向供应商单独询价。</p>
+      <h4>红线</h4>
+      <p>不承诺收益数字（省多少人、省多少钱、多赚多少）、不替人做价格/合同/赔付决定、不编造数据。报告中的“答对率 ≥85%”等数字是内部验收阈值，不是对外效果承诺。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DIY 设置 ============================ -->
+<section id="view-diy" class="view">
+  <div class="wrap page-head">
+    <div class="eyebrow">DIY · 三分钟改成你自己的</div>
+    <h1>名字、颜色、价格口径，<br>改成你们公司的。</h1>
+    <p class="lead">不用改代码：改完即时预览，自动保存在这台电脑；导入你们自己的企业数据，马上生成每一家的诊断报告，再一键打包全部报告、汇总表和设置。</p>
+  </div>
+  <div class="wrap sec" style="padding-top:22px">
+    <div class="diy-layout">
+      <div class="diy-main">
+        <div class="panel">
+          <h3>1 · 品牌与文字</h3>
+          <p class="small muted">改完立即生效并自动保存；刷新页面、重新打开文件都还在。<b>恢复默认</b>在下方价格区。</p>
+          <div class="diy-grid">
+            <label class="fld"><span>品牌名称</span><input id="diyBrandName" maxlength="40" autocomplete="off"></label>
+            <label class="fld"><span>Logo 文字（1–2 字）</span><input id="diyLogoText" maxlength="2" autocomplete="off"></label>
+            <label class="fld"><span>单位 / 落款</span><input id="diyOrgName" maxlength="40" autocomplete="off"></label>
+            <label class="fld"><span>副标题</span><input id="diyBrandSub" maxlength="60" autocomplete="off"></label>
+            <label class="fld"><span>报告落款后缀</span><input id="diyTagline" maxlength="40" autocomplete="off"></label>
+            <label class="fld"><span>数据来源说明</span><input id="diyDataSource" maxlength="80" autocomplete="off"></label>
+            <label class="fld wide"><span>首页导语（最多 240 字）</span><textarea id="diyHeroLead" rows="3" maxlength="240"></textarea></label>
+            <label class="fld wide"><span>页脚说明（最多 80 字）</span><input id="diyFootNote" maxlength="80" autocomplete="off"></label>
+          </div>
+          <div class="diy-color">
+            <label for="diyPrimary">主色</label>
+            <input type="color" id="diyPrimary" value="#1c4a3b" aria-label="主色选择">
+            <code id="diyPrimaryVal">#1C4A3B</code>
+            <span class="small muted">按钮、Logo、标题强调色、报告结论块会一起换色。</span>
+          </div>
+          <div class="diy-err" id="diyBrandErr" role="alert"></div>
+        </div>
+
+        <div class="panel">
+          <h3>2 · 价格与工期口径（可改，带范围校验）</h3>
+          <p class="small muted">这些参数直接进入报告和价格页的公式；低位 ≤ 高位，越界或空值会拒绝保存并说明原因。默认口径：¥2,000–3,200 / 人天、2→1.5 人并行、0.8 有效系数、等待 2–5 天。</p>
+          <div class="diy-params">
+            <label class="fld"><span>人天单价低位（¥）</span><input id="diy_unitLow" type="number" min="500" max="20000" step="100"></label>
+            <label class="fld"><span>人天单价高位（¥）</span><input id="diy_unitHigh" type="number" min="500" max="20000" step="100"></label>
+            <label class="fld"><span>并行人数低位</span><input id="diy_parLow" type="number" min="0.5" max="20" step="0.1"></label>
+            <label class="fld"><span>并行人数高位</span><input id="diy_parHigh" type="number" min="0.5" max="20" step="0.1"></label>
+            <label class="fld"><span>有效工时系数</span><input id="diy_eff" type="number" min="0.3" max="1.2" step="0.05"></label>
+            <label class="fld"><span>等待低位（天）</span><input id="diy_waitLow" type="number" min="0" max="60" step="1"></label>
+            <label class="fld"><span>等待高位（天）</span><input id="diy_waitHigh" type="number" min="0" max="60" step="1"></label>
+            <label class="fld"><span>单次调用费低位（¥）</span><input id="diy_taskLow" type="number" min="0" max="100" step="0.01"></label>
+            <label class="fld"><span>单次调用费高位（¥）</span><input id="diy_taskHigh" type="number" min="0" max="100" step="0.01"></label>
+            <label class="fld"><span>每月基础服务低位（¥）</span><input id="diy_baseLow" type="number" min="0" max="100000" step="10"></label>
+            <label class="fld"><span>每月基础服务高位（¥）</span><input id="diy_baseHigh" type="number" min="0" max="100000" step="10"></label>
+          </div>
+          <div class="diy-err" id="diyParamErr" role="alert"></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn btn-sm" id="btnResetDiy" type="button">恢复默认（品牌 + 价格）</button>
+            <span class="small muted">恢复默认前若设了口令，会先验证。</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>3 · 导入企业自己的数据</h3>
+          <p class="small muted">支持 CSV / TSV / XLSX / JSON。列名可用中文或英文（企业名称/name，以及 10 个问题）；选项可写中文或代码。一次最多 100 家，文件不超过 5MB；只在本机解析，不上传。</p>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnSampleCsv" type="button">下载 CSV 样表</button>
+            <button class="btn btn-sm" id="btnSampleJson" type="button">下载 JSON 样表</button>
+            <button class="btn btn-sm" id="btnUndoImport" type="button" disabled>撤销本次导入</button>
+          </div>
+          <div class="diy-import">
+            <label class="fld"><span>数据文件</span><input id="diyFile" type="file" accept=".csv,.tsv,.txt,.json,.xlsx"></label>
+            <label class="fld"><span>导入方式</span>
+              <select id="diyMode">
+                <option value="replace">替换现有数据</option>
+                <option value="append">追加到现有数据</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="diyImportBtn" type="button">导入并生成报告</button>
+          </div>
+          <div id="diyImportMsg" class="diy-msg" role="status" aria-live="polite"></div>
+          <div class="diy-data-head">
+            <div><b>已导入数据</b> <span class="small muted" id="diyDataCount">尚未导入</span></div>
+            <button class="btn btn-sm" id="btnClearData" type="button">清空导入数据</button>
+          </div>
+          <div id="diyDataList" class="diy-list"></div>
+          <p class="small muted" style="margin-top:8px">导入失败的记录不会改写原数据；导入后旧数据会保留一份，可点“撤销本次导入”。</p>
+        </div>
+
+        <div class="panel">
+          <h3>4 · 一键整包</h3>
+          <p id="packDataHint" class="small" style="color:var(--ink2)"></p>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-lg" type="button" data-oneclick="pack">一键生成整包 ZIP</button>
+            <span id="packStatus" class="small muted" aria-live="polite"></span>
+          </div>
+          <p class="small muted" style="margin-top:10px">包内：每家企业一份 Markdown 报告、<code>汇总表.csv</code>、<code>导入样表.csv</code>、<code>DIY设置.json</code>、<code>00-整包说明.txt</code>。全程在本机生成，可重试。</p>
+        </div>
+
+        <div class="panel">
+          <h3>5 · 管理员口令与本机数据</h3>
+          <p class="small muted">口令默认留空（不锁）；设置后，恢复默认、清空导入数据、清空全部本机数据前需验证。口令只保存在这台电脑的 localStorage。</p>
+          <label class="fld" style="max-width:320px"><span>管理员口令（0–12 字）</span><input id="diyPin" type="password" maxlength="12" autocomplete="new-password"></label>
+          <p class="small muted" id="diyPinMsg"></p>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnExportLogs" type="button">导出使用记录 CSV</button>
+            <button class="btn btn-sm" id="btnClearAll" type="button">清空全部本机数据</button>
+          </div>
+          <p class="small muted" style="margin-top:8px">所有设置、导入数据、使用记录均保存在本机浏览器（localStorage 键 <code>saig31.*</code>）；换浏览器或清缓存即清空，不上传服务器。</p>
+        </div>
+      </div>
+
+      <aside class="diy-side">
+        <div class="panel diy-preview-panel">
+          <h3>即时预览</h3>
+          <div id="diyPreview" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3>三分钟改成你自己的</h3>
+          <ol class="diy-steps">
+            <li>改<b>品牌名称 / Logo 文字 / 单位</b>，选一个<b>主色</b>，右侧预览马上变。</li>
+            <li>点<b>CSV 样表</b>下载，填好企业数据后导入；页面自动打开第一家报告。</li>
+            <li>点一次<b>一键生成整包 ZIP</b>，拿到所有报告、汇总表和配置。</li>
+          </ol>
+          <p class="small muted">所有改动自动保存；移开焦点即生效。按 <kbd>?</kbd> 随时打开功能地图。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 使用说明 ============================ -->
+<section id="view-guide" class="view">
+  <div class="wrap page-head">
+    <div class="eyebrow">GUIDE · 使用说明</div>
+    <h1>10 个问题，20 分钟，<br>一份能带走的报告。</h1>
+    <p class="lead">这是一个单文件离线网页工具：双击 index.html 就能用。它用固定 10 问对话了解企业现状，由本地规则引擎生成诊断报告，支持下载 Markdown 与打印 / 存为 PDF。</p>
+    <p class="small" id="guideBrandHint" style="margin-top:10px;color:var(--ink2)"></p>
+  </div>
+  <div class="wrap sec" style="padding-top:20px">
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>三步用起来</h3>
+        <ol>
+          <li>在首页可选填企业称呼，点“开始诊断”。</li>
+          <li>逐题点一个选项，或直接在输入框打字（例：“我们大概 300 人，报价最慢”）。匹配不上会提示你点选项；不会编一个答案。</li>
+          <li>第 10 题答完立即出报告；点“下载 Markdown”或“打印 / 存为 PDF”带走。报告页右上角可“重新诊断”。</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>20 分钟怎么算</h3>
+        <p>第一次回答时开始计时，生成报告时停止；右上角始终能看到用时。≤20:00 记为“20 分钟目标达成”。</p>
+        <p>3 家样例的用时是演示值（栖岸便利 01:07、华辰精密 01:24、清禾财税 01:32），可在样例报告顶部看到；真实用时以你的对话为准。</p>
+      </div>
+      <div class="guide-card">
+        <h3>它能自己做什么 / 什么要人确认</h3>
+        <ul>
+          <li><b>规则内自动完成</b>：把回答解析成选项，计算画像、智能体组合、人天、价格区间、工期、预算闸门与报告文案。</li>
+          <li><b>必须人确认</b>：报告中的每个建议只是参考；对外报价、合同、付款、用工、赔付、客户个人信息，必须由授权人拍板。数据边界未确认前按私有化处理。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>数据与隐私</h3>
+        <p>全部计算在浏览器本地完成，不调用外部接口、不上传回答；样式、脚本、字体均无外链（字体用系统字体栈）。</p>
+        <p>使用记录只写入本机 <code>localStorage</code>（键 <code>saig31.log.v1</code>），最多 100 条；换浏览器或清缓存即清空。报告下载为本地 .md 文件。</p>
+      </div>
+      <div class="guide-card">
+        <h3>哪里可以改</h3>
+        <ul>
+          <li>问题与选项：<code>src/engine.js</code> 的 <code>QUESTIONS</code>；答案解析在 <code>parseAnswer</code>。</li>
+          <li>智能体库与文案：<code>AGENTS</code>；选 3 个的组合规则：<code>pickAgentIds</code>。</li>
+          <li>人天表与权重：<code>EFFORT</code>、<code>effortFor</code>；单价/工期/月运行口径：<code>PRICE_BASIS</code>、<code>runCost</code>。</li>
+          <li>样例企业：<code>SAMPLES</code>；页面结构与样式：<code>src/index.template.html</code>、<code>src/styles.css</code>、<code>src/app.js</code>。改完运行 <code>node build.mjs</code> 重新内联成单文件 <code>index.html</code>。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>三分钟改成你自己的（DIY）</h3>
+        <ol>
+          <li><b>改品牌与主色</b>：进入「DIY 设置」，改品牌名称、Logo 文字、单位、主色、导语和页脚；即时预览，自动保存。刷新后仍在；口令保护下可一键恢复默认。</li>
+          <li><b>换自己的数据</b>：下载 CSV 样表，填好企业名称与 10 题选项后导入（也支持 XLSX / JSON）；列名或格式不对会指出第几行哪个字段，不会覆盖原数据。</li>
+          <li><b>一键整包</b>：点「一键生成整包 ZIP」，得到每家企业一份 Markdown 报告 + 汇总表.csv + 导入样表.csv + DIY设置.json + 说明。</li>
+        </ol>
+        <div class="btn-row" style="margin-top:8px"><button class="btn btn-sm btn-primary" type="button" data-go="diy">打开 DIY 设置 →</button><button class="btn btn-sm" type="button" data-oneclick="pack">一键整包 ZIP</button></div>
+      </div>
+      <div class="guide-card">
+        <h3>数据与口令</h3>
+        <ul>
+          <li>导入数据、品牌和价格设置、使用记录都在本机 <code>localStorage</code>（键 <code>saig31.*</code>），不上传。</li>
+          <li>管理员口令（0–12 字）保护：恢复默认、清空导入数据、清空全部本机数据。口令默认为空。</li>
+          <li>每次使用会记一条本地记录；「DIY 设置」里可导出为 CSV，也可清空。</li>
+        </ul>
+      </div>
+      <div class="guide-card wide" id="fiveHighlights">
+        <h3>五个别人没有的点</h3>
+        <div class="highlights">
+          <div class="hl"><b>01 · 先给处方，再给报价</b><span>10 问直接生成 3 个可落地智能体建议、人天拆分、预算闸门和“谁要拍板”；不是聊天式建议清单。</span></div>
+          <div class="hl"><b>02 · 价格公式摊开给你看</b><span>7 块人天、单价、工期、运行成本全部可复算；页面里能改阈值，报告与价格页同步重算。</span></div>
+          <div class="hl"><b>03 · 导入 Excel 就能出报告</b><span>CSV/XLSX/JSON 批量导入，逐行报字段错误，原数据不覆盖；导入后整套页面都换成你的企业。</span></div>
+          <div class="hl"><b>04 · 一键整包 ZIP</b><span>一次点击：每家企业 Markdown 报告 + 汇总表 + 导入样表 + DIY 设置 + 说明，全部在本机生成。</span></div>
+          <div class="hl"><b>05 · 三分钟改成你们公司</b><span>品牌、Logo 字、主色、导语、价格口径都能改，即时预览、刷新不丢；管理员口令保护清空与恢复。</span></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">按 <kbd>?</kbd> 打开功能地图；首页「今天的新发现」每次打开轮换一条（本机记住看到第几条），点击也能换下一条。</p>
+      </div>
+      <div class="guide-card">
+        <h3>已知边界</h3>
+        <ul>
+          <li>固定 10 问、规则引擎（不是大模型）：不处理自由文档解析，也不做联网检索；回答超出选项会要求你改选。</li>
+          <li>价格是参考估算：依据 2 条公开资料 + 写明的假设；其中 CSDN 一条仅有搜索摘要。签约前需重新询价。</li>
+          <li>3 家样例企业全部虚构，不能当作真实案例引用；报告不构成审计、供应商报价或收益承诺。</li>
+          <li>打印 PDF 版式在 Edge / Chromium 验证；其他浏览器可能略有分页差异。页面不收集手机号等个人信息。</li>
+        </ul>
+      </div>
+      <div class="guide-card wide">
+        <div class="side-h" style="margin-bottom:4px"><h3 style="margin:0">本机使用记录</h3><button class="btn btn-sm" id="btnClearLogs" type="button">清空记录</button></div>
+        <p class="small muted">只保存在当前浏览器 localStorage，用于证明工具被真实使用；不上传。最多保留 100 条，下面显示最近 12 条与总数。</p>
+        <ul id="guideLogs" class="log-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><b id="footBrand">企业 AI 诊断 · 数命 SPU 社区</b></span>
+    <span id="footNote">本地规则引擎 · 无外部接口 · 样例均为虚构演示 · 不承诺收益数字</span>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<!-- 管理员口令 -->
+<div class="modal hide" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="modal-card">
+    <h3 id="pinTitle">需要管理员口令</h3>
+    <p class="small muted" id="pinHint">请输入管理员口令。</p>
+    <input id="pinInput" type="password" maxlength="12" autocomplete="off" aria-label="管理员口令">
+    <div class="modal-err" id="pinErr" role="alert"></div>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-sm" id="pinCancel" type="button">取消</button>
+      <button class="btn btn-sm btn-primary" id="pinOk" type="button">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 功能地图 -->
+<div class="modal hide" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="modal-card map-card">
+    <h3 id="mapTitle">功能地图 · 快捷键</h3>
+    <p class="small muted">按 <kbd>?</kbd> 打开本图；按 <kbd>Esc</kbd> 关闭。所有数据都在本机。</p>
+    <div class="map-grid">
+      <button class="map-item" type="button" data-go="home"><b>1 · 首页</b><span>10 问入口、今天的新发现、一键整包 ZIP</span></button>
+      <button class="map-item" type="button" data-go="chat"><b>2 · 开始诊断</b><span>点选 10 题或直接打字；第一次回答开始计时</span></button>
+      <button class="map-item" type="button" data-go="samples"><b>3 · 样例报告</b><span>3 家虚构样例；导入后此处也显示你的企业</span></button>
+      <button class="map-item" type="button" data-go="price"><b>4 · 价格依据</b><span>7 块人天公式、2 条公开依据、预算闸门</span></button>
+      <button class="map-item" type="button" data-go="diy"><b>5 · DIY 设置</b><span>改品牌/主色/价格；导入 CSV/XLSX/JSON；一键整包</span></button>
+      <button class="map-item" type="button" data-go="guide"><b>6 · 使用说明</b><span>边界、使用记录、DIY 三步、五个亮点</span></button>
+    </div>
+    <div class="map-keys">
+      <span><kbd>?</kbd> 功能地图</span><span><kbd>Esc</kbd> 关闭弹层</span><span><kbd>Enter</kbd> 发送回答 / 确认口令</span>
+    </div>
+    <div class="map-actions">
+      <button class="btn btn-sm" type="button" data-go="diy">去改 DIY →</button>
+      <button class="btn btn-sm btn-primary" type="button" data-oneclick="pack">一键整包 ZIP</button>
+      <button class="btn btn-sm" id="mapClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>/*__INLINE_ENGINE__*/</script>
+<script>/*__INLINE_APP__*/</script>
+</body>
+</html>

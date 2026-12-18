@@ -440,6 +440,75 @@ img, svg { max-width: 100%; }
 .log-list li .lk { color: var(--gold); white-space: nowrap; }
 .log-empty { font-size: 12.5px; color: var(--muted); padding: 6px 0; }
 
+/* ---------- DIY / 功能地图 / 新发现 ---------- */
+kbd { font-family: Consolas, "SFMono-Regular", Menlo, monospace; background: #efe8d8; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 11px; color: var(--ink2); }
+.map-pill { cursor: pointer; font-family: inherit; }
+.map-pill:hover { border-color: var(--green); color: var(--ink); }
+.tag.new { background: var(--gold); color: #fff9ea; }
+.import-note { margin-top: 14px; }
+.import-note-inner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--green); border-radius: 12px; background: var(--green-soft); font-size: 12.5px; line-height: 1.55; }
+.discover { display: flex; align-items: center; gap: 9px; width: 100%; max-width: 650px; margin-top: 14px; text-align: left; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 9px 12px; cursor: pointer; color: var(--ink2); font-size: 12.5px; }
+.discover:hover { border-color: var(--gold); }
+.discover-label { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.discover-text { flex: 1; line-height: 1.55; }
+.discover-no { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 11.5px; }
+.custom-note { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--gold-soft); color: #7a4e12; font-size: 12.5px; }
+.diy-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 18px; align-items: start; }
+.diy-side { position: sticky; top: 92px; }
+.diy-side .panel + .panel { margin-top: 16px; }
+.diy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-top: 12px; }
+.fld { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--ink2); min-width: 0; }
+.fld > span { font-size: 11.5px; color: var(--muted); letter-spacing: .02em; }
+.fld input, .fld select, .fld textarea { width: 100%; border: 1px solid var(--line); background: var(--paper2); color: var(--ink); border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 13px; line-height: 1.5; }
+.fld textarea { resize: vertical; min-height: 66px; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--green-soft); border-color: var(--green); }
+.fld.wide { grid-column: 1 / -1; }
+.diy-color { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; font-size: 12.5px; }
+.diy-color input[type=color] { width: 46px; height: 34px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--card); cursor: pointer; }
+.diy-color code { background: #efe8d8; border-radius: 4px; padding: 2px 6px; font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 11.5px; }
+.diy-params { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; margin-top: 12px; }
+.diy-err { color: var(--red); font-size: 12px; min-height: 18px; margin-top: 6px; line-height: 1.5; }
+.diy-import { display: grid; grid-template-columns: 1.2fr .7fr auto; gap: 10px; align-items: end; margin-top: 12px; }
+.diy-msg { margin-top: 10px; font-size: 12.5px; line-height: 1.6; border-radius: 9px; }
+.diy-msg.imp-err { background: var(--red-soft); color: #7a2e22; padding: 9px 11px; border: 1px solid #e4b7a8; }
+.diy-msg.imp-ok { background: var(--green-soft); color: var(--green); padding: 9px 11px; border: 1px solid #b8cfb8; }
+.diy-msg.imp-work { background: var(--gold-soft); color: #7a4e12; padding: 9px 11px; }
+.diy-data-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.diy-list { margin-top: 6px; max-height: 240px; overflow: auto; }
+.diy-empty { color: var(--muted); font-size: 12.5px; padding: 10px 0; }
+.di-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--line2); font-size: 12.5px; }
+.di-i { color: var(--gold); font-family: var(--serif); font-weight: 700; }
+.di-n { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.di-p { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.di-a { display: flex; gap: 6px; }
+.diy-steps { font-size: 12.8px; line-height: 1.75; color: var(--ink2); padding-left: 19px; margin: 6px 0; }
+.dp-panel { border: 2px solid var(--green); border-radius: 13px; padding: 14px; background: var(--paper2); }
+.dp-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.dp-seal { width: 34px; height: 34px; border-radius: 8px; color: #fff9ea; display: grid; place-items: center; font-family: var(--serif); font-size: 18px; font-weight: 700; flex: 0 0 auto; }
+.dp-head b { display: block; font-family: var(--serif); font-size: 16px; }
+.dp-head span { display: block; font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+.dp-lead { font-size: 12.3px; color: var(--ink2); line-height: 1.65; margin: 6px 0 10px; }
+.dp-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--ink2); padding-top: 8px; border-top: 1px dashed var(--line); }
+.dp-row b { color: var(--ink); }
+.dp-foot, .dp-note { font-size: 10.8px; color: var(--muted); line-height: 1.55; margin-top: 6px; }
+.highlights { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+.hl { background: #f6f1e4; border: 1px solid #e7decb; border-radius: 11px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+.hl b { font-size: 12.3px; color: var(--ink); line-height: 1.45; }
+.hl span { font-size: 11.5px; color: var(--ink2); line-height: 1.65; }
+.modal { position: fixed; inset: 0; background: rgba(20, 28, 24, .5); z-index: 120; display: grid; place-items: center; padding: 20px; }
+.modal-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; width: min(440px, 94vw); box-shadow: var(--shadow); }
+.modal-card h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 8px; }
+.modal-card input { width: 100%; border: 1px solid var(--line); background: var(--paper2); padding: 10px 12px; border-radius: 9px; font-size: 15px; margin: 8px 0 2px; }
+.modal-err { color: var(--red); font-size: 12px; min-height: 18px; margin: 4px 0 8px; }
+.map-card { width: min(700px, 96vw); max-height: 88vh; overflow: auto; }
+.map-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.map-item { text-align: left; border: 1px solid var(--line); background: var(--paper2); border-radius: 10px; padding: 9px 11px; cursor: pointer; color: var(--ink); }
+.map-item:hover { border-color: var(--green); }
+.map-item b { display: block; font-size: 12.5px; }
+.map-item span { display: block; font-size: 11.5px; color: var(--ink2); line-height: 1.55; margin-top: 2px; }
+.map-keys { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted); margin: 12px 0; }
+.map-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
 /* ---------- footer / toast ---------- */
 .site-foot { border-top: 1px solid var(--line); margin-top: 20px; padding: 20px 0 26px; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font-size: 11.5px; color: var(--muted); }
@@ -453,6 +522,10 @@ img, svg { max-width: 100%; }
   .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
   .hero-side { max-width: 560px; }
   .snap-grid { grid-template-columns: repeat(4, 1fr); }
+  .diy-layout { grid-template-columns: 1fr; }
+  .diy-side { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .diy-side .panel + .panel { margin-top: 0; }
+  .highlights { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 900px) {
   .chat-wrap { grid-template-columns: 1fr; }
@@ -472,6 +545,10 @@ img, svg { max-width: 100%; }
   .guide-grid { grid-template-columns: 1fr; }
   .report { padding: 32px 28px 26px; }
   .snap-grid { grid-template-columns: repeat(2, 1fr); }
+  .diy-side { grid-template-columns: 1fr; }
+  .diy-params { grid-template-columns: 1fr 1fr; }
+  .highlights { grid-template-columns: 1fr 1fr; }
+  .map-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .wrap { padding: 0 16px; }
@@ -527,6 +604,16 @@ img, svg { max-width: 100%; }
   .sec-head { gap: 8px; }
   .btn { padding: 9px 15px; font-size: 13px; }
   .btn-lg { padding: 12px 20px; font-size: 14px; }
+  .diy-grid, .diy-params, .diy-import { grid-template-columns: 1fr; }
+  .diy-import { align-items: stretch; }
+  .diy-side { grid-template-columns: 1fr; }
+  .di-row { grid-template-columns: 20px minmax(0, 1fr) auto; }
+  .di-p { display: none; }
+  .highlights { grid-template-columns: 1fr; }
+  .discover { align-items: flex-start; flex-wrap: wrap; }
+  .discover-label { width: auto; }
+  .discover-text { flex: 1 1 100%; order: 3; }
+  .modal-card { padding: 18px 16px; }
 }
 @media (max-width: 420px) {
   .nav button { padding: 5px 8px; font-size: 12px; }
@@ -577,16 +664,46 @@ img, svg { max-width: 100%; }
   a { color: #111; text-decoration: none; }
 }
 </style>
+<style>
+/* T06 二次元增强层 · 原创自绘（无任何既有 IP） · 可一键关：右下角「🍃 简洁模式」 */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#ff9ec4,#c8a2ff,#8fe3ff,#ffd166);z-index:99998;pointer-events:none}
+html[data-anime="off"] body::before{display:none}
+#animeDock{position:fixed;right:14px;bottom:14px;z-index:99990;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;pointer-events:none}
+#animeDock>*{pointer-events:auto}
+#animeDock button{font:inherit;cursor:pointer}
+.anime-mascot{width:64px;height:64px;border-radius:50%;border:2px solid #ff8fb1;background:radial-gradient(circle at 30% 25%,#fff7fb,#ffe6f0);box-shadow:0 6px 18px rgba(255,120,160,.35);padding:4px;animation:animeBob 2.8s ease-in-out infinite;display:block}
+.anime-svg{width:100%;height:100%;display:block}
+.anime-svg .anime-pupil{transform-origin:center;transform-box:fill-box;animation:animeBlink 4.4s infinite}
+.anime-svg .anime-star{transform-origin:center;transform-box:fill-box;animation:animeTwinkle 1.9s ease-in-out infinite}
+.anime-bubble{max-width:min(260px,74vw);background:#fff;border:1.5px solid #ffb3c7;border-radius:14px 14px 4px 14px;padding:7px 10px;font-size:12px;line-height:1.55;color:#3b2a33;box-shadow:0 8px 22px rgba(255,140,175,.25)}
+.anime-bubble.pop{animation:animePop .22s ease}
+.anime-bubble[hidden]{display:none}
+.anime-toggle{border:1.5px solid #c8a2ff;background:#fbf7ff;color:#5a3f8f;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;line-height:1.4;white-space:nowrap}
+.anime-toggle:hover{background:#f1e8ff}
+.anime-new{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:999px;background:linear-gradient(135deg,#ff7aa8,#a38bff);color:#fff;font-size:10px;font-weight:700;vertical-align:middle;line-height:1.5}
+.anime-sticker{position:absolute;top:-6px;right:-6px;background:#ffd166;color:#5a3f00;font-size:10px;font-weight:800;border-radius:999px;padding:1px 5px;border:1.5px solid #fff;transform:rotate(9deg);box-shadow:0 3px 8px rgba(0,0,0,.12);line-height:1.5}
+.anime-dock-wrap{position:relative}
+html[data-anime="off"] .anime-mascot{animation:none;box-shadow:none;filter:grayscale(1);opacity:.75}
+html[data-anime="off"] .anime-svg *{animation:none!important}
+html[data-anime="off"] .anime-bubble{display:none!important}
+html[data-anime="off"] .anime-sticker{display:none}
+@keyframes animeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes animeBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes animeTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+@keyframes animePop{0%{transform:scale(.9);opacity:.4}100%{transform:scale(1);opacity:1}}
+@media (max-width:560px){#animeDock{right:8px;bottom:8px}.anime-mascot{width:54px;height:54px}.anime-bubble{font-size:11.5px}}
+
+</style>
 </head>
 <body data-view="home">
 
 <header class="topbar">
   <div class="wrap topbar-in">
     <button class="brand" id="brandBtn" type="button" title="回到首页">
-      <span class="seal">诊</span>
+      <span class="seal" id="brandSeal">诊</span>
       <span class="brand-text">
-        <span class="brand-name">企业 AI 诊断</span>
-        <span class="brand-sub">数命 SPU 社区 · OPC 市集 · T06</span>
+        <span class="brand-name" id="brandName">企业 AI 诊断</span>
+        <span class="brand-sub" id="brandSub">数命 SPU 社区 · OPC 市集 · T06</span>
       </span>
     </button>
     <nav class="nav" id="nav" aria-label="主导航">
@@ -594,10 +711,12 @@ img, svg { max-width: 100%; }
       <button type="button" data-go="chat">开始诊断</button>
       <button type="button" data-go="samples">样例报告</button>
       <button type="button" data-go="price">价格依据</button>
+      <button type="button" data-go="diy">DIY 设置</button>
       <button type="button" data-go="guide">使用说明</button>
     </nav>
     <div class="top-meta">
       <span class="pill time hide" id="topTimer">00:00</span>
+      <button class="pill map-pill" id="btnMap" type="button" title="按 ? 打开功能地图">功能地图 <kbd>?</kbd></button>
       <span class="pill"><span class="dot"></span>本地运行 · 不上传数据</span>
     </div>
   </div>
@@ -611,7 +730,7 @@ img, svg { max-width: 100%; }
     <div class="hero-main">
       <div class="eyebrow">AI TRANSFORMATION DIAGNOSIS · 企业 AI 转型快速诊断</div>
       <h1>十个问题，二十分钟，<br>拿到三张<em>能落地</em>的<br>智能体处方。</h1>
-      <p class="lead">不聊概念。说清你的业务、资料、系统与预算，20 分钟内拿到一份能带走、能打印的诊断：10 项现状、3 个可落地的智能体建议、工期与价格区间，以及每个该由人把关的地方。</p>
+      <p class="lead" id="heroLead">不聊概念。说清你的业务、资料、系统与预算，20 分钟内拿到一份能带走、能打印的诊断：10 项现状、3 个可落地的智能体建议、工期与价格区间，以及每个该由人把关的地方。</p>
       <div class="company-field">
         <label for="companyInput">贵司怎么称呼（可留空）</label>
         <input id="companyInput" maxlength="24" placeholder="例：华辰精密部件" autocomplete="off">
@@ -619,12 +738,20 @@ img, svg { max-width: 100%; }
       <div class="btn-row">
         <button class="btn btn-primary btn-lg" id="btnStart" type="button">开始诊断 →</button>
         <button class="btn btn-lg btn-ghost" type="button" data-go="samples">先看一份样例报告</button>
+        <button class="btn btn-lg btn-ghost" type="button" data-oneclick="pack">一键整包 ZIP</button>
       </div>
       <div class="hero-stats">
         <span><b>10</b> 个问题，可点可打字</span>
         <span><b>≤20</b> 分钟出报告（样例 67–92 秒）</span>
         <span><b>3</b> 份样例报告，全部虚构</span>
       </div>
+      <div id="homeImportNote" class="import-note"></div>
+      <button class="discover" id="todayDiscovery" type="button" title="点击看下一条发现；所有发现都可在功能地图里找到">
+        <span class="tag new">新</span>
+        <span class="discover-label">今天的新发现</span>
+        <span class="discover-text" id="discoveryText">正在加载…</span>
+        <span class="discover-no" id="discoveryNo">1 / 6</span>
+      </button>
     </div>
     <aside class="hero-side" id="homePresc" aria-label="样例处方预览"></aside>
   </div>
@@ -717,6 +844,7 @@ img, svg { max-width: 100%; }
         <button class="btn btn-sm" type="button" data-act="download">下载 Markdown</button>
         <button class="btn btn-sm" type="button" data-act="print">打印 / 存为 PDF</button>
         <button class="btn btn-sm" type="button" data-act="copy">复制全文</button>
+        <button class="btn btn-sm btn-primary" type="button" data-oneclick="pack">一键整包 ZIP</button>
       </div>
     </div>
     <div id="reportBody"></div>
@@ -731,6 +859,14 @@ img, svg { max-width: 100%; }
     <p class="lead">华辰精密部件、栖岸便利、清禾财税咨询都是虚构企业；每份报告都由本页的对话引擎生成，没有手工改写价格。</p>
   </div>
   <div class="wrap sec" style="padding-top:20px">
+    <div id="importedLibWrap" class="hide">
+      <div class="sec-head">
+        <div><div class="eyebrow">YOUR DATA · 你的数据</div><h2>导入的企业，也能直接看处方</h2></div>
+        <p>只在本机规则引擎里计算；点击任何一家打开诊断报告。数据只留在这台设备，关闭本页仍保留。</p>
+      </div>
+      <div class="sample-grid" id="importedLib"></div>
+      <div style="height:28px"></div>
+    </div>
     <div class="lib-grid" id="sampleLib"></div>
   </div>
   <div class="wrap sec" style="padding-top:0">
@@ -747,23 +883,25 @@ img, svg { max-width: 100%; }
     <div class="eyebrow">PRICE BASIS · 价格区间怎么来的</div>
     <h1>区间是算出来的，<br>不是报出来的。</h1>
     <p class="lead">所有数字都在“本模型假设 + 公开口径校验”的范围里：每一项假设写明取值、用途和来源状态；真实签约前，请用报告里的人天拆分向供应商要正式报价。</p>
+    <p class="small" style="margin-top:10px"><span class="tag" id="priceModeTag">默认口径</span></p>
+    <div class="custom-note hide" id="priceCustomNote"></div>
   </div>
   <div class="wrap sec" style="padding-top:22px">
     <div class="eq-grid">
       <div class="eq-card">
         <div class="lab">参考价格</div>
-        <div class="eq">人天 × ¥2,000–3,200</div>
-        <p>低位对齐公开算账示例的 ¥2,000/人天；高位 = 低位 × 1.6，作为风险 / 驻场假设，需询价确认。</p>
+        <div class="eq" id="eqPrice">人天 × ¥2,000–3,200</div>
+        <p id="eqPriceNote">低位对齐公开算账示例的 ¥2,000/人天；高位 = 低位 × 1.6，作为风险 / 驻场假设，需询价确认。</p>
       </div>
       <div class="eq-card">
         <div class="lab">工期（工作日）</div>
-        <div class="eq">人天 ÷ 并行人数 ÷ 0.8<br>＋ 等待 2–5 天</div>
-        <p>低位按 2 人并行、高位按 1.5 人；0.8 是有效工时系数；等待是资料、账号、评审。</p>
+        <div class="eq" id="eqWork">人天 ÷ 并行人数 ÷ 0.8<br>＋ 等待 2–5 天</div>
+        <p id="eqWorkNote">低位按 2 人并行、高位按 1.5 人；0.8 是有效工时系数；等待是资料、账号、评审。</p>
       </div>
       <div class="eq-card">
         <div class="lab">上线后月运行成本</div>
-        <div class="eq">任务量 × ¥0.02–0.08<br>＋ ¥200–800 / 月</div>
-        <p>不含人工运维；月任务量按你的回答映射（如 100–500 次）。私有化部署的算力与模型许可另计。</p>
+        <div class="eq" id="eqRun">任务量 × ¥0.02–0.08<br>＋ ¥200–800 / 月</div>
+        <p id="eqRunNote">不含人工运维；月任务量按你的回答映射（如 100–500 次）。私有化部署的算力与模型许可另计。</p>
       </div>
     </div>
 
@@ -842,12 +980,137 @@ img, svg { max-width: 100%; }
   </div>
 </section>
 
+<!-- ============================ DIY 设置 ============================ -->
+<section id="view-diy" class="view">
+  <div class="wrap page-head">
+    <div class="eyebrow">DIY · 三分钟改成你自己的</div>
+    <h1>名字、颜色、价格口径，<br>改成你们公司的。</h1>
+    <p class="lead">不用改代码：改完即时预览，自动保存在这台电脑；导入你们自己的企业数据，马上生成每一家的诊断报告，再一键打包全部报告、汇总表和设置。</p>
+  </div>
+  <div class="wrap sec" style="padding-top:22px">
+    <div class="diy-layout">
+      <div class="diy-main">
+        <div class="panel">
+          <h3>1 · 品牌与文字</h3>
+          <p class="small muted">改完立即生效并自动保存；刷新页面、重新打开文件都还在。<b>恢复默认</b>在下方价格区。</p>
+          <div class="diy-grid">
+            <label class="fld"><span>品牌名称</span><input id="diyBrandName" maxlength="40" autocomplete="off"></label>
+            <label class="fld"><span>Logo 文字（1–2 字）</span><input id="diyLogoText" maxlength="2" autocomplete="off"></label>
+            <label class="fld"><span>单位 / 落款</span><input id="diyOrgName" maxlength="40" autocomplete="off"></label>
+            <label class="fld"><span>副标题</span><input id="diyBrandSub" maxlength="60" autocomplete="off"></label>
+            <label class="fld"><span>报告落款后缀</span><input id="diyTagline" maxlength="40" autocomplete="off"></label>
+            <label class="fld"><span>数据来源说明</span><input id="diyDataSource" maxlength="80" autocomplete="off"></label>
+            <label class="fld wide"><span>首页导语（最多 240 字）</span><textarea id="diyHeroLead" rows="3" maxlength="240"></textarea></label>
+            <label class="fld wide"><span>页脚说明（最多 80 字）</span><input id="diyFootNote" maxlength="80" autocomplete="off"></label>
+          </div>
+          <div class="diy-color">
+            <label for="diyPrimary">主色</label>
+            <input type="color" id="diyPrimary" value="#1c4a3b" aria-label="主色选择">
+            <code id="diyPrimaryVal">#1C4A3B</code>
+            <span class="small muted">按钮、Logo、标题强调色、报告结论块会一起换色。</span>
+          </div>
+          <div class="diy-err" id="diyBrandErr" role="alert"></div>
+        </div>
+
+        <div class="panel">
+          <h3>2 · 价格与工期口径（可改，带范围校验）</h3>
+          <p class="small muted">这些参数直接进入报告和价格页的公式；低位 ≤ 高位，越界或空值会拒绝保存并说明原因。默认口径：¥2,000–3,200 / 人天、2→1.5 人并行、0.8 有效系数、等待 2–5 天。</p>
+          <div class="diy-params">
+            <label class="fld"><span>人天单价低位（¥）</span><input id="diy_unitLow" type="number" min="500" max="20000" step="100"></label>
+            <label class="fld"><span>人天单价高位（¥）</span><input id="diy_unitHigh" type="number" min="500" max="20000" step="100"></label>
+            <label class="fld"><span>并行人数低位</span><input id="diy_parLow" type="number" min="0.5" max="20" step="0.1"></label>
+            <label class="fld"><span>并行人数高位</span><input id="diy_parHigh" type="number" min="0.5" max="20" step="0.1"></label>
+            <label class="fld"><span>有效工时系数</span><input id="diy_eff" type="number" min="0.3" max="1.2" step="0.05"></label>
+            <label class="fld"><span>等待低位（天）</span><input id="diy_waitLow" type="number" min="0" max="60" step="1"></label>
+            <label class="fld"><span>等待高位（天）</span><input id="diy_waitHigh" type="number" min="0" max="60" step="1"></label>
+            <label class="fld"><span>单次调用费低位（¥）</span><input id="diy_taskLow" type="number" min="0" max="100" step="0.01"></label>
+            <label class="fld"><span>单次调用费高位（¥）</span><input id="diy_taskHigh" type="number" min="0" max="100" step="0.01"></label>
+            <label class="fld"><span>每月基础服务低位（¥）</span><input id="diy_baseLow" type="number" min="0" max="100000" step="10"></label>
+            <label class="fld"><span>每月基础服务高位（¥）</span><input id="diy_baseHigh" type="number" min="0" max="100000" step="10"></label>
+          </div>
+          <div class="diy-err" id="diyParamErr" role="alert"></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn btn-sm" id="btnResetDiy" type="button">恢复默认（品牌 + 价格）</button>
+            <span class="small muted">恢复默认前若设了口令，会先验证。</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>3 · 导入企业自己的数据</h3>
+          <p class="small muted">支持 CSV / TSV / XLSX / JSON。列名可用中文或英文（企业名称/name，以及 10 个问题）；选项可写中文或代码。一次最多 100 家，文件不超过 5MB；只在本机解析，不上传。</p>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnSampleCsv" type="button">下载 CSV 样表</button>
+            <button class="btn btn-sm" id="btnSampleJson" type="button">下载 JSON 样表</button>
+            <button class="btn btn-sm" id="btnUndoImport" type="button" disabled>撤销本次导入</button>
+          </div>
+          <div class="diy-import">
+            <label class="fld"><span>数据文件</span><input id="diyFile" type="file" accept=".csv,.tsv,.txt,.json,.xlsx"></label>
+            <label class="fld"><span>导入方式</span>
+              <select id="diyMode">
+                <option value="replace">替换现有数据</option>
+                <option value="append">追加到现有数据</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="diyImportBtn" type="button">导入并生成报告</button>
+          </div>
+          <div id="diyImportMsg" class="diy-msg" role="status" aria-live="polite"></div>
+          <div class="diy-data-head">
+            <div><b>已导入数据</b> <span class="small muted" id="diyDataCount">尚未导入</span></div>
+            <button class="btn btn-sm" id="btnClearData" type="button">清空导入数据</button>
+          </div>
+          <div id="diyDataList" class="diy-list"></div>
+          <p class="small muted" style="margin-top:8px">导入失败的记录不会改写原数据；导入后旧数据会保留一份，可点“撤销本次导入”。</p>
+        </div>
+
+        <div class="panel">
+          <h3>4 · 一键整包</h3>
+          <p id="packDataHint" class="small" style="color:var(--ink2)"></p>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-lg" type="button" data-oneclick="pack">一键生成整包 ZIP</button>
+            <span id="packStatus" class="small muted" aria-live="polite"></span>
+          </div>
+          <p class="small muted" style="margin-top:10px">包内：每家企业一份 Markdown 报告、<code>汇总表.csv</code>、<code>导入样表.csv</code>、<code>DIY设置.json</code>、<code>00-整包说明.txt</code>。全程在本机生成，可重试。</p>
+        </div>
+
+        <div class="panel">
+          <h3>5 · 管理员口令与本机数据</h3>
+          <p class="small muted">口令默认留空（不锁）；设置后，恢复默认、清空导入数据、清空全部本机数据前需验证。口令只保存在这台电脑的 localStorage。</p>
+          <label class="fld" style="max-width:320px"><span>管理员口令（0–12 字）</span><input id="diyPin" type="password" maxlength="12" autocomplete="new-password"></label>
+          <p class="small muted" id="diyPinMsg"></p>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnExportLogs" type="button">导出使用记录 CSV</button>
+            <button class="btn btn-sm" id="btnClearAll" type="button">清空全部本机数据</button>
+          </div>
+          <p class="small muted" style="margin-top:8px">所有设置、导入数据、使用记录均保存在本机浏览器（localStorage 键 <code>saig31.*</code>）；换浏览器或清缓存即清空，不上传服务器。</p>
+        </div>
+      </div>
+
+      <aside class="diy-side">
+        <div class="panel diy-preview-panel">
+          <h3>即时预览</h3>
+          <div id="diyPreview" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <h3>三分钟改成你自己的</h3>
+          <ol class="diy-steps">
+            <li>改<b>品牌名称 / Logo 文字 / 单位</b>，选一个<b>主色</b>，右侧预览马上变。</li>
+            <li>点<b>CSV 样表</b>下载，填好企业数据后导入；页面自动打开第一家报告。</li>
+            <li>点一次<b>一键生成整包 ZIP</b>，拿到所有报告、汇总表和配置。</li>
+          </ol>
+          <p class="small muted">所有改动自动保存；移开焦点即生效。按 <kbd>?</kbd> 随时打开功能地图。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ 使用说明 ============================ -->
 <section id="view-guide" class="view">
   <div class="wrap page-head">
     <div class="eyebrow">GUIDE · 使用说明</div>
     <h1>10 个问题，20 分钟，<br>一份能带走的报告。</h1>
     <p class="lead">这是一个单文件离线网页工具：双击 index.html 就能用。它用固定 10 问对话了解企业现状，由本地规则引擎生成诊断报告，支持下载 Markdown 与打印 / 存为 PDF。</p>
+    <p class="small" id="guideBrandHint" style="margin-top:10px;color:var(--ink2)"></p>
   </div>
   <div class="wrap sec" style="padding-top:20px">
     <div class="guide-grid">
@@ -886,6 +1149,34 @@ img, svg { max-width: 100%; }
         </ul>
       </div>
       <div class="guide-card">
+        <h3>三分钟改成你自己的（DIY）</h3>
+        <ol>
+          <li><b>改品牌与主色</b>：进入「DIY 设置」，改品牌名称、Logo 文字、单位、主色、导语和页脚；即时预览，自动保存。刷新后仍在；口令保护下可一键恢复默认。</li>
+          <li><b>换自己的数据</b>：下载 CSV 样表，填好企业名称与 10 题选项后导入（也支持 XLSX / JSON）；列名或格式不对会指出第几行哪个字段，不会覆盖原数据。</li>
+          <li><b>一键整包</b>：点「一键生成整包 ZIP」，得到每家企业一份 Markdown 报告 + 汇总表.csv + 导入样表.csv + DIY设置.json + 说明。</li>
+        </ol>
+        <div class="btn-row" style="margin-top:8px"><button class="btn btn-sm btn-primary" type="button" data-go="diy">打开 DIY 设置 →</button><button class="btn btn-sm" type="button" data-oneclick="pack">一键整包 ZIP</button></div>
+      </div>
+      <div class="guide-card">
+        <h3>数据与口令</h3>
+        <ul>
+          <li>导入数据、品牌和价格设置、使用记录都在本机 <code>localStorage</code>（键 <code>saig31.*</code>），不上传。</li>
+          <li>管理员口令（0–12 字）保护：恢复默认、清空导入数据、清空全部本机数据。口令默认为空。</li>
+          <li>每次使用会记一条本地记录；「DIY 设置」里可导出为 CSV，也可清空。</li>
+        </ul>
+      </div>
+      <div class="guide-card wide" id="fiveHighlights">
+        <h3>五个别人没有的点</h3>
+        <div class="highlights">
+          <div class="hl"><b>01 · 先给处方，再给报价</b><span>10 问直接生成 3 个可落地智能体建议、人天拆分、预算闸门和“谁要拍板”；不是聊天式建议清单。</span></div>
+          <div class="hl"><b>02 · 价格公式摊开给你看</b><span>7 块人天、单价、工期、运行成本全部可复算；页面里能改阈值，报告与价格页同步重算。</span></div>
+          <div class="hl"><b>03 · 导入 Excel 就能出报告</b><span>CSV/XLSX/JSON 批量导入，逐行报字段错误，原数据不覆盖；导入后整套页面都换成你的企业。</span></div>
+          <div class="hl"><b>04 · 一键整包 ZIP</b><span>一次点击：每家企业 Markdown 报告 + 汇总表 + 导入样表 + DIY 设置 + 说明，全部在本机生成。</span></div>
+          <div class="hl"><b>05 · 三分钟改成你们公司</b><span>品牌、Logo 字、主色、导语、价格口径都能改，即时预览、刷新不丢；管理员口令保护清空与恢复。</span></div>
+        </div>
+        <p class="small muted" style="margin-top:10px">按 <kbd>?</kbd> 打开功能地图；首页「今天的新发现」每次打开轮换一条（本机记住看到第几条），点击也能换下一条。</p>
+      </div>
+      <div class="guide-card">
         <h3>已知边界</h3>
         <ul>
           <li>固定 10 问、规则引擎（不是大模型）：不处理自由文档解析，也不做联网检索；回答超出选项会要求你改选。</li>
@@ -907,12 +1198,50 @@ img, svg { max-width: 100%; }
 
 <footer class="site-foot">
   <div class="wrap">
-    <span><b>企业 AI 转型快速诊断</b> · SAIG T06 · 数命 SPU 社区 · 黎黄陂路 OPC 市集</span>
-    <span>本地规则引擎 · 无外部接口 · 样例均为虚构演示 · 不承诺收益数字</span>
+    <span><b id="footBrand">企业 AI 诊断 · 数命 SPU 社区</b></span>
+    <span id="footNote">本地规则引擎 · 无外部接口 · 样例均为虚构演示 · 不承诺收益数字</span>
   </div>
 </footer>
 
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<!-- 管理员口令 -->
+<div class="modal hide" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="modal-card">
+    <h3 id="pinTitle">需要管理员口令</h3>
+    <p class="small muted" id="pinHint">请输入管理员口令。</p>
+    <input id="pinInput" type="password" maxlength="12" autocomplete="off" aria-label="管理员口令">
+    <div class="modal-err" id="pinErr" role="alert"></div>
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-sm" id="pinCancel" type="button">取消</button>
+      <button class="btn btn-sm btn-primary" id="pinOk" type="button">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- 功能地图 -->
+<div class="modal hide" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="modal-card map-card">
+    <h3 id="mapTitle">功能地图 · 快捷键</h3>
+    <p class="small muted">按 <kbd>?</kbd> 打开本图；按 <kbd>Esc</kbd> 关闭。所有数据都在本机。</p>
+    <div class="map-grid">
+      <button class="map-item" type="button" data-go="home"><b>1 · 首页</b><span>10 问入口、今天的新发现、一键整包 ZIP</span></button>
+      <button class="map-item" type="button" data-go="chat"><b>2 · 开始诊断</b><span>点选 10 题或直接打字；第一次回答开始计时</span></button>
+      <button class="map-item" type="button" data-go="samples"><b>3 · 样例报告</b><span>3 家虚构样例；导入后此处也显示你的企业</span></button>
+      <button class="map-item" type="button" data-go="price"><b>4 · 价格依据</b><span>7 块人天公式、2 条公开依据、预算闸门</span></button>
+      <button class="map-item" type="button" data-go="diy"><b>5 · DIY 设置</b><span>改品牌/主色/价格；导入 CSV/XLSX/JSON；一键整包</span></button>
+      <button class="map-item" type="button" data-go="guide"><b>6 · 使用说明</b><span>边界、使用记录、DIY 三步、五个亮点</span></button>
+    </div>
+    <div class="map-keys">
+      <span><kbd>?</kbd> 功能地图</span><span><kbd>Esc</kbd> 关闭弹层</span><span><kbd>Enter</kbd> 发送回答 / 确认口令</span>
+    </div>
+    <div class="map-actions">
+      <button class="btn btn-sm" type="button" data-go="diy">去改 DIY →</button>
+      <button class="btn btn-sm btn-primary" type="button" data-oneclick="pack">一键整包 ZIP</button>
+      <button class="btn btn-sm" id="mapClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
 
 <script>/*
  * SAIG #31 企业 AI 转型快速诊断 · 规则引擎 (UMD)
@@ -925,7 +1254,7 @@ img, svg { max-width: 100%; }
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
 
   /* ============================== 1. 问题（固定 10 问，顺序即对话顺序） ============================== */
   var QUESTIONS = [
@@ -1155,6 +1484,254 @@ img, svg { max-width: 100%; }
       }
     ]
   };
+
+  /* ============================== 2.1 品牌与可配置计算口径（DIY） ============================== */
+  var DEFAULT_BRANDING = {
+    brandName: '企业 AI 诊断',
+    logoText: '诊',
+    primary: '#1c4a3b',
+    orgName: '数命 SPU 社区',
+    brandSub: '数命 SPU 社区 · OPC 市集 · T06',
+    tagline: 'SAIG T06 赛席',
+    heroLead: '不聊概念。说清你的业务、资料、系统与预算，20 分钟内拿到一份能带走、能打印的诊断：10 项现状、3 个可落地的智能体建议、工期与价格区间，以及每个该由人把关的地方。',
+    footNote: '本地规则引擎 · 无外部接口 · 样例均为虚构演示 · 不承诺收益数字',
+    dataSource: '企业自填 10 题问卷（可导入 CSV / JSON，全部只在本机）'
+  };
+  function defaultBranding() { return JSON.parse(JSON.stringify(DEFAULT_BRANDING)); }
+  function mergeBranding(b) {
+    var out = defaultBranding(); b = b || {};
+    Object.keys(out).forEach(function (k) {
+      if (k === 'primary') return;
+      if (typeof b[k] === 'string' && b[k].trim() !== '') out[k] = b[k].trim().slice(0, k === 'heroLead' ? 240 : 80);
+    });
+    if (typeof b.primary === 'string' && /^#[0-9a-fA-F]{6}$/.test(b.primary)) out.primary = b.primary.toLowerCase();
+    return out;
+  }
+
+  var DEFAULT_PRICING = {
+    unitLow: 2000, unitHigh: 3200,
+    taskLow: 0.02, taskHigh: 0.08,
+    baseLow: 200, baseHigh: 800,
+    parLow: 2, parHigh: 1.5, eff: 0.8,
+    waitLow: 2, waitHigh: 5
+  };
+  var PRICING_RULES = {
+    unitLow: { label: '综合单价低位（元/人天）', min: 500, max: 20000 },
+    unitHigh: { label: '综合单价高位（元/人天）', min: 500, max: 20000 },
+    taskLow: { label: '单次调用成本低位（元）', min: 0, max: 100 },
+    taskHigh: { label: '单次调用成本高位（元）', min: 0, max: 100 },
+    baseLow: { label: '基础服务费低位（元/月）', min: 0, max: 100000 },
+    baseHigh: { label: '基础服务费高位（元/月）', min: 0, max: 100000 },
+    parLow: { label: '低位并行人数', min: 0.5, max: 20 },
+    parHigh: { label: '高位并行人数', min: 0.5, max: 20 },
+    eff: { label: '有效工时系数', min: 0.3, max: 1.2 },
+    waitLow: { label: '低位等待工作日', min: 0, max: 60 },
+    waitHigh: { label: '高位等待工作日', min: 0, max: 60 }
+  };
+  var PAIRS = [['unitLow', 'unitHigh', '综合单价'], ['taskLow', 'taskHigh', '单次调用成本'], ['baseLow', 'baseHigh', '基础服务费'], ['waitLow', 'waitHigh', '等待工作日']];
+  function getPricing() {
+    var out = {};
+    Object.keys(DEFAULT_PRICING).forEach(function (k) { out[k] = PRICE_BASIS[k]; });
+    return out;
+  }
+  function configurePricing(input) {
+    input = input || {};
+    var candidate = getPricing();
+    var errors = [];
+    Object.keys(PRICING_RULES).forEach(function (k) {
+      if (input[k] == null || input[k] === '') return;
+      var n = Number(input[k]);
+      var rule = PRICING_RULES[k];
+      if (!isFinite(n)) { errors.push(rule.label + '必须是数字'); return; }
+      if (n < rule.min || n > rule.max) { errors.push(rule.label + '需在 ' + rule.min + '–' + rule.max + ' 之间'); return; }
+      candidate[k] = n;
+    });
+    PAIRS.forEach(function (p) {
+      if (candidate[p[0]] > candidate[p[1]]) errors.push(p[2] + '：高位不能小于低位');
+    });
+    if (errors.length) return { ok: false, errors: errors };
+    Object.keys(candidate).forEach(function (k) { PRICE_BASIS[k] = candidate[k]; });
+    return { ok: true, pricing: getPricing() };
+  }
+  function resetPricing() {
+    Object.keys(DEFAULT_PRICING).forEach(function (k) { PRICE_BASIS[k] = DEFAULT_PRICING[k]; });
+    return getPricing();
+  }
+
+  /* ============================== 2.2 企业数据导入（CSV / JSON，本地校验） ============================== */
+  var IMPORT_HEADERS = {
+    industry: ['行业', 'industry'], size: ['规模', 'size'], pain: ['最想先解决', '最想先解决的痛点', '痛点', 'pain'],
+    volume: ['发生频次', '月频次', '每月发生次数', 'volume'], data: ['资料在哪', '资料', '资料位置', 'data'],
+    platform: ['协作平台', '平台', 'platform'], systems: ['业务系统', '系统', 'systems'], boundary: ['数据边界', '数据能否出内网', 'boundary'],
+    budget: ['预算', '预算与节奏', 'budget'], team: ['协作', '配合角色', '谁可以配合', 'team']
+  };
+  var QIDS = QUESTIONS.map(function (q) { return q.id; });
+  var QUESTIONS_BY_ID = {};
+  QUESTIONS.forEach(function (q) { QUESTIONS_BY_ID[q.id] = q; });
+
+  function shortLabel(id) {
+    var m = { industry: '行业', size: '规模', pain: '最想先解决', volume: '发生频次', data: '资料在哪', platform: '协作平台', systems: '业务系统', boundary: '数据边界', budget: '预算', team: '协作', name: '企业称呼', elapsedSec: '用时秒' };
+    return m[id] || id;
+  }
+  function headerKey(cell) {
+    var h = String(cell == null ? '' : cell).trim().toLowerCase().replace(/[\s_\-（）()]/g, '');
+    if (['企业称呼', '企业名称', '公司名称', '企业', 'name', 'company', 'companyname'].indexOf(h) >= 0) return 'name';
+    if (['用时秒', '用时', 'elapsed', 'elapsedsec', '用时（秒）', '用时(秒)'].indexOf(h) >= 0) return 'elapsedSec';
+    for (var i = 0; i < QIDS.length; i++) {
+      var id = QIDS[i];
+      if (h === id.toLowerCase()) return id;
+      var hs = IMPORT_HEADERS[id];
+      for (var j = 0; j < hs.length; j++) if (h === hs[j].toLowerCase()) return id;
+    }
+    return null;
+  }
+  function coerceAnswer(id, raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return null;
+    if (optOf(id, s)) return { value: s, label: labelOf(id, s) };
+    var q = QUESTIONS_BY_ID[id]; if (!q) return null;
+    var n = norm(s).replace(/[\s（）()\/\-–—、，,]/g, '');
+    for (var i = 0; i < q.options.length; i++) {
+      var o = q.options[i];
+      if (norm(o.label) === norm(s) || norm(o.label).replace(/[\s（）()\/\-–—、，,]/g, '') === n) return { value: o.v, label: o.label };
+    }
+    var r = parseAnswer(id, s);
+    return r ? { value: r.value, label: r.label } : null;
+  }
+  function parseDelimited(text, delim) {
+    var s = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    var rows = [], row = [], cur = '', inQ = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      if (inQ) {
+        if (ch === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === delim) { row.push(cur); cur = ''; }
+      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (ch !== '\r') cur += ch;
+    }
+    if (inQ) return { ok: false, error: 'CSV 引号未闭合，请检查第 ' + (rows.length + 1) + ' 行附近' };
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    rows = rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+    return { ok: true, rows: rows };
+  }
+  function readField(rec, key) {
+    if (!rec || typeof rec !== 'object') return undefined;
+    if (key === 'elapsedSec') {
+      var ek = ['用时秒', '用时', 'elapsed', 'elapsedSec', 'elapsedsec', '用时（秒）', '用时(秒)'];
+      for (var e = 0; e < ek.length; e++) if (rec[ek[e]] != null && rec[ek[e]] !== '') return rec[ek[e]];
+      return undefined;
+    }
+    var hs = [key, shortLabel(key)].concat(IMPORT_HEADERS[key] || [], [key.toUpperCase()]);
+    if (key === 'name') hs = ['企业称呼', '企业名称', '公司名称', '企业', 'name', 'company', 'companyName'];
+    for (var i = 0; i < hs.length; i++) if (rec[hs[i]] != null && rec[hs[i]] !== '') return rec[hs[i]];
+    if (rec.answers && typeof rec.answers === 'object' && rec.answers[key] != null && rec.answers[key] !== '') return rec.answers[key];
+    // 忽略大小写 / 空格后匹配
+    var want = norm(key);
+    for (var k in rec) if (Object.prototype.hasOwnProperty.call(rec, k) && norm(k) === want && rec[k] != null && rec[k] !== '') return rec[k];
+    return undefined;
+  }
+  function validateRecords(records, locFn) {
+    var errors = [], out = [];
+    if (!Array.isArray(records)) return { ok: false, errors: ['数据结构应为数组，或包含 enterprises 数组的对象'] };
+    if (records.length === 0) return { ok: false, errors: ['没有可导入的企业数据'] };
+    if (records.length > 100) return { ok: false, errors: ['一次最多导入 100 家企业，请拆分后再导入'] };
+    records.forEach(function (rec, idx) {
+      var loc = locFn(idx);
+      if (!rec || typeof rec !== 'object' || Array.isArray(rec)) { errors.push(loc + '：应为一条企业对象'); return; }
+      var name = readField(rec, 'name');
+      name = String(name == null ? '' : name).trim();
+      if (!name) errors.push(loc + ' · 字段「企业称呼」：不能为空');
+      else if (name.length > 40) errors.push(loc + ' · 字段「企业称呼」：最多 40 个字（当前 ' + name.length + ' 个）');
+      var answers = {}, rowErr = [];
+      QIDS.forEach(function (id) {
+        var raw = readField(rec, id);
+        if (raw == null || String(raw).trim() === '') { rowErr.push('字段「' + shortLabel(id) + '」不能为空'); return; }
+        var got = coerceAnswer(id, raw);
+        if (!got) {
+          var opts = QUESTIONS_BY_ID[id].options.map(function (o) { return o.label; });
+          rowErr.push('字段「' + shortLabel(id) + '」无法识别“' + String(raw).slice(0, 24) + '”（可选：' + opts.join(' / ') + '）');
+          return;
+        }
+        answers[id] = got.value;
+      });
+      var elapsedRaw = readField(rec, 'elapsedSec');
+      var elapsedSec = 0;
+      if (elapsedRaw != null && String(elapsedRaw).trim() !== '') {
+        var en = Number(elapsedRaw);
+        if (!isFinite(en) || en < 0 || en > 7200) rowErr.push('字段「用时秒」需在 0–7200 之间');
+        else elapsedSec = Math.round(en);
+      }
+      if (rowErr.length) rowErr.forEach(function (e) { errors.push(loc + ' · ' + e); });
+      else out.push({ name: name, answers: answers, elapsedSec: elapsedSec, imported: true });
+    });
+    if (errors.length) {
+      var shown = errors.slice(0, 20);
+      if (errors.length > shown.length) shown.push('…另有 ' + (errors.length - shown.length) + ' 条错误，已停止导入，原有数据未改动');
+      return { ok: false, errors: shown };
+    }
+    return { ok: true, enterprises: out };
+  }
+  function parseImportCSV(text) {
+    var raw = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    if (!raw.trim()) return { ok: false, errors: ['文件是空的，请先下载样表填写'] };
+    var firstLine = raw.split(/\r?\n/)[0] || '';
+    var tabs = (firstLine.match(/\t/g) || []).length, commas = (firstLine.match(/,/g) || []).length;
+    var par = parseDelimited(raw, tabs > commas ? '\t' : ',');
+    if (!par.ok) return { ok: false, errors: [par.error] };
+    if (par.rows.length < 2) return { ok: false, errors: ['只有表头，没有企业数据行'] };
+    var header = par.rows[0], cols = {}, missing = [], seen = {};
+    header.forEach(function (cell, i) { var k = headerKey(cell); if (k && !seen[k]) { cols[k] = i; seen[k] = 1; } });
+    if (cols.name == null) missing.push('企业称呼（name）');
+    QIDS.forEach(function (id) { if (cols[id] == null) missing.push(shortLabel(id) + '（' + id + '）'); });
+    if (missing.length) return { ok: false, errors: ['表头缺少列：' + missing.join('、')] };
+    var records = par.rows.slice(1).map(function (r) {
+      var o = {};
+      o.name = cols.name != null ? r[cols.name] : '';
+      QIDS.forEach(function (id) { o[id] = cols[id] != null ? r[cols[id]] : ''; });
+      o.elapsedSec = cols.elapsedSec != null ? r[cols.elapsedSec] : '';
+      return o;
+    });
+    return validateRecords(records, function (i) { return '第 ' + (i + 2) + ' 行'; });
+  }
+  function parseImportJSON(text) {
+    var data;
+    try { data = JSON.parse(String(text == null ? '' : text).replace(/^\uFEFF/, '')); }
+    catch (e) { return { ok: false, errors: ['JSON 解析失败：' + (e && e.message ? e.message : '格式有误')] }; }
+    var records;
+    if (Array.isArray(data)) records = data;
+    else if (data && Array.isArray(data.enterprises)) records = data.enterprises;
+    else if (data && typeof data === 'object') records = [data];
+    else return { ok: false, errors: ['JSON 应为单家企业对象、企业数组，或 {"enterprises":[...]}'] };
+    var res = validateRecords(records, function (i) { return '第 ' + (i + 1) + ' 条'; });
+    return res;
+  }
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function makeCSV(rows) {
+    return '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function importSampleCSV() {
+    var s = SAMPLES[0];
+    var row = ['示例企业（请替换）', labelOf('industry', s.answers.industry), labelOf('size', s.answers.size), labelOf('pain', s.answers.pain), labelOf('volume', s.answers.volume), labelOf('data', s.answers.data), labelOf('platform', s.answers.platform), labelOf('systems', s.answers.systems), labelOf('boundary', s.answers.boundary), labelOf('budget', s.answers.budget), labelOf('team', s.answers.team), String(s.demoElapsed || 0)];
+    return makeCSV([['企业称呼', '行业', '规模', '最想先解决', '发生频次', '资料在哪', '协作平台', '业务系统', '数据边界', '预算', '协作', '用时秒'], row]);
+  }
+  function importSampleJSON() {
+    var s = SAMPLES[0];
+    return JSON.stringify({
+      enterprises: [{
+        企业称呼: '示例企业（请替换）',
+        行业: labelOf('industry', s.answers.industry), 规模: labelOf('size', s.answers.size), 最想先解决: labelOf('pain', s.answers.pain),
+        发生频次: labelOf('volume', s.answers.volume), 资料在哪: labelOf('data', s.answers.data), 协作平台: labelOf('platform', s.answers.platform),
+        业务系统: labelOf('systems', s.answers.systems), 数据边界: labelOf('boundary', s.answers.boundary), 预算: labelOf('budget', s.answers.budget),
+        协作: labelOf('team', s.answers.team), 用时秒: s.demoElapsed || 0
+      }]
+    }, null, 2);
+  }
 
   /* ============================== 3. 工作量模型 ============================== */
   var EFFORT = {
@@ -1543,6 +2120,7 @@ img, svg { max-width: 100%; }
 
   function generateReport(profile, meta) {
     meta = meta || {};
+    var branding = mergeBranding(meta.branding);
     var A = profile.answers || {};
     var name = (profile.name || '').trim() || '贵司';
     var missing = [];
@@ -1633,14 +2211,16 @@ img, svg { max-width: 100%; }
     };
 
     var report = {
-      version: VERSION, id: id, name: name, sample: !!meta.sample, generatedAt: dateTimeStr(gd), generatedDate: dateStr(gd),
+      version: VERSION, id: id, name: name, sample: !!meta.sample, imported: !!meta.imported,
+      branding: branding, dataSource: branding.dataSource,
+      generatedAt: dateTimeStr(gd), generatedDate: dateStr(gd),
       answerCount: QUESTIONS.length, missing: missing,
       elapsedSec: elapsedSec, elapsedLabel: fmtTime(elapsedSec), twentyPass: twentyPass, generateMs: meta.generateMs != null ? meta.generateMs : null,
       title: '给「' + name + '」的 AI 转型快速诊断',
       headline: headline, judge: judge,
       snapshot: snapCards, maturity: mats, constraints: constraints,
       agents: agents, totals: totals, budget: budget, runCost: run,
-      priceBasis: PRICE_BASIS, phases: phases, nextSteps: nextSteps, redlines: redlines,
+      priceBasis: JSON.parse(JSON.stringify(PRICE_BASIS)), phases: phases, nextSteps: nextSteps, redlines: redlines,
       sources: PRICE_BASIS.sources
     };
     report.markdown = buildMarkdown(report);
@@ -1655,6 +2235,8 @@ img, svg { max-width: 100%; }
     push('');
     push('> 诊断编号：' + r.id + ' ｜ 生成时间：' + r.generatedAt + ' ｜ 作答 ' + r.answerCount + ' 题 ｜ 用时 ' + r.elapsedLabel + '（20 分钟目标：' + (r.twentyPass ? '达成' : '超出') + '）');
     if (r.sample) push('> 样例说明：本报告为虚构企业「' + r.name + '」的演示数据，由本地规则引擎生成，不代表任何真实企业。');
+    var b = r.branding || defaultBranding();
+    push('> 诊断品牌：' + b.brandName + '（' + b.orgName + '） ｜ 数据来源：' + (r.dataSource || b.dataSource));
     push('> 本报告为参考版：不构成审计、供应商报价或收益承诺；价格区间为估算，签约前需重新询价。');
     push('');
     push('## 一句话结论');
@@ -1725,7 +2307,9 @@ img, svg { max-width: 100%; }
     push('### 价格怎么算的');
     push('');
     push('- **人天**：由 7 块相加——需求/工作流与交付、资料整理、平台入口、系统对接、安全与部署、评测集与回归、协作补位；每块随你的 10 个回答查表取值。');
-    push('- **单价**：取 ' + fmtYuan(PRICE_BASIS.unitLow) + '–' + fmtYuan(PRICE_BASIS.unitHigh) + ' / 人天（综合单价假设，含税与项目管理需询价确认）。低位对齐公开文章中的 2,000 元/人天算账示例；高位为本模型加的 60% 风险/驻场系数。');
+    var pb = r.priceBasis || PRICE_BASIS;
+    var ratio = Math.round((pb.unitHigh / pb.unitLow - 1) * 100);
+    push('- **单价**：取 ' + fmtYuan(pb.unitLow) + '–' + fmtYuan(pb.unitHigh) + ' / 人天（综合单价假设，含税与项目管理需询价确认）。' + ((pb.unitLow === 2000 && pb.unitHigh === 3200) ? '低位对齐公开文章中的 2,000 元/人天算账示例；高位为本模型加的 60% 风险/驻场系数。' : '当前为企业在 DIY 设置中自定义的口径（高位比低位高 ' + ratio + '%）；不是供应商报价。'));
     push('- **价格**：参考价 = 人天 × 单价；不是供应商报价。');
     push('- **工期**：工作日 = 人天 ÷ 并行人数（低位按 ' + PRICE_BASIS.parLow + ' 人、高位按 ' + PRICE_BASIS.parHigh + ' 人）÷ 有效系数 ' + PRICE_BASIS.eff + '，再加 ' + PRICE_BASIS.waitLow + '–' + PRICE_BASIS.waitHigh + ' 天资料/账号等待。');
     push('- **运行成本**：' + r.runCost.note);
@@ -1752,7 +2336,7 @@ img, svg { max-width: 100%; }
     r.nextSteps.forEach(function (x, i) { push((i + 1) + '. ' + x); });
     push('');
     push('---');
-    push('数命 SPU 社区 · SAIG T06 赛席 · 本报告由本地规则引擎生成，未调用外部接口、未上传任何数据。样例企业均为虚构演示。');
+    push(b.orgName + ' · ' + b.tagline + ' · 本报告由本地规则引擎生成，未调用外部接口、未上传任何数据。' + (r.sample ? '样例企业均为虚构演示。' : '') + ' 数据来源：' + (r.dataSource || b.dataSource) + '。');
     return L.join('\n') + '\n';
   }
 
@@ -1783,6 +2367,19 @@ img, svg { max-width: 100%; }
     SAMPLES: SAMPLES,
     PRICE_BASIS: PRICE_BASIS,
     BUDGET_CAP: BUDGET_CAP,
+    DEFAULT_BRANDING: DEFAULT_BRANDING,
+    DEFAULT_PRICING: DEFAULT_PRICING,
+    PRICING_RULES: PRICING_RULES,
+    defaultBranding: defaultBranding,
+    mergeBranding: mergeBranding,
+    getPricing: getPricing,
+    configurePricing: configurePricing,
+    resetPricing: resetPricing,
+    parseImportCSV: parseImportCSV,
+    parseImportJSON: parseImportJSON,
+    importSampleCSV: importSampleCSV,
+    importSampleJSON: importSampleJSON,
+    coerceAnswer: coerceAnswer,
     parseAnswer: parseAnswer,
     qById: qById,
     labelOf: labelOf,
@@ -1807,14 +2404,30 @@ img, svg { max-width: 100%; }
 
   var QUESTIONS = E.QUESTIONS;
   var LOG_KEY = 'saig31.log.v1';
+  var DIY_KEY = 'saig31.diy.v1';
+  var DATA_KEY = 'saig31.dataset.v1';
+  var DISCOVERY_KEY = 'saig31.discovery.v1';
+  var USAGE_KEY = 'saig31.usage.v1';
+  var ACH_KEY = 'saig31.ach.v1';
   var Q_SHORT = { industry: '行业', size: '规模', pain: '最想解决', volume: '月频次', data: '资料在哪', platform: '平台', systems: '系统', boundary: '数据边界', budget: '预算', team: '协作' };
   var SNAP_LABEL = { industry: '行业', size: '规模', pain: '最想先解决', volume: '发生频次', data: '资料在哪', platform: '协作平台', systems: '业务系统', boundary: '数据边界', budget: '预算', team: '协作' };
+  var BRAND_FIELDS = [
+    ['brandName', 'diyBrandName', '品牌名称'], ['logoText', 'diyLogoText', 'Logo 文字'], ['orgName', 'diyOrgName', '单位 / 落款'],
+    ['brandSub', 'diyBrandSub', '副标题'], ['tagline', 'diyTagline', '报告落款后缀'], ['heroLead', 'diyHeroLead', '首页导语'],
+    ['footNote', 'diyFootNote', '页脚说明'], ['dataSource', 'diyDataSource', '数据来源说明']
+  ];
+  var PARAM_KEYS = ['unitLow', 'unitHigh', 'parLow', 'parHigh', 'eff', 'waitLow', 'waitHigh', 'taskLow', 'taskHigh', 'baseLow', 'baseHigh'];
 
   var S = {
     view: 'home', active: false, reporting: false,
     name: '', answers: {}, answerTexts: {}, qIndex: 0,
     startAt: null, elapsedBase: 0, timerId: null,
-    demoFromSample: null, report: null, reportSource: '',
+    demoFromSample: null, report: null, reportSource: '', reportCtx: null,
+    cfg: { branding: E.defaultBranding(), pricing: E.getPricing(), adminPin: '' },
+    dataset: { source: '', fileName: '', enterprises: [] },
+    datasetBackup: null, packBusy: false, pinAction: null,
+    usage: { days: 0, streak: 0, diagnosis: 0, reports: 0, imports: 0, packs: 0, diy: 0, lastDay: '' },
+    ach: {}, discoveryIndex: 0,
     logs: []
   };
 
@@ -1878,13 +2491,123 @@ img, svg { max-width: 100%; }
     S.logs = []; saveLogs(); renderLogs(); toast('已清空本机使用记录');
   }
 
+  /* ---------------- DIY 配置 / 导入数据 / 品牌主题 ---------------- */
+  function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function clip(s, n) { return String(s == null ? '' : s).trim().slice(0, n); }
+  function defaultCfg() { return { branding: E.defaultBranding(), pricing: clone(E.DEFAULT_PRICING), adminPin: '' }; }
+  function loadConfig() {
+    var cfg = defaultCfg();
+    try {
+      var raw = localStorage.getItem(DIY_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          if (o.branding) cfg.branding = E.mergeBranding(o.branding);
+          if (o.adminPin != null) cfg.adminPin = clip(o.adminPin, 12);
+          if (o.pricing) {
+            var r = E.configurePricing(o.pricing);
+            if (r.ok) cfg.pricing = r.pricing; else E.resetPricing();
+          }
+        }
+      }
+    } catch (e) { try { E.resetPricing(); } catch (e2) { /* 忽略损坏的本机配置 */ } }
+    S.cfg = cfg;
+  }
+  function saveConfig() {
+    try { localStorage.setItem(DIY_KEY, JSON.stringify({ branding: S.cfg.branding, pricing: S.cfg.pricing, adminPin: S.cfg.adminPin })); }
+    catch (e) { toast('本机存储已满或被禁用，本次修改仅在当前页面生效'); }
+  }
+  function normEnterprise(obj) {
+    if (!obj || typeof obj !== 'object') return null;
+    var name = clip(obj.name, 40); if (!name) return null;
+    var src = obj.answers && typeof obj.answers === 'object' ? obj.answers : obj;
+    var answers = {};
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var q = QUESTIONS[i]; var o = E.optOf(q.id, src[q.id]);
+      if (!o) return null;
+      answers[q.id] = o.v;
+    }
+    var es = Number(obj.elapsedSec); if (!isFinite(es) || es < 0) es = 0; if (es > 7200) es = 7200;
+    return { name: name, answers: answers, elapsedSec: Math.round(es) };
+  }
+  function loadDataset() {
+    S.dataset = { source: '', fileName: '', enterprises: [] };
+    try {
+      var raw = localStorage.getItem(DATA_KEY); if (!raw) return;
+      var o = JSON.parse(raw); var list = o && Array.isArray(o.enterprises) ? o.enterprises : [];
+      var ents = [];
+      for (var i = 0; i < list.length && ents.length < 100; i++) { var e = normEnterprise(list[i]); if (e) ents.push(e); }
+      if (ents.length) S.dataset = { source: 'import', fileName: clip(o.fileName || '本机导入数据', 80), enterprises: ents };
+    } catch (e) { S.dataset = { source: '', fileName: '', enterprises: [] }; }
+  }
+  function saveDataset() {
+    try {
+      if (!S.dataset.enterprises.length) localStorage.removeItem(DATA_KEY);
+      else localStorage.setItem(DATA_KEY, JSON.stringify({ fileName: S.dataset.fileName || '本机导入数据', enterprises: S.dataset.enterprises }));
+    } catch (e) { toast('本机存储已满或被禁用，导入数据可能无法在刷新后保留'); }
+  }
+  function validHex(v) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '')); }
+  function hexRgb(h) {
+    if (!validHex(h)) h = '#1c4a3b';
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  }
+  function mixHex(from, to, amount) {
+    var a = hexRgb(from), b = hexRgb(to), out = '#';
+    for (var i = 0; i < 3; i++) { var v = Math.round(a[i] + (b[i] - a[i]) * amount); out += (v < 16 ? '0' : '') + v.toString(16); }
+    return out;
+  }
+  function setText(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+  function applyBranding() {
+    var b = S.cfg.branding;
+    document.title = b.brandName + ' · 10 个问题，20 分钟，拿到三张能落地的智能体处方';
+    setText('brandSeal', clip(b.logoText, 2) || '诊');
+    setText('brandName', b.brandName);
+    setText('brandSub', b.brandSub);
+    setText('heroLead', b.heroLead);
+    setText('footBrand', b.brandName + ' · ' + b.orgName);
+    setText('footNote', b.footNote);
+    setText('guideBrandHint', '当前品牌：' + b.brandName + ' · 落款：' + b.orgName + '；这些内容可在「DIY 设置」直接修改并自动保存。');
+  }
+  function applyTheme() {
+    var hex = validHex(S.cfg.branding.primary) ? S.cfg.branding.primary : '#1c4a3b';
+    var root = document.documentElement.style;
+    root.setProperty('--green', hex);
+    root.setProperty('--green2', mixHex(hex, '#000000', 0.16));
+    root.setProperty('--green-soft', mixHex(hex, '#ffffff', 0.87));
+    setText('diyPrimaryVal', hex.toUpperCase());
+    var color = document.getElementById('diyPrimary'); if (color) color.value = hex;
+  }
+  function reportFromCtx(ctx) {
+    if (!ctx || !ctx.profile) return null;
+    var meta = clone(ctx.meta || {});
+    meta.branding = clone(S.cfg.branding);
+    if (ctx.id) meta.id = ctx.id;
+    var rep = E.generateReport({ name: ctx.profile.name, answers: clone(ctx.profile.answers) }, meta);
+    rep.demoFromSample = ctx.demoFromSample || null;
+    return rep;
+  }
+  function regenerateReport() {
+    if (!S.reportCtx || !S.report) return;
+    S.reportCtx.id = S.report.id;
+    var rep = reportFromCtx(S.reportCtx);
+    if (!rep) return;
+    rep.generateMs = S.report.generateMs;
+    rep.demoFromSample = S.report.demoFromSample;
+    S.report = rep;
+    if (S.view === 'report') renderReport();
+  }
+  function refreshAfterConfig() {
+    applyBranding(); applyTheme(); renderPricePage(); renderHome(); renderSampleLib(); renderImportedUI();
+    regenerateReport(); updateDiyPreview();
+  }
+
   /* ---------------- 视图 ---------------- */
   function showView(view) {
-    if (['home', 'chat', 'report', 'samples', 'price', 'guide'].indexOf(view) < 0) view = 'home';
+    if (['home', 'chat', 'report', 'samples', 'price', 'guide', 'diy'].indexOf(view) < 0) view = 'home';
     S.view = view;
     document.body.setAttribute('data-view', view);
     $$('.view').forEach(function (sec) { sec.classList.toggle('on', sec.id === 'view-' + view); });
-    var active = view === 'report' ? (S.reportSource === 'sample' ? 'samples' : 'chat') : view;
+    var active = view === 'report' ? (S.reportSource === 'sample' ? 'samples' : (S.reportSource === 'import' ? 'diy' : 'chat')) : view;
     $$('#nav button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-go') === active); });
     var tt = document.getElementById('topTimer');
     if (tt) {
@@ -1893,6 +2616,7 @@ img, svg { max-width: 100%; }
       else tt.classList.add('hide');
     }
     if (view === 'guide') renderLogs();
+    if (view === 'diy') renderDiyForm();
     if (view === 'chat') { var mc = document.getElementById('chatMsgs'); if (mc) mc.scrollTop = mc.scrollHeight; }
     window.scrollTo(0, 0);
   }
@@ -1912,7 +2636,7 @@ img, svg { max-width: 100%; }
     S.active = true; S.reporting = false;
     S.answers = {}; S.answerTexts = {}; S.qIndex = 0;
     S.startAt = null; S.elapsedBase = 0;
-    S.demoFromSample = null; S.report = null; S.reportSource = '';
+    S.demoFromSample = null; S.report = null; S.reportSource = ''; S.reportCtx = null;
     renderChat(); renderSide(); showView('chat');
     addLog('开始诊断', '进入 10 问对话' + (S.name ? ' · ' + S.name : ' · 未填企业称呼'));
     setTimeout(function () { var el = document.getElementById('chatInput'); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } }, 60);
@@ -1933,7 +2657,7 @@ img, svg { max-width: 100%; }
     S.startAt = null;
     if (elapsed != null && isFinite(elapsed)) S.elapsedBase = elapsed;
     else S.elapsedBase = S.qIndex >= 10 ? smp.demoElapsed : 0;
-    S.demoFromSample = id; S.reporting = false; S.report = null; S.reportSource = ''; S.active = true;
+    S.demoFromSample = id; S.reporting = false; S.report = null; S.reportSource = ''; S.reportCtx = null; S.active = true;
     renderChat(); renderSide(); showView('chat');
   }
 
@@ -2034,11 +2758,11 @@ img, svg { max-width: 100%; }
     var elapsed = currentElapsed();
     stopTimer();
     S.elapsedBase = elapsed; S.startAt = null;
+    S.reportCtx = { profile: { name: S.name, answers: clone(S.answers) }, meta: { sample: !!S.demoFromSample, imported: false, elapsedSec: elapsed }, demoFromSample: S.demoFromSample || null };
     var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-    var rep = E.generateReport({ name: S.name, answers: S.answers }, { sample: !!S.demoFromSample, elapsedSec: elapsed });
+    var rep = reportFromCtx(S.reportCtx);
     var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
     rep.generateMs = Math.max(0, Math.round(t1 - t0));
-    rep.demoFromSample = S.demoFromSample || null;
     S.report = rep;
     S.reportSource = S.demoFromSample ? 'sample' : 'live';
     S.active = false;
@@ -2052,13 +2776,15 @@ img, svg { max-width: 100%; }
   /* ---------------- 样例 / 首页 ---------------- */
   function sampleReport(id) {
     var s = E.getSample(id); if (!s) return null;
-    var r = E.generateReport(E.sampleProfile(id), { sample: true, elapsedSec: s.demoElapsed });
+    var r = E.generateReport(E.sampleProfile(id), { sample: true, elapsedSec: s.demoElapsed, branding: clone(S.cfg.branding) });
     r.demoSample = s;
     return r;
   }
   function prescHTML(r) {
+    var kind = r.sample ? '样例处方 · 虚构演示' : (r.imported ? '我的数据 · 导入生成' : '诊断处方 · 当前数据');
+    var stamp = r.sample ? '虚构<br>样例' : (r.imported ? '导入<br>数据' : '本地<br>生成');
     return '<div class="presc">' +
-      '<div class="presc-top"><span>样例处方 · 虚构演示</span><span>' + esc(r.name) + '</span></div>' +
+      '<div class="presc-top"><span>' + kind + '</span><span>' + esc(r.name) + '</span></div>' +
       '<h3>先做「' + esc(r.agents[0].name) + '」</h3>' +
       '<div class="pc-meta">' + r.agents[0].daysLow + '–' + r.agents[0].daysHigh + ' 人天 · 约 ' + r.agents[0].workLow + '–' + r.agents[0].workHigh + ' 个工作日出首版</div>' +
       '<p class="pc-line">' + esc(r.headline) + '</p>' +
@@ -2066,7 +2792,7 @@ img, svg { max-width: 100%; }
         return '<div class="presc-row"><span class="no">0' + (i + 1) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.short) + ' · ' + esc(x.advice) + '</small></span><span class="pr">' + esc(x.priceText) + '</span></div>';
       }).join('') +
       '<div class="presc-total"><span>三项合计 · ' + esc(r.totals.daysText) + '</span><b>' + esc(r.totals.priceText) + '</b></div>' +
-      '<div class="presc-stamp">虚构<br>样例</div>' +
+      '<div class="presc-stamp">' + stamp + '</div>' +
       '<div class="presc-foot">由 10 个问题生成 · 不含硬件 / 许可 / 驻场 · 不承诺收益数字</div>' +
       '</div>';
   }
@@ -2093,9 +2819,24 @@ img, svg { max-width: 100%; }
       '<div class="lib-actions"><button class="btn btn-sm btn-primary" type="button" data-sample-open="' + esc(s.id) + '">打开诊断报告</button><button class="btn btn-sm" type="button" data-sample-replay="' + esc(s.id) + '">回放 10 问对话</button></div>' +
       '</div>';
   }
+  function importedPreviewReport(e) {
+    var r = E.generateReport({ name: e.name, answers: clone(e.answers) }, { sample: false, imported: true, elapsedSec: e.elapsedSec, branding: clone(S.cfg.branding) });
+    return r;
+  }
   function renderHome() {
     var box = document.getElementById('homePresc');
-    if (box) { var r = sampleReport('huachen'); if (r) box.innerHTML = prescHTML(r); }
+    if (box) {
+      var r = null;
+      if (S.dataset.enterprises.length) r = importedPreviewReport(S.dataset.enterprises[0]);
+      if (!r) r = sampleReport('huachen');
+      if (r) box.innerHTML = prescHTML(r);
+    }
+    var note = document.getElementById('homeImportNote');
+    if (note) {
+      if (S.dataset.enterprises.length) {
+        note.innerHTML = '<div class="import-note-inner"><span><b>正在使用你的数据</b> · 已导入 ' + S.dataset.enterprises.length + ' 家 · 来自「' + esc(S.dataset.fileName || '本机导入') + '」；首页处方先展示「' + esc(S.dataset.enterprises[0].name) + '」。</span><span class="btn-row"><button class="btn btn-sm btn-primary" type="button" data-import-open="0">打开第 1 家报告 →</button><button class="btn btn-sm" type="button" data-go="diy">管理数据</button></span></div>';
+      } else note.innerHTML = '';
+    }
     var hs = document.getElementById('homeSamples');
     if (hs) hs.innerHTML = E.SAMPLES.map(function (s, i) { return homeCardHTML(s, i); }).join('');
   }
@@ -2103,11 +2844,67 @@ img, svg { max-width: 100%; }
     var box = document.getElementById('sampleLib');
     if (box) box.innerHTML = E.SAMPLES.map(function (s, i) { return libCardHTML(s, i); }).join('');
   }
+  function importedCardHTML(e, i) {
+    var r = importedPreviewReport(e);
+    return '<div class="lib-card imported-card">' +
+      '<div class="sc-top"><span class="tag ok">我的导入</span><span>第 ' + (i + 1) + ' 家</span></div>' +
+      '<h3>' + esc(e.name) + '</h3>' +
+      '<div class="sc-pain">最想先解决：' + esc(E.labelOf('pain', e.answers.pain)) + '</div>' +
+      '<p class="sc-blurb">来自本机导入文件「' + esc(S.dataset.fileName || '本机导入') + '」；所有数据只在本机处理。</p>' +
+      '<div class="lib-nums"><div><b>' + esc(r.totals.priceText) + '</b>参考价格</div><div><b>' + esc(r.totals.daysText) + '</b>人天</div><div><b>' + esc(r.totals.workText) + '</b>工期（串行）</div><div><b>' + esc(E.labelOf('budget', e.answers.budget)) + '</b>预算</div></div>' +
+      '<div class="lib-actions"><button class="btn btn-sm btn-primary" type="button" data-import-open="' + i + '">打开诊断报告</button><button class="btn btn-sm" type="button" data-import-del="' + i + '">移除</button></div>' +
+      '</div>';
+  }
+  function renderImportedUI() {
+    var wrap = document.getElementById('importedLibWrap');
+    var box = document.getElementById('importedLib');
+    if (wrap && box) {
+      var ents = S.dataset.enterprises;
+      wrap.classList.toggle('hide', !ents.length);
+      if (ents.length) {
+        var shown = ents.slice(0, 24);
+        box.innerHTML = shown.map(function (e, i) { return importedCardHTML(e, i); }).join('') +
+          (ents.length > shown.length ? '<p class="small muted" style="grid-column:1/-1">只展示前 ' + shown.length + ' 家；其余 ' + (ents.length - shown.length) + ' 家可在「DIY 设置」里打开。</p>' : '');
+      } else box.innerHTML = '';
+    }
+    var list = document.getElementById('diyDataList');
+    if (list) {
+      if (!S.dataset.enterprises.length) list.innerHTML = '<div class="diy-empty">还没有导入企业数据。下载样表，改成你的企业后导入即可。</div>';
+      else list.innerHTML = S.dataset.enterprises.map(function (e, i) {
+        return '<div class="di-row"><span class="di-i">' + (i + 1) + '</span><span class="di-n">' + esc(e.name) + '</span><span class="di-p">' + esc(E.labelOf('pain', e.answers.pain)) + '</span><span class="di-a"><button class="btn btn-sm" type="button" data-import-open="' + i + '">打开</button><button class="btn btn-sm" type="button" data-import-del="' + i + '">移除</button></span></div>';
+      }).join('');
+    }
+    var count = document.getElementById('diyDataCount');
+    if (count) count.textContent = S.dataset.enterprises.length ? ('已导入 ' + S.dataset.enterprises.length + ' 家 · ' + (S.dataset.fileName || '本机导入')) : '尚未导入';
+    var packHint = document.getElementById('packDataHint');
+    if (packHint) packHint.textContent = S.dataset.enterprises.length ? ('当前将打包：你的 ' + S.dataset.enterprises.length + ' 家导入企业（每家的报告 + 汇总表 + 配置）') : '当前将打包：3 家虚构样例报告 + 汇总表 + 配置（导入自己的数据后会改为打包你的企业）';
+  }
+  function openImported(index) {
+    var e = S.dataset.enterprises[index]; if (!e) return;
+    stopTimer();
+    S.name = e.name; S.answers = clone(e.answers); S.answerTexts = {}; S.qIndex = 10;
+    S.startAt = null; S.elapsedBase = Math.round(e.elapsedSec || 0); S.demoFromSample = null; S.active = false; S.reporting = false;
+    S.reportCtx = { profile: { name: e.name, answers: clone(e.answers) }, meta: { sample: false, imported: true, elapsedSec: S.elapsedBase }, demoFromSample: null };
+    S.report = reportFromCtx(S.reportCtx);
+    S.reportSource = 'import';
+    renderReport(); showView('report');
+    addLog('导入报告', e.name);
+  }
+  function removeImported(index) {
+    var e = S.dataset.enterprises[index]; if (!e) return;
+    S.dataset.enterprises.splice(index, 1);
+    if (!S.dataset.enterprises.length) { S.dataset = { source: '', fileName: '', enterprises: [] }; }
+    saveDataset();
+    renderImportedUI(); renderHome();
+    if (S.report && S.reportSource === 'import' && S.report.name === e.name) { S.report = null; S.reportCtx = null; S.reportSource = ''; showView('home'); }
+    addLog('移除导入数据', e.name);
+    toast('已移除「' + e.name + '」');
+  }
   function openSample(id) {
     var smp = E.getSample(id); if (!smp) return;
     var frozen = currentElapsed(); stopTimer(); S.elapsedBase = frozen; S.startAt = null;
-    var rep = E.generateReport(E.sampleProfile(id), { sample: true, elapsedSec: smp.demoElapsed });
-    rep.demoFromSample = id;
+    S.reportCtx = { profile: E.sampleProfile(id), meta: { sample: true, elapsedSec: smp.demoElapsed }, demoFromSample: id };
+    var rep = reportFromCtx(S.reportCtx);
     S.report = rep; S.reportSource = 'sample'; S.demoFromSample = null; S.active = false;
     renderReport(); showView('report');
     addLog('样例报告', smp.label);
@@ -2186,6 +2983,10 @@ img, svg { max-width: 100%; }
     var redlines = r.redlines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var next = r.nextSteps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var metaMs = r.generateMs != null ? '<span>本机生成耗时 <b>' + r.generateMs + ' ms</b></span>' : '';
+    var pb = r.priceBasis || E.getPricing();
+    var br = r.branding || S.cfg.branding;
+    var priceGap = pb.unitLow > 0 ? Math.round((pb.unitHigh / pb.unitLow - 1) * 100) : 0;
+    var dataTag = r.sample ? '虚构演示数据' : (r.imported ? '导入数据' : '真实作答');
     return '<div class="report">' +
       (r.sample ? '<div class="rep-banner sample" style="margin:0 0 12px">虚构示例 · 这是虚构企业的演示数据，不代表任何真实企业</div>' : '') +
       '<div class="rep-hero">' +
@@ -2196,7 +2997,7 @@ img, svg { max-width: 100%; }
           '<span>生成时间 <b>' + esc(r.generatedAt) + '</b></span>' +
           '<span>作答 <b>' + r.answerCount + ' / 10 题</b></span>' +
           '<span>用时 <b>' + esc(r.elapsedLabel) + '</b> · 20 分钟目标 <b class="' + (r.twentyPass ? 'ok' : 'warn') + '">' + (r.twentyPass ? '达成' : '超出') + '</b></span>' +
-          '<span class="' + (r.sample ? 'warn' : 'ok') + '">' + (r.sample ? '虚构演示数据' : '真实作答') + '</span>' + metaMs +
+          '<span class="' + (r.sample ? 'warn' : 'ok') + '">' + dataTag + '</span>' + metaMs +
         '</div>' +
       '</div>' +
       '<div class="hero-concl">' +
@@ -2224,8 +3025,8 @@ img, svg { max-width: 100%; }
         '<div class="cost-row"><span>上线后月运行成本（估算）</span><span class="big">' + esc(r.runCost.text) + '</span><span>月任务量按 ' + r.runCost.tasksLow + '–' + r.runCost.tasksHigh + ' 次估算</span></div>' +
         '<p class="cost-note">' + esc(r.runCost.note) + '</p>' +
         '<div class="formula-grid">' +
-          '<div><b>价格：</b>人天 × 综合单价 ¥2,000–3,200 / 人天；低位对齐公开算账示例的 ¥2,000，高位为写入假设的 +60%。</div>' +
-          '<div><b>工期：</b>人天 ÷ 并行人数（低位 2 人、高位 1.5 人）÷ 0.8 有效系数 + 等待 2–5 个工作日，逐项向上取整。</div>' +
+          '<div><b>价格：</b>人天 × 综合单价 ' + E.fmtRangeMoney(pb.unitLow, pb.unitHigh) + ' / 人天；低位对齐公开算账示例的 ' + E.fmtMoney(pb.unitLow) + '，高位比低位高 ' + priceGap + '%。</div>' +
+          '<div><b>工期：</b>人天 ÷ 并行人数（低位 ' + pb.parLow + ' 人、高位 ' + pb.parHigh + ' 人）÷ ' + pb.eff + ' 有效系数 + 等待 ' + pb.waitLow + '–' + pb.waitHigh + ' 个工作日，逐项向上取整。</div>' +
         '</div>' +
         '<h4 style="font-family:var(--serif);font-size:16px;margin:16px 0 6px">口径校验：公开依据</h4>' + sources +
         '<p class="cost-note">不含项：算力硬件、模型许可、第三方 API 费用、长期驻场、企业内部人力成本、税费差异，以及私有化部署的 GPU / 服务器；这些都要单独询价。</p>' +
@@ -2239,7 +3040,7 @@ img, svg { max-width: 100%; }
         '<ul class="redlines">' + redlines + '</ul>' +
         '<div class="card-soft" style="margin-top:18px"><h3>下一步：3 件可以马上做的事</h3><ol class="next">' + next + '</ol></div>' +
       '</section>' +
-      '<div class="rep-foot"><span><b>企业 AI 转型快速诊断</b> · 数命 SPU 社区 · SAIG T06</span><span>本地规则引擎 · 未调用外部接口 · ' + (r.sample ? '虚构样例，不代表真实企业' : '结果仅为参考，不构成报价或收益承诺') + '</span></div>' +
+      '<div class="rep-foot"><span><b>' + esc(br.brandName) + '</b> · ' + esc(br.orgName) + ' · ' + esc(br.tagline) + '</span><span>' + esc(br.dataSource) + ' · 本地规则引擎 · ' + (r.sample ? '虚构样例，不代表真实企业' : '结果仅为参考，不构成报价或收益承诺') + '</span></div>' +
       '</div>';
   }
 
@@ -2248,21 +3049,30 @@ img, svg { max-width: 100%; }
     var banner = document.getElementById('repBanner');
     if (banner) {
       banner.className = 'rep-banner' + (r.sample ? ' sample' : '');
-      banner.textContent = r.sample ? '虚构示例 · 不代表真实企业，数据仅供演示' : '真实对话生成 · 本地规则引擎，未调用外部接口';
+      banner.textContent = r.sample ? '虚构示例 · 不代表真实企业，数据仅供演示' : (r.imported ? ('导入数据生成 · ' + (S.dataset.fileName || '本机导入') + ' · 本地规则引擎，未调用外部接口') : '真实对话生成 · 本地规则引擎，未调用外部接口');
     }
     var body = document.getElementById('reportBody'); if (body) body.innerHTML = reportHTML(r);
   }
 
+  function safeFileName(s, max) {
+    return String(s == null ? '' : s).replace(/[\\/:*?"<>|\r\n\t]/g, '-').replace(/\s+/g, ' ').trim().slice(0, max || 60) || '未命名';
+  }
+  function downloadBlob(name, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+  }
+  function downloadText(name, text, mime) {
+    try { downloadBlob(name, new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' })); return true; }
+    catch (e) { toast('下载未成功：' + (e && e.message ? e.message : '浏览器限制')); return false; }
+  }
   function downloadMd() {
     var r = S.report; if (!r) return;
-    var name = 'AI转型诊断-' + r.name + '-' + r.id + '.md';
+    var name = safeFileName('AI转型诊断-' + r.name + '-' + r.id, 80) + '.md';
     try {
-      var blob = new Blob([r.markdown], { type: 'text/markdown;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = name; a.rel = 'noopener';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      downloadBlob(name, new Blob([r.markdown], { type: 'text/markdown;charset=utf-8' }));
       addLog('下载', 'Markdown · ' + name);
       toast('已开始下载 Markdown：' + name);
     } catch (e) { toast('下载未成功：' + (e && e.message ? e.message : '浏览器限制')); }
@@ -2290,6 +3100,443 @@ img, svg { max-width: 100%; }
     else fallback();
   }
 
+  /* ---------------- DIY 表单 / 价格页 / 导入 / 一键整包 ---------------- */
+  function setVal(id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? '' : v; }
+  function fmtSmall(n) {
+    var v = Number(n); if (!isFinite(v)) return '¥0';
+    if (v >= 1) return E.fmtMoney(v);
+    return '¥' + (Math.round(v * 100) / 100).toString();
+  }
+  function fmtSmallRange(lo, hi) { return fmtSmall(lo) + '–' + String(fmtSmall(hi)).replace('¥', ''); }
+  function priceGapOf(p) { return p.unitLow > 0 ? Math.round((p.unitHigh - p.unitLow) / p.unitLow * 100) : 0; }
+  function renderPricePage() {
+    var p = E.getPricing();
+    setText('eqPrice', '人天 × ' + E.fmtRangeMoney(p.unitLow, p.unitHigh));
+    setText('eqPriceNote', (p.unitLow === 2000 ? '低位对齐公开算账示例的 ' + E.fmtMoney(p.unitLow) + '，' : '低位取 ' + E.fmtMoney(p.unitLow) + '，') + '高位比低位高 ' + priceGapOf(p) + '%，作为风险/驻场假设，需询价确认。');
+    setText('eqWork', '人天 ÷ 并行人数 ÷ ' + p.eff);
+    setText('eqWorkNote', '低位按 ' + p.parLow + ' 人、高位按 ' + p.parHigh + ' 人；' + p.eff + ' 是有效工时系数；等待 ' + p.waitLow + '–' + p.waitHigh + ' 天（资料、账号、评审）。');
+    setText('eqRun', '任务量 × ' + fmtSmallRange(p.taskLow, p.taskHigh));
+    setText('eqRunNote', '不含人工运维；月任务量按你的回答映射（如 100–500 次）。私有化部署的算力与模型许可另计。');
+    var custom = PARAM_KEYS.some(function (k) { return Number(p[k]) !== Number(E.DEFAULT_PRICING[k]); });
+    var note = document.getElementById('priceCustomNote');
+    if (note) {
+      note.classList.toggle('hide', !custom);
+      note.textContent = custom ? '当前为 DIY 自定义口径（已生效）；下方详细表仍按默认基准举例，报告与价格页公式按当前口径实时重算。' : '';
+    }
+    var tag = document.getElementById('priceModeTag'); if (tag) tag.textContent = custom ? '自定义口径' : '默认口径';
+  }
+  function updateDiyPreview() {
+    var box = document.getElementById('diyPreview'); if (!box) return;
+    var b = S.cfg.branding, p = E.getPricing(), r = sampleReport('huachen'); if (!r) return;
+    var a = r.agents[0];
+    box.innerHTML = '<div class="dp-panel" style="border-color:' + esc(b.primary) + '">' +
+      '<div class="dp-head"><span class="dp-seal" style="background:' + esc(b.primary) + '">' + esc(clip(b.logoText, 2) || '诊') + '</span>' +
+        '<div><b>' + esc(b.brandName) + '</b><span>' + esc(b.orgName) + ' · ' + esc(b.brandSub) + '</span></div></div>' +
+      '<p class="dp-lead">' + esc(b.heroLead) + '</p>' +
+      '<div class="dp-row"><span class="tag ok">先做</span><b>' + esc(a.name) + '</b><span>' + a.daysLow + '–' + a.daysHigh + ' 人天 · ' + esc(a.priceText) + '</span></div>' +
+      '<div class="dp-foot">口径：' + E.fmtRangeMoney(p.unitLow, p.unitHigh) + ' / 人天 · 等待 ' + p.waitLow + '–' + p.waitHigh + ' 天 · 数据来源：' + esc(b.dataSource) + '</div>' +
+      '<div class="dp-note">' + esc(b.footNote) + '</div>' +
+    '</div>';
+  }
+  function renderDiyForm() {
+    var b = S.cfg.branding, p = E.getPricing();
+    BRAND_FIELDS.forEach(function (f) { setVal(f[1], b[f[0]] || ''); });
+    var col = document.getElementById('diyPrimary'); if (col) col.value = validHex(b.primary) ? b.primary : '#1c4a3b';
+    setText('diyPrimaryVal', (validHex(b.primary) ? b.primary : '#1c4a3b').toUpperCase());
+    PARAM_KEYS.forEach(function (k) { setVal('diy_' + k, p[k]); });
+    setVal('diyPin', S.cfg.adminPin || '');
+    var pinMsg = document.getElementById('diyPinMsg');
+    if (pinMsg) pinMsg.textContent = S.cfg.adminPin ? '已设置管理员口令（留空并移开焦点可取消）。' : '当前未设置口令：清空/恢复默认会直接执行。';
+    var undo = document.getElementById('btnUndoImport'); if (undo) undo.disabled = !S.datasetBackup;
+    var err = document.getElementById('diyBrandErr'); if (err) err.textContent = '';
+    var perr = document.getElementById('diyParamErr'); if (perr) perr.textContent = '';
+    updateDiyPreview();
+  }
+  function applyBrandForm() {
+    var next = clone(S.cfg.branding), bad = '';
+    BRAND_FIELDS.forEach(function (f) {
+      var el = document.getElementById(f[1]); if (!el) return;
+      var v = String(el.value || '').trim();
+      if (!v) { if (!bad) bad = f[2]; return; }
+      next[f[0]] = clip(v, f[0] === 'heroLead' ? 240 : 80);
+    });
+    var err = document.getElementById('diyBrandErr');
+    if (bad) { if (err) err.textContent = bad + '不能为空；修改未保存。'; return; }
+    if (err) err.textContent = '';
+    var col = document.getElementById('diyPrimary'); if (col && validHex(col.value)) next.primary = col.value.toLowerCase();
+    S.cfg.branding = E.mergeBranding(next);
+    saveConfig(); refreshAfterConfig();
+  }
+  function applyPriceForm() {
+    var out = {}, bad = '', err = document.getElementById('diyParamErr');
+    PARAM_KEYS.forEach(function (k) {
+      var el = document.getElementById('diy_' + k); if (!el) return;
+      var raw = String(el.value || '').trim(), n = Number(raw);
+      if (raw === '' || !isFinite(n)) { if (!bad) bad = (E.PRICING_RULES[k] || {}).label + ' 需填数字'; return; }
+      out[k] = n;
+    });
+    if (bad) { if (err) err.textContent = bad + '；计价口径未改动。'; return; }
+    var r = E.configurePricing(out);
+    if (!r.ok) { if (err) err.textContent = (r.errors || ['参数不合法']).join('；') + '；计价口径未改动。'; return; }
+    if (err) err.textContent = '';
+    S.cfg.pricing = r.pricing; saveConfig(); refreshAfterConfig();
+  }
+  function savePinField() {
+    var el = document.getElementById('diyPin'); if (!el) return;
+    var pin = clip(el.value, 12); S.cfg.adminPin = pin; saveConfig();
+    var msg = document.getElementById('diyPinMsg');
+    if (msg) msg.textContent = pin ? '已设置管理员口令（留空并移开焦点可取消）。' : '当前未设置口令：清空/恢复默认会直接执行。';
+  }
+  function diyMsg(kind, html) {
+    var box = document.getElementById('diyImportMsg'); if (!box) return;
+    box.className = 'diy-msg ' + (kind === 'err' ? 'imp-err' : (kind === 'ok' ? 'imp-ok' : 'imp-work'));
+    box.innerHTML = html;
+  }
+  function decodeBuffer(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf).replace(/^\uFEFF/, ''); }
+    catch (e) {
+      try { return new TextDecoder('gbk').decode(buf).replace(/^\uFEFF/, ''); }
+      catch (e2) { return new TextDecoder('utf-8').decode(buf).replace(/^\uFEFF/, ''); }
+    }
+  }
+  function csvQuote(v) { var s = String(v == null ? '' : v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  function colNum(ref) {
+    var m = /^([A-Z]+)/i.exec(String(ref || '')); if (!m) return 0;
+    var s = m[1].toUpperCase(), n = 0;
+    for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+    return n - 1;
+  }
+  async function unzipXlsx(bytes) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持解析 xlsx，请另存为 CSV 后导入');
+    var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var eo = -1;
+    for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) { if (dv.getUint32(i, true) === 0x06054b50) { eo = i; break; } }
+    if (eo < 0) throw new Error('不是有效的 xlsx 文件（找不到 ZIP 目录）');
+    var count = dv.getUint16(eo + 10, true), cdOff = dv.getUint32(eo + 16, true);
+    var p = cdOff, out = {};
+    for (var n = 0; n < count; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('xlsx 中央目录损坏');
+      var method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+      var nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true);
+      var lo = dv.getUint32(p + 42, true);
+      var name = new TextDecoder('utf-8').decode(bytes.subarray(p + 46, p + 46 + nameLen));
+      p += 46 + nameLen + extraLen + commentLen;
+      if (!/^xl\/(?:worksheets\/sheet\d+\.xml|sharedStrings\.xml)$/.test(name)) continue;
+      if (dv.getUint32(lo, true) !== 0x04034b50) continue;
+      var ln = dv.getUint16(lo + 26, true), le = dv.getUint16(lo + 28, true);
+      var start = lo + 30 + ln + le, comp = bytes.subarray(start, start + csize);
+      if (method === 0) out[name] = new TextDecoder('utf-8').decode(comp);
+      else if (method === 8) {
+        var ab = await new Response(new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+        out[name] = new TextDecoder('utf-8').decode(new Uint8Array(ab));
+      } else throw new Error('xlsx 使用了不支持的压缩方式');
+    }
+    return out;
+  }
+  async function xlsxToCSV(bytes) {
+    var files = await unzipXlsx(bytes);
+    var names = Object.keys(files).filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort();
+    if (!names.length) throw new Error('xlsx 里没有找到工作表');
+    var shared = [];
+    if (files['xl/sharedStrings.xml']) {
+      var sd = new DOMParser().parseFromString(files['xl/sharedStrings.xml'], 'application/xml');
+      var sis = sd.getElementsByTagName('si');
+      for (var s = 0; s < sis.length; s++) {
+        var ts = sis[s].getElementsByTagName('t'), str = '';
+        for (var t = 0; t < ts.length; t++) str += ts[t].textContent || '';
+        shared.push(str);
+      }
+    }
+    var doc = new DOMParser().parseFromString(files[names[0]], 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('xlsx 工作表 XML 解析失败');
+    var rowsEl = doc.getElementsByTagName('row'), rows = [];
+    for (var r = 0; r < rowsEl.length; r++) {
+      var cells = rowsEl[r].getElementsByTagName('c'), row = [], has = false;
+      for (var c = 0; c < cells.length; c++) {
+        var cell = cells[c], idx = colNum(cell.getAttribute('r')), type = cell.getAttribute('t');
+        var vEl = cell.getElementsByTagName('v')[0], val = '';
+        if (type === 's') val = vEl ? (shared[parseInt(vEl.textContent, 10)] || '') : '';
+        else if (type === 'inlineStr') {
+          var is = cell.getElementsByTagName('is')[0];
+          if (is) { var its = is.getElementsByTagName('t'); for (var k = 0; k < its.length; k++) val += its[k].textContent || ''; }
+        } else if (type === 'b') val = vEl ? (vEl.textContent === '1' ? 'TRUE' : 'FALSE') : '';
+        else val = vEl ? (vEl.textContent || '') : '';
+        row[idx] = val; if (String(val).trim() !== '') has = true;
+      }
+      if (has) rows.push(row);
+    }
+    if (rows.length < 2) throw new Error('Excel 里没有企业数据行');
+    return rows.map(function (row) {
+      var out = [];
+      for (var i = 0; i < Math.max(row.length, 1); i++) out.push(csvQuote(row[i] == null ? '' : row[i]));
+      return out.join(',');
+    }).join('\r\n');
+  }
+  async function handleImport() {
+    var fi = document.getElementById('diyFile'), f = fi && fi.files && fi.files[0];
+    if (!f) { diyMsg('err', '还没有选择文件。先点「下载 CSV 样表」，填好后再选择文件。'); return; }
+    if (f.size > 5 * 1024 * 1024) { diyMsg('err', '<b>文件超过 5 MB</b>，请拆分后再导入；原有数据未改动。'); return; }
+    var ext = String(f.name).toLowerCase().split('.').pop();
+    var btn = document.getElementById('diyImportBtn'); if (btn) btn.disabled = true;
+    diyMsg('work', '正在读取并校验「' + esc(f.name) + '」…');
+    try {
+      var buf = await f.arrayBuffer(), res;
+      if (ext === 'xlsx') res = E.parseImportCSV(await xlsxToCSV(new Uint8Array(buf)));
+      else if (ext === 'json') res = E.parseImportJSON(decodeBuffer(buf));
+      else if (ext === 'csv' || ext === 'tsv' || ext === 'txt') res = E.parseImportCSV(decodeBuffer(buf));
+      else throw new Error('支持 .csv / .xlsx / .json；.xls 请先另存为 .xlsx 或 .csv。');
+      if (!res.ok) {
+        diyMsg('err', '<b>导入失败，原有数据未改动</b><ul>' + res.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>');
+        return;
+      }
+      var modeEl = document.getElementById('diyMode'), mode = modeEl ? modeEl.value : 'append';
+      var base = mode === 'replace' ? [] : S.dataset.enterprises.slice();
+      var combined = base.concat(clone(res.enterprises));
+      if (combined.length > 100) {
+        diyMsg('err', '<b>导入后共 ' + combined.length + ' 家，超过 100 家上限</b>；已停止，原有数据未改动。');
+        return;
+      }
+      S.datasetBackup = clone(S.dataset);
+      S.dataset = { source: 'import', fileName: clip(f.name, 80), enterprises: combined };
+      saveDataset(); renderImportedUI(); renderHome(); updateDiyPreview();
+      if (fi) fi.value = '';
+      setImportMsgSuccess(res, f.name, combined, mode);
+      var idx = mode === 'replace' ? 0 : (combined.length - res.enterprises.length);
+      addLog('导入数据', f.name + ' · ' + res.enterprises.length + ' 家');
+      updateDiyPreview();
+      openImported(idx);
+    } catch (err) {
+      diyMsg('err', '<b>导入失败，原有数据未改动</b><div>' + esc(err && err.message ? err.message : '文件读取失败') + '</div>');
+    } finally { if (btn) btn.disabled = false; }
+  }
+  function setImportMsgSuccess(res, fileName, combined, mode) {
+    diyMsg('ok', '<b>导入成功</b>：从「' + esc(fileName) + '」读入 ' + res.enterprises.length + ' 家，' +
+      (mode === 'replace' ? '已替换原有导入数据' : '已追加到原有导入数据') + '；当前共 ' + combined.length + ' 家。数据只在本机处理。');
+  }
+  function undoImport() {
+    if (!S.datasetBackup) { toast('没有可撤销的导入'); return; }
+    var prevName = S.dataset.enterprises[0] ? S.dataset.enterprises[0].name : '';
+    S.dataset = clone(S.datasetBackup); S.datasetBackup = null;
+    saveDataset(); renderImportedUI(); renderHome(); updateDiyPreview();
+    var cur = S.report && S.reportSource === 'import' ? S.report.name : '';
+    var found = -1;
+    for (var i = 0; i < S.dataset.enterprises.length; i++) if (S.dataset.enterprises[i].name === cur || S.dataset.enterprises[i].name === prevName) { found = i; break; }
+    if (S.reportSource === 'import' && S.report) {
+      if (found >= 0) openImported(found);
+      else { S.report = null; S.reportCtx = null; S.reportSource = ''; showView('diy'); }
+    }
+    addLog('撤销导入', '恢复到上一次导入前的数据');
+    toast('已撤销上一次导入');
+  }
+  function clearImported() {
+    requirePin('清空已导入的全部企业数据', function () {
+      S.dataset = { source: '', fileName: '', enterprises: [] }; S.datasetBackup = null;
+      saveDataset(); renderImportedUI(); renderHome(); updateDiyPreview();
+      if (S.report && S.reportSource === 'import') { S.report = null; S.reportCtx = null; S.reportSource = ''; showView('home'); }
+      addLog('清空导入', '删除本机导入的全部企业数据');
+      toast('已清空导入数据');
+    });
+  }
+  function removeImportedConfirm(index) {
+    removeImported(index); updateDiyPreview();
+    var undo = document.getElementById('btnUndoImport'); if (undo) undo.disabled = !S.datasetBackup;
+  }
+  function requirePin(label, action) {
+    if (!S.cfg.adminPin) { action(); return; }
+    var modal = document.getElementById('pinModal'); if (!modal) { action(); return; }
+    S.pinAction = action;
+    setText('pinTitle', '管理员确认');
+    setText('pinHint', '此操作：' + label + '。请输入管理员口令。');
+    var inp = document.getElementById('pinInput'), err = document.getElementById('pinErr');
+    if (inp) inp.value = ''; if (err) err.textContent = '';
+    modal.hidden = false; modal.removeAttribute('hidden'); modal.classList.remove('hide'); modal.classList.add('on');
+    setTimeout(function () { if (inp) inp.focus(); }, 30);
+  }
+  function closePin() {
+    var modal = document.getElementById('pinModal'); if (modal) { modal.classList.add('hidden'); modal.setAttribute('hidden', ''); modal.classList.remove('on'); }
+    S.pinAction = null;
+  }
+  function submitPin() {
+    var inp = document.getElementById('pinInput'), err = document.getElementById('pinErr');
+    var val = clip(inp ? inp.value : '', 12);
+    if (!S.cfg.adminPin) { closePin(); return; }
+    if (val !== S.cfg.adminPin) { if (err) err.textContent = '口令不正确，请重试。'; if (inp) { inp.select(); inp.focus(); } return; }
+    var fn = S.pinAction; closePin(); if (fn) fn();
+  }
+  function resetDiyDefaults() {
+    requirePin('恢复默认品牌与计价口径', function () {
+      S.cfg.branding = E.defaultBranding(); S.cfg.pricing = E.resetPricing(); saveConfig();
+      renderDiyForm(); refreshAfterConfig(); addLog('恢复默认', '品牌与计价口径'); toast('已恢复默认品牌与计价口径');
+    });
+  }
+  function clearAllLocal() {
+    requirePin('清空本机 DIY 设置、导入数据与使用记录', function () {
+      try { localStorage.removeItem(DIY_KEY); localStorage.removeItem(DATA_KEY); localStorage.removeItem(LOG_KEY); } catch (e) { /* 忽略 */ }
+      S.cfg = defaultCfg(); E.resetPricing();
+      S.dataset = { source: '', fileName: '', enterprises: [] }; S.datasetBackup = null;
+      S.logs = []; S.report = null; S.reportCtx = null; S.reportSource = '';
+      renderLogs(); renderDiyForm(); renderHome(); renderSampleLib(); renderImportedUI(); applyBranding(); applyTheme();
+      if (S.view === 'report' || S.view === 'chat') showView('home'); else { showView(S.view); updateDiyPreview(); }
+      toast('已清空本机全部数据');
+    });
+  }
+  function exportLogsCSV() {
+    if (!S.logs.length) { toast('还没有使用记录可导出'); return; }
+    var rows = [['时间', '操作', '内容']];
+    S.logs.forEach(function (e) {
+      var d = new Date(e.t);
+      var ts = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+      rows.push([ts, e.k || '', e.x || '']);
+    });
+    var text = '\uFEFF' + rows.map(function (r) { return r.map(csvQuote).join(','); }).join('\r\n') + '\r\n';
+    if (downloadText('SAIG31-使用记录-' + new Date().toISOString().slice(0, 10) + '.csv', text, 'text/csv')) {
+      addLog('导出记录', '使用记录 CSV');
+      toast('已开始下载使用记录 CSV');
+    }
+  }
+  function downloadImportTemplate(kind) {
+    if (kind === 'json') { if (downloadText('SAIG31-导入样表.json', E.importSampleJSON(), 'application/json')) addLog('下载样表', 'JSON'); }
+    else { if (downloadText('SAIG31-导入样表.csv', E.importSampleCSV(), 'text/csv')) addLog('下载样表', 'CSV'); }
+  }
+
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var t = [];
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+    CRC_TABLE = t; return t;
+  }
+  function crc32(u8) {
+    var t = crcTable(), c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = (c >>> 8) ^ t[(c ^ u8[i]) & 0xFF];
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function makeZipBlob(files) {
+    var enc = new TextEncoder(), now = new Date(), parts = [], central = [], offset = 0;
+    var time = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((Math.floor(now.getSeconds() / 2)) & 31);
+    var date = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+    files.forEach(function (f) {
+      var name = enc.encode(f.name);
+      var data = (typeof f.data === 'string') ? enc.encode(f.data) : new Uint8Array(f.data);
+      var crc = crc32(data);
+      var lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true); dv.setUint16(8, 0, true);
+      dv.setUint16(10, time, true); dv.setUint16(12, date, true); dv.setUint32(14, crc, true);
+      dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true); dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+      lh.set(name, 30);
+      parts.push(lh, data);
+      var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true); cv.setUint16(12, time, true); cv.setUint16(14, date, true); cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true);
+      cv.setUint16(30, 0, true); cv.setUint16(32, 0, true); cv.setUint16(34, 0, true); cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true); cv.setUint32(42, offset, true); ch.set(name, 46);
+      central.push(ch);
+      offset += lh.length + data.length;
+    });
+    var csize = 0; central.forEach(function (x) { csize += x.length; });
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, csize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    return new Blob(parts.concat(central, [eocd]), { type: 'application/zip' });
+  }
+  function packEnterprises() {
+    if (S.dataset.enterprises.length) {
+      return S.dataset.enterprises.map(function (e) {
+        return { name: e.name, answers: e.answers, elapsedSec: e.elapsedSec, sample: false, imported: true, sourceLabel: '导入数据' };
+      });
+    }
+    return E.SAMPLES.map(function (s) {
+      var smp = E.getSample(s.id);
+      return { name: s.name, answers: s.answers, elapsedSec: smp.demoElapsed, sample: true, imported: false, sourceLabel: '虚构样例' };
+    });
+  }
+  function packReport(en) {
+    return E.generateReport({ name: en.name, answers: clone(en.answers) }, {
+      sample: !!en.sample, imported: !!en.imported, elapsedSec: en.elapsedSec || 0, branding: clone(S.cfg.branding)
+    });
+  }
+  function setPackStatus(text, kind) {
+    var el = document.getElementById('packStatus'); if (!el) return;
+    el.className = 'pack-status ' + (kind || '');
+    el.textContent = text;
+  }
+  function setPackButtons(busy) {
+    S.packBusy = busy;
+    $$('[data-oneclick="pack"]').forEach(function (b) {
+      if (busy) {
+        if (!b.getAttribute('data-label')) b.setAttribute('data-label', b.textContent);
+        b.disabled = true; b.textContent = '正在生成…'; b.setAttribute('aria-busy', 'true');
+      } else {
+        b.disabled = false; var label = b.getAttribute('data-label'); if (label) b.textContent = label; b.removeAttribute('aria-busy');
+      }
+    });
+  }
+  function oneClickPack() {
+    if (S.packBusy) return;
+    var ents = packEnterprises();
+    if (!ents.length) { toast('没有可打包的企业'); return; }
+    var files = [], reports = [], i = 0, stamp = new Date();
+    setPackButtons(true);
+    setPackStatus('正在准备 ' + ents.length + ' 家企业的报告…', 'work');
+    toast('开始生成整包：共 ' + ents.length + ' 家');
+    addLog('一键整包', '开始 · ' + ents.length + ' 家');
+    setTimeout(function step() {
+      if (i >= ents.length) { finishPack(); return; }
+      var en = ents[i];
+      setPackStatus('正在生成 ' + (i + 1) + ' / ' + ents.length + ' · ' + en.name, 'work');
+      try {
+        var rep = packReport(en);
+        reports.push({ en: en, rep: rep });
+        files.push({ name: '诊断报告/' + pad2(i + 1) + '-' + safeFileName(en.name, 28) + '-诊断报告.md', data: rep.markdown });
+        i++; setTimeout(step, 18);
+      } catch (err) {
+        failPack(err);
+      }
+    }, 30);
+
+    function finishPack() {
+      try {
+        setPackStatus('正在打包 ZIP…', 'work');
+        var rows = [['企业称呼', '数据来源', '先做智能体', '参考价格', '人天', '工期', '预算闸门', '报告文件']];
+        reports.forEach(function (x, idx) {
+          var a = x.rep.agents[0];
+          var fname = pad2(idx + 1) + '-' + safeFileName(x.en.name, 28) + '-诊断报告.md';
+          rows.push([x.en.name, x.en.sourceLabel, a.name, x.rep.totals.priceText, x.rep.totals.daysText, x.rep.totals.workText, x.rep.budget.text, fname]);
+        });
+        var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvQuote).join(','); }).join('\r\n') + '\r\n';
+        var stampStr = stamp.getFullYear() + pad2(stamp.getMonth() + 1) + pad2(stamp.getDate()) + '-' + pad2(stamp.getHours()) + pad2(stamp.getMinutes());
+        var guide = 'SAIG #31 企业 AI 转型快速诊断 · 整包说明\r\n' +
+          '生成时间：' + stamp.toLocaleString() + '\r\n' +
+          '诊断品牌：' + S.cfg.branding.brandName + '（' + S.cfg.branding.orgName + '）\r\n' +
+          '数据来源：' + (S.dataset.enterprises.length ? (S.dataset.fileName || '本机导入') : '3 家虚构样例（仅演示，不代表真实企业）') + '\r\n' +
+          '企业数量：' + reports.length + '\r\n\r\n' +
+          '本包内容：\r\n- 诊断报告/：每家企业一份 Markdown 报告，可直接粘贴到 Word / 飞书 / 邮件，或打开网页版打印为 PDF。\r\n' +
+          '- 汇总表.csv：企业、先做智能体、价格、人天、工期与预算闸门一行查看。\r\n' +
+          '- 导入样表.csv：改成自己的企业后可回网页「DIY 设置」导入。\r\n' +
+          '- DIY设置.json：本次品牌、Logo 文字、主色与计价口径。\r\n\r\n' +
+          '边界：不承诺收益数字；价格区间来自公开依据与本机参数，正式报价需按接口、资料与驻场情况重新询价。\r\n' +
+          '本包由浏览器本地生成，未上传任何数据，也未调用外部接口。\r\n';
+        files.push({ name: '汇总表.csv', data: csv });
+        files.push({ name: '导入样表.csv', data: E.importSampleCSV() });
+        files.push({ name: 'DIY设置.json', data: JSON.stringify({ generatedAt: stamp.toISOString(), branding: S.cfg.branding, pricing: E.getPricing(), dataset: { source: S.dataset.enterprises.length ? 'import' : 'samples', count: reports.length } }, null, 2) });
+        files.push({ name: '00-整包说明.txt', data: guide });
+        var zip = makeZipBlob(files);
+        downloadBlob('SAIG31-企业AI诊断整包-' + stampStr + '.zip', zip);
+        setPackStatus('完成：' + reports.length + ' 份报告已打包，ZIP 下载已开始。', 'ok');
+        addLog('一键整包', '完成 · ' + reports.length + ' 家 · ZIP');
+        toast('整包已生成：' + reports.length + ' 份报告 + 汇总表');
+      } catch (err) { failPack(err); return; }
+      setPackButtons(false);
+    }
+    function failPack(err) {
+      setPackButtons(false);
+      setPackStatus('生成失败：' + (err && err.message ? err.message : '未知错误') + '；可再点一次重试。', 'err');
+      toast('整包生成失败，可以再点一次重试');
+    }
+  }
+
   /* ---------------- 事件 ---------------- */
   function doAction(act) {
     if (act === 'rediagnose') { startChat(); return; }
@@ -2305,6 +3552,9 @@ img, svg { max-width: 100%; }
 
   function onClick(e) {
     var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('#pinOk')) { submitPin(); return; }
+    if (t.closest('#pinCancel')) { closePin(); return; }
+    if (t.id === 'pinModal') { closePin(); return; }
     var goBtn = t.closest('[data-go]');
     if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
     if (t.closest('#btnStart')) { startChat(); return; }
@@ -2314,6 +3564,20 @@ img, svg { max-width: 100%; }
     if (so) { openSample(so.getAttribute('data-sample-open')); return; }
     var sr = t.closest('[data-sample-replay]');
     if (sr) { replaySample(sr.getAttribute('data-sample-replay'), 10, null); return; }
+    var io = t.closest('[data-import-open]');
+    if (io) { openImported(parseInt(io.getAttribute('data-import-open'), 10)); return; }
+    var idel = t.closest('[data-import-del]');
+    if (idel) { removeImportedConfirm(parseInt(idel.getAttribute('data-import-del'), 10)); return; }
+    var packBtn = t.closest('[data-oneclick="pack"]');
+    if (packBtn) { oneClickPack(); return; }
+    if (t.closest('#btnResetDiy')) { resetDiyDefaults(); return; }
+    if (t.closest('#btnClearAll')) { clearAllLocal(); return; }
+    if (t.closest('#btnClearData')) { clearImported(); return; }
+    if (t.closest('#btnUndoImport')) { undoImport(); return; }
+    if (t.closest('#btnExportLogs')) { exportLogsCSV(); return; }
+    if (t.closest('#btnSampleCsv')) { downloadImportTemplate('csv'); return; }
+    if (t.closest('#btnSampleJson')) { downloadImportTemplate('json'); return; }
+    if (t.closest('#diyImportBtn')) { handleImport(); return; }
     var opt = t.closest('#chatAsk .opt');
     if (opt) { chooseOption(opt.getAttribute('data-v')); return; }
     if (t.closest('#chatSend')) { submitTyped(); return; }
@@ -2321,21 +3585,107 @@ img, svg { max-width: 100%; }
     if (act) { doAction(act.getAttribute('data-act')); return; }
     if (t.closest('#btnClearLogs')) { clearLogs(); return; }
   }
+  function onInput(e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === 'diyPrimary') { applyBrandForm(); return; }
+    var isBrand = false;
+    for (var i = 0; i < BRAND_FIELDS.length; i++) if (BRAND_FIELDS[i][1] === t.id) { isBrand = true; break; }
+    if (isBrand) { applyBrandForm(); return; }
+    if (t.id.indexOf('diy_') === 0) {
+      var key = t.id.slice(4);
+      if (PARAM_KEYS.indexOf(key) >= 0) applyPriceForm();
+    }
+  }
+  function onChange(e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === 'diyPin') { savePinField(); return; }
+    if (t.id === 'diyPrimary') { applyBrandForm(); }
+  }
   function onKeydown(e) {
+    var t = e.target;
+    if (t && (t.id === 'pinInput' || t.closest && t.closest('#pinModal'))) {
+      if (e.key === 'Enter') { e.preventDefault(); submitPin(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); closePin(); return; }
+    }
     if (e.key !== 'Enter') return;
-    var t = e.target; if (!t) return;
+    if (!t) return;
     if (t.id === 'chatInput') { e.preventDefault(); submitTyped(); }
     else if (t.id === 'companyInput') { e.preventDefault(); startChat(); }
   }
 
+  /* ---------------- R7：今天的新发现 · 功能地图 · 快捷键 ---------------- */
+  var R7_TIPS = [
+    { t: '按 ? 打开功能地图：1–6 直接切页，所有入口一眼看全。' },
+    { t: '首页「今天的新发现」点一下就换下一条，本机会记住你看到第几条。' },
+    { t: '想换成你们公司？DIY 设置里改品牌名、Logo 字、主色和计价口径，改完即时生效，刷新不丢。' },
+    { t: '有企业名单？下载 CSV 样表，填好导入，整套页面换成你的企业，原数据不覆盖、可撤销。' },
+    { t: '点一下「一键整包 ZIP」：每家企业一份报告 + 汇总表 + 导入样表 + DIY 设置，一次下载。' },
+    { t: '报告里的价格公式摊开给你看：人天 × 单价、人天 ÷ 并行人数 ÷ 有效工时，全部可复算。' },
+    { t: '使用记录只在这台电脑上：DIY 里可导出 CSV，管理员口令保护清空与恢复默认。' }
+  ];
+  function r7Idx() {
+    var n = 0;
+    try { n = parseInt(localStorage.getItem(DISCOVERY_KEY) || '0', 10) || 0; } catch (e) { n = 0; }
+    return ((n % R7_TIPS.length) + R7_TIPS.length) % R7_TIPS.length;
+  }
+  function renderDiscovery(advance) {
+    var el = document.getElementById('discoveryText'), no = document.getElementById('discoveryNo');
+    if (!el) return;
+    var idx = r7Idx();
+    if (advance) { idx = (idx + 1) % R7_TIPS.length; try { localStorage.setItem(DISCOVERY_KEY, String(idx)); } catch (e) {} }
+    el.textContent = R7_TIPS[idx].t;
+    if (no) no.textContent = (idx + 1) + ' / ' + R7_TIPS.length;
+  }
+  function openMap() {
+    var m = document.getElementById('mapModal'); if (!m) return;
+    m.classList.remove('hide'); m.removeAttribute('hidden'); m.classList.add('on');
+    m.setAttribute('aria-hidden', 'false');
+  }
+  function closeMap() {
+    var m = document.getElementById('mapModal'); if (!m) return;
+    m.classList.add('hide'); m.setAttribute('hidden', ''); m.classList.remove('on');
+  }
+  function r7IsTyping(e) {
+    var t = e.target;
+    return !!(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.closest && t.closest('#pinModal'))));
+  }
+  function initR7() {
+    var disc = document.getElementById('todayDiscovery');
+    if (disc) disc.addEventListener('click', function () { renderDiscovery(true); });
+    var bm = document.getElementById('btnMap'); if (bm) bm.addEventListener('click', openMap);
+    var mc = document.getElementById('mapClose'); if (mc) mc.addEventListener('click', closeMap);
+    var mm = document.getElementById('mapModal');
+    if (mm) mm.addEventListener('click', function (e) {
+      if (e.target === mm) closeMap();
+      var g = e.target.closest && e.target.closest('[data-go]'); if (g) closeMap();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeMap(); return; }
+      if (r7IsTyping(e)) return;
+      if (e.key === '?') {
+        e.preventDefault();
+        var m = document.getElementById('mapModal');
+        if (m && !m.classList.contains('hide')) closeMap(); else openMap();
+        return;
+      }
+      var map = { '1': 'home', '2': 'chat', '3': 'samples', '4': 'price', '5': 'diy', '6': 'guide' };
+      if (map[e.key]) { closeMap(); go(map[e.key]); }
+    });
+    renderDiscovery(true);
+  }
+
   /* ---------------- 启动 ---------------- */
   function boot() {
+    loadConfig();
+    loadDataset();
     loadLogs();
     document.addEventListener('click', onClick);
+    document.addEventListener('input', onInput);
+    document.addEventListener('change', onChange);
     document.addEventListener('keydown', onKeydown);
-    renderHome();
-    renderSampleLib();
-    renderSide();
+    applyBranding(); applyTheme();
+    renderPricePage(); renderHome(); renderSampleLib(); renderImportedUI(); renderDiyForm(); renderSide();
+    initR7();
     var q;
     try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
     if (q) {
@@ -2349,7 +3699,7 @@ img, svg { max-width: 100%; }
       }
       if (demo === 'report') { openSample(q.get('sample') || 'huachen'); return; }
       if (q.get('sample')) { openSample(q.get('sample')); return; }
-      if (demo === 'price' || demo === 'samples' || demo === 'guide') { showView(demo); return; }
+      if (demo === 'price' || demo === 'samples' || demo === 'guide' || demo === 'diy') { showView(demo); return; }
     }
     showView('home');
   }
@@ -2365,12 +3715,86 @@ img, svg { max-width: 100%; }
         answers: JSON.parse(JSON.stringify(S.answers)),
         reportId: S.report ? S.report.id : null,
         reportSample: S.report ? !!S.report.sample : null,
-        elapsed: currentElapsed(), logs: S.logs.length
+        reportImported: S.report ? !!S.report.imported : null,
+        reportBrand: S.report && S.report.branding ? S.report.branding.brandName : null,
+        elapsed: currentElapsed(), logs: S.logs.length,
+        brandName: S.cfg.branding.brandName, logoText: S.cfg.branding.logoText,
+        primary: S.cfg.branding.primary, orgName: S.cfg.branding.orgName,
+        pricing: E.getPricing(), adminPinSet: !!S.cfg.adminPin,
+        datasetCount: S.dataset.enterprises.length, dataFileName: S.dataset.fileName,
+        packBusy: S.packBusy, hasBackup: !!S.datasetBackup
       };
     },
     version: E.VERSION
   };
 })();
+</script>
+<script>
+/* T06 二次元增强层 · SAIG31-diagnosis · 原创自绘吉祥物（小诊）· 点我换台词 / 简洁模式一键关 */
+(function () {
+  'use strict';
+  var CFG = {"key":"saig31","svg":"<svg class=\"anime-svg\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <rect x=\"24\" y=\"32\" width=\"52\" height=\"46\" rx=\"15\" fill=\"#eaf7f1\" stroke=\"#1c8a6b\" stroke-width=\"2.5\"/>\n  <rect x=\"34\" y=\"44\" width=\"12\" height=\"12\" rx=\"4\" fill=\"#1c8a6b\" class=\"anime-pupil\"/>\n  <rect x=\"54\" y=\"44\" width=\"12\" height=\"12\" rx=\"4\" fill=\"#1c8a6b\" class=\"anime-pupil\"/>\n  <path d=\"M40 64 q10 8 20 0\" fill=\"none\" stroke=\"#1c8a6b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <line x1=\"50\" y1=\"32\" x2=\"50\" y2=\"20\" stroke=\"#1c8a6b\" stroke-width=\"2.5\"/>\n  <circle cx=\"50\" cy=\"15\" r=\"5\" fill=\"#ffd166\" class=\"anime-star\"/>\n  <circle cx=\"76\" cy=\"62\" r=\"11\" fill=\"none\" stroke=\"#ff8fb1\" stroke-width=\"3\" class=\"anime-star\"/>\n  <line x1=\"84\" y1=\"70\" x2=\"93\" y2=\"81\" stroke=\"#ff8fb1\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n  <rect x=\"18\" y=\"82\" width=\"20\" height=\"6\" rx=\"3\" fill=\"#a4dcc8\"/>\n  <rect x=\"62\" y=\"82\" width=\"20\" height=\"6\" rx=\"3\" fill=\"#a4dcc8\"/>\n</svg>","who":"小诊","sticker":"诊","lines":["我是小诊，点我换一句提示～","10 个问题、20 分钟，诊断报告就在本机算出来。","企业多？DIY 里导入 CSV / Excel / JSON，一键整包 ZIP 全带走。","按 ? 看功能地图，数字键 1–6 切页。","价格区间、人天、预算闸门都能在 DIY 里改成你自己的口径。","报告可下载 Markdown，也可直接打印成 PDF。"]};
+  var KEY = CFG.key + '.anime.v1';
+  var st = { simple: false, idx: 0 };
+  try { st.simple = localStorage.getItem(KEY) === 'off'; } catch (e) {}
+
+  function isEn() { return document.documentElement.getAttribute('data-lang') === 'en'; }
+  function lineAt(i) {
+    var l = CFG.lines[((i % CFG.lines.length) + CFG.lines.length) % CFG.lines.length];
+    return (l && typeof l === 'object') ? (isEn() ? l.en : l.zh) : l;
+  }
+  function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+
+  function mount() {
+    if (document.getElementById('animeDock')) return;
+    var dock = el('<div id="animeDock" role="complementary" aria-label="二次元助手">' +
+      '<button type="button" id="animeToggle" class="anime-toggle" title="一键关掉动效与气泡（简洁模式）">🍃 简洁模式</button>' +
+      '<div class="anime-bubble" id="animeBubble" hidden><span id="animeLine"></span></div>' +
+      '<div class="anime-dock-wrap"><button type="button" id="animeMascot" class="anime-mascot" title="小诊：点我换一句台词" aria-label="原创吉祥物 小诊，点我换一句台词">' +
+      CFG.svg + '</button><span class="anime-sticker" id="animeSticker">诊</span></div>' +
+      '</div>');
+    document.body.appendChild(dock);
+    var bubble = document.getElementById('animeBubble'), lineEl = document.getElementById('animeLine');
+
+    function paint() {
+      document.documentElement.setAttribute('data-anime', st.simple ? 'off' : 'on');
+      var b = document.getElementById('animeToggle');
+      if (b) b.textContent = st.simple ? '🌸 开启动效' : '🍃 简洁模式';
+      bubble.hidden = st.simple;
+    }
+    function say() {
+      if (st.simple) return;
+      lineEl.textContent = lineAt(st.idx); st.idx++;
+      bubble.hidden = false;
+      bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+    }
+    document.getElementById('animeMascot').addEventListener('click', function () { if (!st.simple) say(); });
+    document.getElementById('animeToggle').addEventListener('click', function () {
+      st.simple = !st.simple;
+      try { localStorage.setItem(KEY, st.simple ? 'off' : 'on'); } catch (e) {}
+      paint();
+      if (!st.simple) say();
+    });
+    paint();
+    setTimeout(say, 400);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.target && /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName || '')) return;
+      if (ev.key === 't' || ev.key === 'T') {
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        var btn = document.getElementById('animeToggle');
+        if (btn) btn.click();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  window.__ANIME__ = {
+    state: function () { return { simple: st.simple, who: CFG.who, lines: CFG.lines.length, idx: st.idx }; },
+    toggle: function () { var b = document.getElementById('animeToggle'); if (b) b.click(); },
+    say: function () { var m = document.getElementById('animeMascot'); if (m) m.click(); }
+  };
+})();
+
 </script>
 </body>
 </html>

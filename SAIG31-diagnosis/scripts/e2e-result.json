@@ -1,0 +1,326 @@
+{
+  "ts": "2026-12-18T04:04:46.813Z",
+  "pass": 53,
+  "fail": 0,
+  "timingMs": 4,
+  "results": [
+    {
+      "id": "A1",
+      "name": "首页主标题为“十个问题，二十分钟…”",
+      "ok": true,
+      "detail": "十个问题，二十分钟，拿到三张能落地的智能体处方。"
+    },
+    {
+      "id": "A2",
+      "name": "首页样例处方渲染（华辰精密）",
+      "ok": true,
+      "detail": "样例处方 · 虚构演示华辰精密部件先做「报价 / 方案书助手」18–32 人天 · 约 14–32 个工作日出首版先做「"
+    },
+    {
+      "id": "A3",
+      "name": "首页 3 张样例卡",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "id": "A4",
+      "name": "5 个导航入口",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "id": "A5",
+      "name": "页脚标注虚构样例与模拟",
+      "ok": true,
+      "detail": "\n  \n    企业 AI 转型快速诊断 · SAIG T06 · 数命 SPU 社区 · 黎黄陂路 OPC 市集\n    本地规则引擎 · 无外部接口 · 样"
+    },
+    {
+      "id": "A6",
+      "name": "首页无 JS 错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "B1",
+      "name": "点开始进入对话，10 问中的第 1 问",
+      "ok": true,
+      "detail": "{\"view\":\"chat\",\"active\":true,\"q\":0}"
+    },
+    {
+      "id": "B2",
+      "name": "第 1 问为行业题，计时未启动",
+      "ok": true,
+      "detail": "{\"q\":\"问题 1 / 10 · 业务贵司属于哪个行业？不同行业先做的场景不一样，后面的建议会按行业筛选。\",\"timer\":\"00:00\",\"bar\":\"0%\"}"
+    },
+    {
+      "id": "B3",
+      "name": "点选“制造业”后进入第 2 问，计时开始",
+      "ok": true,
+      "detail": "{\"q\":1,\"timer\":\"00:01\",\"msgs\":3}"
+    },
+    {
+      "id": "B4",
+      "name": "打字无法识别时停在原题并提示",
+      "ok": true,
+      "detail": "{\"err\":\"没识别出这个回答。可以点上面的选项，或换个说法（例如“300 人”、“报价最慢”）。\",\"q\":1}"
+    },
+    {
+      "id": "B5",
+      "name": "打字“三百人”识别为 201–1000 人",
+      "ok": true,
+      "detail": "{\"industry\":\"manufacturing\",\"size\":\"s1000\"}"
+    },
+    {
+      "id": "B6",
+      "name": "点选痛点“报价、方案书做得慢”",
+      "ok": true,
+      "detail": "{\"industry\":\"manufacturing\",\"size\":\"s1000\",\"pain\":\"quote\"}"
+    },
+    {
+      "id": "B7",
+      "name": "打字“每月大概300次”识别为 100–500 次",
+      "ok": true,
+      "detail": "{\"industry\":\"manufacturing\",\"size\":\"s1000\",\"pain\":\"quote\",\"volume\":\"v500\"}"
+    },
+    {
+      "id": "B8",
+      "name": "打字“散落在群聊和网盘”识别为 scattered",
+      "ok": true,
+      "detail": "{\"industry\":\"manufacturing\",\"size\":\"s1000\",\"pain\":\"quote\",\"volume\":\"v500\",\"data\":\"scattered\"}"
+    },
+    {
+      "id": "B9",
+      "name": "三题点选：企微 / 只读接口 / 混合边界",
+      "ok": true,
+      "detail": "{\"q\":8,\"a\":{\"industry\":\"manufacturing\",\"size\":\"s1000\",\"pain\":\"quote\",\"volume\":\"v500\",\"data\":\"scattered\",\"platform\":\"wecom\",\"systems\":\"readonly\",\"boundary\":\"hybrid\"}}"
+    },
+    {
+      "id": "B10",
+      "name": "右侧画像实时更新（8/10、公司名、已答 8 行）",
+      "ok": true,
+      "detail": "{\"rows\":10,\"cnt\":\"8 / 10\",\"comp\":\"青禾测试公司\",\"done\":8}"
+    },
+    {
+      "id": "B11",
+      "name": "打字“预算15万”识别为 5–15 万档",
+      "ok": true,
+      "detail": "{\"industry\":\"manufacturing\",\"size\":\"s1000\",\"pain\":\"quote\",\"volume\":\"v500\",\"data\":\"scattered\",\"platform\":\"wecom\",\"systems\":\"readonly\",\"boundary\":\"hybrid\",\"budget\":\"b15\"}"
+    },
+    {
+      "id": "B12",
+      "name": "第 10 问答完自动进入报告页",
+      "ok": true,
+      "detail": "{\"view\":\"report\",\"q\":10,\"id\":\"DX-20261218-65DB\"}"
+    },
+    {
+      "id": "C1",
+      "name": "一句话结论以“先做「报价 / 方案书助手」”开头",
+      "ok": true,
+      "detail": "先做「报价 / 方案书助手」：18–32 人天，参考 ¥3.6 万–10.2 万，约 14–32 个工作日出首版。"
+    },
+    {
+      "id": "C2",
+      "name": "报告编号格式 DX-日期-4位十六进制",
+      "ok": true,
+      "detail": "DX-20261218-65DB"
+    },
+    {
+      "id": "C3",
+      "name": "元信息显示 10/10 题与“真实作答”",
+      "ok": true,
+      "detail": "诊断编号 DX-20261218-65DB 生成时间 2026-12-18 12:04 作答 10 / 10 题 用时 00:02 · 20 分钟目标 达成 真实作答 本机生成耗时 1 ms"
+    },
+    {
+      "id": "C4",
+      "name": "10 题到报告生成 < 200 ms（实测毫秒）",
+      "ok": true,
+      "detail": "gen=1ms; click→report sync=4ms"
+    },
+    {
+      "id": "C5",
+      "name": "样例标识为真实对话生成（非样例）",
+      "ok": true,
+      "detail": "真实对话生成 · 本地规则引擎，未调用外部接口"
+    },
+    {
+      "id": "C6",
+      "name": "3 个智能体且顺序为 报价/知识库/工单",
+      "ok": true,
+      "detail": "报价 / 方案书助手 | 内部知识库助手 | 售后工单分派助手"
+    },
+    {
+      "id": "C7",
+      "name": "现状 10 项快照",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "C8",
+      "name": "快照内容与回答一致（制造业 / 201–1000 / 报价 / 散落 / 企微）",
+      "ok": true,
+      "detail": "行业 制造业 | 规模 201–1000 人 | 最想先解决 报价、方案书做得慢"
+    },
+    {
+      "id": "C9",
+      "name": "预算闸门出现且带档位样式",
+      "ok": true,
+      "detail": "gate partial · 预算闸门 · 预算闸门：在 ¥15 万内，按高位可先做 1 个，按低位可覆盖 3 个。建议分阶段签合同：先做第 1 个，"
+    },
+    {
+      "id": "C10",
+      "name": "合计行有价格区间与工期",
+      "ok": true,
+      "detail": "三项合计 · 按顺序串行（第 1 个验收后启动下一个） 48–87 人天 ¥9.6 万–27.8 万 38–88 个工作日"
+    },
+    {
+      "id": "C11",
+      "name": "两条公开依据且首条链接正确、已读/仅摘要标注",
+      "ok": true,
+      "detail": "https://cloud.tencent.com/developer/article/2800705 | https://www.csdn.net/detail/weixin_28729331/162193"
+    },
+    {
+      "id": "C12",
+      "name": "报告含“不承诺收益数字”红线",
+      "ok": true,
+      "detail": "不承诺收益数字：本报告不写“省多少人、省多少钱、多赚多少”，也没有任何效果保证。 不替人做决定：价格、合同、付款、用工、赔付、客户个人信息等，必须由授权人确认。"
+    },
+    {
+      "id": "C13",
+      "name": "正文无“提升 x% / 节省 x 万”类收益承诺",
+      "ok": true,
+      "detail": "checked 4945 chars"
+    },
+    {
+      "id": "C14",
+      "name": "报告生成后计时停止（1.3 秒后读数不变）",
+      "ok": true,
+      "detail": "2 → 2"
+    },
+    {
+      "id": "D1",
+      "name": "Markdown 下载 Blob 生成，文件名 .md",
+      "ok": true,
+      "detail": "{\"ok\":true,\"size\":13066,\"type\":\"text/markdown;charset=utf-8\",\"name\":\"AI转型诊断-青禾测试公司-DX-20261218-65DB.md\",\"len\":5550,\"hasName\":true,\"hasNo\":true,\"hasSource\":true,\"hasPrice\":true,\"hea"
+    },
+    {
+      "id": "D2",
+      "name": "下载的 Markdown 含公司名 / 价格 / 来源 / 不承诺收益",
+      "ok": true,
+      "detail": "{\"len\":5550,\"name\":\"AI转型诊断-青禾测试公司-DX-20261218-65DB.md\"}"
+    },
+    {
+      "id": "D3",
+      "name": "复制全文：clipboard 写入完整 Markdown",
+      "ok": true,
+      "detail": "{\"len\":5550,\"stubOk\":\"own\"}"
+    },
+    {
+      "id": "D4",
+      "name": "打印按钮调用 window.print（供另存 PDF）",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "id": "D5",
+      "name": "使用记录写入 localStorage（含生成/下载/复制/打印）",
+      "ok": true,
+      "detail": "n=5"
+    },
+    {
+      "id": "D6",
+      "name": "使用说明页能看到最近使用记录",
+      "ok": true,
+      "detail": "items=6"
+    },
+    {
+      "id": "E1",
+      "name": "样例库 3 张虚构样例卡",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "id": "E2",
+      "name": "打开样例报告：标记虚构样例、3 个智能体",
+      "ok": true,
+      "detail": "banner=虚构示例 · 不代表真实企业，数据仅供演示"
+    },
+    {
+      "id": "E3",
+      "name": "样例报告元信息标“虚构演示数据”与用时",
+      "ok": true,
+      "detail": "诊断编号 DX-20261218-3707 生成时间 2026-12-18 12:04 作答 10 / 10 题 用时 01:24 · 20 分钟目标 达成 虚构演示数据"
+    },
+    {
+      "id": "E4",
+      "name": "“重新诊断”回到 10 问起点",
+      "ok": true,
+      "detail": "{\"view\":\"chat\",\"q\":0}"
+    },
+    {
+      "id": "E5",
+      "name": "价格依据页：公式、公开来源链接、红线",
+      "ok": true,
+      "detail": "links=2"
+    },
+    {
+      "id": "F1",
+      "name": "样例对话回放：栖岸便利 / 已填 4 问 / 用时 47 秒 / 横幅可见",
+      "ok": true,
+      "detail": "{\"q\":4,\"el\":47,\"ben\":\"flex\"}"
+    },
+    {
+      "id": "F2",
+      "name": "回放显示第 5 问且计时冻结在 00:47",
+      "ok": true,
+      "detail": "问题 5 / 10 · 数据相关的资料、问答、历史记录现在在哪？资料在哪，决定人 | 00:47"
+    },
+    {
+      "id": "F3",
+      "name": "回放模式计时不继续走（1.1 秒后仍 47 秒）",
+      "ok": true,
+      "detail": "47"
+    },
+    {
+      "id": "F4",
+      "name": "?sample=qinghe 直接打开清禾样例报告：知识库排第一",
+      "ok": true,
+      "detail": "内部知识库助手 | 资料整理与 FAQ 提炼助手 | 报价 / 方案书助手"
+    },
+    {
+      "id": "F5",
+      "name": "?demo=price 直达价格依据页",
+      "ok": true,
+      "detail": "price"
+    },
+    {
+      "id": "G1",
+      "name": "手机 390 宽：报告页无横向溢出，3 个智能体",
+      "ok": true,
+      "detail": "{\"sw\":390,\"cw\":390}"
+    },
+    {
+      "id": "G2",
+      "name": "手机报告页无 JS 错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "G3",
+      "name": "手机 390 宽：对话页无横向溢出、已填 5 问",
+      "ok": true,
+      "detail": "{\"sw\":390,\"cw\":390,\"q\":5}"
+    },
+    {
+      "id": "G4",
+      "name": "手机对话页无 JS 错误",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "G5",
+      "name": "手机对话页无越界元素",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}
