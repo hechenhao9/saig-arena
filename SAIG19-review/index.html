@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG #19 陶仙居鱼籽炸酱面 · 外卖评价回复助手 · 展示页</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111b2e;--line:#1f2d45;--text:#e6edf7;--muted:#8fa3bf;--accent:#4da3ff;--accent2:#3ddc97;--warn:#f5a524}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16325a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0f3b33 0,transparent 55%),var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;min-height:100vh;padding:32px 20px 60px;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px}
+  header h1{font-size:clamp(26px,4.5vw,40px);margin:14px 0 8px}
+  header .lead{margin:0 0 12px;color:#c9d6e8;font-size:15.5px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{background:var(--accent2);color:#0b1220;border-color:transparent;font-weight:600}
+  .notice{margin-top:18px;padding:14px 16px;border:1px solid #3a4d1a;background:#1a2408;border-radius:12px;font-size:14px;color:#e8e4c9}
+  .notice code{background:#0f1829;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px}
+  h2{font-size:20px;margin:34px 0 12px}
+  .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .cardbox{border:1px solid var(--line);border-radius:12px;background:#0f1829;padding:14px 18px}
+  .cardbox h3{margin:0 0 8px;font-size:16px}
+  .cardbox ul,.cardbox ol{margin:0;padding-left:20px;color:#c9d6e8;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#0f1829;color:#c9d6e8}
+  td{color:#c9d6e8}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .kpi{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;color:#fff}
+  .kpi span{font-size:12.5px;color:var(--muted)}
+  footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="../">← SAIG 参赛作品站</a></nav>
+  <header>
+    <h1>#19 陶仙居鱼籽炸酱面 · 外卖评价回复助手</h1>
+    <p class="lead">读入外卖评价 → 自动分成好评 / 中评 / 差评 → 按具体问题写好回复草稿 → 差评立刻弹提醒 → 店主点「确认发出…」并在弹窗里再点「确认发出」才记为已发出。<strong>50 条评价为自拟模拟数据，不接外卖平台；确认发出只写本机记录。</strong></p>
+    <div class="tagrow">
+      <span class="tag ok">C · 40 分</span>
+      <span class="tag">本地 Python 服务（标准库，无依赖）</span>
+      <span class="tag">离线 · 演示数据 50 条模拟评价</span>
+      <span class="tag">确认门 + 隐私脱敏</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压提交包 <code>SAIG19-review.zip</code> → 在该目录执行 <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code>（等价 <code>python app.py --port 8028</code>）→ 浏览器打开 <code>http://127.0.0.1:8028/</code>。需要 Python 3.10+（实测 3.12），只用标准库，不联网。重置演示数据：<code>python app.py --reset</code>（回到 50 条 / 已发出 3 / 未读 1）；端口被占：<code>run.ps1 -Port 8029</code>。手机用同一局域网地址访问。
+  </div>
+
+  <h2>关键截图（5 张，点击看大图）</h2>
+  <div class="shotgrid">
+<a class="shot" href="screenshots/01-inbox-overview.png" target="_blank" rel="noopener"><img src="screenshots/01-inbox-overview.png" alt="01 · 店主工作台总览" loading="lazy"><span>01 · 店主工作台总览：六格统计 50 / 20 / 10 / 20 / 47 / 3 + 红色差评提醒条 + 判定依据（顾客X50 命中 4 词合计 −7.8）</span></a>
+<a class="shot" href="screenshots/02-bad-detail-draft.png" target="_blank" rel="noopener"><img src="screenshots/02-bad-detail-draft.png" alt="02 · 差评详情" loading="lazy"><span>02 · 差评详情：判定依据（少送 −2.5 / 没人回 −1.8 / 太差 −2 → −7.1）+ 100 字左右的回复草稿 + 四项自检全绿</span></a>
+<a class="shot" href="screenshots/03-confirm-dialog.png" target="_blank" rel="noopener"><img src="screenshots/03-confirm-dialog.png" alt="03 · 「确认发出这条回复？」弹窗" loading="lazy"><span>03 · 「确认发出这条回复？」弹窗：回复全文 + 「确认后不能修改，也不会重复发送」</span></a>
+<a class="shot" href="screenshots/04-sent-state.png" target="_blank" rel="noopener"><img src="screenshots/04-sent-state.png" alt="04 · 确认之后" loading="lazy"><span>04 · 确认之后：草稿待确认 46 / 已发出 4，绿条「已由店主确认发出 · 店主确认」，已发内容锁定</span></a>
+<a class="shot" href="screenshots/06-alert-banner.png" target="_blank" rel="noopener"><img src="screenshots/06-alert-banner.png" alt="05 · 新差评实时提醒（SSE）" loading="lazy"><span>05 · 新差评实时提醒（SSE）：不刷新即弹出（2 条未读，顾客M52 等了一个小时、汤也洒了），实测 28 ms</span></a>
+  </div>
+
+  <div class="two">
+    <div class="cardbox">
+      <h3>它做什么</h3>
+      <ul>
+        <li><strong>分类</strong>：可解释的褒贬词典 + 规则（「非常 / 太 / 很」×1.32，「有点 / 稍微」×0.6，否定翻转，4–5 星 +0.8、1–2 星 −0.8；≥1.6 好评、≤−1.6 差评、其余中评）；详情列出命中词和得分，<strong>分类不能手改，草稿可以改</strong></li>
+        <li><strong>回复草稿</strong>：差评认下具体问题（异物 / 少送 / 送错 / 洒漏 / 慢 / 凉 / 火候 / 口味 / 份量价格 / 态度 等 11 类里最要紧的两条）并给一次性入口（订单页点【申请售后】）；好评 / 中评引用顾客夸的具体点</li>
+        <li><strong>四项自检</strong>（每条草稿实时显示）：提到了具体点 / 没有套话 / 不含隐私信息 / 字数合适（30–300 字）</li>
+        <li><strong>差评即时提醒</strong>：SSE 推送（实测 28 ms）→ 顶部提醒条 + 标签页标题未读数 + 三声提示音；未读可以「查看这条差评」或「全部标为已读」</li>
+        <li><strong>店主确认才发出</strong>：点「确认发出…」只弹窗，弹窗里看全文再点「确认发出」才记录；接口缺 <code>confirmed:true</code> → 400 <code>confirmation_required</code>；重发 → 409 <code>already_sent</code>；已发锁定不能改</li>
+        <li><strong>隐私</strong>：原文展示前脱敏（手机号、长数字、门牌地址、微信 QQ 号）；发送前再做一次 PII 检查，命中 → 400 <code>pii_detected</code></li>
+        <li><strong>发送记录</strong>：谁在什么时候确认发的、原文与回复全文都在（<code>data.json</code> 持久化，<code>/api/send-log</code>）</li>
+      </ul>
+    </div>
+    <div class="cardbox">
+      <h3>三步上手</h3>
+      <ol>
+        <li>解压提交包 → 执行 <code>run.ps1</code> → 打开 <code>http://127.0.0.1:8028/</code>；顶栏显示「演示数据 · 50 条模拟评价」与「实时」绿灯</li>
+        <li>点顶部红色提醒条「查看这条差评」→ 右栏看原文、判定依据、回复草稿与四项自检；可以直接改草稿</li>
+        <li>点「确认发出…」→ 弹窗看全文 → 再点「确认发出」；或用「＋ 推入一条模拟评价 / 粘贴评价」看新评价分类与差评提醒</li>
+      </ol>
+      <h3 style="margin-top:14px">5 分钟演示直达（<code>?demo=</code>）</h3>
+      <table>
+        <tr><th>参数</th><th>内容</th></tr>
+        <tr><td><code>/?demo=2</code></td><td>差评筛选并选中最新差评（顾客X50：4 词合计 −7.8）</td></tr>
+        <tr><td><code>/?demo=3</code></td><td>自动打开「确认发出这条回复？」弹窗（停在未发）</td></tr>
+        <tr><td><code>/?demo=4</code></td><td>停在差评提醒条（未读数 + 标签页标题）</td></tr>
+        <tr><td><code>/?demo=5</code></td><td>发送记录（行数 = 已发出条数）</td></tr>
+        <tr><td><code>/?demo=6</code></td><td>粘贴评价框（空 / 1 字 / 601 字校验）</td></tr>
+        <tr><td><code>/?demo=7</code></td><td>口径说明弹窗（规则、阈值、隐私、边界）</td></tr>
+        <tr><td><code>/?demo=8</code></td><td>已发出列表（内容锁定，不能改不能重发）</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>实测数字（可复跑）</h2>
+  <div class="kpis">
+    <div class="kpi"><b>96.7%</b><span>留出集分类准确（29/30；首轮 24/30 = 80.0% 如实披露）</span></div>
+    <div class="kpi"><b>400 / 409</b><span>无确认即 400 <code>confirmation_required</code>；重发 409 <code>already_sent</code></span></div>
+    <div class="kpi"><b>56 / 56</b><span>后端接口与规则自测（verify.py）</span></div>
+    <div class="kpi"><b>28 / 28</b><span>真实 Chrome E2E（pageErrors=0，390×844 无溢出）</span></div>
+  </div>
+  <div class="cardbox">
+    <table>
+      <tr><th>验收条目</th><th>实测</th><th>怎么复跑</th></tr>
+      <tr><td>分类准确 ≥90%（35）</td><td>种子 50/50、评测 40/40、另写 30/30、留出 <strong>29/30 = 96.7%</strong>；留出集首轮（调词前）24/30 = 80.0% 已写进报告</td><td><code>python tests\test_classifier.py</code> → <code>CLASSIFIER TEST PASSED</code></td></tr>
+      <tr><td>回复得体、不套话（30）</td><td>R01–R10：50 条草稿四项自检全过；20 条差评草稿均含【申请售后】等具体下一步；套话黑名单 26 条命中 0；手改「感谢您的支持」→ <code>no_cliche=false</code></td><td><code>python tests\verify.py</code></td></tr>
+      <tr><td>必须店主确认才发出（20）</td><td>G01–G10：无 <code>confirmed</code> → 400 <code>confirmation_required</code> 且未发；<code>confirmed:false</code> → 400；<code>true</code> → 200 且 <code>sent_by=店主确认</code>；重发 409；已发锁定（PUT / 重生成 409）</td><td><code>verify.py</code> G 组；E2E E14–E17</td></tr>
+      <tr><td>差评即时提醒</td><td>SSE <code>alert</code> 实测 <strong>28 ms</strong>；红条 + 标题未读数 + 三声提示音</td><td><code>verify.py</code> A01；E2E E19–E22</td></tr>
+      <tr><td>隐私与红线</td><td>列表脱敏（138****1234）；回复带手机号 → 400 <code>pii_detected</code>；50 条全部 <code>source=模拟评价</code>，不接平台、只写本机</td><td><code>verify.py</code> G07；页面顶栏「演示数据 · 50 条模拟评价」</td></tr>
+      <tr><td>浏览器与手机</td><td>E2E <strong>28/28 PASSED</strong>，<code>pageErrors=0</code>，390×844 无横向溢出（<code>w=390 vw=390</code>）；9 张截图由 E2E 重出</td><td><code>node tests\cdp-e2e.mjs</code></td></tr>
+      <tr><td>重置演示数据</td><td>50 条 / 已发出 3 / 未读 1</td><td><code>python app.py --reset</code>（或 <code>run.ps1 -Reset</code>）</td></tr>
+    </table>
+  </div>
+
+  <h2>边界与红线</h2>
+  <div class="cardbox">
+    <ul>
+      <li>50 条评价全部是自拟的<strong>模拟评价</strong>（<code>source=模拟评价</code>、<code>author=顾客A01…</code>），不是真实顾客，不刷好评；页面顶栏常驻「演示数据 · 50 条模拟评价」。</li>
+      <li>「确认发出」只写本机 <code>data.json</code> 并留发送记录，<strong>不接任何外卖平台、不向任何人发送消息</strong>；要接平台需平台授权与店铺账号。</li>
+      <li>分类是词典 + 规则（阈值 ±1.6），不是大模型：反讽、方言、褒贬混写可能判错；详情里命中词和得分公开可见，<strong>分类不能手改、草稿可以改</strong>。</li>
+      <li>不泄露顾客信息：原文展示前脱敏；发送接口对手机号、长数字、地址、微信 QQ 号再做一次检查。演示假号 13800001234 只为展示遮挡效果。</li>
+      <li>单机单店主工作台：无登录与角色权限，多设备同时改草稿后写生效；提示音需先点一下页面（浏览器自动播放策略）。</li>
+      <li>地址、电话、营业时间订单未给，页面不展示、不编造。</li>
+    </ul>
+  </div>
+
+  <h2>文档</h2>
+  <div class="links">
+    <a class="btn primary" href="使用说明.html">一页使用说明</a>
+    <a class="btn" href="一页使用说明.md" download>一页使用说明.md</a>
+    <a class="btn" href="来源与许可.md">来源与许可</a>
+    <a class="btn" href="README.md">README</a>
+  </div>
+
+  <footer>
+    SAIG #19 · 陶仙居鱼籽炸酱面 · 外卖评价回复助手 · 全部数据为演示数据（50 条模拟评价），确认发出只写本机记录。<br>
+    GitHub Pages 仅托管本展示页；运行请按上方方式在本地启动。
+  </footer>
+</div>
+</body>
+</html>

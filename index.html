@@ -401,6 +401,25 @@
         </div>
       </div>
     </article>
+    <article class="card">
+      <a href="SAIG19-review/" target="_blank" rel="noopener">
+        <img class="thumb" src="SAIG19-review/screenshots/01-inbox-overview.png" alt="SAIG19 陶仙居鱼籽炸酱面·外卖评价回复助手截图">
+      </a>
+      <div class="body">
+        <div class="tagrow">
+          <span class="tag">C · 40 分</span>
+          <span class="tag">本地服务 · Python 标准库</span>
+          <span class="tag">离线 · 演示数据 50 条</span>
+        </div>
+        <h2>#19 陶仙居鱼籽炸酱面 · 外卖评价回复助手</h2>
+        <p>读入外卖评价 → 好评 / 中评 / 差评自动分类（留出集 96.7%）→ 按具体问题写回复草稿（四项自检全过）→ 差评 SSE 即时提醒（28 ms）→ 店主二次确认才记为发出（缺 confirmed 400）；50 条模拟评价，不接平台、只写本机。</p>
+        <div class="links">
+          <a class="btn primary" href="SAIG19-review/" target="_blank" rel="noopener">查看展示页</a>
+          <a class="btn" href="SAIG19-review/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">一页使用说明</a>
+        </div>
+      </div>
+    </article>
+
   </div>
 
   <section class="shots">
@@ -848,9 +867,35 @@
     </div>
   </section>
 
+  <section class="shots">
+    <h3>#19 关键截图（5 张）</h3>
+    <div class="shotgrid">
+      <a class="shot" href="SAIG19-review/screenshots/01-inbox-overview.png" target="_blank" rel="noopener">
+        <img src="SAIG19-review/screenshots/01-inbox-overview.png" alt="01 店主工作台总览" loading="lazy">
+        <span>01 · 店主工作台总览：六格统计 50 / 20 / 10 / 20 / 47 / 3 + 红色差评提醒条 + 判定依据（顾客X50 命中 4 词合计 −7.8）</span>
+      </a>
+      <a class="shot" href="SAIG19-review/screenshots/02-bad-detail-draft.png" target="_blank" rel="noopener">
+        <img src="SAIG19-review/screenshots/02-bad-detail-draft.png" alt="02 差评详情与回复草稿" loading="lazy">
+        <span>02 · 差评详情：判定依据（少送 −2.5 / 没人回 −1.8 / 太差 −2 → −7.1）+ 回复草稿 + 四项自检全绿</span>
+      </a>
+      <a class="shot" href="SAIG19-review/screenshots/03-confirm-dialog.png" target="_blank" rel="noopener">
+        <img src="SAIG19-review/screenshots/03-confirm-dialog.png" alt="03 确认发出弹窗" loading="lazy">
+        <span>03 · 「确认发出这条回复？」弹窗：回复全文 + 「确认后不能修改，也不会重复发送」</span>
+      </a>
+      <a class="shot" href="SAIG19-review/screenshots/04-sent-state.png" target="_blank" rel="noopener">
+        <img src="SAIG19-review/screenshots/04-sent-state.png" alt="04 确认之后已发出状态" loading="lazy">
+        <span>04 · 确认之后：待确认 46 / 已发出 4，绿条「已由店主确认发出 · 店主确认」，已发内容锁定</span>
+      </a>
+      <a class="shot" href="SAIG19-review/screenshots/06-alert-banner.png" target="_blank" rel="noopener">
+        <img src="SAIG19-review/screenshots/06-alert-banner.png" alt="05 新差评实时提醒" loading="lazy">
+        <span>05 · 新差评实时提醒（SSE）：不刷新即弹出（2 条未读，顾客M52 等了一个小时、汤也洒了），实测 28 ms</span>
+      </a>
+    </div>
+  </section>
+
 <div class="empty">
     其余订单正在逐单上线：每完成一单，就把它加进同一个仓库的独立目录。<br>
-    需要本地 Python 后端的订单（#21 等）另给运行方式，不靠这个静态站；#01、#07、#09、#17 已上线展示页（页面内给本地启动方式）。
+    需要本地 Python 后端的订单（#21 等）另给运行方式，不靠这个静态站；#01、#07、#09、#17、#19 已上线展示页（页面内给本地启动方式）。
   </div>
 
   <footer>

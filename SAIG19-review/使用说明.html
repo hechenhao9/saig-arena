@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#19 外卖评价回复助手 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:#0f1829;color:#e6edf7;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">展示页</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+<h1>#19 外卖评价回复助手 · 一页使用说明</h1>
+<p><strong>一句话</strong>：把外卖评价分进好评 / 中评 / 差评，给出可改的回复草稿；差评立刻弹提醒；店主点「确认发出…」并在弹窗里再点「确认发出」才记为已发出。50 条评价为自拟模拟数据，不接外卖平台。</p>
+<h2>一、怎么打开（约 1 分钟）</h2>
+<ul>
+<li>环境：Windows 10/11，Python 3.10+（实测 3.12），只用标准库，不联网，无需安装依赖。</li>
+<li>启动：在 <code>SAIG19-review</code> 文件夹打开 PowerShell 执行：</li>
+</ul>
+<p>  <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code>（默认 8028 端口；或 <code>python app.py --port 8028</code>）</p>
+<ul>
+<li>浏览器打开 <code>http://127.0.0.1:8028/</code>，窗口 1440×900 最佳；手机可访问局域网地址。</li>
+<li>重置演示数据：<code>python app.py --reset</code>（或 <code>run.ps1 -Reset</code>）→ 回到 50 条 / 已发出 3 / 未读提醒 1。端口被占：<code>run.ps1 -Port 8029</code>。</li>
+</ul>
+<h2>二、三步上手</h2>
+<ol>
+<li>看统计条：总 50 / 好评 20 / 中评 10 / 差评 20 / 草稿待确认 47 / 已发出 3；顶部红色提醒条是 1 条未读差评。</li>
+<li>点提醒条「查看这条差评」→ 右栏看原文（手机号、地址自动遮挡）、判定依据（命中词 + 得分）、可改的回复草稿和四项自检。</li>
+<li>点「确认发出…」只弹窗不发 → 弹窗里看全文再点「确认发出」才记为已发出；已发出的文字锁定，重发被拒（409）。</li>
+</ol>
+<h2>三、5 分钟演示直达（<code>?demo=</code> 参数）</h2>
+<table>
+<tr><th>参数</th><th>内容</th><th>可核对</th></tr>
+<tr><td><code>?demo=2</code></td><td>差评筛选并选中最新差评</td><td>顾客X50：凉 −1.4、软塌塌 −1.6、放了多久 −2、太差 −2 → −7.8 判差评</td></tr>
+<tr><td><code>?demo=3</code></td><td>自动打开「确认发出」弹窗</td><td>弹窗全文 + 「确认后不能修改，也不会重复发送」</td></tr>
+<tr><td><code>?demo=4</code></td><td>停在差评提醒条</td><td>红条作者 / 星级 / 摘要 + 标签页标题未读数</td></tr>
+<tr><td><code>?demo=5</code></td><td>发送记录</td><td>行数 = 已发出条数（含时间、确认人、原文与回复）</td></tr>
+<tr><td><code>?demo=6</code></td><td>粘贴评价框</td><td>有空 / 1 字 / 601 字校验提示</td></tr>
+<tr><td><code>?demo=7</code></td><td>口径说明弹窗</td><td>规则、阈值、隐私、边界五段</td></tr>
+<tr><td><code>?demo=8</code></td><td>已发出列表</td><td>已发文字锁定，不能再改或重发</td></tr>
+</table>
+<p>演示顺序与台词见 <code>demo-script.md</code>。</p>
+<h2>四、实测数字（可复跑）</h2>
+<ul>
+<li>分类：<code>python tests\test_classifier.py</code> → 种子 50/50、评测 40/40、另写 30/30、留出 <strong>29/30 = 96.7%</strong>（<code>CLASSIFIER TEST PASSED</code>）。留出集首轮（调词前）<strong>24/30 = 80.0%</strong>，已原样写进报告。</li>
+<li>回复：<code>python tests\verify.py</code> → <strong>56/56 PASSED</strong>：50 条草稿四项自检全过；20 条差评草稿均含具体下一步（【申请售后】等）；26 条套话黑名单命中 0。</li>
+<li>确认门与隐私：无 <code>confirmed:true</code> 调发送 → <strong>400 <code>confirmation_required</code></strong>；重发 → <strong>409 <code>already_sent</code></strong>；回复含手机号 → <strong>400 <code>pii_detected</code></strong>；差评 SSE 推送实测 <strong>28 ms</strong>。</li>
+<li>浏览器：<code>node tests\cdp-e2e.mjs</code> → <strong>28/28 PASSED</strong>，<code>pageErrors=0</code>，390×844 无横向溢出；同时重出 9 张真实运行截图。</li>
+<li>重置：<code>python app.py --reset</code> → 50 条 / 已发出 3 / 未读 1。</li>
+</ul>
+<h2>五、边界与红线</h2>
+<ul>
+<li>50 条评价全部是自拟的<strong>模拟评价</strong>（<code>source=模拟评价</code>、<code>author=顾客A01…</code>），不是真实顾客，不刷好评；页面顶栏常驻「演示数据 · 50 条模拟评价」。</li>
+<li>「确认发出」只写本机 <code>data.json</code> 并留发送记录，<strong>不接任何外卖平台、不向任何人发送消息</strong>；要接平台需平台授权与店铺账号。</li>
+<li>不泄露顾客信息：列表只显示脱敏文本（138****1234 / 某小区遮挡）；发送接口对手机号、长数字、地址、微信 QQ 号再做一次检查。</li>
+<li>分类是词典 + 规则，不是大模型：反讽、方言、褒贬混写可能判错；详情里列出命中词和得分，<strong>分类不能手改，草稿可以改</strong>。</li>
+<li>单机单店主工作台，无登录与角色权限；多设备同时改草稿后写生效。</li>
+<li>地址、电话、营业时间订单未给，页面不展示、不编造。</li>
+</ul>
+<h2>六、文件清单</h2>
+<ul>
+<li>启动与程序：<code>run.ps1</code>、<code>app.py</code>（后端 + 词典 + 规则）、<code>index.html</code>、<code>assets/</code>（样式、脚本、本地字体）。</li>
+<li>数据：<code>data.json</code>（本机持久化，<code>--reset</code> 恢复）。</li>
+<li>自测：<code>tests/</code>（<code>test_classifier.py</code>、<code>verify.py</code>、<code>cdp-e2e.mjs</code>、四套标注集、三份报告 JSON）。</li>
+<li>截图：<code>screenshots/</code>（9 张真实运行截图）；演示脚本：<code>demo-script.md</code>。</li>
+<li>文档：<code>README.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>、<code>交付说明.md</code>。</li>
+</ul>
+  <footer>SAIG #19 · 陶仙居鱼籽炸酱面 · 外卖评价回复助手 · 演示数据（50 条模拟评价）· 确认发出只写本机记录</footer>
+</div>
+</body>
+</html>
