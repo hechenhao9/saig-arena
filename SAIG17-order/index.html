@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG #17 陶仙居鱼籽炸酱面 · 扫码点单智能体 · 展示页</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111b2e;--line:#1f2d45;--text:#e6edf7;--muted:#8fa3bf;--accent:#4da3ff;--accent2:#3ddc97;--warn:#f5a524}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16325a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0f3b33 0,transparent 55%),var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;min-height:100vh;padding:32px 20px 60px;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px}
+  header h1{font-size:clamp(26px,4.5vw,40px);margin:14px 0 8px}
+  header .lead{margin:0 0 12px;color:#c9d6e8;font-size:15.5px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{background:var(--accent2);color:#0b1220;border-color:transparent;font-weight:600}
+  .notice{margin-top:18px;padding:14px 16px;border:1px solid #3a4d1a;background:#1a2408;border-radius:12px;font-size:14px;color:#e8e4c9}
+  .notice code{background:#0f1829;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px}
+  h2{font-size:20px;margin:34px 0 12px}
+  .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .cardbox{border:1px solid var(--line);border-radius:12px;background:#0f1829;padding:14px 18px}
+  .cardbox h3{margin:0 0 8px;font-size:16px}
+  .cardbox ul,.cardbox ol{margin:0;padding-left:20px;color:#c9d6e8;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:#0f1829;color:#c9d6e8}
+  td{color:#c9d6e8}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .kpi{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;color:#fff}
+  .kpi span{font-size:12.5px;color:var(--muted)}
+  footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="../">← SAIG 参赛作品站</a></nav>
+  <header>
+    <h1>#17 陶仙居鱼籽炸酱面 · 扫码点单智能体</h1>
+    <p class="lead">顾客微信扫码 → 问小二 / 自己选 → 下单（堂食或打包）→ 后厨屏响铃接单并计时；店主在后台改价、标售罄，顾客手机即时同步。<strong>Python 3.12 标准库单文件后端，本机局域网运行，零外链、零第三方库。</strong></p>
+    <div class="tagrow">
+      <span class="tag ok">A · 80 分</span>
+      <span class="tag">本地 Python 服务（标准库，无依赖）</span>
+      <span class="tag">局域网 · Wi-Fi</span>
+      <span class="tag">演示数据 · 不接支付</span>
+      <span class="tag">大字 + 语音适老</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压提交包 <code>SAIG17-order.zip</code> → 在该目录执行 <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code>（等价 <code>python app.py --port 8017</code>）→ 浏览器打开 <code>http://127.0.0.1:8017/</code>。后台 <code>/admin.html</code>（演示 PIN <strong>8888</strong>）、后厨 <code>/kitchen.html</code>。手机用同一 Wi-Fi 打开启动窗口打印的局域网地址。<strong>端口提醒：本单默认 8017，与 #07 相同，不要同时启动。</strong>
+  </div>
+
+  <h2>关键截图（5 张，点击看大图）</h2>
+  <div class="shotgrid">
+<a class="shot" href="screenshots/01-customer-home.png" target="_blank" rel="noopener"><img src="screenshots/01-customer-home.png" alt="01" loading="lazy"><span>01 · 顾客端首页（问小二）：大字 / 听 开关、桌号 6、演示数据标注</span></a>
+<a class="shot" href="screenshots/03-customer-cart.png" target="_blank" rel="noopener"><img src="screenshots/03-customer-cart.png" alt="02" loading="lazy"><span>02 · 问小二下单 → 购物车实时算价：鱼籽炸酱面微辣加卤蛋 ¥20 + 豆浆 ¥2 = ¥22</span></a>
+<a class="shot" href="screenshots/07-kitchen-new.png" target="_blank" rel="noopener"><img src="screenshots/07-kitchen-new.png" alt="03" loading="lazy"><span>03 · 后厨屏：新单 #1004 自动推送并响铃，已接单卡显示「扫码到接单 1.4 秒」</span></a>
+<a class="shot" href="screenshots/09-admin-orders.png" target="_blank" rel="noopener"><img src="screenshots/09-admin-orders.png" alt="04" loading="lazy"><span>04 · 店主后台：今日 2 单 / 营业额 ¥64 / 平均扫码→接单 1.2 秒，订单可操作状态</span></a>
+<a class="shot" href="screenshots/11-admin-qr.png" target="_blank" rel="noopener"><img src="screenshots/11-admin-qr.png" alt="05" loading="lazy"><span>05 · 桌贴二维码：1–12 号桌每桌一张，扫码直达点单页，可打印 A4 桌贴</span></a>
+  </div>
+
+  <div class="two">
+    <div class="cardbox">
+      <h3>它做什么</h3>
+      <ul>
+        <li><strong>顾客端（/）</strong>：问小二聊天（推荐 / 菜单 / 价格 / 售罄 / 便宜点 / 打包 / 转人工）+ 快捷问题；购物车服务端算价；堂食选桌号或打包带走；下单后看进度（已下单→接单→制作→请取餐→已取餐）</li>
+        <li><strong>后厨屏（/kitchen.html）</strong>：新单 SSE 推送 + 响铃，三列（新单 / 制作中 / 待取餐），自动接单默认开（约 0.45 秒，后台可关），每卡显示计时、明细、备注、合计与「扫码到接单 X 秒」</li>
+        <li><strong>店主后台（/admin.html，PIN 8888）</strong>：订单看板、行内改价、售罄开关、在菜单显示开关、新增/编辑/删除菜品、店铺设置、1–12 号桌二维码与 A4 桌贴打印</li>
+        <li><strong>即时同步</strong>：改价 / 售罄通过 SSE 推送整份菜单 + 版本号，顾客端购物车自动重算；提交带旧版本 → 409 <code>price_changed</code> 弹「按新价格重算，请确认后再提交」</li>
+        <li><strong>老人友好</strong>：大字模式（16px→20px）、语音朗读、按钮 ≥52px、默认不辣、不登录、不留电话</li>
+        <li><strong>小票</strong>：58mm 浏览器打印预览 + <code>print-spool\order-&lt;单号&gt;.txt</code> 文本队列</li>
+      </ul>
+    </div>
+    <div class="cardbox">
+      <h3>三步上手</h3>
+      <ol>
+        <li>解压提交包 → 执行 <code>run.ps1</code> → 打开 <code>http://127.0.0.1:8017/?table=6</code></li>
+        <li>顾客端输入「来一碗鱼籽炸酱面，微辣，加卤蛋」→ 提交（堂食 / 打包）</li>
+        <li>看后厨屏自动接单与计时 → 后台改价或标售罄 → 顾客端即时变化</li>
+      </ol>
+      <h3 style="margin-top:14px">演示直达</h3>
+      <table>
+        <tr><th>入口</th><th>内容</th></tr>
+        <tr><td><code>/?table=6</code></td><td>顾客端（桌号 6）</td></tr>
+        <tr><td><code>/kitchen.html</code></td><td>后厨屏（新单 / 制作中 / 待取餐）</td></tr>
+        <tr><td><code>/admin.html</code></td><td>店主后台（PIN 8888）</td></tr>
+        <tr><td><code>python app.py --reset</code></td><td>恢复 13 道菜 + 2 张示例单</td></tr>
+      </table>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px">演示数据：菜单与价格为示例；电话 / 地址为【待店主填写】；不接支付、不接外卖平台、不做微信授权。</p>
+    </div>
+  </div>
+
+  <h2>实测数字（可复跑）</h2>
+  <div class="kpis">
+    <div class="kpi"><b>1.4 秒</b><span>扫码 → 后厨接单（真实 Chrome E2E，验收 ≤1 分钟）</span></div>
+    <div class="kpi"><b>15–31 ms</b><span>改价 / 售罄 SSE 推送到顾客端</span></div>
+    <div class="kpi"><b>56 / 56</b><span>接口级自测（金额、改价、售罄、幂等、鉴权）</span></div>
+    <div class="kpi"><b>24 / 24 · 21 / 21</b><span>点单助手问答 · 真实浏览器 21 步 E2E</span></div>
+  </div>
+  <div class="cardbox">
+    <table>
+      <tr><th>验收条目</th><th>实测</th><th>怎么复跑</th></tr>
+      <tr><td>扫码到后厨收单 ≤ 1 分钟（30）</td><td>下单 → 后厨 SSE 15 ms，自动接单 <strong>0.38–1.4 秒</strong>；顾客页显示「从扫码到接单 1.4 秒」</td><td><code>python tests\verify.py</code> A 组；<code>node tests\cdp-e2e.mjs</code> U04–U05</td></tr>
+      <tr><td>金额与菜单价格一致（25）</td><td>服务端唯一算价（整数分）；伪造 <code>unit_price</code> 仍按菜单价入单；旧价提交 409；历史订单不被改价影响</td><td><code>verify.py</code> B / D 组</td></tr>
+      <tr><td>售罄、改价即时生效（20）</td><td>改价 / 售罄 SSE <strong>15–31 ms</strong>，E2E 顾客 DOM 16–26 ms 生效；过期 <code>menu_version</code> 409</td><td><code>verify.py</code> D / E 组；E2E U07–U08</td></tr>
+      <tr><td>老人也会用（15）</td><td>大字 16→20px、按钮 ≥52px、默认不辣、语音朗读、390px 无横向溢出；不登录不留电话</td><td>E2E U02b / U05b 断言；截图 01–02</td></tr>
+      <tr><td>说明完整（10）</td><td>README、demo-script、规格、检查标准、验收自查、来源与许可、14 张截图</td><td>包内文档</td></tr>
+      <tr><td>二维码自研编码器</td><td>5 条样本独立反向解码 5/5；<code>/api/qr.svg</code> 输出 SVG</td><td><code>python tests\test_qr.py</code></td></tr>
+    </table>
+  </div>
+
+  <h2>边界与红线</h2>
+  <div class="cardbox">
+    <ul>
+      <li>演示数据；<strong>不接支付、不接外卖平台、不做微信授权 / 公众号登录</strong>；扫码就是打开本机网址。</li>
+      <li>不收集手机号、姓名等个人信息；<code>localStorage</code> 只存设备随机 ID 与订单号。</li>
+      <li>无广告法极限词、无功效 / 保健 / 治疗说法、无编造评价或销量（示例订单标「示例单」）。</li>
+      <li>小票为浏览器 58mm 打印预览（未接实体打印机驱动）；<code>print-spool</code> 为可接打印程序的文本队列。</li>
+      <li>单机部署：服务跑在一台电脑上，局域网内访问，不提供公网穿透；后台 PIN 默认 8888，仅店内演示用。</li>
+      <li>字体 Noto Sans SC / Noto Serif SC（SIL OFL 1.1）；无照片、无 AI 生成图、无外链 CDN。</li>
+    </ul>
+  </div>
+
+  <h2>文档</h2>
+  <div class="links">
+    <a class="btn primary" href="使用说明.html">一页使用说明</a>
+    <a class="btn" href="一页使用说明.md" download>一页使用说明.md</a>
+    <a class="btn" href="来源与许可.md">来源与许可</a>
+  </div>
+
+  <footer>
+    SAIG #17 · 陶仙居鱼籽炸酱面 · 扫码点单智能体 · 演示数据，不接支付、不收集手机号。<br>
+    GitHub Pages 仅托管本展示页；运行请按上方方式在本地启动。
+  </footer>
+</div>
+</body>
+</html>

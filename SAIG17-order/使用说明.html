@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#17 陶仙居鱼籽炸酱面 · 扫码点单 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:#0f1829;color:#e6edf7;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid #c9d6e8;background:#f7f9fc;color:#3c4b60;font-size:14px}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">展示页</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+<h1>#17 陶仙居鱼籽炸酱面 · 扫码点单（演示版）· 一页使用说明</h1>
+<p><strong>一句话</strong>：顾客微信扫码 → 问小二 / 自己选 → 下单（堂食或打包）→ 后厨屏响铃接单并计时；店主后台改价、标售罄，顾客手机即时同步。Python 3.12 标准库单文件后端，本机局域网运行，零外链、零第三方库。</p>
+<blockquote>全页面标注「演示数据 · 菜单与价格均为示例」：不接支付、不收集手机号、不打印真实小票；示例菜单与价格为按订单要求自拟。店名、订单原话逐字照抄，电话/地址为占位「【待店主填写】」。</blockquote>
+<h2>一、怎么打开（1 分钟）</h2>
+<pre>cd 提交包\SAIG17-order
+powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</pre>
+<ul>
+<li>等价于 <code>python app.py --port 8017</code>；默认端口 <strong>8017</strong>（可 <code>-Port 8021</code> 改端口）。</li>
+<li>电脑、手机连同一个 Wi-Fi，用启动窗口打印的局域网地址（<code>http://192.168.x.x:8017</code>）：</li>
+</ul>
+<p>  - 顾客（手机）：<code>http://&lt;电脑局域网IP&gt;:8017/?table=6</code>（桌号 1–12）</p>
+<p>  - 后厨屏：<code>http://&lt;电脑局域网IP&gt;:8017/kitchen.html</code></p>
+<p>  - 店主后台：<code>http://&lt;电脑局域网IP&gt;:8017/admin.html</code>（演示密码 <strong>8888</strong>，可在「店铺设置」里改）</p>
+<p>  - 桌贴：后台「桌贴二维码」→ 每桌一张 →「打印这桌」</p>
+<ul>
+<li><strong>微信扫码提示</strong>：请在店里用<strong>电脑局域网地址</strong>打开后台再打印桌贴（不要用 <code>127.0.0.1</code> 打开后台后打印）。</li>
+<li>重置演示数据：<code>python app.py --reset</code>（或 <code>run.ps1 -Reset</code>），恢复到 13 道菜 + 2 张示例单。</li>
+</ul>
+<h2>二、怎么用（3 步）</h2>
+<ol>
+<li><strong>顾客端</strong>：点快捷问题或打字（如「来一碗鱼籽炸酱面，微辣，加卤蛋」）→ 购物车实时算价；结算选堂食（桌号）/ 打包 → 提交后看进度（已下单→接单→制作→请取餐→已取餐）。</li>
+<li><strong>后厨屏</strong>：新单经 SSE 推送 + 响铃（先点页面「提示音」解锁）→ 接单 → 开始制作 → 制作完成 → 已取餐；每卡显示单号、堂食/打包、计时、明细、备注、合计。</li>
+<li><strong>店主后台</strong>：改价（回车或失焦保存）、「售罄」开关、店铺设置、桌贴二维码；改价/售罄后 SSE 即时同步，提交时价格已变会提示「按新价格重算，请确认后再提交」。</li>
+</ol>
+<h2>三、5 分钟演示直达</h2>
+<ul>
+<li>自动接单默认开：新单约 0.45 秒自动接单（后台「店铺设置」可关，改为人工点「接单」）。</li>
+<li>顾客：自动登记「扫码」时间（<code>POST /api/scan</code>）→ 问小二「来一碗鱼籽炸酱面，微辣，加卤蛋」→ 下单 → 页面显示「扫码到接单 X 秒」。</li>
+<li>问「酸梅汤还有吗？」→ 售罄直说并给替代；说「服务员 / 投诉」→ 后厨屏顶部横幅提醒；表外问题（Wi-Fi、停车、外卖）→ 回答「不确定，请问店员」。</li>
+<li>大字模式（16px→20px）、语音朗读、按钮 ≥52px、默认不辣、不留电话。</li>
+<li>收尾：演示数据，不接支付、不接外卖平台、不做微信授权。</li>
+</ul>
+<h2>四、可核对数字</h2>
+<ul>
+<li><code>python tests\test_qr.py</code> → 自研二维码编码器 5 条样本反向解码校验 PASSED 5 samples</li>
+<li><code>node tests\assistant.test.js</code> → 24/24（10 口语 / 4 同义错别字 / 4 表外 / 2 转人工 / 4 动态菜单）</li>
+<li><code>python tests\verify.py</code> → 接口级 56/56（金额一致、改价/售罄即时、计时、幂等、鉴权、小票）</li>
+<li><code>node tests\cdp-e2e.mjs</code> → 真实 Chrome 21 步 21/21（需本机 Chrome/Edge，出 14 张截图）</li>
+<li>后台令牌本机 <code>localStorage</code> 有效期 12 小时；小票文本存 <code>print-spool\order-&lt;单号&gt;.txt</code></li>
+<li>独立 QA：待 QA（提交清单排队中）</li>
+</ul>
+<h2>五、可改位置</h2>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>菜品、价格、选项、默认售罄</td><td><code>app.py</code> 的 <code>seed_menu()</code></td></tr>
+<tr><td>店名、副标题、营业时间等示例文案</td><td><code>app.py</code> 的 <code>seed_shop()</code></td></tr>
+<tr><td>颜色 / 圆角 / 最小点击尺寸</td><td><code>assets/style.css</code> 顶部</td></tr>
+<tr><td>现场改价、售罄、店名、PIN</td><td>后台「菜单与价格」「店铺设置」→ 存 <code>data.json</code></td></tr>
+</table>
+<h2>六、边界与红线</h2>
+<ul>
+<li>演示数据；不接支付、不接外卖平台、不做微信授权/公众号登录；扫码就是打开本机网址。</li>
+<li>小票为浏览器打印预览（58mm 样式），未接实体打印机驱动；<code>print-spool</code> 只是可接打印程序的文本队列。</li>
+<li>后台令牌在 <code>localStorage</code>（12 小时）；PIN 默认 8888，只适合店内演示。</li>
+<li>单机部署：服务跑在一台电脑上，局域网内其他设备访问；不提供公网穿透。</li>
+<li><strong>端口提醒</strong>：#07 与本单默认同为 8017，交付时不要同时启动；可 <code>-Port 8021</code> 改端口。</li>
+</ul>
+<h2>七、文件清单</h2>
+<ul>
+<li>入口：<code>index.html</code>（顾客）、<code>kitchen.html</code>（后厨）、<code>admin.html</code>（后台）、<code>qr-card.html</code>（桌贴）、<code>print.html</code>（小票）、<code>app.py</code>、<code>qr.py</code>、<code>run.ps1</code>。</li>
+<li>资源：<code>assets/</code>、<code>data.json</code>（2 张示例单）、<code>screenshots/</code>（14 张）、<code>tests/</code>（自测脚本与报告）。</li>
+<li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>交付说明.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
+</ul>
+  <footer>SAIG #17 · 陶仙居鱼籽炸酱面 · 扫码点单智能体 · 演示数据，不接支付、不收集手机号</footer>
+</div>
+</body>
+</html>
