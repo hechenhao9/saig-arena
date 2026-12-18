@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/dun-dun-a2a/1.0/protocol.schema.json",
+  "title": "豚豚 A2A 互助单协议 dun-dun-a2a/1.0 · 消息信封 Schema",
+  "description": "参考开放 A2A 思想的场景协议，不是任何官方版本的逐字段兼容实现。虚拟演示数据；金额一律为整数分；授权票据是校验摘要证据，不是生产级电子签名。",
+  "type": "object",
+  "required": ["protocol", "messageId", "traceId", "taskId", "from", "to", "type", "sentAt", "idempotencyKey", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "protocol": { "const": "dun-dun-a2a/1.0", "description": "协议名与版本；其他值按 E_PROTOCOL_VERSION 拒绝。" },
+    "messageId": { "type": "string", "minLength": 1, "description": "消息唯一 ID；与 idempotencyKey 一起参与幂等判断。" },
+    "traceId": { "type": "string", "minLength": 1, "description": "一次任务 / 广播链路的追踪 ID。" },
+    "taskId": { "type": "string", "minLength": 1, "description": "任务 ID；上线公告可用 task:presence。" },
+    "from": { "$ref": "#/$defs/partyRef" },
+    "to": { "$ref": "#/$defs/partyRef" },
+    "type": {
+      "type": "string",
+      "enum": ["AGENT_PRESENCE", "TASK_PROPOSE", "TASK_FILTER_RESULT", "TASK_COUNTER", "TASK_ACCEPT", "TASK_STATUS", "TASK_COMPLETE", "RATING_SUBMIT", "TASK_CANCEL", "ERROR"]
+    },
+    "sentAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|[+-]\\d{2}:\\d{2})$", "description": "带时区的 ISO 8601 时间，如 2026-12-18T12:00:00+08:00。" },
+    "idempotencyKey": { "type": "string", "minLength": 1, "description": "幂等键；重复的 messageId 或 idempotencyKey 只记录一次副作用。" },
+    "payload": { "type": "object" }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "AGENT_PRESENCE" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_AGENT_PRESENCE" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_PROPOSE" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_PROPOSE" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_FILTER_RESULT" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_FILTER_RESULT" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_COUNTER" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_COUNTER" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_ACCEPT" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_ACCEPT" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_STATUS" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_STATUS" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_COMPLETE" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_COMPLETE" } } } },
+    { "if": { "properties": { "type": { "const": "RATING_SUBMIT" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_RATING_SUBMIT" } } } },
+    { "if": { "properties": { "type": { "const": "TASK_CANCEL" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_TASK_CANCEL" } } } },
+    { "if": { "properties": { "type": { "const": "ERROR" } }, "required": ["type"] }, "then": { "properties": { "payload": { "$ref": "#/$defs/payload_ERROR" } } } }
+  ],
+  "$defs": {
+    "partyRef": {
+      "type": "object",
+      "required": ["agentId", "ownerId"],
+      "additionalProperties": false,
+      "properties": {
+        "agentId": { "type": "string", "minLength": 1, "description": "agent:<id>；广播用 broadcast。" },
+        "ownerId": { "type": "string", "minLength": 1, "description": "owner:<id>；广播用 all。" }
+      }
+    },
+    "hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "hm": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" },
+    "ownerId": { "type": "string", "pattern": "^owner:[A-Za-z0-9._-]+$" },
+    "agentId": { "type": "string", "pattern": "^agent:[A-Za-z0-9._-]+$" },
+    "gate": { "type": "string", "enum": ["TASK_CARD_AND_FEE", "HELPER_ACCEPT", "FINAL_TERMS", "MEAL_ADVANCE", "RECEIPT_AND_PAYMENT", "RATING"] },
+    "errorCode": {
+      "type": "string",
+      "enum": ["E_OWNER_CONSENT_REQUIRED", "E_TERMS_CHANGED", "E_CONSENT_EXPIRED", "E_INVALID_TRANSITION", "E_FILTER_TIME_CONFLICT", "E_FILTER_FEE_TOO_LOW", "E_FILTER_TOO_FAR", "E_FILTER_NOT_PUBLIC", "E_FILTER_BUSY", "E_OWNER_DECLINED", "E_IDEMPOTENT_REPLAY", "E_PROTOCOL_VERSION", "E_INVALID_MESSAGE", "E_TASK_EXPIRED", "E_MEAL_ADVANCE_NOT_ALLOWED", "E_MESSAGE_NOT_FOUND", "E_PAYMENT_ALREADY_RELEASED"]
+    },
+    "state": {
+      "type": "string",
+      "enum": ["DRAFT", "AWAITING_TASK_CONSENT", "BROADCASTING", "FILTERING", "AWAITING_HELPER_CONSENT", "NEGOTIATING", "AWAITING_FINAL_TERMS", "ACCEPTED", "PICKING_UP", "DELIVERING", "ARRIVED", "AWAITING_RECEIPT_CONFIRM", "COMPLETED", "RATING", "RATED", "HELPER_DECLINED", "CANCELLED", "EXPIRED"]
+    },
+    "agentCard": {
+      "type": "object",
+      "required": ["agentId", "ownerId", "ownerAlias", "displayName", "protocolVersion", "endpoint", "transport", "capabilities", "skills", "presence", "rulesSummary"],
+      "additionalProperties": true,
+      "properties": {
+        "agentId": { "$ref": "#/$defs/agentId" },
+        "ownerId": { "$ref": "#/$defs/ownerId" },
+        "ownerAlias": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "protocolVersion": { "const": "dun-dun-a2a/1.0" },
+        "endpoint": { "type": "string", "minLength": 1, "description": "演示为 in-page-event-bus://agent/<id>；生产端点待确认。" },
+        "transport": { "type": "string", "minLength": 1 },
+        "capabilities": {
+          "type": "object",
+          "required": ["ownerConsentRequired"],
+          "properties": {
+            "ownerConsentRequired": { "const": true, "description": "本 profile 的硬约束：每个花钱 / 见面的承诺必须由对应主人授权。" },
+            "humanInTheLoop": { "type": "boolean" },
+            "supportedMessageTypes": { "type": "array", "items": { "type": "string" } },
+            "streaming": { "type": "boolean" },
+            "payment": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "skills": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "description": { "type": "string" } }, "additionalProperties": true } },
+        "presence": { "type": "object", "required": ["online"], "properties": { "online": { "type": "boolean" }, "updatedAt": { "type": "string" } }, "additionalProperties": true },
+        "rulesSummary": { "type": "string", "minLength": 1 },
+        "publicKey": { "type": ["string", "null"], "description": "演示固定为 null；本协议不使用真实签名。" },
+        "virtual": { "type": "boolean" }
+      }
+    },
+    "taskCard": {
+      "type": "object",
+      "required": ["dish", "pickup", "dropoff", "deadline", "quantity", "feeCents", "mealAdvanceCents", "requester"],
+      "additionalProperties": true,
+      "properties": {
+        "cardId": { "type": "string" },
+        "sourceText": { "type": "string" },
+        "dish": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "pickup": { "type": "string", "minLength": 1 },
+        "dropoff": { "type": "string", "minLength": 1 },
+        "deadline": { "$ref": "#/$defs/hm" },
+        "feeCents": { "type": "integer", "minimum": 0, "description": "跑腿费，整数分；演示中为模拟金额。" },
+        "mealAdvanceCents": { "type": "integer", "minimum": 0, "description": "餐费代付金额，整数分；默认 0，真实规则待确认。" },
+        "note": { "type": "string" },
+        "requester": {
+          "type": "object",
+          "required": ["ownerId", "agentId"],
+          "properties": { "ownerId": { "$ref": "#/$defs/ownerId" }, "agentId": { "$ref": "#/$defs/agentId" }, "name": { "type": "string" }, "agentName": { "type": "string" }, "building": { "type": "string" }, "virtual": { "type": "boolean" } },
+          "additionalProperties": true
+        },
+        "defaults": { "type": "array", "items": { "type": "object", "properties": { "field": { "type": "string" }, "label": { "type": "string" }, "value": {}, "source": { "type": "string" } }, "additionalProperties": true } },
+        "virtual": { "type": "boolean" }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "required": ["requesterId", "helperId", "dish", "pickup", "dropoff", "deadline", "quantity", "feeCents", "mealAdvanceCents"],
+      "additionalProperties": true,
+      "properties": {
+        "requesterId": { "$ref": "#/$defs/ownerId" },
+        "helperId": { "type": ["string", "null"], "description": "owner:<id> 或 null。" },
+        "dish": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "integer", "minimum": 1 },
+        "note": { "type": "string" },
+        "pickup": { "type": "string", "minLength": 1 },
+        "dropoff": { "type": "string", "minLength": 1 },
+        "deadline": { "$ref": "#/$defs/hm" },
+        "meetTime": { "oneOf": [{ "$ref": "#/$defs/hm" }, { "type": "null" }] },
+        "meetPlace": { "type": ["string", "null"] },
+        "feeCents": { "type": "integer", "minimum": 0 },
+        "mealAdvanceCents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ownerConsentReceipt": {
+      "type": "object",
+      "required": ["receiptId", "ownerId", "agentId", "taskId", "gate", "termsHash", "decision", "decidedAt", "expiresAt"],
+      "additionalProperties": true,
+      "properties": {
+        "receiptId": { "type": "string", "minLength": 1 },
+        "ownerId": { "$ref": "#/$defs/ownerId" },
+        "agentId": { "$ref": "#/$defs/agentId" },
+        "taskId": { "type": "string", "minLength": 1 },
+        "gate": { "$ref": "#/$defs/gate" },
+        "termsHash": { "$ref": "#/$defs/hash" },
+        "decision": { "type": "string", "enum": ["APPROVED", "DECLINED"] },
+        "decidedAt": { "type": "string", "minLength": 1 },
+        "expiresAt": { "type": "string", "minLength": 1 },
+        "termsSnapshot": { "$ref": "#/$defs/terms" },
+        "reason": { "type": "string" },
+        "virtual": { "type": "boolean" }
+      }
+    },
+    "filterCheck": {
+      "type": "object",
+      "required": ["rule", "label", "passed", "detail"],
+      "properties": {
+        "rule": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "passed": { "type": "boolean" },
+        "code": { "type": ["string", "null"] },
+        "detail": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [{ "if": { "properties": { "passed": { "const": false } }, "required": ["passed"] }, "then": { "properties": { "code": { "type": "string", "minLength": 1 } } } }],
+      "additionalProperties": true
+    },
+    "rating": {
+      "type": "object",
+      "required": ["raterOwnerId", "raterAgentId", "rateeOwnerId", "rateeAgentId", "stars", "tags"],
+      "properties": {
+        "ratingId": { "type": "string" },
+        "taskId": { "type": "string" },
+        "raterOwnerId": { "type": "string", "minLength": 1 },
+        "raterAgentId": { "type": "string", "minLength": 1 },
+        "rateeOwnerId": { "type": "string", "minLength": 1 },
+        "rateeAgentId": { "type": "string", "minLength": 1 },
+        "stars": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "receiptId": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "payload_AGENT_PRESENCE": { "type": "object", "required": ["agentCard"], "properties": { "agentCard": { "$ref": "#/$defs/agentCard" } }, "additionalProperties": true },
+    "payload_TASK_PROPOSE": {
+      "type": "object",
+      "required": ["taskCard", "requesterReceiptId"],
+      "properties": {
+        "taskCard": { "$ref": "#/$defs/taskCard" },
+        "requesterReceiptId": { "type": "string", "minLength": 1 },
+        "requesterReceiptGate": { "type": "string", "const": "TASK_CARD_AND_FEE" },
+        "hopLimit": { "type": "integer", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "payload_TASK_FILTER_RESULT": {
+      "type": "object",
+      "required": ["taskId", "candidate", "decision", "checks", "reasons"],
+      "properties": {
+        "taskId": { "type": "string", "minLength": 1 },
+        "candidate": { "type": "object", "required": ["ownerId", "agentId"], "properties": { "ownerId": { "type": "string", "minLength": 1 }, "agentId": { "type": "string", "minLength": 1 } }, "additionalProperties": true },
+        "decision": { "type": "string", "enum": ["passed", "filtered_out"] },
+        "checks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/filterCheck" } },
+        "reasons": { "type": "array", "items": { "type": "object", "required": ["code", "detail"], "properties": { "code": { "$ref": "#/$defs/errorCode" }, "detail": { "type": "string" } }, "additionalProperties": true } },
+        "routeMinutes": { "type": "integer", "minimum": 0 },
+        "evaluatedAt": { "type": "string" }
+      },
+      "allOf": [{ "if": { "properties": { "decision": { "const": "filtered_out" } }, "required": ["decision"] }, "then": { "properties": { "reasons": { "minItems": 1 } } } }],
+      "additionalProperties": true
+    },
+    "payload_TASK_COUNTER": {
+      "type": "object",
+      "required": ["terms", "termsHash", "reason"],
+      "properties": { "terms": { "$ref": "#/$defs/terms" }, "termsHash": { "$ref": "#/$defs/hash" }, "reason": { "type": "string", "minLength": 1 }, "proposedBy": { "type": "string" }, "changes": { "type": "array", "items": { "type": "object" } } },
+      "additionalProperties": true
+    },
+    "payload_TASK_ACCEPT": {
+      "type": "object",
+      "required": ["terms", "termsHash", "receipts"],
+      "properties": { "terms": { "$ref": "#/$defs/terms" }, "termsHash": { "$ref": "#/$defs/hash" }, "receipts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }, "helper": { "type": "object" } },
+      "additionalProperties": true
+    },
+    "payload_TASK_STATUS": {
+      "type": "object",
+      "required": ["state", "event", "detail"],
+      "properties": { "state": { "$ref": "#/$defs/state" }, "event": { "type": "string", "minLength": 1 }, "detail": { "type": "string", "minLength": 1 }, "termsHash": { "$ref": "#/$defs/hash" } },
+      "additionalProperties": true
+    },
+    "payload_TASK_COMPLETE": {
+      "type": "object",
+      "required": ["summary", "receipts", "termsHash"],
+      "properties": {
+        "state": { "type": "string" },
+        "summary": { "type": "object", "required": ["mealReceived", "releasedFeeCents"], "properties": { "mealReceived": { "type": "boolean" }, "releasedFeeCents": { "type": "integer", "minimum": 0 }, "simulatedPayment": { "type": "boolean" }, "note": { "type": "string" } }, "additionalProperties": true },
+        "receipts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "termsHash": { "$ref": "#/$defs/hash" }
+      },
+      "additionalProperties": true
+    },
+    "payload_RATING_SUBMIT": {
+      "type": "object",
+      "required": ["rating", "receiptId"],
+      "properties": { "rating": { "$ref": "#/$defs/rating" }, "receiptId": { "type": "string", "minLength": 1 } },
+      "additionalProperties": true
+    },
+    "payload_TASK_CANCEL": {
+      "type": "object",
+      "required": ["reason", "cancelledBy"],
+      "properties": { "reason": { "type": "string", "minLength": 1 }, "cancelledBy": { "type": "string", "minLength": 1 }, "receipts": { "type": "array", "items": { "type": "string" } } },
+      "additionalProperties": true
+    },
+    "payload_ERROR": {
+      "type": "object",
+      "required": ["code", "message", "retriable"],
+      "properties": { "code": { "$ref": "#/$defs/errorCode" }, "message": { "type": "string", "minLength": 1 }, "retriable": { "type": "boolean" }, "relatedMessageId": { "type": ["string", "null"] } },
+      "additionalProperties": true
+    }
+  }
+}

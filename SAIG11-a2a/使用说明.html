@@ -3,75 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>#11 豚豚帮我找人带饭：A2A 互助单全流程 · 一页使用说明</title>
+<title>豚豚 A2A 互助单演示台 · 使用说明</title>
 <style>
-  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
-  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
-  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
-  .top a{font-size:13px;color:var(--accent);text-decoration:none}
-  .top a:hover{text-decoration:underline}
-  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
-  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
-  p{margin:8px 0}
-  .lead{background:#eef4ff;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
-  ul,ol{margin:8px 0 8px;padding-left:22px}
-  li{margin:4px 0}
-  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
-  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
-  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-  th{background:#f0f4f9}
-  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
-  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
-  .shot img{display:block;width:100%;height:auto}
-  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fafcfe}
-  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
-  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+:root { --paper:#F6EFDF; --card:#FFFDF7; --ink:#1E2620; --muted:#5D665D; --green:#1F5C4A; --orange:#D96B2B; --line:#D9CCB2; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif; line-height:1.8; }
+main { max-width:980px; margin:28px auto; padding:0 22px 56px; }
+.hero { border:1px solid var(--line); border-radius:16px; background:linear-gradient(135deg,#fffdf7,#f5edd9); padding:28px 32px; box-shadow:0 10px 24px rgba(60,45,20,.08); }
+.hero h1 { margin:0 0 6px; font-size:30px; line-height:1.35; color:var(--green); letter-spacing:.02em; }
+.hero p { margin:6px 0; color:var(--muted); }
+.hero .badge { display:inline-block; background:var(--green); color:#fff; border-radius:999px; padding:2px 12px; font-size:13px; margin-right:8px; }
+article { margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 30px 30px; }
+h2 { color:var(--green); border-bottom:2px dashed var(--line); padding-bottom:8px; margin:28px 0 12px; font-size:22px; }
+h3 { color:var(--orange); margin:20px 0 8px; font-size:18px; }
+p { margin:10px 0; }
+blockquote { margin:14px 0; padding:10px 16px; border-left:4px solid var(--orange); background:#FBF4E6; color:#55462f; border-radius:0 8px 8px 0; }
+table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; }
+th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+th { background:#EEF4EF; color:var(--green); }
+code { font-family:Consolas,"SFMono-Regular",Menlo,monospace; background:#EFE7D6; padding:1px 5px; border-radius:4px; font-size:.92em; }
+pre { background:#17231f; color:#eef5ef; padding:14px 16px; border-radius:10px; overflow:auto; }
+pre code { background:transparent; color:inherit; padding:0; }
+a { color:var(--green); text-underline-offset:3px; }
+ol,ul { padding-left:24px; }
+li { margin:5px 0; }
+footer { margin:18px auto 0; max-width:980px; padding:0 22px; color:var(--muted); font-size:13px; }
+@media(max-width:640px) { .hero{padding:20px 18px} article{padding:6px 16px 20px} table{display:block; overflow-x:auto} h1{font-size:24px} }
+@media print { body{background:#fff} article,.hero{box-shadow:none;border-color:#bbb} a{color:inherit;text-decoration:none} }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="top">
-    <a href="../">← 作品站首页</a>
-    <span><a href="./?demo=9">打开演示（完成态）</a> · <a href="./?demo=13">拒单退款</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
-  </div>
-
-  <h1>#11 豚豚帮我找人带饭：A2A 互助单全流程 · 一页使用说明</h1>
-
-<p class="lead"><strong>一句话</strong>：小满对豚豚「团团」说一句话 → 拆任务卡 → 按协议发给附近 6 只在线豚豚 → 对方按主人预设规则先筛、再问主人 → 双方确认价格/时间/地点 → 送餐 → 放款 → 互评。24 位虚构同学、虚拟积分 PIG（单笔 ≤50）、不接真实支付；单文件、无外链，<code>file://</code> 直接打开。</p>
-<h2>一、怎么打开</h2>
-<ul><li>环境：Edge / Chrome 桌面版；无需安装、无需联网、没有后端。</li><li>双击 <code>index.html</code>；顶栏常驻「演示数据 · 24 位虚构同学」「虚拟积分 PIG · 单笔 ≤50」「不接真实支付」「协议 1.0」。</li><li>推荐 1440×900；手机以 390×844 视口验收（实测单列、无横向溢出）。</li></ul>
-<h2>二、怎么用（3 步）</h2>
-<ol><li>底部输入框说一句话 → 发送；或点「▶ 用示例句开始（一步步确认）」。</li><li>每次花钱 / 接单 / 见面 / 公开位置，右侧「主人确认台」点 <strong>同意</strong> 或 <strong>拒绝</strong>；「主人确认台账」按时间记 7 条。</li><li>看协议：「协议报文」分页逐条看 32 条消息 / 14 种类型 / 7 条 owner.consent / 3 条 settlement，可「导出 wire-jsonl」；「审计与自检」一键跑 10 项；「重置演示」可重来。</li></ol>
-<h2>三、5 分钟演示直达</h2>
-<ul><li>地址后加 <code>?demo=N</code>：1 草稿·待冻结｜2 预筛·待接单确认｜3 议价 7 分｜4 送餐确认｜5 取餐确认｜6 位置确认｜7 送达·待放款｜8 互评｜9 完成｜10 协议报文｜11 名册｜12 审计自检｜13 拒单·取消退款｜14 拒放款·争议冻结。</li><li>主线：示例句开始 → 逐次「同意」（或演示一次「拒绝」）→ 走到互评 / 完成；展示主人确认台账 7 条。</li><li>审计自检 10 项（含单笔 50 上限、隐私字段 0 命中、账本守恒 90、≥20 同学、≥3 豚豚在线）。</li><li>收尾：全部虚构数据、虚拟积分、脚本化规则话术，不接真实支付。</li></ul>
-<h2>四、可核对数字</h2>
-<ul><li><code>python protocol/validate.py wire/happy.jsonl</code> → OK: 32 messages, 14 types, 7 owner.consent, 3 settlement</li><li><code>python protocol/schema_check.py</code> → 31 份全 OK；<code>python protocol/conformance_test.py</code> → RESULT: PASS 13/13</li><li><code>python protocol/mock_peer.py --agent agent:chen/xiaoyou --inbox wire/happy.jsonl --owner approve --out wire/mock_peer_replies.jsonl</code> → 9 条回复</li><li>截图 15 张（14×1440×900 + 1×390×844）；实测输出在 <code>verification/</code>（15 份）</li><li>独立 QA：100/100（复核通过，2026-12-18；<code>团队\验收\SAIG11-复核记录.md</code>）</li></ul>
-<h2>五、可改位置（都在 index.html 内）</h2>
-<table>
-<tr><th>想改什么</th><th>位置</th></tr>
-<tr><td>24 位同学 / 6 只在线豚豚 / 主人 / 菜 / 示例句</td><td><code>CLASSMATES</code>、<code>AGENTS</code>、<code>OWNERS</code>、<code>DISHES</code>、<code>EXAMPLE</code></td></tr>
-<tr><td>单笔 50 上限</td><td><code>feeCap()</code></td></tr>
-<tr><td>初始余额 / 模拟时钟 11:44</td><td><code>initEngine()</code></td></tr>
-<tr><td>一句话 → 四格拆解</td><td><code>parseSentence()</code></td></tr>
-<tr><td>协议规格与校验</td><td><code>protocol/pig-a2a-v1.md</code>、<code>protocol/pig-a2a-v1.schema.json</code></td></tr>
-</table>
-<h2>六、边界与红线</h2>
-<ul><li>全部虚构：同学只以「称呼 + 楼栋 + 空闲时间 + 性格」出现，无手机号/学号/宿舍号/课表；位置只公开到楼栋 + 公共取餐点。</li><li>支付是虚拟积分 PIG 的记账（冻结 → 放款/退回），没有任何真实支付入口；时间为模拟时钟（11:44 → 12:00，16 分钟）。</li><li>6 只在线豚豚是<strong>脚本化规则与话术</strong>，不是 6 个真实大模型；「别人接进来」走协议文档 + <code>mock_peer.py</code>，不是在线联机；微信内置浏览器未测。</li></ul>
-<h2>七、文件清单</h2>
-<ul><li>入口：<code>index.html</code>；<code>screenshots/</code>（15 张）；<code>protocol/</code>（规格、schema、校验器、模拟对端、一致性测试、26 个样例）；<code>wire/</code>（5 份 JSONL）；<code>verification/</code>（10 份实测输出）；<code>tools/</code>。</li><li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li></ul>
-
-  <h2>附件 · 5 张关键截图</h2>
-  <div class="shots">
-    <figure class="shot"><a href="screenshots/01_一句话拆卡_待冻结确认.png"><img src="screenshots/01_一句话拆卡_待冻结确认.png" alt="01 · 一句话拆卡：小满不想下楼 → 拆成互助单，冻结前必须主人确认"></a><figcaption>01 · 一句话拆卡：小满不想下楼 → 拆成互助单，冻结前必须主人确认</figcaption></figure>
-    <figure class="shot"><a href="screenshots/03_议价7积分_待加价确认.png"><img src="screenshots/03_议价7积分_待加价确认.png" alt="03 · 议价 7 积分超 5 分上限，E_FEE_LIMIT 拦下并等主人确认加价"></a><figcaption>03 · 议价 7 积分超 5 分上限，E_FEE_LIMIT 拦下并等主人确认加价</figcaption></figure>
-    <figure class="shot"><a href="screenshots/07_送达_待放款确认.png"><img src="screenshots/07_送达_待放款确认.png" alt="07 · 送达：放款前由主人确认，钱始终在虚拟托管池"></a><figcaption>07 · 送达：放款前由主人确认，钱始终在虚拟托管池</figcaption></figure>
-    <figure class="shot"><a href="screenshots/10_协议报文_32条.png"><img src="screenshots/10_协议报文_32条.png" alt="10 · 协议报文 32 条：happy 全流程可导出 JSONL"></a><figcaption>10 · 协议报文 32 条：happy 全流程可导出 JSONL</figcaption></figure>
-    <figure class="shot"><a href="screenshots/13_主人拒单_取消退款.png"><img src="screenshots/13_主人拒单_取消退款.png" alt="13 · 主人拒单 / 取消：整单取消并全额退回虚拟积分"></a><figcaption>13 · 主人拒单 / 取消：整单取消并全额退回虚拟积分</figcaption></figure>
-  </div>
-
-  <footer>SAIG #11 · 豚豚帮我找人带饭：A2A 互助单全流程 · 24 位虚构同学 / 虚拟积分 PIG / 不接真实支付。</footer>
+<main>
+<div class="hero">
+  <span class="badge">离线单文件 · 虚拟演示数据</span><span class="badge">dun-dun-a2a/1.0</span>
+  <h1>豚豚 A2A 互助单演示台 · 一页使用说明</h1>
+  <p>一句话发起，四个豚豚在线；每一次花钱、每一次见面，都先由主人点头。</p>
+  <p>入口：<a href="index.html">打开 index.html</a>　协议：<a href="protocol.md">protocol.md</a>　演示脚本：<a href="demo-script.md">demo-script.md</a></p>
 </div>
+<article>
+<h1>豚豚 A2A 互助单演示台 · 一页使用说明</h1>
+<blockquote>武汉市青年卡 · 豚豚 ｜ 协议 <code>dun-dun-a2a/1.0</code> ｜ 离线单文件，无需安装、无需联网<br><strong>虚拟演示数据</strong>：20 位同学、楼栋、时间、餐品、评分均为虚构；跑腿费是模拟金额，<strong>不会真实扣款</strong>。</blockquote>
+<h2>1. 怎么打开</h2>
+<p>双击 <a href="index.html"><code>index.html</code></a>。首屏显示「在线豚豚 4 / 4」、虚拟时钟「今天 12:00」和需求方输入框。上次进度会自动从本机恢复；刷新时停在哪个主人确认门，仍然等原主人确认。</p>
+<h2>2. 三分钟走一单</h2>
+<ol><li>以小满视角在输入框输入「谁能帮我带份饭」，点「发起互助单」；任务卡会用她的常用资料补齐餐品、送达点、截止时间、跑腿费，并逐项标「来自默认设置 · 请确认」。</li><li>核对后点「确认并广播」。需求方豚豚向附近 3 位在线豚豚发 <code>TASK_PROPOSE</code>：小北因空闲时间赶不上被筛掉，阿岳因 6.00 元低于 8.00 元下限被筛掉，阿澄通过并按规则询问自己的主人。</li><li>切到阿澄视角点「愿意接单」。两边的豚豚把见面点建议改到 3 号楼东门、12:15 见面；地点变了，旧票据立即标「旧票失效」，<code>termsHash</code> 重新计算。</li><li>切到阿澄、小满视角分别确认最终条款；双方票据绑定同一个 <code>termsHash</code> 后才进入履约。阿澄点「让澄澄去取餐」，取餐、出发、到达、送达依次推进，停在「等待小满确认收货」。</li><li>小满点「确认收货并释放 6.00 元模拟跑腿费」；随后两位主人各自选 1–5 星、标签和可选短评并提交，双方都提交后订单才到 <code>RATED</code>。可复制「互助单小票」或一键导出证据包。</li></ol>
+<p>任何时刻顶部状态条和对话上方都会写明当前步骤、正在等谁确认、下一步做什么；切换任一主人视角都能看到对应等待状态。</p>
+<h2>3. 四块界面看什么</h2>
+<table><thead><tr><th>页签</th><th>回答的问题</th><th>关键内容</th></tr></thead><tbody><tr><td>主人对话</td><td>我现在该确认什么</td><td>自然中文气泡、条款卡、确认卡、8 步进度；JSON 只在点「查看协议消息」时出现</td></tr><tr><td>A2A 总线</td><td>豚豚之间说了什么</td><td>4 张 Agent Card、广播扇出、筛选原因、协商、状态更新、票据锁；点消息看格式化/原始 JSON，可按类型筛选和导出 JSONL</td></tr><tr><td>订单与证据</td><td>这单的证据链是什么</td><td>任务卡 → 各确认门票据 → <code>termsHash</code> → 履约节点 → 模拟支付 → 互评；旧票标「旧票失效」</td></tr><tr><td>协议文档</td><td>别人怎样接入</td><td><code>protocol.md</code>、Schema、4 条校验样例、会话自检、无授权推进 / 条款失配 / 幂等重放探针</td></tr><tr><td>设置与数据</td><td>怎样换同学和规则</td><td>品牌与配色、管理员口令、虚拟时钟、每位同学规则、CSV/TSV/JSON 导入、样例下载、统计与备份</td></tr><tr><td>演示帮助</td><td>怎样现场演示</td><td>5 分钟脚本、五个差异点、快捷键、边界说明</td></tr></tbody></table>
+<h2>4. 授权票据：这张单的硬规则</h2>
+<ul><li>每一次花钱或见面的关键推进，都必须由对应主人签发一张票据，绑定 <code>ownerId</code>、<code>gate</code>、<code>termsHash</code>、<code>decision</code>、<code>expiresAt</code>（默认 10 分钟虚拟时间）。</li><li>门包括：<code>TASK_CARD_AND_FEE</code>（确认任务卡与初始跑腿费）、<code>HELPER_ACCEPT</code>（帮手主人接单）、<code>FINAL_TERMS</code>（双方确认最终价格 / 时间 / 见面地点 / 帮手）、<code>RECEIPT_AND_PAYMENT</code>（需求方确认收到并同意释放模拟跑腿费）、<code>RATING</code>（双方各自提交互评）。<code>MEAL_ADVANCE</code> 默认关闭并标「待确认」。</li><li>改价、改时间、改见面地点或换帮手都会重算 <code>termsHash</code>，旧同意自动失配，需要受影响主人重新确认。</li><li>所有状态推进只走 <code>advanceTask(task, transition, context)</code>；缺票、过期、票据属于错的主人或哈希不匹配都会在改状态前拒绝并返回明确错误码（如 <code>E_OWNER_CONSENT_REQUIRED</code>、<code>E_TERMS_CHANGED</code>、<code>E_CONSENT_EXPIRED</code>）。</li><li>主人点「不接」或取消也会留下 <code>DECLINED</code> 票据；协议页的「模拟无授权推进」只在深度拷贝 / 探测任务上调用真实入口，不改变真实订单、金额或票据列表。</li></ul>
+<h2>5. 协议与校验器</h2>
+<ul><li>协议名：<code>dun-dun-a2a/1.0</code>。参考开放 A2A 概念，不是官方版本逐字段兼容。</li><li>消息信封字段：<code>protocol</code>、<code>messageId</code>、<code>traceId</code>、<code>taskId</code>、<code>from</code>、<code>to</code>、<code>type</code>、<code>sentAt</code>、<code>idempotencyKey</code>、<code>payload</code>；时间带时区 ISO 8601，金额一律整数分。</li><li>10 类消息、18 个状态、17 个错误码、幂等与重试、过期与取消、版本协商、传输映射、隐私边界、A2A 对照和五步接入指南全部在 <a href="protocol.md"><code>protocol.md</code></a>。</li><li>协议页可粘贴一条 JSON 或点四条预置样例（1 条合法 <code>TASK_PROPOSE</code>，3 条错误），逐项看到字段路径和原因；也能检查当前会话所有实际发出的消息。</li></ul>
+<h2>6. 三分钟改成你自己的（DIY）</h2>
+<table><thead><tr><th>要改什么</th><th>在哪改</th><th>默认值 / 改成什么</th></tr></thead><tbody><tr><td>单位名、演示台标题</td><td>设置与数据 → 品牌设置</td><td>默认「武汉市青年卡 · 豚豚」「豚豚 A2A 互助单演示台」，直接输入新名称并保存</td></tr><tr><td>主色</td><td>设置与数据 → 主色</td><td>默认海苔绿 <code>#1F5C4A</code>，可填色值或选色；即时预览，刷新保留</td></tr><tr><td>默认发起句 / 虚拟时钟 / 截止 / 跑腿费</td><td>设置与数据 → 规则与金额</td><td>默认「谁能帮我带份饭」、12:00、12:20、6.00 元；需管理员口令（默认 2468）</td></tr><tr><td>单个同学的空闲时间、在线状态、规则</td><td>设置与数据 → 同学资料编辑</td><td>每位同学都可改；运行中订单可从演示台一键准备重置</td></tr><tr><td>批量换同学</td><td>设置与数据 → 数据导入</td><td>先下载 CSV 样表，再粘贴 CSV / TSV / JSON；错误逐行给出 行号 + 字段 + 原因，任一行有错整份不替换</td></tr></tbody></table>
+<p>一键按钮：「一键准备演示」回到虚拟小满初始场景（已有订单时先确认）；「一键继续到下个确认点」只推进豚豚间消息，遇到主人门必停；「一键导出证据包」同时下载独立 HTML 与 JSON；「复制协议文档 / 下载协议与 Schema」在协议页。所有数据仅存本机，可在设置页下载备份或清空。</p>
+<h2>7. 已知限制（逐条标清）</h2>
+<ul><li>真实支付、餐费代付、真实身份认证、真实校园地图与真实同学资料：<strong>待确认，未接入</strong>。</li><li>公网多设备部署、跨设备同步、真实多用户日活与留存统计：<strong>待确认，未实现</strong>；本工具只统计本机使用记录并可导出 CSV / JSON。</li><li>票据与 <code>termsHash</code> 是本地授权证据与校验摘要，<strong>不是生产级电子签名</strong>；生产环境须补身份认证、传输加密、防重放、隐私最小化与真实支付规则。</li><li>协议文档里的 HTTP / SSE / WebSocket 只是字段映射占位，当前演示传输为 <code>in-page-event-bus</code>。</li><li>语音输入、外部大模型：本单不做；输入解析为离线规则解析，所有结果可复现。</li></ul>
+<h2>8. 常见问题</h2>
+<ul><li><strong>刷新后确认按钮不见了？</strong> 可能当前主人已切到别人。刷新会保留原视角，请在对话上方「切换主人视角」找到标有橙色待确认点的主人。</li><li><strong>点「确认并广播」没反应？</strong> 先看对话上方「当前等待」；输入不合法时会在输入区下方用字段级提示说明（例如负跑腿费、过去时间）。</li><li><strong>一键导出没有落盘？</strong> 浏览器可能拦截多文件下载；允许本页多文件下载后重试，按钮会在完成后提示。</li><li><strong>想重来？</strong> 点「一键准备演示」，已有订单时确认重置；保留本机使用统计，订单与消息回到初始小满场景。</li><li><strong>协议样例在哪下载？</strong> 协议页工具栏的「下载 sample-messages.json」「下载 protocol.schema.json」；文件也随交付包提供。</li></ul>
+</article>
+</main>
+<footer>武汉市青年卡 · 豚豚 ｜ 协议 dun-dun-a2a/1.0 ｜ 所有同学、楼栋、时间、餐品、评分与跑腿费均为虚拟演示数据，跑腿费不会真实扣款。</footer>
 </body>
 </html>

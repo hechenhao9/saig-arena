@@ -1,0 +1,557 @@
+{
+  "protocol": "dun-dun-a2a/1.0",
+  "generatedFrom": "protocol.md §3（构建脚本已用 validateMessage 逐条校验）",
+  "disclaimer": "全部为虚拟演示数据，不是真实同学、真实支付或真实校园消息。",
+  "samples": [
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0001",
+      "traceId": "trace:presence",
+      "taskId": "task:presence",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "broadcast",
+        "ownerId": "all"
+      },
+      "type": "AGENT_PRESENCE",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "presence:1:u01",
+      "payload": {
+        "agentCard": {
+          "agentId": "agent:u01",
+          "ownerId": "owner:u01",
+          "ownerAlias": "虚拟同学·小满",
+          "displayName": "团团",
+          "protocolVersion": "dun-dun-a2a/1.0",
+          "endpoint": "in-page-event-bus://agent/u01",
+          "transport": "in-page-event-bus",
+          "capabilities": {
+            "ownerConsentRequired": true,
+            "humanInTheLoop": true,
+            "supportedMessageTypes": [
+              "AGENT_PRESENCE",
+              "TASK_PROPOSE",
+              "TASK_FILTER_RESULT",
+              "TASK_COUNTER",
+              "TASK_ACCEPT",
+              "TASK_STATUS",
+              "TASK_COMPLETE",
+              "RATING_SUBMIT",
+              "TASK_CANCEL",
+              "ERROR"
+            ],
+            "streaming": false,
+            "payment": "simulated-only"
+          },
+          "skills": [
+            {
+              "id": "errand.fetch-meal",
+              "name": "食堂带饭",
+              "description": "按主人规则筛选、协商并履约。"
+            }
+          ],
+          "presence": {
+            "online": true,
+            "updatedAt": "2026-12-18T12:00:00+08:00"
+          },
+          "rulesSummary": "步行≤8分钟 · 跑腿费≥0.00元 · 仅公开地点 · 不代付餐费",
+          "publicKey": null,
+          "virtual": true
+        }
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0002",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u03",
+        "ownerId": "owner:u03"
+      },
+      "type": "TASK_PROPOSE",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "propose:task:20261218:001:u03",
+      "payload": {
+        "taskCard": {
+          "cardId": "card:1",
+          "sourceText": "谁能帮我带份饭",
+          "dish": "番茄鸡蛋饭",
+          "quantity": 1,
+          "pickup": "二食堂",
+          "dropoff": "3号楼大厅",
+          "deadline": "12:20",
+          "feeCents": 600,
+          "mealAdvanceCents": 0,
+          "note": "",
+          "requester": {
+            "ownerId": "owner:u01",
+            "agentId": "agent:u01",
+            "name": "小满",
+            "agentName": "团团",
+            "building": "3号楼",
+            "virtual": true
+          },
+          "defaults": [
+            {
+              "field": "dish",
+              "label": "要什么",
+              "value": "番茄鸡蛋饭",
+              "source": "来自默认设置"
+            }
+          ],
+          "virtual": true
+        },
+        "requesterReceiptId": "rcpt:0001",
+        "requesterReceiptGate": "TASK_CARD_AND_FEE",
+        "hopLimit": 1
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0006",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u04",
+        "ownerId": "owner:u04"
+      },
+      "to": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "type": "TASK_FILTER_RESULT",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "filter:task:20261218:001:u04",
+      "payload": {
+        "taskId": "task:20261218:001",
+        "candidate": {
+          "ownerId": "owner:u04",
+          "agentId": "agent:u04"
+        },
+        "decision": "filtered_out",
+        "checks": [
+          {
+            "rule": "availability",
+            "label": "空闲时间与截止时间",
+            "passed": true,
+            "code": null,
+            "detail": "你 12:00–12:30 有空，能赶上 12:20 前"
+          },
+          {
+            "rule": "fee",
+            "label": "跑腿费下限",
+            "passed": false,
+            "code": "E_FILTER_FEE_TOO_LOW",
+            "detail": "跑腿费 6.00 元，低于你的 8.00 元下限"
+          }
+        ],
+        "reasons": [
+          {
+            "code": "E_FILTER_FEE_TOO_LOW",
+            "detail": "跑腿费 6.00 元，低于你的 8.00 元下限"
+          }
+        ],
+        "routeMinutes": 12,
+        "evaluatedAt": "2026-12-18T12:00:00+08:00"
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0011",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "to": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "type": "TASK_COUNTER",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "counter:task:20261218:001:3aeedf53c0052410a7ee96",
+      "payload": {
+        "terms": {
+          "requesterId": "owner:u01",
+          "helperId": "owner:u02",
+          "dish": "番茄鸡蛋饭",
+          "quantity": 1,
+          "note": "不要辣",
+          "pickup": "二食堂",
+          "dropoff": "3号楼大厅",
+          "deadline": "12:20",
+          "meetTime": "12:15",
+          "meetPlace": "3号楼东门",
+          "feeCents": 600,
+          "mealAdvanceCents": 0
+        },
+        "termsHash": "sha256:3aeedf53c0052410a7ee964ce38379cca866e6034a8b567e14889e42f8a57c1c",
+        "proposedBy": "agent:u02",
+        "reason": "3 号楼东门离二食堂更近，12:15 留出 5 分钟余量。",
+        "changes": [
+          {
+            "field": "meetPlace",
+            "from": "3号楼大厅",
+            "to": "3号楼东门"
+          },
+          {
+            "field": "meetTime",
+            "from": null,
+            "to": "12:15"
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0015",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "type": "TASK_ACCEPT",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "accept:task:20261218:001",
+      "payload": {
+        "terms": {
+          "requesterId": "owner:u01",
+          "helperId": "owner:u02",
+          "dish": "番茄鸡蛋饭",
+          "quantity": 1,
+          "note": "不要辣",
+          "pickup": "二食堂",
+          "dropoff": "3号楼大厅",
+          "deadline": "12:20",
+          "meetTime": "12:15",
+          "meetPlace": "3号楼东门",
+          "feeCents": 600,
+          "mealAdvanceCents": 0
+        },
+        "termsHash": "sha256:3aeedf53c0052410a7ee964ce38379cca866e6034a8b567e14889e42f8a57c1c",
+        "helper": {
+          "ownerId": "owner:u02",
+          "agentId": "agent:u02",
+          "name": "阿澄",
+          "agentName": "澄澄",
+          "building": "2号楼",
+          "virtual": true
+        },
+        "receipts": [
+          "rcpt:0003",
+          "rcpt:0004",
+          "rcpt:0005"
+        ]
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0020",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "to": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "type": "TASK_STATUS",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "status:task:20261218:001:delivering",
+      "payload": {
+        "state": "DELIVERING",
+        "event": "PICKED_UP",
+        "detail": "已取到番茄鸡蛋饭 ×1，正在送往 3号楼东门",
+        "termsHash": "sha256:3aeedf53c0052410a7ee964ce38379cca866e6034a8b567e14889e42f8a57c1c"
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0024",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "type": "TASK_COMPLETE",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "complete:task:20261218:001",
+      "payload": {
+        "state": "RATING",
+        "summary": {
+          "mealReceived": true,
+          "releasedFeeCents": 600,
+          "simulatedPayment": true,
+          "note": "演示，不会真实扣款"
+        },
+        "termsHash": "sha256:3aeedf53c0052410a7ee964ce38379cca866e6034a8b567e14889e42f8a57c1c",
+        "receipts": [
+          "rcpt:0006"
+        ]
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0027",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "type": "RATING_SUBMIT",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "rating:task:20261218:001:u01",
+      "payload": {
+        "rating": {
+          "ratingId": "rating:task:20261218:001:u01",
+          "taskId": "task:20261218:001",
+          "raterOwnerId": "owner:u01",
+          "raterAgentId": "agent:u01",
+          "rateeOwnerId": "owner:u02",
+          "rateeAgentId": "agent:u02",
+          "stars": 5,
+          "tags": [
+            "准时",
+            "好沟通"
+          ],
+          "comment": "东门见面很清楚，饭还是热的。",
+          "createdAt": "2026-12-18T12:00:00+08:00",
+          "receiptId": "rcpt:0007"
+        },
+        "receiptId": "rcpt:0007"
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0031",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "to": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "type": "TASK_CANCEL",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "cancel:task:20261218:001",
+      "payload": {
+        "reason": "临时有事，改天再约",
+        "cancelledBy": "owner:u02",
+        "receipts": [
+          "rcpt:0008"
+        ]
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0032",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u02",
+        "ownerId": "owner:u02"
+      },
+      "type": "ERROR",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "error:task:20261218:001:0032",
+      "payload": {
+        "code": "E_OWNER_CONSENT_REQUIRED",
+        "message": "缺少对应主人针对当前条款签发的有效授权票据",
+        "retriable": false,
+        "relatedMessageId": "msg:0015"
+      }
+    }
+  ],
+  "invalidSamples": [
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:0002",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u03",
+        "ownerId": "owner:u03"
+      },
+      "type": "TASK_PROPOSE",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "propose:task:20261218:001:u03",
+      "payload": {
+        "taskCard": {
+          "cardId": "card:1",
+          "sourceText": "谁能帮我带份饭",
+          "dish": "番茄鸡蛋饭",
+          "quantity": 1,
+          "pickup": "二食堂",
+          "dropoff": "3号楼大厅",
+          "deadline": "12:20",
+          "mealAdvanceCents": 0,
+          "note": "",
+          "requester": {
+            "ownerId": "owner:u01",
+            "agentId": "agent:u01",
+            "name": "小满",
+            "agentName": "团团",
+            "building": "3号楼",
+            "virtual": true
+          },
+          "defaults": [
+            {
+              "field": "dish",
+              "label": "要什么",
+              "value": "番茄鸡蛋饭",
+              "source": "来自默认设置"
+            }
+          ],
+          "virtual": true
+        },
+        "requesterReceiptId": "rcpt:0001",
+        "requesterReceiptGate": "TASK_CARD_AND_FEE",
+        "hopLimit": 1
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/0.9",
+      "messageId": "msg:0002",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u03",
+        "ownerId": "owner:u03"
+      },
+      "type": "TASK_PROPOSE",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "propose:task:20261218:001:u03",
+      "payload": {
+        "taskCard": {
+          "cardId": "card:1",
+          "sourceText": "谁能帮我带份饭",
+          "dish": "番茄鸡蛋饭",
+          "quantity": 1,
+          "pickup": "二食堂",
+          "dropoff": "3号楼大厅",
+          "deadline": "12:20",
+          "feeCents": 600,
+          "mealAdvanceCents": 0,
+          "note": "",
+          "requester": {
+            "ownerId": "owner:u01",
+            "agentId": "agent:u01",
+            "name": "小满",
+            "agentName": "团团",
+            "building": "3号楼",
+            "virtual": true
+          },
+          "defaults": [
+            {
+              "field": "dish",
+              "label": "要什么",
+              "value": "番茄鸡蛋饭",
+              "source": "来自默认设置"
+            }
+          ],
+          "virtual": true
+        },
+        "requesterReceiptId": "rcpt:0001",
+        "requesterReceiptGate": "TASK_CARD_AND_FEE",
+        "hopLimit": 1
+      }
+    },
+    {
+      "protocol": "dun-dun-a2a/1.0",
+      "messageId": "msg:invalid-amount",
+      "traceId": "trace:1:u01",
+      "taskId": "task:20261218:001",
+      "from": {
+        "agentId": "agent:u01",
+        "ownerId": "owner:u01"
+      },
+      "to": {
+        "agentId": "agent:u03",
+        "ownerId": "owner:u03"
+      },
+      "type": "TASK_PROPOSE",
+      "sentAt": "2026-12-18T12:00:00+08:00",
+      "idempotencyKey": "invalid:amount-type",
+      "payload": {
+        "taskCard": {
+          "cardId": "card:1",
+          "sourceText": "谁能帮我带份饭",
+          "dish": "番茄鸡蛋饭",
+          "quantity": 1,
+          "pickup": "二食堂",
+          "dropoff": "3号楼大厅",
+          "deadline": "12:20",
+          "feeCents": "6.00",
+          "mealAdvanceCents": 0,
+          "note": "",
+          "requester": {
+            "ownerId": "owner:u01",
+            "agentId": "agent:u01",
+            "name": "小满",
+            "agentName": "团团",
+            "building": "3号楼",
+            "virtual": true
+          },
+          "defaults": [
+            {
+              "field": "dish",
+              "label": "要什么",
+              "value": "番茄鸡蛋饭",
+              "source": "来自默认设置"
+            }
+          ],
+          "virtual": true
+        },
+        "requesterReceiptId": "rcpt:0001",
+        "requesterReceiptGate": "TASK_CARD_AND_FEE",
+        "hopLimit": 1
+      }
+    }
+  ],
+  "invalidNotes": [
+    "缺少必填字段：payload.taskCard.feeCents",
+    "协议版本未知：protocol 不是 dun-dun-a2a/1.0",
+    "金额类型错误：feeCents 应为非负整数分，示例故意写成字符串 \"6.00\""
+  ]
+}
