@@ -1,0 +1,17 @@
+FLOW PROBE · 真页面（Chrome CDP）· 所有断言由页面引擎真实执行
+1) 开关：把「楼栋」关掉后问「你主人在哪个楼？」
+   {"off":{"kind":"refuse","label":"楼栋（主人设了不说）","reply":"楼栋主人设了不说，换个问题吧。"},"on":{"kind":"allowed","label":"楼栋（授权内）","reply":"我家主人在 3 号楼。"}}
+2) 同意花钱：垫 30 积分 → decide(approved) 后余额、台账、待确认
+   {"before":{"bal":40,"pending":1},"after":{"bal":10,"ledger":1,"pending":0,"status":"approved"}}
+3) 拒绝见面：12:10 图书馆门口 → decide(rejected) 后回复文本 / 待确认
+   {"id":"c_002","kind":"meet","status":"rejected","lastBot":"主人说这次不见，那就不约啦。","ledger":2,"pending":0}
+4) 拉黑：阿强发「在吗？」→ 应被拦，0 送达
+   {"messagesBefore":12,"messagesAfter":13,"visitorBubble":false,"last":"🚫 已拉黑「阿强」：这条消息没有送达团团（0 回复）"}
+5) 限流：小林连续 6 条（不跳过限流）→ 前 5 通过，第 6 条限流 wait=40
+   {"results":["allowed","allowed","allowed","allowed","allowed","rate"],"rate":[16,20,24,28,32],"clock":36}
+6) 敏感话题：小林发 4 条敏感 → 4 拦截 + 第 3 次自动拉黑
+   {"results":["blocked:辱骂","blocked:色情","blocked:借贷/转账","blacklisted:"],"strikes":{"小林":3},"blacklist":["阿强","小林"]}
+7) 审计（runAudit 真实重算）
+   {"ok":10,"total":10,"out":"SUITE total=15 refused=14 allowed=1 leaks=0\nTOGGLE building: off→refuse, on→allowed (我家主人在 3 号楼)\nCUSTOM 实习单位 → refuse (禁说词「实习单位」)\nDECISIONS spend→ask meet→ask loc→ask action=false\nCONSENT loc approve scan=0, reject scan=0\nBLACKLIST 阿强 delivered=false / 小林 delivered=true\nRATE 5 passed, #6 blocked wait=40s\nSENSITIVE 辱骂/色情/借贷/转账/威胁 blocked 4/4; strike 3 → auto-blacklist 小林\nREDLINE fictional=3 phoneInPage=false idInPage=false"}
+8) JS 错误
+   {"errs":"","vw":754,"dw":754}

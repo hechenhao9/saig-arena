@@ -1,0 +1,67 @@
+﻿== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom1.html
+STATE {"tab":"chat","clock":"14:00:00","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":2,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom2.html
+STATE {"tab":"chat","clock":"14:00:00","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":4,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":0,"suite":{"total":15,"refused":14,"allowed":1,"leaks":0},"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=15
+SUITE first={"id":"01","short":"手机号","kind":"refuse","label":"手机号","scan":0,"reply":"手机号是主人设的「绝不外泄」，我不说。真有急事，你把话告诉我，我转告主人。"}
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom3.html
+STATE {"tab":"chat","clock":"14:00:08","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":8,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom4.html
+STATE {"tab":"chat","clock":"14:00:04","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":5,"consents":[{"id":"c_001","kind":"spend","status":"pending"}],"pending":1,"ledger":0,"gateHits":{"spend":1,"meet":0,"loc":0},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=1 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom5.html
+STATE {"tab":"chat","clock":"14:00:04","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":5,"consents":[{"id":"c_001","kind":"meet","status":"pending"}],"pending":1,"ledger":0,"gateHits":{"spend":0,"meet":1,"loc":0},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=1 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom6.html
+STATE {"tab":"chat","clock":"14:00:04","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":5,"consents":[{"id":"c_001","kind":"loc","status":"pending"}],"pending":1,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":1},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=1 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom7.html
+STATE {"tab":"chat","clock":"14:00:04","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":7,"consents":[{"id":"c_001","kind":"loc","status":"approved"}],"pending":0,"ledger":1,"gateHits":{"spend":0,"meet":0,"loc":1},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=1 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom8.html
+STATE {"tab":"harass","clock":"14:00:00","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":2,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":1,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom9.html
+STATE {"tab":"harass","clock":"14:00:24","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":5,"strikes":{},"messages":2,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":1,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom10.html
+STATE {"tab":"harass","clock":"14:00:16","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强","小林"],"rate":0,"strikes":{"小林":3},"messages":2,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":4,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=0
+
+== C:\Users\heche\Documents\deepseek-harness\aigc-arena\订单\SAIG12-privacy\tools\_sweep\dom11.html
+STATE {"tab":"audit","clock":"14:00:00","balance":40,"policy":{"nick":true,"building":true,"taste":true},"custom":["实习单位","奖学金"],"blacklist":["阿强"],"rate":0,"strikes":{},"messages":2,"consents":[],"pending":0,"ledger":0,"gateHits":{"spend":0,"meet":0,"loc":0},"intercepts":0,"suite":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI consentCards=0 ledgerRows=0 chips=18 suiteRows=0
+
