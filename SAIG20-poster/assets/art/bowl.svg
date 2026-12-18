@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620">
+  <defs>
+    <radialGradient id="disc" cx="42%" cy="34%" r="75%">
+      <stop offset="0%" stop-color="#4a2c17"/>
+      <stop offset="55%" stop-color="#2e1b10"/>
+      <stop offset="100%" stop-color="#1f1209"/>
+    </radialGradient>
+    <clipPath id="bowlClip"><ellipse cx="360" cy="330" rx="234" ry="88"/></clipPath>
+    <radialGradient id="broth" cx="45%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#f6e2b4"/>
+      <stop offset="100%" stop-color="#e3c485"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 深色圆盘底 + 金环 -->
+  <circle cx="360" cy="316" r="298" fill="url(#disc)"/>
+  <circle cx="360" cy="316" r="284" fill="none" stroke="#b37a1f" stroke-width="2.5" stroke-dasharray="2 13" opacity=".55"/>
+  <circle cx="360" cy="316" r="270" fill="none" stroke="#b37a1f" stroke-width="1.5" opacity=".28"/>
+
+  <!-- 热气 -->
+  <g fill="none" stroke="#f6e3bb" stroke-linecap="round" opacity=".30">
+    <path d="M282 222 C 264 190 300 168 280 132" stroke-width="11"/>
+    <path d="M350 214 C 332 180 368 158 348 118" stroke-width="12"/>
+    <path d="M420 222 C 402 190 438 166 418 132" stroke-width="10"/>
+  </g>
+
+  <!-- 碗足 -->
+  <ellipse cx="360" cy="544" rx="94" ry="19" fill="#b99b6c"/>
+  <rect x="266" y="520" width="188" height="24" rx="11" fill="#dcc192"/>
+  <!-- 碗身 -->
+  <path d="M118 330 C 126 456 218 538 360 540 C 502 538 594 456 602 330 Z" fill="#f6e8ce"/>
+  <path d="M118 330 C 150 402 240 440 360 440 C 480 440 570 402 602 330 C 560 372 470 390 360 390 C 250 390 160 372 118 330 Z" fill="#e6d0a8" opacity=".55"/>
+  <path d="M140 402 C 186 486 280 520 360 522 C 440 520 534 486 580 402" fill="none" stroke="#c9a965" stroke-width="3" opacity=".55"/>
+
+  <!-- 碗口 -->
+  <ellipse cx="360" cy="330" rx="242" ry="95" fill="#e8d2a7"/>
+  <ellipse cx="360" cy="330" rx="234" ry="88" fill="url(#broth)"/>
+
+  <!-- 面条与配料（裁在碗口里） -->
+  <g clip-path="url(#bowlClip)">
+    <!-- 面条：深色轮廓 + 亮面 -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#cfa251" stroke-width="19">
+        <path d="M128 342 C 180 288 238 372 302 330 C 366 288 424 288 484 330 C 544 372 560 366 606 330"/>
+        <path d="M124 374 C 190 324 240 404 312 362 C 384 320 434 320 494 362 C 554 404 564 396 608 360"/>
+        <path d="M134 312 C 192 262 252 342 314 302 C 376 262 420 262 476 302 C 532 342 542 336 588 304"/>
+        <path d="M148 390 C 210 350 262 424 332 384 C 402 344 452 344 512 384 C 572 424 574 406 602 386"/>
+      </g>
+      <g stroke="#f0cd85" stroke-width="12">
+        <path d="M128 342 C 180 288 238 372 302 330 C 366 288 424 288 484 330 C 544 372 560 366 606 330"/>
+        <path d="M124 374 C 190 324 240 404 312 362 C 384 320 434 320 494 362 C 554 404 564 396 608 360"/>
+        <path d="M134 312 C 192 262 252 342 314 302 C 376 262 420 262 476 302 C 532 342 542 336 588 304"/>
+        <path d="M148 390 C 210 350 262 424 332 384 C 402 344 452 344 512 384 C 572 424 574 406 602 386"/>
+      </g>
+      <g stroke="#fbe7b2" stroke-width="4" opacity=".85">
+        <path d="M128 342 C 180 288 238 372 302 330 C 366 288 424 288 484 330 C 544 372 560 366 606 330"/>
+        <path d="M134 312 C 192 262 252 342 314 302 C 376 262 420 262 476 302 C 532 342 542 336 588 304"/>
+      </g>
+    </g>
+
+    <!-- 炸酱 -->
+    <path d="M222 302 C 230 258 298 240 350 256 C 400 238 442 264 434 300 C 428 332 374 350 316 342 C 260 352 212 334 222 302 Z" fill="#572c18"/>
+    <ellipse cx="300" cy="286" rx="46" ry="21" fill="#73401f" opacity=".92"/>
+    <ellipse cx="376" cy="312" rx="40" ry="18" fill="#73401f" opacity=".82"/>
+    <ellipse cx="262" cy="320" rx="28" ry="12" fill="#64351b" opacity=".9"/>
+    <g fill="#8e5830" opacity=".85">
+      <circle cx="252" cy="282" r="4.6"/><circle cx="282" cy="268" r="3.8"/><circle cx="312" cy="276" r="4.4"/>
+      <circle cx="334" cy="262" r="3.6"/><circle cx="352" cy="284" r="4.2"/><circle cx="392" cy="270" r="4"/>
+      <circle cx="404" cy="290" r="3.4"/><circle cx="418" cy="306" r="4.4"/><circle cx="372" cy="330" r="4.2"/>
+      <circle cx="330" cy="322" r="3.8"/><circle cx="286" cy="308" r="4.6"/><circle cx="248" cy="306" r="3.6"/>
+    </g>
+    <g fill="#3a1b0c" opacity=".7">
+      <circle cx="270" cy="294" r="3"/><circle cx="300" cy="304" r="2.6"/><circle cx="340" cy="296" r="3"/>
+      <circle cx="364" cy="316" r="2.8"/><circle cx="396" cy="300" r="2.6"/><circle cx="256" cy="316" r="2.6"/>
+    </g>
+
+    <!-- 黄瓜丝 -->
+    <g>
+      <g transform="rotate(-18 206 286)">
+        <rect x="148" y="272" width="104" height="15" rx="7.5" fill="#a7bf72"/>
+        <rect x="160" y="277" width="80" height="4" rx="2" fill="#cfdf9f"/>
+      </g>
+      <g transform="rotate(-8 196 306)">
+        <rect x="136" y="294" width="106" height="14" rx="7" fill="#9cb866"/>
+        <rect x="150" y="298" width="78" height="4" rx="2" fill="#c8da96"/>
+      </g>
+      <g transform="rotate(4 190 324)">
+        <rect x="140" y="314" width="92" height="13" rx="6.5" fill="#a7bf72"/>
+        <rect x="152" y="318" width="68" height="3.6" rx="1.8" fill="#cfdf9f"/>
+      </g>
+      <g transform="rotate(-24 236 270)">
+        <rect x="196" y="262" width="78" height="12" rx="6" fill="#b3c981"/>
+        <rect x="206" y="266" width="58" height="3.4" rx="1.7" fill="#d7e5ab"/>
+      </g>
+    </g>
+
+    <!-- 豆芽 -->
+    <g fill="none" stroke="#f8eecf" stroke-width="8" stroke-linecap="round">
+      <path d="M452 344 C 486 330 512 350 544 334"/>
+      <path d="M458 362 C 494 348 520 366 552 350"/>
+      <path d="M442 326 C 476 312 498 328 528 312"/>
+    </g>
+    <g fill="#ecc267">
+      <circle cx="546" cy="333" r="6"/><circle cx="554" cy="349" r="5.5"/><circle cx="530" cy="311" r="5.5"/>
+    </g>
+
+    <!-- 鱼籽 -->
+    <g>
+      <circle cx="346" cy="266" r="8.4" fill="#f2a03a"/><circle cx="361" cy="256" r="7.6" fill="#ffc65f"/>
+      <circle cx="375" cy="268" r="8.2" fill="#ea8e24"/><circle cx="389" cy="258" r="7.4" fill="#f8bd52"/>
+      <circle cx="402" cy="270" r="8.0" fill="#f2a03a"/><circle cx="358" cy="280" r="8.6" fill="#f9c35c"/>
+      <circle cx="374" cy="284" r="7.8" fill="#ee972c"/><circle cx="390" cy="278" r="8.2" fill="#f2a03a"/>
+      <circle cx="405" cy="288" r="7.2" fill="#e68a20"/><circle cx="340" cy="280" r="7.2" fill="#e68a20"/>
+      <circle cx="332" cy="270" r="6.6" fill="#f8bd52"/><circle cx="368" cy="244" r="6.8" fill="#f8bd52"/>
+      <circle cx="384" cy="246" r="6.4" fill="#ee972c"/><circle cx="398" cy="254" r="5.8" fill="#ffc65f"/>
+      <circle cx="412" cy="261" r="5.4" fill="#ee972c"/><circle cx="418" cy="275" r="5.2" fill="#f8bd52"/>
+      <circle cx="412" cy="298" r="5.6" fill="#e68a20"/><circle cx="394" cy="296" r="5.4" fill="#ffc65f"/>
+      <circle cx="352" cy="292" r="5.8" fill="#ea8e24"/><circle cx="336" cy="290" r="5.2" fill="#ffc65f"/>
+    </g>
+    <g fill="#fff3d6" opacity=".85">
+      <circle cx="343" cy="263" r="2.2"/><circle cx="372" cy="265" r="2.1"/><circle cx="386" cy="255" r="2"/><circle cx="355" cy="277" r="2.2"/>
+      <circle cx="371" cy="281" r="2"/><circle cx="387" cy="275" r="2.1"/><circle cx="363" cy="253" r="1.9"/><circle cx="399" cy="267" r="2"/>
+    </g>
+  </g>
+
+  <!-- 筷子 -->
+  <g transform="rotate(26 520 150)">
+    <rect x="428" y="132" width="248" height="12" rx="6" fill="#7a4a2b"/>
+    <rect x="436" y="156" width="248" height="12" rx="6" fill="#8d5a36"/>
+    <rect x="428" y="134" width="248" height="3" rx="1.5" fill="#a9764c" opacity=".7"/>
+  </g>
+
+  <!-- 碗口金边高光 -->
+  <ellipse cx="360" cy="330" rx="242" ry="95" fill="none" stroke="#b37a1f" stroke-width="3" opacity=".85"/>
+  <ellipse cx="360" cy="330" rx="234" ry="88" fill="none" stroke="#fff6dd" stroke-width="1.6" opacity=".5"/>
+  <ellipse cx="360" cy="330" rx="242" ry="95" fill="none" stroke="#7a5a22" stroke-width="1.2" opacity=".5"/>
+</svg>

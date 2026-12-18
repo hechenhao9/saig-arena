@@ -1,0 +1,80 @@
+/* 陶仙居鱼籽炸酱面 · #20 门店海报与图文 · 公共样式 */
+@font-face { font-family: "TXJ Serif"; src: url("fonts/serif.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "TXJ Sans"; src: url("fonts/sans.ttf") format("truetype"); font-display: block; }
+
+:root {
+  --paper: #f4ead6;
+  --paper-2: #fbf3e2;
+  --cream: #fdf8ee;
+  --ink: #2b1a10;
+  --ink-2: #5c4532;
+  --ink-3: #8a7357;
+  --red: #c2452a;
+  --red-2: #a83a22;
+  --gold: #b37a1f;
+  --green: #2f6b4f;
+  --blue: #3f6a8a;
+  --line: #d8c3a0;
+  --serif: "TXJ Serif", "Noto Serif SC", serif;
+  --sans: "TXJ Sans", "Noto Sans SC", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { display: block; }
+
+/* AI 生成标识（每张图都要有，位置统一见 AI标识清单.md） */
+.ai-badge {
+  display: inline-flex; align-items: center; gap: .42em;
+  background: var(--ink); color: #f8ecd6;
+  border-radius: 999px; padding: .4em .82em .4em .66em;
+  font-family: var(--sans); font-weight: 700; letter-spacing: .04em;
+  line-height: 1; white-space: nowrap;
+}
+.ai-badge svg { width: 1em; height: 1em; flex: none; }
+.ai-note { font-family: var(--sans); color: var(--ink-2); }
+
+/* A2 印刷页：426×600mm（含四边 3mm 出血），裁切后 420×594mm */
+.poster {
+  position: relative; width: 426mm; height: 600mm; overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+.poster .marks { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.poster .marks i { position: absolute; background: #2b1a10; opacity: .55; }
+.poster .marks .h1 { left: 0; top: 3mm; width: 3.2mm; height: .25mm; }
+.poster .marks .h2 { right: 0; top: 3mm; width: 3.2mm; height: .25mm; }
+.poster .marks .h3 { left: 0; bottom: 3mm; width: 3.2mm; height: .25mm; }
+.poster .marks .h4 { right: 0; bottom: 3mm; width: 3.2mm; height: .25mm; }
+.poster .marks .v1 { top: 0; left: 3mm; width: .25mm; height: 3.2mm; }
+.poster .marks .v2 { top: 0; right: 3mm; width: .25mm; height: 3.2mm; }
+.poster .marks .v3 { bottom: 0; left: 3mm; width: .25mm; height: 3.2mm; }
+.poster .marks .v4 { bottom: 0; right: 3mm; width: .25mm; height: 3.2mm; }
+
+/* 印刷页内通用 */
+.poster .topbar {
+  position: absolute; left: 18mm; right: 18mm; top: 16mm;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-family: var(--sans); font-size: 7mm; letter-spacing: .12em; color: var(--ink);
+  padding-bottom: 4mm; border-bottom: .6mm solid var(--ink);
+}
+.poster .topbar .r { color: var(--red); font-weight: 700; letter-spacing: .18em; }
+.poster .footband {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 88mm;
+  background: var(--ink); color: #f6e8cd; padding: 0 18mm;
+  display: flex; align-items: center; justify-content: space-between; gap: 8mm;
+}
+.poster .footband .shop { font-family: var(--serif); font-weight: 900; font-size: 19mm; line-height: 1.05; letter-spacing: .02em; }
+.poster .footband .shop small { display: block; font-family: var(--sans); font-weight: 400; font-size: 5.6mm; letter-spacing: .16em; color: #d8c29b; margin-top: 2.4mm; }
+.poster .footband .meta { text-align: right; font-family: var(--sans); font-size: 5.6mm; line-height: 1.5; color: #e7d5b4; }
+.poster .footband .meta b { color: #fff3d9; font-weight: 700; }
+.poster .airow {
+  position: absolute; left: 18mm; right: 18mm; bottom: 92mm;
+  display: flex; align-items: center; gap: 5mm;
+  font-size: 4.4mm; line-height: 1.35;
+}
+.poster .airow .ai-badge { font-size: 5.2mm; }
+.poster .seal {
+  display: inline-grid; place-items: center; background: var(--red); color: #fdf3dd;
+  font-family: var(--serif); font-weight: 900; border-radius: 2mm; line-height: 1;
+}
+.poster .dot-rule { border: 0; border-top: .5mm dotted var(--ink-3); margin: 0; }

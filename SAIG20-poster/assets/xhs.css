@@ -1,0 +1,36 @@
+/* 陶仙居鱼籽炸酱面 · #20 小红书图文 1242×1656（3:4） */
+@font-face { font-family: "TXJ Serif"; src: url("fonts/serif.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "TXJ Sans"; src: url("fonts/sans.ttf") format("truetype"); font-display: block; }
+:root {
+  --paper: #f4ead6; --paper-2: #fbf3e2; --cream: #fdf8ee;
+  --ink: #2b1a10; --ink-2: #5c4532; --ink-3: #8a7357;
+  --red: #c2452a; --gold: #b37a1f; --green: #2f6b4f; --blue: #3f6a8a; --line: #d8c3a0;
+  --serif: "TXJ Serif", serif; --sans: "TXJ Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+.xh {
+  position: relative; width: 1242px; height: 1656px; overflow: hidden;
+  background: radial-gradient(rgba(43,26,16,.05) 1.2px, transparent 1.3px) 0 0 / 22px 22px, var(--paper);
+  color: var(--ink); font-family: var(--sans);
+}
+.xh .pad { position: absolute; left: 84px; right: 84px; top: 70px; bottom: 0; }
+.xh .hd { display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; letter-spacing: .12em;
+  color: var(--ink-2); padding-bottom: 22px; border-bottom: 4px solid var(--ink); }
+.xh .hd .pno { color: var(--red); font-weight: 700; letter-spacing: .18em; }
+.xh .ft { position: absolute; left: 84px; right: 84px; bottom: 44px; display: flex; align-items: center; gap: 22px; font-size: 26px; color: var(--ink-2); }
+.xh .ft .grow { flex: 1; }
+.xh .ft .ai-badge { display: inline-flex; align-items: center; gap: .4em; background: var(--ink); color: #f8ecd6; border-radius: 999px;
+  padding: 10px 22px 10px 16px; font-weight: 700; font-size: 28px; letter-spacing: .04em; white-space: nowrap; line-height: 1; }
+.xh .ft .ai-badge svg { width: 1em; height: 1em; }
+.xh .kicker { font-size: 36px; font-weight: 700; letter-spacing: .26em; color: var(--red); }
+.xh .seal { display: inline-grid; place-items: center; background: var(--red); color: #fdf3dd; font-family: var(--serif); font-weight: 900; border-radius: 10px; line-height: 1; }
+.xh .seal.gold { background: #e9d5a8; color: #6b4a12; }
+.xh .seal.green { background: #cfe3d5; color: #1f4c38; }
+.xh .seal.blue { background: #d3e1ec; color: #23485f; }
+.xh .card { background: var(--cream); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 10px 12px 0 rgba(43,26,16,.85); }
+.xh .note { font-size: 30px; color: var(--ink-2); line-height: 1.5; }
+.xh .note b { color: var(--ink); }
+.xh .pill { display: inline-block; border: 3px solid var(--ink); border-radius: 999px; padding: 8px 24px; font-size: 30px; font-weight: 700; }
+.xh .pill.dark { background: var(--ink); color: #f6e8cd; border-color: var(--ink); }
+.xh .rule { border: 0; border-top: 3px dotted var(--ink-3); margin: 0; }

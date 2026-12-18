@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陶仙居鱼籽炸酱面 · 门店海报 / 菜单 / 小红书图文（交付预览）</title>
+<style>
+@font-face { font-family: "TXJ Serif"; src: url("assets/fonts/serif.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "TXJ Sans"; src: url("assets/fonts/sans.ttf") format("truetype"); font-display: swap; }
+:root {
+  --paper: #f4ead6; --cream: #fdf8ee; --ink: #2b1a10; --ink-2: #5c4532; --ink-3: #8a7357;
+  --red: #c2452a; --gold: #b37a1f; --green: #2f6b4f; --blue: #3f6a8a; --line: #d8c3a0;
+  --serif: "TXJ Serif", serif; --sans: "TXJ Sans", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+  background-image: radial-gradient(rgba(43,26,16,.05) 1px, transparent 1.1px); background-size: 7px 7px; }
+a { color: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px 70px; }
+
+header.top { background: var(--ink); color: #f6e8cd; padding: 30px 0 26px; }
+header.top .wrap { padding-bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+header.top .brand { font-family: var(--serif); font-weight: 900; font-size: 40px; line-height: 1.1; letter-spacing: .02em; }
+header.top .brand small { display: block; font-family: var(--sans); font-weight: 400; font-size: 14px; letter-spacing: .16em; color: #c9b08a; margin-top: 8px; }
+header.top .meta { text-align: right; font-size: 14px; color: #d8c29b; line-height: 1.7; }
+header.top .meta b { color: #fff3d9; }
+nav.jump { background: #fbf3e2; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+nav.jump .wrap { display: flex; gap: 8px; padding: 10px 40px; align-items: center; flex-wrap: wrap; }
+nav.jump a { text-decoration: none; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fffaf0; }
+nav.jump a:hover { background: var(--ink); color: #f6e8cd; }
+nav.jump .spacer { flex: 1; }
+nav.jump .ai { font-size: 12px; background: var(--ink); color: #f6e8cd; border: 0; }
+
+section { margin-top: 44px; }
+h2.sec { display: flex; align-items: baseline; gap: 14px; font-family: var(--serif); font-weight: 900; font-size: 32px; margin: 0 0 6px; }
+h2.sec .n { font-family: var(--sans); font-size: 14px; letter-spacing: .2em; color: var(--red); font-weight: 700; }
+h2.sec .cnt { font-family: var(--sans); font-size: 14px; color: var(--ink-3); font-weight: 400; margin-left: auto; }
+p.sub { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; line-height: 1.7; }
+p.sub b { color: var(--ink); }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: var(--cream); border: 1px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 5px 6px 0 rgba(43,26,16,.85); display: flex; flex-direction: column; }
+.card .shot { display: block; background: #e9dcc2; padding: 12px; }
+.card .shot img { width: 100%; height: auto; display: block; border: 1px solid rgba(43,26,16,.18); }
+.card .body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card .ttl { font-family: var(--serif); font-weight: 900; font-size: 20px; line-height: 1.25; }
+.card .ttl small { font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--ink-3); margin-left: 8px; letter-spacing: .08em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fffaf0; color: var(--ink-2); }
+.chip.red { border-color: var(--red); color: var(--red); font-weight: 700; }
+.chip.ink { background: var(--ink); color: #f6e8cd; border-color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
+.links a { font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--ink-3); color: var(--ink-2); }
+.links a:hover { color: var(--red); border-color: var(--red); }
+
+table.t { width: 100%; border-collapse: collapse; background: var(--cream); border: 1px solid var(--ink); border-radius: 12px; overflow: hidden; font-size: 14px; }
+table.t th, table.t td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { background: #fbf3e2; font-weight: 700; white-space: nowrap; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.mono { font-variant-numeric: tabular-nums; }
+.cols { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+.ok { color: var(--green); font-weight: 700; }
+.warn { color: var(--red); font-weight: 700; }
+
+.hero-note { background: var(--cream); border: 1px solid var(--ink); border-radius: 14px; padding: 18px 22px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+.hero-note b { color: var(--ink); }
+.hero-note .ai-badge { display: inline-flex; align-items: center; gap: .4em; background: var(--ink); color: #f8ecd6; border-radius: 999px; padding: 4px 12px 4px 9px; font-weight: 700; font-size: 13px; }
+.hero-note .ai-badge svg { width: 1em; height: 1em; }
+
+footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); line-height: 1.8; }
+@media (max-width: 1000px) { .grid3, .grid6 { grid-template-columns: repeat(2, 1fr); } .cols { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .grid3, .grid6 { grid-template-columns: 1fr; } .wrap, nav.jump .wrap { padding-left: 18px; padding-right: 18px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">陶仙居鱼籽炸酱面<small>门店海报 2 张 · 新菜单 1 张 · 小红书图文 6 张 · #20 交付预览</small></div>
+    <div class="meta"><b>A2 竖版 420×594 mm</b>（含四边 3 mm 出血）　|　图文 1242×1656（3:4）<br>演示数据 · AI 辅助生成（每张图均带「AI 生成」标识）</div>
+  </div>
+</header>
+
+<nav class="jump">
+  <div class="wrap">
+    <a href="#print">① 门店印刷件</a>
+    <a href="#xhs">② 小红书图文</a>
+    <a href="#spec">③ 印刷与 AI 标识核对</a>
+    <a href="#price">④ 价格核对表</a>
+    <span class="spacer"></span>
+    <span class="ai">演示物料 · 价格与营业时间为示例</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="print">
+    <h2 class="sec"><span class="n">01</span>门店印刷件<span class="cnt">2 张海报 + 1 张菜单 · A2 竖版</span></h2>
+    <p class="sub">三张都是 <b>单文件 HTML 源文件 → PDF / PNG</b>：页面 426×600 mm（四边各 3 mm 出血），裁切后 420×594 mm；四角有 8 条裁切线；所有文字距裁切线 ≥ 5 mm。点击图片可看 1:1 源文件。</p>
+    <div class="grid3">
+      <div class="card">
+        <a class="shot" href="posters/poster-01-signature.html"><img src="export/poster-01-signature.png" alt="门店海报 01 招牌：鱼籽拌进炸酱里"></a>
+        <div class="body">
+          <div class="ttl">海报 01 · 招牌<small>POSTER 01</small></div>
+          <div class="chips"><span class="chip ink">A2 竖版</span><span class="chip">426×600 mm 含出血</span><span class="chip red">¥18/碗</span><span class="chip">AI 生成标识 ✓</span></div>
+          <div class="links">
+            <a href="posters/poster-01-signature.html">HTML 源文件</a>
+            <a href="export/poster-01-signature.pdf">印刷 PDF</a>
+            <a href="export/poster-01-signature.png">PNG 预览</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <a class="shot" href="posters/poster-02-lunch-set.html"><img src="export/poster-02-lunch-set.png" alt="门店海报 02 午饭搭配：一碗面配两样 ¥23"></a>
+        <div class="body">
+          <div class="ttl">海报 02 · 午饭搭配<small>POSTER 02</small></div>
+          <div class="chips"><span class="chip ink">A2 竖版</span><span class="chip">426×600 mm 含出血</span><span class="chip red">18+2+3=23</span><span class="chip">AI 生成标识 ✓</span></div>
+          <div class="links">
+            <a href="posters/poster-02-lunch-set.html">HTML 源文件</a>
+            <a href="export/poster-02-lunch-set.pdf">印刷 PDF</a>
+            <a href="export/poster-02-lunch-set.png">PNG 预览</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <a class="shot" href="posters/menu-01.html"><img src="export/menu-01.png" alt="新菜单图：四类 13 样"></a>
+        <div class="body">
+          <div class="ttl">菜单图<small>MENU</small></div>
+          <div class="chips"><span class="chip ink">A2 竖版</span><span class="chip">四类 · 13 样</span><span class="chip">与点单页同价</span><span class="chip">AI 生成标识 ✓</span></div>
+          <div class="links">
+            <a href="posters/menu-01.html">HTML 源文件</a>
+            <a href="export/menu-01.pdf">印刷 PDF</a>
+            <a href="export/menu-01.png">PNG 预览</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="xhs">
+    <h2 class="sec"><span class="n">02</span>小红书图文<span class="cnt">6 张 1242×1656（3:4）· 配文案可直接发</span></h2>
+    <p class="sub">6 张按顺序上传：封面 → 这碗面里有什么 → 午饭照着搭 → 还有这些面 → 小吃和喝的 → 来店里吃。文案见 <a href="小红书文案.md" style="border-bottom:1px solid">小红书文案.md</a>（3 个备选标题 + 正文 + 7 个话题标签）。</p>
+    <div class="grid6">
+      <div class="card"><a class="shot" href="xiaohongshu/xhs-01-cover.html"><img src="xiaohongshu/xhs-01.png" alt="小红书 01 封面"></a><div class="body"><div class="ttl">01 封面 · 鱼籽拌进炸酱里<small>1242×1656</small></div><div class="chips"><span class="chip red">封面</span><span class="chip">¥18/碗</span></div><div class="links"><a href="xiaohongshu/xhs-01-cover.html">HTML</a><a href="xiaohongshu/xhs-01.png">PNG</a></div></div></div>
+      <div class="card"><a class="shot" href="xiaohongshu/xhs-02-ingredients.html"><img src="xiaohongshu/xhs-02.png" alt="小红书 02 这碗面里有什么"></a><div class="body"><div class="ttl">02 这碗面里有什么<small>1242×1656</small></div><div class="chips"><span class="chip">炸酱 · 鱼籽 · 黄瓜丝 · 豆芽</span></div><div class="links"><a href="xiaohongshu/xhs-02-ingredients.html">HTML</a><a href="xiaohongshu/xhs-02.png">PNG</a></div></div></div>
+      <div class="card"><a class="shot" href="xiaohongshu/xhs-03-lunch-combo.html"><img src="xiaohongshu/xhs-03.png" alt="小红书 03 午饭照着搭 ¥23"></a><div class="body"><div class="ttl">03 午饭照着搭 ¥23<small>1242×1656</small></div><div class="chips"><span class="chip red">18+2+3=23</span></div><div class="links"><a href="xiaohongshu/xhs-03-lunch-combo.html">HTML</a><a href="xiaohongshu/xhs-03.png">PNG</a></div></div></div>
+      <div class="card"><a class="shot" href="xiaohongshu/xhs-04-noodles.html"><img src="xiaohongshu/xhs-04.png" alt="小红书 04 还有这些面"></a><div class="body"><div class="ttl">04 还有这些面<small>1242×1656</small></div><div class="chips"><span class="chip">6 碗面价格表</span></div><div class="links"><a href="xiaohongshu/xhs-04-noodles.html">HTML</a><a href="xiaohongshu/xhs-04.png">PNG</a></div></div></div>
+      <div class="card"><a class="shot" href="xiaohongshu/xhs-05-snacks-drinks.html"><img src="xiaohongshu/xhs-05.png" alt="小红书 05 小吃和喝的"></a><div class="body"><div class="ttl">05 小吃和喝的<small>1242×1656</small></div><div class="chips"><span class="chip">4 样小吃 · 3 样饮品</span></div><div class="links"><a href="xiaohongshu/xhs-05-snacks-drinks.html">HTML</a><a href="xiaohongshu/xhs-05.png">PNG</a></div></div></div>
+      <div class="card"><a class="shot" href="xiaohongshu/xhs-06-visit.html"><img src="xiaohongshu/xhs-06.png" alt="小红书 06 来店里吃"></a><div class="body"><div class="ttl">06 来店里吃<small>1242×1656</small></div><div class="chips"><span class="chip red">到店三步</span><span class="chip">地址占位</span></div><div class="links"><a href="xiaohongshu/xhs-06-visit.html">HTML</a><a href="xiaohongshu/xhs-06.png">PNG</a></div></div></div>
+    </div>
+  </section>
+
+  <section id="spec">
+    <h2 class="sec"><span class="n">03</span>印刷与 AI 标识核对<span class="cnt">可直接送印的规格</span></h2>
+    <div class="cols">
+      <table class="t">
+        <tr><th>项目</th><th>本稿参数</th><th>自查</th></tr>
+        <tr><td>成品尺寸</td><td class="mono">A2 竖版 420 × 594 mm（裁切后）</td><td class="ok">✓</td></tr>
+        <tr><td>含出血页面</td><td class="mono">426 × 600 mm（四边各 3 mm）</td><td class="ok">✓ PDF 1 页</td></tr>
+        <tr><td>裁切线</td><td>四角 8 条（伸入出血区，不压内容）</td><td class="ok">✓</td></tr>
+        <tr><td>安全区</td><td>最外文字距纸边 17 mm（距裁切线 14 mm）</td><td class="ok">✓ ≥ 5 mm</td></tr>
+        <tr><td>字体</td><td>思源宋体 / 思源黑体（OFL），@font-face 内嵌，无外链</td><td class="ok">✓ 可商用</td></tr>
+        <tr><td>PDF</td><td>矢量文字 + 矢量插画，页面 426×600 mm，1 页</td><td class="ok">✓</td></tr>
+        <tr><td>PNG 预览</td><td class="mono">1610 × 2268 px（96 dpi 屏幕预览，不用于印刷）</td><td class="ok">✓</td></tr>
+        <tr><td>色彩</td><td>RGB 源文件；数码印刷由印厂按设备转 CMYK</td><td class="ok">✓ 已注明</td></tr>
+        <tr><td>AI 标识</td><td>每张图底部有「AI 生成」角标 + 说明文字；文案末尾另有声明</td><td class="ok">✓ 每张都有</td></tr>
+        <tr><td>红线</td><td>无绝对化用语；无功效类说法；无明星肖像与他人作品</td><td class="ok">✓ 扫描 0 命中</td></tr>
+      </table>
+      <div class="hero-note">
+        <p style="margin:0 0 10px"><b>所有画面均为矢量手绘（SVG/CSS），不是照片。</b>插画是「鱼籽炸酱面」的示意碗（面条、炸酱、鱼籽、黄瓜丝、豆芽），不是实拍；门店若要换成自己拍的菜图，把 <code>assets/art/bowl.svg</code> 或对应 <code>&lt;img&gt;</code> 换掉即可，其余版式不动。</p>
+        <p style="margin:0 0 10px"><b>AI 生成标识：</b><span class="ai-badge"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.6l2.3 6.9 7 2.5-7 2.5-2.3 6.9-2.3-6.9-7-2.5 7-2.5z"/></svg>AI 生成</span> 位于每张印刷件底部（距底 92 mm 的说明行）与每张小红书图底部；发布文案末尾也写明 AI 辅助生成。</p>
+        <p style="margin:0 0 10px"><b>占位内容：</b>地址（【待店主填写】）、营业时间（10:30–20:30（示例））、全部价格均为示例——菜单与 #17 点单页的同名菜同价，可由店主按门店实际一次性替换。</p>
+        <p style="margin:0"><b>快速改字：</b>每个 HTML 的 <code>@page</code> 下面就是这张图的排版参数；价格、菜名、店名都是普通文字，改完重新导出即可（命令见 README）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2 class="sec"><span class="n">04</span>价格核对表<span class="cnt">与 #17 点单菜单逐项一致</span></h2>
+    <div class="cols">
+      <table class="t">
+        <tr><th>分类</th><th>菜品</th><th>价格</th></tr>
+        <tr><td>招牌面</td><td>鱼籽炸酱面</td><td class="mono">¥18</td></tr>
+        <tr><td>招牌面</td><td>老式炸酱面</td><td class="mono">¥14</td></tr>
+        <tr><td>家常面</td><td>热干面</td><td class="mono">¥10</td></tr>
+        <tr><td>家常面</td><td>红烧牛肉面</td><td class="mono">¥22</td></tr>
+        <tr><td>家常面</td><td>番茄鸡蛋面</td><td class="mono">¥13</td></tr>
+        <tr><td>家常面</td><td>清汤面</td><td class="mono">¥8</td></tr>
+        <tr><td>小吃</td><td>卤蛋</td><td class="mono">¥2</td></tr>
+        <tr><td>小吃</td><td>现炸面窝</td><td class="mono">¥3</td></tr>
+        <tr><td>小吃</td><td>凉拌黄瓜</td><td class="mono">¥6</td></tr>
+        <tr><td>小吃</td><td>三鲜豆皮</td><td class="mono">¥7</td></tr>
+        <tr><td>饮品</td><td>酸梅汤</td><td class="mono">¥5</td></tr>
+        <tr><td>饮品</td><td>豆浆</td><td class="mono">¥3</td></tr>
+        <tr><td>饮品</td><td>米酒</td><td class="mono">¥4</td></tr>
+      </table>
+      <div class="hero-note">
+        <p style="margin:0 0 10px"><b>加料（按份另加）：</b>加面 ¥2 · 加青菜 ¥3 · 加卤蛋 ¥2；仅鱼籽炸酱面可加鱼籽 ¥6。</p>
+        <p style="margin:0 0 10px"><b>辣度（不加价）：</b>不辣 / 微辣 / 中辣。</p>
+        <p style="margin:0 0 10px"><b>午饭搭配等式：</b>鱼籽炸酱面 ¥18 + 卤蛋 ¥2 + 豆浆 ¥3 = ¥23；换个搭法：老式炸酱面 ¥14 + 卤蛋 ¥2 + 豆浆 ¥3 = ¥19；红烧牛肉面 ¥22 + 凉拌黄瓜 ¥6 = ¥28。</p>
+        <p style="margin:0"><b>来源：</b>菜单名称与价格取自 <code>订单/SAIG17-order/data.json</code>（同一门店的自拟示例菜单）；本单不引用任何外部图片或字体以外的素材，字体为 Noto Sans SC / Noto Serif SC（SIL OFL 1.1）。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    陶仙居鱼籽炸酱面 · #20 鱼籽炸酱面门店海报和图文 · 交付目录 <code>订单/SAIG20-poster/</code>　|　
+    演示物料：菜品、价格、营业时间均为示例，AI 辅助生成（每张图带「AI 生成」标识）　|　
+    源文件：<code>posters/*.html</code>、<code>xiaohongshu/*.html</code>、<code>assets/</code>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#20 鱼籽炸酱面门店海报和图文 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:#0f1829;color:#e6edf7;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid #c9d6e8;background:#f7f9fc;color:#3c4b60;font-size:14px}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">打开交付预览</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+<h1>#20 鱼籽炸酱面门店海报和图文 · 一页使用说明</h1>
+<p><strong>一句话</strong>：给「陶仙居鱼籽炸酱面」的一套门店物料——2 张 A2 竖版海报 + 1 张 A2 菜单图 + 6 张小红书图文（1242×1656）+ 发布文案；9 张图都能直接印或直接发，每张带「AI 生成」标识，价格与 #17 点单页逐项一致。</p>
+<h2>一、是什么</h2>
+<ul>
+<li><strong>给谁用</strong>：门店店主 / 店员——不用设计软件，拿现成文件送印，拿现成图片和文案发小红书。</li>
+<li><strong>交付物</strong>：海报 01「鱼籽 拌进炸酱里」（招牌，¥18）；海报 02「一碗面 配两样」（18+2+3=23 午饭搭配）；菜单图（4 类 13 样）；小红书图文 6 张（封面 → 面里有什么 → 午饭搭配 → 其它面 → 小吃饮品 → 到店）；文案 3 个备选标题 + 正文 + 7 个话题标签。</li>
+<li><strong>印刷规格</strong>：A2 竖版，成品 420×594 mm；页面 426×600 mm（四边各 3 mm 出血）；四角 8 条裁切线；最外文字距裁切线 14 mm；PDF 矢量 1 页；PNG 预览 1610×2268。</li>
+<li><strong>演示数据</strong>：菜品、价格、营业时间（10:30–20:30）为示例；地址、电话为【待店主填写】。</li>
+</ul>
+<h2>二、怎么打开</h2>
+<ul>
+<li><strong>线上直接看</strong>：<a href="https://hechenhao9.github.io/saig-arena/SAIG20-poster/">https://hechenhao9.github.io/saig-arena/SAIG20-poster/</a>（GitHub Pages，纯静态）。</li>
+<li><strong>离线</strong>：解压 <code>SAIG20-poster.zip</code>，双击 <code>index.html</code>（或在本目录 <code>python -m http.server 8031</code> 后开 <code>http://127.0.0.1:8031/</code>）。</li>
+<li><strong>送印</strong>：<code>export/poster-01-signature.pdf</code>、<code>export/poster-02-lunch-set.pdf</code>、<code>export/menu-01.pdf</code>。</li>
+<li><strong>发小红书</strong>：<code>xiaohongshu/xhs-01.png</code> … <code>xhs-06.png</code> + <code>小红书文案.md</code>。</li>
+</ul>
+<h2>三、怎么用（3 步）</h2>
+<ol>
+<li><strong>看总览</strong>：打开 <code>index.html</code>，四块导航——① 门店印刷件 ② 小红书图文 ③ 印刷与 AI 标识核对 ④ 价格核对表。</li>
+<li><strong>送印</strong>：把 3 份 <code>export/*.pdf</code> 交印厂，说明 A2 竖版、成品 420×594 mm、文件已含 3 mm 出血、RGB 转 CMYK、先打 A3 小样。</li>
+<li><strong>发布</strong>：按 01→06 顺序上传 <code>xiaohongshu/xhs-01..06.png</code>，正文从 <code>小红书文案.md</code> 复制；平台勾选 AI 生成声明。</li>
+</ol>
+<h2>四、可核对数字</h2>
+<ul>
+<li>自检：<code>python tests/check_outputs.py</code> → <strong>42/42 PASSED</strong>；<code>node tests/shots.mjs</code> → <strong>SHOTS OK</strong>（11 张 1440×900，0 页面异常、0 溢出、0 坏图）。</li>
+<li>印刷件：3 份 PDF 均 1 页、页框 426.1×600.0 mm；3 张 PNG 1610×2268。</li>
+<li>小红书：6 张 PNG 1242×1656；正文 3 组分点 + 7 个话题标签（要求 5–8）。</li>
+<li>同价核对：菜单 13 项与 #17 点单页逐项一致（13/13）；午饭等式 18+2+3=23。</li>
+<li>AI 标识：9/9 张图（2 海报 + 1 菜单 + 6 图文）+ 文案声明。</li>
+<li>红线词扫描：16 词表 × 11 份文本 → 0 命中。</li>
+<li>价格示例：鱼籽炸酱面 ¥18 / 老式炸酱面 ¥14 / 热干面 ¥10 / 红烧牛肉面 ¥22 / 番茄鸡蛋面 ¥13 / 清汤面 ¥8；卤蛋 ¥2 / 现炸面窝 ¥3 / 凉拌黄瓜 ¥6 / 三鲜豆皮 ¥7；酸梅汤 ¥5 / 豆浆 ¥3 / 米酒 ¥4。</li>
+</ul>
+<h2>五、怎么改</h2>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>海报 01 价格 / 文案</td><td><code>posters/poster-01-signature.html</code></td></tr>
+<tr><td>海报 02 三格与合计 ¥23</td><td><code>posters/poster-02-lunch-set.html</code></td></tr>
+<tr><td>菜单 13 项价格</td><td><code>posters/menu-01.html</code> 的 <code>&lt;span class=&quot;pr&quot;&gt;</code></td></tr>
+<tr><td>图文价格</td><td><code>xiaohongshu/xhs-03-lunch-combo.html</code>、<code>xhs-04-noodles.html</code>、<code>xhs-05-snacks-drinks.html</code></td></tr>
+<tr><td>店名 / 地址 / 营业时间</td><td>各页 <code>.shop</code> / <code>.brand</code> / <code>.info</code></td></tr>
+<tr><td>插画</td><td>替换 <code>assets/art/bowl.svg</code>（自绘矢量碗）</td></tr>
+<tr><td>字体</td><td><code>assets/fonts/</code> + <code>assets/base.css</code>、<code>assets/xhs.css</code> 的 <code>@font-face</code></td></tr>
+</table>
+<p>改完在工作区根目录执行 <code>tools\export.ps1</code> 重导，命令见 <code>README.md</code>「导出」。</p>
+<h2>六、边界与红线</h2>
+<ul>
+<li>9 张图每张底部都有「AI 生成」角标和说明文字；发布文案末尾有「AI 辅助生成」声明。</li>
+<li>菜品、价格、营业时间均为示例（订单允许）；地址、电话原话未给 → 标【待店主填写】，不编造。</li>
+<li>插画是自绘 SVG 矢量示意，不是门店实拍；字体为 Noto Sans SC / Noto Serif SC（SIL OFL）。</li>
+<li>无顾客评价、无销量、无荣誉；无外链，断网可打开。</li>
+<li>PDF 为 RGB，印刷前请印厂按设备转 CMYK 并打样（暖红 <code>#c2452a</code> 先打 A3 小样）。</li>
+</ul>
+<h2>七、文件清单</h2>
+<ul>
+<li>入口：<code>index.html</code>（交付预览页）</li>
+<li>源文件：<code>posters/*.html</code>（3）、<code>xiaohongshu/*.html</code>（6）、<code>assets/</code></li>
+<li>成品：<code>export/*.pdf</code>（3）、<code>export/*.png</code>（3）、<code>xiaohongshu/xhs-01..06.png</code>（6）</li>
+<li>文案：<code>小红书文案.md</code></li>
+<li>截图：<code>screenshots/</code>（11 张，含关键 5 张）</li>
+<li>文档：<code>README.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>交付说明.md</code>、<code>demo-script.md</code>、<code>来源与许可.md</code>、<code>AI标识清单.md</code></li>
+<li>测试：<code>tests/check_outputs.py</code>、<code>tests/shots.mjs</code> 与 2 份报告</li>
+<li>本页的 HTML 版：<code>使用说明.html</code>（可打印 / 转发）</li>
+</ul>
+  <footer>SAIG #20 · 陶仙居鱼籽炸酱面 · 门店海报和图文 · 演示数据：价格与营业时间为示例，地址电话【待店主填写】</footer>
+</div>
+</body>
+</html>
