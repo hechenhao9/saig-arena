@@ -43,6 +43,7 @@
   <p class="lead"><strong>一句话：</strong>输入一句中文描述（如「下午3点后，穿黄色上衣的人」），在 49 张演示抓拍里找回相似图片并支持时间段 / 摄像头筛选、一键导出 ZIP；本机离线运行，不上传任何图片。</p>
 
   <h2>一、怎么打开（约 1 分钟）</h2>
+<p><strong>最省事</strong>：回到展示页点「<a href="index.html#download">直接下载</a>」，选你的系统（Windows / macOS / Linux）→ 双击下载到的启动文件即可（自动取完整包、装依赖、开浏览器）。下面是手动步骤。</p>
   <ul>
     <li><strong>环境</strong>：Windows 10/11，Python 3.12，CPU ≥4 核、内存 ≥8 GB（推荐 16 GB）、磁盘 ≥1.2 GB，无需 GPU；不需要联网运行。</li>
     <li><strong>权重</strong>：<code>models\clip\clip_cn_vit-b-16.pt</code>（约 753 MB）+ <code>models\yolo11n.pt</code>（5.6 MB）。<strong>ZIP 不含权重</strong>，首次运行前执行 <code>python tools\fetch_models.py</code>（约 760 MB，只需一次）。</li>

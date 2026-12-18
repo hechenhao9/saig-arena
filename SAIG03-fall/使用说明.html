@@ -44,6 +44,7 @@ a{color:var(--cyan)}
 <blockquote><strong>下载包分卷说明（GitHub 单文件 100MB 上限）</strong>：<code>SAIG03-fall.zip</code> 是主包（约 91MB，含代码、样图、文档、截图、姿态模型与 CLIP 视觉模型）；<code>SAIG03-fall-clip-text.zip</code>（约 41MB）是补充包，只有 <code>models/clip/text_model_quantized.onnx</code>。把两个 zip <strong>解压到同一个文件夹</strong>（都解压到 <code>SAIG03-fall/</code>），再按下面的步骤启动即可；两个包合起来才是完整运行环境。</blockquote>
 <p><strong>一句话</strong>：本地离线、只处理图片的跌倒提示程序——同一摄像头点连续送图，疑似倒地持续超过设定阈值（默认 10 秒）才生成提示，附带截图、时间、摄像头位置，并交人工复核；不自动定性、不自动处置，不做人脸识别。</p>
 <h2>一、怎么打开（约 1 分钟）</h2>
+<p><strong>最省事</strong>：回到展示页点「<a href="index.html#download">直接下载</a>」，选你的系统（Windows / macOS / Linux）→ 双击下载到的启动文件即可（自动取完整包、装依赖、开浏览器）。下面是手动步骤。</p>
 <ul>
 <li>环境：Windows 10/11 x64，Python 3.12（3.10+ 亦可），CPU ≥4 核、内存 ≥8GB、磁盘约 350MB；<strong>无需 GPU、无需联网</strong>。模型（ONNX，约 164MB）已随包。</li>
 <li>安装依赖（一次）：<code>python -m pip install -r requirements.txt</code></li>
