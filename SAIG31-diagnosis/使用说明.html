@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#31 企业 AI 转型快速诊断 · 一页使用说明</title>
+<style>
+  :root{--ink:#18231f;--muted:#5c6b63;--line:#e3ddcf;--accent:#1f5d4a;--bg:#f6f3ea}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  p{margin:8px 0}
+  .lead{background:#eef5f0;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f2efe6;border:1px solid #e4dfd1;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f5f1e6}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fbf8f1}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./?demo=report&sample=huachen">打开演示（华辰样例报告）</a> · <a href="./?demo=price">价格依据</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#31 企业 AI 转型快速诊断 · 一页使用说明</h1>
+
+<p class="lead"><strong>一句话</strong>：企业负责人用 10 个问题说清业务、资料、系统与预算，20 分钟内拿到一份可下载、可打印的诊断报告：10 项现状、3 张能落地的智能体处方、工期与价格区间（带公式与公开依据），不承诺收益数字。</p>
+<h2>一、怎么打开</h2>
+<table>
+<tr><th>方式</th><th>操作</th></tr>
+<tr><td>离线（推荐）</td><td>双击 <code>index.html</code>（单文件 154,337 字节，Edge / Chrome）；全部功能可用，数据只在当前浏览器</td></tr>
+<tr><td>演示直达</td><td><code>index.html?demo=report&amp;sample=huachen</code>（样例报告）、<code>?demo=chat&amp;sample=qian&amp;step=4&amp;elapsed=47</code>（对话回放）、<code>?demo=price</code>、<code>?demo=samples</code>、<code>?demo=guide</code></td></tr>
+</table>
+<ul><li>无服务端依赖、无外部接口。报告可下载 <code>.md</code>；打印用浏览器「另存为 PDF」；<code>样例报告\*.pdf</code> 是构建时用 Edge CDP 导出的同源 PDF。</li></ul>
+<h2>二、怎么用（3 步）</h2>
+<ol><li>打开 <code>index.html</code>，可选填「贵司怎么称呼」，点「开始诊断 →」。</li><li>逐题点选或打字；第一次作答开始计时，右上角一直可见；第 10 问答完自动出报告并停止计时。</li><li>报告页：<code>下载 Markdown</code> / <code>打印 / 存为 PDF</code> / <code>复制全文</code> / <code>← 重新诊断</code>；想先看效果点「样例报告」或 <code>?demo=report</code>。</li></ol>
+<h2>三、5 分钟演示直达</h2>
+<ul><li>固定 10 问：行业 → 规模 → 最想先解决的痛点 → 月发生频次 → 资料在哪 → 协作平台 → 业务系统 → 数据边界 → 预算 → 谁能配合；每题可点选或打字（关键词/数字识别），识别不了会请你改选，不替客户猜。</li><li>报告结构：一句话结论 → 现状（10 项快照 + 三项起步评分 + 约束）→ 3 个智能体建议（为什么/给谁/入口/4–5 步工作流/数据/产出/人工确认/首版/不做/3 条验收指标/人天拆分/前置条件）→ 工期与价格（分项 + 合计 + 预算闸门 + 月运行成本 + 公式 + 2 条依据 + 不含项）→ 落地节奏 → 边界与人工确认 → 下一步。</li><li>预算闸门演示：预算填低 → 触发「收窄试点 10–15 人天 / 先做 2–4 人天澄清」。</li><li>3 家虚构样例：华辰精密部件（制造·报价助手）、栖岸便利（零售连锁·客服问答）、清禾财税咨询（专业服务·知识库）；页面与报告均标「虚构演示」。</li><li>收尾看「价格依据」页：2 条公开来源（1 条读全文、1 条仅摘要）与全部假设。</li></ul>
+<h2>四、可核对数字</h2>
+<ul><li>规则引擎：<code>node src\test-engine.mjs</code> → <strong>187 pass / 0 fail</strong>（10 题结构、选项回解、30 条口语/错别字、3 样例报告、预算闸门分支、收益承诺拦截等）。</li><li>浏览器端 e2e：<code>node scripts\e2e.mjs</code> → <strong>53 PASS / 0 FAIL</strong>（Edge headless，file://）：真实 10 问出报告 00:02、机器生成 0–1 ms、点击→报告 3–4 ms；下载 Blob 13,066 字节 / 5,550 字符；localStorage 5 条记录；390×844 无横向溢出；无 JS 错误。</li><li>3 份样例报告（md 均 5.6–5.8K 字，检查 0 错；PDF 6/6/7 页）：</li></ul>
+<table>
+<tr><th>样例（虚构）</th><th>3 个智能体</th><th>合计人天</th><th>价格区间</th><th>工期</th></tr>
+<tr><td>华辰精密部件</td><td>报价助手 → 知识库 → 工单分派</td><td>48–87</td><td>¥9.6 万–27.8 万</td><td>38–88 工作日</td></tr>
+<tr><td>栖岸便利</td><td>客服问答 → 知识库 → 经营简报</td><td>50–87</td><td>¥10 万–27.8 万</td><td>38–89 工作日</td></tr>
+<tr><td>清禾财税咨询</td><td>知识库 → 资料整理 → 报价助手</td><td>59–105</td><td>¥11.8 万–33.6 万</td><td>43–103 工作日</td></tr>
+</table>
+<ul><li>截图 12 张（10 张 1440×900 + 2 张 390×844）。</li><li>独立 QA：待 QA（提交清单排队中）</li></ul>
+<h2>五、可改位置</h2>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>题目与选项</td><td><code>src\engine.js</code> → <code>QUESTIONS</code>；解析关键词：<code>parseAnswer</code></td></tr>
+<tr><td>智能体库与组合逻辑</td><td><code>AGENTS</code>、<code>pickAgentIds</code></td></tr>
+<tr><td>人天权重/表</td><td><code>EFFORT</code>、<code>effortFor</code></td></tr>
+<tr><td>价格参数与依据</td><td><code>PRICE_BASIS</code>、<code>BUDGET_CAP</code>；样例：<code>SAMPLES</code></td></tr>
+<tr><td>页面与样式</td><td><code>src\app.js</code>、<code>src\styles.css</code>、<code>src\index.template.html</code></td></tr>
+<tr><td>重建</td><td><code>node build.mjs</code>；<code>node scripts\make-samples.mjs</code> 重出 3 份 md；<code>node scripts\pdf.mjs</code> 重出 PDF；<code>node scripts\shots.mjs</code> 重拍截图；<code>node src\test-engine.mjs</code>、<code>node scripts\e2e.mjs</code>、<code>node scripts\edge-check.mjs</code> 回归（需 Node 20+ 与 Edge）</td></tr>
+</table>
+<h2>六、边界与红线</h2>
+<ul><li><strong>本地规则引擎，不是大模型</strong>：只做 10 问的关键词/数字解析与模板化报告；不解析自由文档、不联网检索、不调用任何外部模型。</li><li>3 家样例为虚构；样例用时是演示值（页面已标注：栖岸 01:07、华辰 01:24、清禾 01:32），真实用时以对话计时为准；<strong>人工打字速度未测</strong>。</li><li>价格是估算区间，不是报价：2,000 元/人天低位对齐腾讯云文章示例，3,200 为 +60% 风险假设；硬件、模型许可、第三方 API、驻场、税费与私有化算力另计。</li><li>只在 Edge headless（file://）自动化验证过；未在真机微信/手机浏览器点按；打印用 CDP 验证并生成 PDF，未在系统打印对话框逐页目检。</li><li>企业称呼与使用记录只在本机浏览器（localStorage <code>saig31.log.v1</code>，含称呼，最多 100 条），换浏览器/清缓存即清空；不上传。</li></ul>
+<h2>七、文件清单</h2>
+<ul><li>成品：<code>index.html</code>；<code>样例报告\</code>（华辰 / 栖岸 / 清禾 各 .md + .pdf）；<code>screenshots\</code>（12）；<code>src\</code>；<code>scripts\</code>；<code>build.mjs</code>。</li><li>文档：<code>README.md</code>、<code>demo-script.md</code>、<code>验收自查.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>交付说明.md</code>、<code>来源与许可.md</code>。</li></ul>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-home.png"><img src="screenshots/01-home.png" alt="01 · 首页：10 个问题、20 分钟、3 张能落地的智能体处方 + 华辰虚构样例"></a><figcaption>01 · 首页：10 个问题、20 分钟、3 张能落地的智能体处方 + 华辰虚构样例</figcaption></figure>
+    <figure class="shot"><a href="screenshots/04-report-huachen-top.png"><img src="screenshots/04-report-huachen-top.png" alt="04 · 报告结论：先做报价/方案书助手，18–32 人天，参考 ¥3.6 万–10.2 万"></a><figcaption>04 · 报告结论：先做报价/方案书助手，18–32 人天，参考 ¥3.6 万–10.2 万</figcaption></figure>
+    <figure class="shot"><a href="screenshots/05-report-agents.png"><img src="screenshots/05-report-agents.png" alt="05 · 智能体卡：为什么是它 / 给谁用 / 工作流 / 人工确认 / 首版边界 / 人天拆分"></a><figcaption>05 · 智能体卡：为什么是它 / 给谁用 / 工作流 / 人工确认 / 首版边界 / 人天拆分</figcaption></figure>
+    <figure class="shot"><a href="screenshots/06-report-price.png"><img src="screenshots/06-report-price.png" alt="06 · 工期与价格区间：分项合计 48–87 人天、¥9.6 万–27.8 万，附预算闸门与公开依据"></a><figcaption>06 · 工期与价格区间：分项合计 48–87 人天、¥9.6 万–27.8 万，附预算闸门与公开依据</figcaption></figure>
+    <figure class="shot"><a href="screenshots/09-price.png"><img src="screenshots/09-price.png" alt="09 · 价格依据：7 块人天公式 + 单价口径 + 运行成本公式，区间是算出来的"></a><figcaption>09 · 价格依据：7 块人天公式 + 单价口径 + 运行成本公式，区间是算出来的</figcaption></figure>
+  </div>
+
+  <footer>SAIG #31 · 企业 AI 转型快速诊断 · 3 家虚构样例 / 本地规则引擎 / 不承诺收益数字。</footer>
+</div>
+</body>
+</html>

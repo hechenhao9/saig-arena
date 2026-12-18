@@ -1,0 +1,2376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企业 AI 转型快速诊断 · 10 个问题，20 分钟</title>
+<meta name="description" content="10 个问题、20 分钟，生成一份带现状、3 个可落地智能体建议、工期与价格区间的诊断报告；本地规则引擎，可下载、可打印。样例企业均为虚构演示。">
+<style>/* SAIG #31 企业 AI 转型快速诊断 —— 纸感编辑式界面，系统字体，零外链 */
+:root {
+  --paper: #f2ebdd;
+  --paper2: #faf6ec;
+  --card: #fcf9f1;
+  --ink: #1c2a24;
+  --ink2: #49564d;
+  --muted: #7f8377;
+  --green: #1c4a3b;
+  --green2: #2b6351;
+  --green-soft: #e1eadf;
+  --gold: #b0732b;
+  --gold-soft: #f3e4cc;
+  --line: #d8cfbb;
+  --line2: #e8e0cf;
+  --red: #9b3b2c;
+  --red-soft: #f6e0d8;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Times New Roman", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", Arial, sans-serif;
+  --shadow: 0 18px 44px rgba(48, 36, 16, .09);
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(28, 42, 36, .05) 1px, transparent 1px);
+  background-size: 19px 19px;
+}
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; }
+img, svg { max-width: 100%; }
+::selection { background: var(--gold-soft); }
+
+.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.serif { font-family: var(--serif); }
+.nowrap { white-space: nowrap; }
+.hide { display: none !important; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(242, 235, 221, .93); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in { height: 74px; display: flex; align-items: center; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 11px; cursor: pointer; flex: 0 0 auto; background: none; border: 0; padding: 0; color: var(--ink); text-align: left; }
+.seal {
+  width: 38px; height: 38px; border-radius: 9px; background: var(--green); color: #f8f2e2;
+  display: grid; place-items: center; font-family: var(--serif); font-size: 21px; font-weight: 700;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18), 0 4px 10px rgba(28, 74, 59, .28);
+  transform: rotate(-2deg);
+}
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .02em; line-height: 1.25; }
+.brand-sub { font-size: 10.5px; letter-spacing: .12em; color: var(--muted); line-height: 1.4; margin-top: 1px; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: 8px; }
+.nav button {
+  border: 0; background: none; padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  font-size: 13.5px; color: var(--ink2); white-space: nowrap; transition: background .15s, color .15s;
+}
+.nav button:hover { background: rgba(28, 74, 59, .08); color: var(--ink); }
+.nav button.on { background: var(--ink); color: #f8f2e3; font-weight: 600; }
+.top-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 12px; font-size: 11.5px; color: var(--ink2); white-space: nowrap;
+  background: rgba(252, 249, 241, .7);
+}
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(28, 74, 59, .14); }
+.pill.time { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.pill.warn { border-color: #e0b9a8; color: var(--red); background: var(--red-soft); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 14px; padding: 11px 20px; border-radius: 999px; cursor: pointer;
+  transition: transform .15s, box-shadow .15s, border-color .15s, background .15s; white-space: nowrap;
+}
+.btn:hover { border-color: var(--green); box-shadow: 0 6px 16px rgba(28, 74, 59, .12); }
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: .55; cursor: default; box-shadow: none; transform: none; }
+.btn-primary { background: var(--green); border-color: var(--green); color: #f8f2e2; font-weight: 600; }
+.btn-primary:hover { background: var(--green2); border-color: var(--green2); }
+.btn-ink { background: var(--ink); border-color: var(--ink); color: #f8f2e2; font-weight: 600; }
+.btn-ghost { background: transparent; }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: #fff9ea; font-weight: 600; }
+.btn-sm { padding: 7px 14px; font-size: 12.5px; }
+.btn-lg { padding: 14px 26px; font-size: 15.5px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------- shared blocks ---------- */
+.eyebrow { font-size: 11.5px; letter-spacing: .2em; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+.lead { font-size: 16px; line-height: 1.8; color: var(--ink2); }
+.view { display: none; animation: rise .35s ease both; }
+.view.on { display: block; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.sec { padding: 46px 0; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; flex-wrap: wrap; }
+.sec-head h2 { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 32px); line-height: 1.3; margin: 6px 0 0; letter-spacing: .01em; }
+.sec-head p { margin: 0; color: var(--ink2); font-size: 13.5px; max-width: 560px; line-height: 1.75; }
+.page-head { padding: 46px 0 10px; }
+.page-head h1 { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.25; margin: 8px 0 12px; }
+.page-head .lead { max-width: 760px; margin: 0; }
+.hr { height: 1px; background: var(--line); border: 0; margin: 0; }
+
+/* ---------- home ---------- */
+.hero { display: grid; grid-template-columns: 1.12fr .88fr; gap: 48px; align-items: center; padding: 58px 0 30px; }
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(36px, 4.4vw, 60px); line-height: 1.2;
+  letter-spacing: -.01em; margin: 14px 0 20px; font-weight: 700;
+}
+.hero h1 em { font-style: normal; color: var(--green); position: relative; white-space: nowrap; }
+.hero h1 em:after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 9px;
+  background: rgba(176, 115, 43, .22); z-index: -1;
+}
+.hero .lead { max-width: 560px; margin: 0 0 22px; font-size: 16px; }
+.company-field { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; max-width: 430px; }
+.company-field label { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.company-field input {
+  flex: 1; min-width: 0; border: 1px solid var(--line); background: rgba(252, 249, 241, .85);
+  border-radius: 10px; padding: 9px 13px; font-size: 14px; color: var(--ink); outline: none;
+}
+.company-field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(28, 74, 59, .12); }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-size: 12.5px; color: var(--muted); }
+.hero-stats span { display: inline-flex; align-items: baseline; gap: 6px; }
+.hero-stats b { font-family: var(--serif); font-size: 20px; color: var(--ink); font-weight: 700; }
+.hero-side { position: relative; }
+.presc {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 24px 20px;
+  box-shadow: var(--shadow); transform: rotate(.6deg); position: relative;
+}
+.presc:before {
+  content: ""; position: absolute; inset: 8px; border: 1px dashed var(--line2); border-radius: 12px; pointer-events: none;
+}
+.presc-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .12em; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--line2); padding-right: 70px; }
+.presc h3 { font-family: var(--serif); font-size: 23px; margin: 12px 0 2px; line-height: 1.35; }
+.presc .pc-meta { font-size: 12px; color: var(--muted); }
+.presc .pc-line { margin: 14px 0 10px; font-size: 13.5px; line-height: 1.7; color: var(--ink); border-left: 3px solid var(--gold); padding-left: 12px; }
+.presc-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--line2); }
+.presc-row .no { font-family: var(--serif); color: var(--gold); font-size: 16px; }
+.presc-row .nm { font-size: 13.5px; line-height: 1.5; }
+.presc-row .nm small { display: block; color: var(--muted); font-size: 11.5px; }
+.presc-row .pr { font-family: var(--serif); font-size: 14.5px; color: var(--green); white-space: nowrap; }
+.presc-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.presc-total b { font-family: var(--serif); font-size: 19px; color: var(--ink); }
+.presc-stamp {
+  position: absolute; right: 20px; top: -14px; width: 64px; height: 64px; border: 2px solid rgba(155, 59, 44, .65);
+  border-radius: 50%; color: rgba(155, 59, 44, .8); font-family: var(--serif); font-size: 12px; line-height: 1.25;
+  display: grid; place-items: center; text-align: center; transform: rotate(9deg); background: rgba(250, 246, 236, .8);
+  font-weight: 700; letter-spacing: .05em;
+}
+.presc-foot { font-size: 11px; color: var(--muted); margin-top: 10px; }
+
+.home-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 26px 0 8px; }
+.step-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; position: relative; overflow: hidden; }
+.step-no { font-family: var(--serif); font-size: 32px; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+.step-card h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.step-card p { margin: 0; font-size: 13px; color: var(--ink2); line-height: 1.75; }
+
+.sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.sample-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px;
+  display: flex; flex-direction: column; gap: 9px; transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+.sample-card:hover { transform: translateY(-3px); border-color: #bfb59f; box-shadow: 0 14px 32px rgba(48, 36, 16, .1); }
+.sc-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.tag { display: inline-block; font-size: 10.5px; padding: 2px 9px; border-radius: 999px; background: #ede5d5; color: var(--ink2); letter-spacing: 0; vertical-align: 1px; white-space: nowrap; }
+.tag.fict { background: var(--gold-soft); color: #8a5a18; }
+.tag.ok { background: var(--green-soft); color: var(--green); }
+.tag.warn { background: var(--red-soft); color: var(--red); }
+.sample-card h3 { font-family: var(--serif); font-size: 23px; margin: 2px 0 0; line-height: 1.3; }
+.sc-meta { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.sc-pain { font-size: 13px; color: var(--green); font-weight: 600; margin-top: 2px; }
+.sc-blurb { font-size: 13px; color: var(--ink2); line-height: 1.72; flex: 1; }
+.sc-nums { display: flex; gap: 18px; border-top: 1px dashed var(--line); padding-top: 11px; margin-top: 4px; flex-wrap: wrap; }
+.sc-nums div { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.sc-nums b { display: block; font-family: var(--serif); font-size: 17px; color: var(--ink); font-weight: 700; }
+.sc-actions { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+
+.price-strip {
+  background: var(--green); color: #f4eedd; border-radius: 18px; padding: 32px 36px;
+  display: grid; grid-template-columns: 1.08fr .92fr; gap: 36px; align-items: center;
+  background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 16px 16px;
+}
+.price-strip .eyebrow { color: #e4c48e; }
+.price-strip h2 { font-family: var(--serif); font-size: clamp(23px, 2.3vw, 30px); line-height: 1.4; margin: 8px 0 10px; }
+.price-strip p { margin: 0 0 16px; font-size: 13.5px; color: rgba(244, 238, 221, .82); line-height: 1.8; }
+.price-strip .formula { font-family: var(--serif); font-size: 20px; line-height: 1.8; border-left: 2px solid rgba(228, 196, 142, .7); padding-left: 18px; }
+.price-strip .formula small { display: block; font-family: var(--sans); font-size: 11.5px; color: rgba(244, 238, 221, .65); margin-top: 4px; line-height: 1.6; }
+.price-strip .btn { background: #f6f0e0; border-color: #f6f0e0; color: var(--ink); }
+.price-strip .btn:hover { border-color: #fff; }
+
+/* ---------- chat ---------- */
+.chat-layer { padding: 26px 0 54px; }
+.chat-banner { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 12px; font-size: 12px; color: var(--ink2); background: var(--gold-soft); border: 1px solid #e3ca9f; border-radius: 10px; padding: 9px 14px; }
+.chat-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+.chat-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 16px 38px rgba(48, 36, 16, .07); }
+.chat-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 22px 12px; border-bottom: 1px solid var(--line2); }
+.chat-title { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.35; }
+.chat-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.chat-progress { height: 4px; background: #ebe3d2; }
+.chat-progress i { display: block; height: 100%; background: var(--green); width: 0; transition: width .3s ease; }
+.chat-msgs { padding: 20px 22px 8px; max-height: 44vh; overflow-y: auto; min-height: 180px; }
+.msg { display: flex; gap: 11px; margin-bottom: 15px; align-items: flex-start; }
+.msg.me { flex-direction: row-reverse; }
+.avatar { width: 32px; height: 32px; flex: 0 0 auto; border-radius: 9px; background: var(--green); color: #f7f1e2; display: grid; place-items: center; font-family: var(--serif); font-size: 15px; font-weight: 700; margin-top: 2px; }
+.msg.me .avatar { background: var(--paper); color: var(--ink); border: 1px solid var(--line); font-family: var(--sans); font-size: 12px; }
+.bubble { max-width: 80%; padding: 11px 15px; background: #f4efe2; border: 1px solid #e7dfce; border-radius: 3px 14px 14px 14px; font-size: 14.5px; line-height: 1.65; }
+.msg.me .bubble { background: var(--green); border-color: var(--green); color: #f8f3e4; border-radius: 14px 3px 14px 14px; }
+.bubble .qn { font-size: 10.5px; letter-spacing: .12em; color: var(--gold); margin-bottom: 3px; font-weight: 700; }
+.bubble .why { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+.bubble .ans-note { display: block; font-size: 11px; opacity: .75; margin-top: 2px; }
+.chat-ask { border-top: 1px solid var(--line2); padding: 14px 22px 18px; background: #fbf8ef; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; }
+.opt {
+  border: 1px solid #cfc5b0; background: #fffdf6; color: var(--ink); border-radius: 999px;
+  padding: 7px 14px; font-size: 13px; cursor: pointer; line-height: 1.45; transition: all .14s;
+}
+.opt:hover { border-color: var(--green); background: var(--green-soft); }
+.opt:active { transform: scale(.98); }
+.chat-form { display: flex; gap: 8px; }
+.chat-input { flex: 1; min-width: 0; border: 1px solid #cfc5b0; background: #fff; border-radius: 10px; padding: 10px 13px; font-size: 14px; color: var(--ink); outline: none; }
+.chat-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(28, 74, 59, .1); }
+.chat-hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.chat-err { font-size: 12px; color: var(--red); margin-top: 6px; min-height: 0; }
+.chat-done { text-align: center; padding: 6px 0 2px; }
+.chat-done .big { font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+.side-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 16px; position: sticky; top: 92px; }
+.side-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.side-h b { font-family: var(--serif); font-size: 18px; }
+.side-company { font-size: 12px; color: var(--muted); margin-bottom: 8px; min-height: 18px; }
+.pf-row { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line2); font-size: 12.5px; align-items: baseline; }
+.pf-row:last-of-type { border-bottom: 0; }
+.pf-row .k { color: var(--muted); white-space: nowrap; }
+.pf-row .v { color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
+.pf-row.cur .k { color: var(--green); font-weight: 700; }
+.pf-row.cur .v { color: var(--green); font-weight: 600; }
+.pf-row.todo .v { color: #b8b09f; }
+.pf-done { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; }
+.side-note { font-size: 11.5px; color: var(--muted); line-height: 1.65; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line2); }
+
+/* ---------- report ---------- */
+.report-layer { padding: 24px 0 70px; }
+.report-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.rep-banner { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; border-radius: 999px; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink2); }
+.rep-banner.sample { background: var(--gold-soft); border-color: #e0c493; color: #7c5217; }
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.report {
+  background: #fcf9f0; border: 1px solid var(--line); border-radius: 20px;
+  padding: 46px 54px 38px; box-shadow: 0 22px 54px rgba(48, 36, 16, .08);
+  max-width: 1120px; margin: 0 auto;
+}
+.rep-eyebrow { font-size: 11px; letter-spacing: .2em; color: var(--gold); font-weight: 700; }
+.rep-hero h1 { font-family: var(--serif); font-size: clamp(30px, 3.5vw, 46px); line-height: 1.24; margin: 12px 0 18px; font-weight: 700; }
+.rep-hero h1 span { color: var(--green); }
+.rep-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 11px 0; margin-bottom: 24px; }
+.rep-meta b { color: var(--ink); font-weight: 600; }
+.rep-meta .ok { color: var(--green); }
+.rep-meta .warn { color: var(--red); }
+.hero-concl { background: var(--green); color: #f7f1e2; border-radius: 16px; padding: 26px 30px 22px; position: relative; overflow: hidden; }
+.hero-concl:after { content: "处"; position: absolute; right: 6px; top: -46px; font-family: var(--serif); font-size: 190px; line-height: 1; color: rgba(255, 255, 255, .055); pointer-events: none; }
+.hc-label { font-size: 11px; letter-spacing: .2em; opacity: .72; font-weight: 600; }
+.hc-text { font-family: var(--serif); font-size: clamp(20px, 2.3vw, 28px); line-height: 1.55; margin: 8px 0 10px; font-weight: 700; position: relative; z-index: 1; }
+.hc-note { font-size: 11.5px; opacity: .78; position: relative; z-index: 1; }
+.rep-sec { margin-top: 38px; }
+.rs-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 7px; margin-bottom: 18px; flex-wrap: wrap; }
+.rs-num { font-family: var(--serif); font-size: 13px; letter-spacing: .12em; color: var(--gold); font-weight: 700; }
+.rs-head h2 { font-family: var(--serif); font-size: 24px; margin: 0; line-height: 1.3; }
+.rs-sub { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.snap-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+.snap { border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px 8px; background: #f8f4e9; min-width: 0; }
+.snap .k { font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+.snap .v { font-size: 12.8px; line-height: 1.5; margin-top: 2px; color: var(--ink); }
+.diag-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 20px; margin-top: 18px; align-items: start; }
+.card-soft { background: #f6f1e4; border: 1px solid #e7decb; border-radius: 12px; padding: 16px 18px 14px; }
+.card-soft h3 { font-family: var(--serif); font-size: 16px; margin: 0 0 8px; line-height: 1.4; }
+.card-soft h3 small { font-family: var(--sans); font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; }
+.mat { margin: 10px 0 2px; }
+.mat-line { display: flex; align-items: center; gap: 10px; }
+.mat-name { width: 82px; font-size: 12.5px; flex: 0 0 auto; }
+.mat-bar { flex: 1; height: 7px; background: #e3dac7; border-radius: 99px; overflow: hidden; }
+.mat-bar i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+.mat-score { width: 72px; text-align: right; font-size: 11.5px; color: var(--muted); flex: 0 0 auto; }
+.mat-score b { color: var(--ink); font-family: var(--serif); font-size: 14px; font-weight: 700; }
+.mat-note { font-size: 11px; color: var(--muted); line-height: 1.55; margin: 2px 0 0 92px; }
+.judge { font-size: 13.2px; line-height: 1.78; margin: 0; }
+.constr { list-style: none; counter-reset: c; margin: 8px 0 0; padding: 0; }
+.constr li { counter-increment: c; position: relative; padding-left: 24px; font-size: 12.8px; line-height: 1.65; margin: 6px 0; }
+.constr li:before { content: counter(c); position: absolute; left: 0; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--gold-soft); color: #8a5a18; font-size: 10.5px; display: grid; place-items: center; font-weight: 700; }
+.agent { background: #faf6eb; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px 20px; margin-bottom: 16px; }
+.ag-head { display: grid; grid-template-columns: 50px 1fr auto; gap: 14px; align-items: start; padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 14px; }
+.ag-idx { font-family: var(--serif); font-size: 38px; line-height: 1; color: var(--gold); font-weight: 700; }
+.ag-t h3 { font-family: var(--serif); font-size: 23px; margin: 5px 0 5px; line-height: 1.3; }
+.ag-why { font-size: 13px; color: var(--ink2); line-height: 1.7; margin: 0; }
+.advice { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 999px; font-weight: 700; vertical-align: 1px; margin-right: 6px; }
+.advice.a1 { background: var(--green); color: #f8f2e2; }
+.advice.a2 { background: #e6d6b7; color: #6f4a14; }
+.advice.a3 { background: #ece4d3; color: var(--ink2); }
+.ag-short { font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.ag-price { text-align: right; white-space: nowrap; }
+.ag-price .n { font-family: var(--serif); font-size: 21px; color: var(--green); font-weight: 700; line-height: 1.3; }
+.ag-price .s { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+.ag-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 26px; }
+.ag-col { min-width: 0; }
+.ag-h { font-size: 11.5px; letter-spacing: .1em; color: var(--gold); font-weight: 700; margin: 13px 0 5px; }
+.ag-h em { font-style: normal; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-left: 5px; font-size: 11px; }
+.kv { display: grid; grid-template-columns: 82px 1fr; gap: 8px; font-size: 13px; line-height: 1.7; margin: 5px 0; }
+.kv .k { color: var(--muted); font-size: 12px; }
+.kv .v { color: var(--ink); }
+.ag-steps { margin: 0; padding-left: 17px; font-size: 13px; line-height: 1.72; }
+.ag-steps li { margin-bottom: 3px; }
+.ag-metrics { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.ag-metrics li { position: relative; padding-left: 14px; margin: 4px 0; line-height: 1.68; }
+.ag-metrics li:before { content: "·"; position: absolute; left: 2px; color: var(--gold); font-weight: 900; }
+.ag-two { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+.ag-box { border-radius: 9px; padding: 9px 11px 8px; font-size: 12.3px; line-height: 1.62; }
+.ag-box .bt { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; margin-bottom: 2px; }
+.ag-box.do { background: var(--green-soft); }
+.ag-box.do .bt { color: var(--green); }
+.ag-box.dont { background: #f1e4d8; }
+.ag-box.dont .bt { color: #8a4b2f; }
+.ag-box p { margin: 0; }
+.parts-wrap { margin-top: 6px; }
+.parts { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: #e7dfce; }
+.parts i { display: block; height: 100%; }
+.parts i:nth-child(1) { background: #1c4a3b; }
+.parts i:nth-child(2) { background: #4d7a67; }
+.parts i:nth-child(3) { background: #9fb39a; }
+.parts i:nth-child(4) { background: #c59a56; }
+.parts i:nth-child(5) { background: #b0732b; }
+.parts i:nth-child(6) { background: #d9c5a0; }
+.parts i:nth-child(7) { background: #b8ad96; }
+.pl { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--ink2); margin-top: 5px; }
+.pl span b { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; }
+.pl span:nth-child(1) b { background: #1c4a3b; }
+.pl span:nth-child(2) b { background: #4d7a67; }
+.pl span:nth-child(3) b { background: #9fb39a; }
+.pl span:nth-child(4) b { background: #c59a56; }
+.pl span:nth-child(5) b { background: #b0732b; }
+.pl span:nth-child(6) b { background: #d9c5a0; }
+.pl span:nth-child(7) b { background: #b8ad96; }
+.ag-deps { font-size: 12px; color: var(--muted); line-height: 1.65; margin-top: 10px; }
+.ag-deps b { color: var(--ink2); font-weight: 600; }
+
+.gate { border-radius: 11px; padding: 12px 16px; font-size: 13px; line-height: 1.75; margin: 12px 0; }
+.gate.ok { background: var(--green-soft); border: 1px solid #b9cdb6; }
+.gate.partial, .gate.tight { background: var(--gold-soft); border: 1px solid #e2c79a; }
+.gate.conflict { background: var(--red-soft); border: 1px solid #e0b8a8; }
+.gate.unknown { background: #eee9dd; border: 1px solid var(--line); }
+.gate b { font-family: var(--serif); }
+.table-wrap { overflow-x: auto; }
+.rep-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+.rep-table th { text-align: left; font-size: 10.5px; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+.rep-table td { padding: 9px 8px; border-bottom: 1px solid var(--line2); vertical-align: top; line-height: 1.55; }
+.rep-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rep-table tr.total td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 700; padding-top: 11px; }
+.rep-table tr.total td:first-child { font-family: var(--serif); }
+.cost-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; font-size: 13px; margin: 10px 0 4px; line-height: 1.7; }
+.cost-row .big { font-family: var(--serif); font-size: 21px; color: var(--green); font-weight: 700; }
+.cost-note { font-size: 11.5px; color: var(--muted); line-height: 1.65; margin: 0 0 8px; }
+.formula-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; font-size: 12.5px; line-height: 1.75; margin: 6px 0 8px; }
+.formula-grid div { padding-left: 14px; position: relative; }
+.formula-grid div:before { content: "·"; position: absolute; left: 2px; color: var(--gold); font-weight: 900; }
+.formula-grid b { color: var(--ink); }
+.src { border: 1px solid var(--line); border-radius: 11px; padding: 12px 15px 10px; margin: 8px 0; background: #f8f4e8; }
+.src h4 { margin: 0 0 3px; font-size: 13.2px; line-height: 1.6; }
+.src .u { font-size: 11px; word-break: break-all; color: var(--green); line-height: 1.5; }
+.src ul { margin: 5px 0 0; padding-left: 16px; font-size: 12.2px; line-height: 1.65; color: var(--ink2); }
+.src ul li { margin: 2px 0; }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.phase { border-top: 3px solid var(--green); padding: 10px 2px 0; }
+.phase .wk { font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: .06em; }
+.phase h4 { font-family: var(--serif); font-size: 16.5px; margin: 4px 0 5px; line-height: 1.4; }
+.phase p { font-size: 12.4px; color: var(--ink2); line-height: 1.7; margin: 0; }
+.redlines { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; }
+.redlines li { position: relative; padding-left: 17px; font-size: 12.8px; line-height: 1.68; }
+.redlines li:before { content: "×"; position: absolute; left: 1px; top: 0; color: var(--red); font-weight: 700; font-size: 14px; }
+.next { list-style: none; counter-reset: n; margin: 0; padding: 0; }
+.next li { counter-increment: n; display: flex; gap: 12px; font-size: 13.4px; line-height: 1.7; padding: 8px 0; border-bottom: 1px dashed var(--line2); }
+.next li:last-child { border-bottom: 0; }
+.next li:before { content: counter(n); font-family: var(--serif); color: var(--gold); font-size: 19px; line-height: 1.35; min-width: 20px; font-weight: 700; }
+.rep-foot { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.3px; color: var(--muted); line-height: 1.7; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+.rep-foot b { color: var(--ink2); font-weight: 600; }
+
+/* ---------- samples / price / guide ---------- */
+.lib-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.lib-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 8px; }
+.lib-card h3 { font-family: var(--serif); font-size: 23px; margin: 2px 0 0; }
+.lib-card .lib-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.lib-card .lib-nums div { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.lib-card .lib-nums b { display: block; font-family: var(--serif); font-size: 15px; color: var(--ink); }
+.lib-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
+.panel + .panel { margin-top: 16px; }
+.panel h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 10px; line-height: 1.4; }
+.panel h4 { font-family: var(--serif); font-size: 16px; margin: 16px 0 6px; }
+.panel p { font-size: 13.4px; line-height: 1.8; color: var(--ink2); margin: 6px 0; }
+.panel ul, .panel ol { font-size: 13.4px; line-height: 1.8; color: var(--ink2); padding-left: 20px; margin: 6px 0; }
+.panel li { margin: 3px 0; }
+.panel b { color: var(--ink); }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.price-hero { padding: 40px 0 6px; }
+.eq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.eq-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.eq-card .lab { font-size: 11px; letter-spacing: .12em; color: var(--gold); font-weight: 700; }
+.eq-card .eq { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--green); margin: 6px 0 5px; }
+.eq-card p { margin: 0; font-size: 12.4px; line-height: 1.65; color: var(--ink2); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { text-align: left; font-size: 10.5px; letter-spacing: .08em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--ink); font-weight: 600; }
+.tbl td { padding: 8px 8px; border-bottom: 1px solid var(--line2); vertical-align: top; line-height: 1.65; }
+.tbl td:first-child { white-space: nowrap; font-weight: 600; }
+.tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl-wrap { overflow-x: auto; }
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.guide-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px 14px; }
+.guide-card.wide { grid-column: 1 / -1; }
+.guide-card h3 { font-family: var(--serif); font-size: 19px; margin: 0 0 8px; }
+.guide-card p { font-size: 13px; line-height: 1.75; color: var(--ink2); margin: 5px 0; }
+.guide-card ol, .guide-card ul { font-size: 13px; line-height: 1.75; color: var(--ink2); padding-left: 19px; margin: 5px 0; }
+.guide-card li { margin: 3px 0; }
+.guide-card code { background: #efe8d8; border-radius: 4px; padding: 1px 5px; font-size: 11.5px; font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+.log-list { list-style: none; margin: 6px 0 8px; padding: 0; max-height: 220px; overflow: auto; font-size: 12px; }
+.log-list li { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line2); line-height: 1.5; }
+.log-list li .lt { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.log-list li .lk { color: var(--gold); white-space: nowrap; }
+.log-empty { font-size: 12.5px; color: var(--muted); padding: 6px 0; }
+
+/* ---------- footer / toast ---------- */
+.site-foot { border-top: 1px solid var(--line); margin-top: 20px; padding: 20px 0 26px; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font-size: 11.5px; color: var(--muted); }
+.site-foot b { color: var(--ink2); font-weight: 600; }
+.toast-wrap { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 90; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast { background: var(--ink); color: #f7f1e3; padding: 9px 18px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 10px 26px rgba(0, 0, 0, .22); animation: tin .22s ease both; max-width: 88vw; text-align: center; }
+@keyframes tin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
+  .hero-side { max-width: 560px; }
+  .snap-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 900px) {
+  .chat-wrap { grid-template-columns: 1fr; }
+  .side-card { position: static; order: 2; }
+  .ag-head { grid-template-columns: 44px 1fr; }
+  .ag-price { grid-column: 2; text-align: left; white-space: normal; margin-top: 2px; }
+  .ag-price .s { display: inline; margin-right: 10px; }
+  .ag-grid { grid-template-columns: 1fr; gap: 6px; }
+  .diag-grid { grid-template-columns: 1fr; }
+  .sample-grid, .lib-grid, .three { grid-template-columns: 1fr; }
+  .home-strip { grid-template-columns: 1fr; }
+  .price-strip { grid-template-columns: 1fr; gap: 20px; padding: 26px 24px; }
+  .eq-grid { grid-template-columns: 1fr; }
+  .phases { grid-template-columns: 1fr; gap: 10px; }
+  .redlines { grid-template-columns: 1fr; }
+  .formula-grid { grid-template-columns: 1fr; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .report { padding: 32px 28px 26px; }
+  .snap-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 16px; }
+  .topbar-in { height: auto; padding: 7px 16px 6px; flex-wrap: wrap; gap: 4px 10px; min-height: 56px; }
+  .brand-name { font-size: 16px; }
+  .brand-sub { display: none; }
+  .seal { width: 32px; height: 32px; font-size: 18px; border-radius: 8px; }
+  .top-meta { margin-left: auto; }
+  .top-meta .pill:not(.time) { display: none; }
+  .nav { order: 3; flex: 1 1 100%; margin-left: -4px; gap: 2px; overflow-x: auto; padding-bottom: 1px; }
+  .nav button { padding: 5px 10px; font-size: 12.5px; }
+  .hero { padding: 26px 0 16px; }
+  .hero h1 { font-size: clamp(30px, 8.4vw, 40px); }
+  .hero .lead { font-size: 14.5px; }
+  .hero-stats { gap: 6px 16px; }
+  .hero-stats b { font-size: 18px; }
+  .presc { padding: 18px 18px 14px; }
+  .presc h3 { font-size: 20px; }
+  .presc-stamp { right: 12px; top: -12px; width: 56px; height: 56px; font-size: 10.5px; }
+  .company-field { flex-direction: column; align-items: stretch; gap: 4px; max-width: none; }
+  .sec { padding: 32px 0; }
+  .page-head { padding: 28px 0 6px; }
+  .page-head h1 { font-size: 30px; }
+  .chat-layer { padding: 16px 0 40px; }
+  .chat-msgs { padding: 16px 14px 6px; max-height: 32vh; min-height: 150px; }
+  .chat-top { padding: 12px 16px 10px; }
+  .chat-ask { padding: 12px 14px 14px; }
+  .bubble { max-width: 86%; font-size: 13.8px; }
+  .opt { font-size: 12.5px; padding: 6px 11px; }
+  .side-card { padding: 14px 16px 12px; }
+  .report-layer { padding: 14px 0 40px; }
+  .report { padding: 22px 16px 20px; border-radius: 14px; }
+  .report-actions { justify-content: flex-start; gap: 6px; }
+  .report-actions .btn { padding: 7px 12px; font-size: 12.5px; }
+  .rep-hero h1 { font-size: 27px; }
+  .rep-meta { gap: 4px 12px; font-size: 11px; }
+  .hero-concl { padding: 18px 18px 16px; }
+  .hc-text { font-size: 19px; }
+  .rs-head h2 { font-size: 20px; }
+  .rs-sub { margin-left: 0; flex: 1 1 100%; }
+  .snap-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  .snap .v { font-size: 12px; }
+  .agent { padding: 16px 14px 14px; }
+  .ag-head { gap: 10px; }
+  .ag-t h3 { font-size: 20px; }
+  .ag-idx { font-size: 32px; }
+  .kv { grid-template-columns: 74px 1fr; gap: 6px; font-size: 12.6px; }
+  .ag-two { grid-template-columns: 1fr; }
+  .mat-note { margin-left: 0; }
+  .panel { padding: 18px 16px; }
+  .rep-table { min-width: 520px; }
+  .rep-foot { flex-direction: column; }
+  .sec-head { gap: 8px; }
+  .btn { padding: 9px 15px; font-size: 13px; }
+  .btn-lg { padding: 12px 20px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .nav button { padding: 5px 8px; font-size: 12px; }
+  .snap-grid { grid-template-columns: 1fr; }
+  .brand-name { font-size: 15px; }
+}
+
+/* ---------- print ---------- */
+@media print {
+  @page { size: A4; margin: 12mm 11mm; }
+  html { scroll-behavior: auto; }
+  body { background: #fff !important; color: #111; font-size: 10.5pt; }
+  .topbar, .site-foot, .report-top, .report-actions, .toast-wrap, .no-print, .chat-layer, .hero, .sec, .page-head { display: none !important; }
+  .view { display: none !important; }
+  #view-report.on { display: block !important; }
+  .report-layer { padding: 0 !important; }
+  .report { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; max-width: none !important; background: #fff !important; }
+  .rep-eyebrow { color: #6b4a12; }
+  .rep-hero h1 { font-size: 26pt; margin: 8pt 0 10pt; }
+  .rep-meta { border-color: #999; margin-bottom: 12pt; font-size: 8.5pt; }
+  .hero-concl { background: #f1efe7 !important; color: #111 !important; border: 1pt solid #777; padding: 12pt 14pt; }
+  .hero-concl:after { display: none; }
+  .hc-label, .hc-note { color: #555; opacity: 1; }
+  .hc-text { font-size: 15pt; }
+  .rep-sec { margin-top: 14pt; }
+  .rs-head { border-bottom: 1.5pt solid #111; margin-bottom: 8pt; padding-bottom: 4pt; }
+  .rs-head h2 { font-size: 14pt; }
+  .snap { background: #fff !important; border-color: #aaa; }
+  .snap-grid { grid-template-columns: repeat(5, 1fr); gap: 3pt; }
+  .snap .v { font-size: 8pt; }
+  .diag-grid, .ag-grid { grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .card-soft { background: #fff !important; border-color: #bbb; }
+  .agent { background: #fff !important; break-inside: avoid; page-break-inside: avoid; padding: 9pt 10pt; margin-bottom: 8pt; border-color: #999; }
+  .ag-head { margin-bottom: 6pt; padding-bottom: 6pt; }
+  .ag-t h3 { font-size: 13pt; }
+  .ag-two { grid-template-columns: 1fr 1fr; }
+  .ag-box { border: 0.6pt solid #ccc; }
+  .ag-box.do { background: #eef3ec !important; }
+  .ag-box.dont { background: #f5ede5 !important; }
+  .gate { break-inside: avoid; border: 0.8pt solid #999 !important; background: #f6f6f3 !important; }
+  .rep-table { min-width: 0; font-size: 8.5pt; }
+  .rep-table tr { break-inside: avoid; }
+  .src { background: #fff !important; break-inside: avoid; }
+  .phases { grid-template-columns: repeat(3, 1fr); gap: 8pt; }
+  .redlines { grid-template-columns: 1fr 1fr; }
+  .rep-sec, .agent, .src, .phase, .gate, .panel { break-inside: avoid; page-break-inside: avoid; }
+  .rep-foot { border-color: #999; font-size: 8pt; color: #555; }
+  a { color: #111; text-decoration: none; }
+}
+</style>
+</head>
+<body data-view="home">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button class="brand" id="brandBtn" type="button" title="回到首页">
+      <span class="seal">诊</span>
+      <span class="brand-text">
+        <span class="brand-name">企业 AI 诊断</span>
+        <span class="brand-sub">数命 SPU 社区 · OPC 市集 · T06</span>
+      </span>
+    </button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <button type="button" data-go="home" class="on">首页</button>
+      <button type="button" data-go="chat">开始诊断</button>
+      <button type="button" data-go="samples">样例报告</button>
+      <button type="button" data-go="price">价格依据</button>
+      <button type="button" data-go="guide">使用说明</button>
+    </nav>
+    <div class="top-meta">
+      <span class="pill time hide" id="topTimer">00:00</span>
+      <span class="pill"><span class="dot"></span>本地运行 · 不上传数据</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ 首页 ============================ -->
+<section id="view-home" class="view on">
+  <div class="wrap hero">
+    <div class="hero-main">
+      <div class="eyebrow">AI TRANSFORMATION DIAGNOSIS · 企业 AI 转型快速诊断</div>
+      <h1>十个问题，二十分钟，<br>拿到三张<em>能落地</em>的<br>智能体处方。</h1>
+      <p class="lead">不聊概念。说清你的业务、资料、系统与预算，20 分钟内拿到一份能带走、能打印的诊断：10 项现状、3 个可落地的智能体建议、工期与价格区间，以及每个该由人把关的地方。</p>
+      <div class="company-field">
+        <label for="companyInput">贵司怎么称呼（可留空）</label>
+        <input id="companyInput" maxlength="24" placeholder="例：华辰精密部件" autocomplete="off">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-lg" id="btnStart" type="button">开始诊断 →</button>
+        <button class="btn btn-lg btn-ghost" type="button" data-go="samples">先看一份样例报告</button>
+      </div>
+      <div class="hero-stats">
+        <span><b>10</b> 个问题，可点可打字</span>
+        <span><b>≤20</b> 分钟出报告（样例 67–92 秒）</span>
+        <span><b>3</b> 份样例报告，全部虚构</span>
+      </div>
+    </div>
+    <aside class="hero-side" id="homePresc" aria-label="样例处方预览"></aside>
+  </div>
+
+  <div class="wrap sec" style="padding-top:12px">
+    <div class="sec-head">
+      <div><div class="eyebrow">WHAT YOU GET</div><h2>不是一份问卷，是一张能拿去开的处方</h2></div>
+      <p>每个建议都拆到：为什么做、给谁用、入口、工作流、要准备的数据、首版不做什么、怎么验收、人天怎么算。价格区间写清口径与出处。</p>
+    </div>
+    <div class="home-strip">
+      <div class="step-card">
+        <div class="step-no">01</div>
+        <h3>说清 10 件事</h3>
+        <p>行业与规模、最想解决的痛点、月频次、资料在哪、平台与系统、数据边界、预算、谁能配合。每题点选或直接打字。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">02</div>
+        <h3>立刻生成报告</h3>
+        <p>本地规则引擎把回答拆成现状快照、起步评分、3 个智能体处方、人天拆分与预算闸门；不调用外部接口。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">03</div>
+        <h3>下载、打印、带走</h3>
+        <p>一键下载 Markdown，或打印 / 存为 PDF；报告自带口径、依据与红线，可直接拿去做内部讨论的底稿。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div><div class="eyebrow">THREE FICTIONAL CASES</div><h2>三家虚构企业，三种典型起点</h2></div>
+      <p>素材没有提供，我们虚构了 3 家典型企业；答案与报告均由同一套引擎生成，页面全部标注“虚构演示”。</p>
+    </div>
+    <div class="sample-grid" id="homeSamples"></div>
+  </div>
+
+  <div class="wrap sec">
+    <div class="price-strip">
+      <div>
+        <div class="eyebrow">HOW THE NUMBERS ARE MADE</div>
+        <h2>价格不是拍脑袋：<br>人天怎么拆、单价从哪来，都写给你看。</h2>
+        <p>参考价 = 人天 × ¥2,000–3,200/人天；工期 = 人天 ÷ 并行人数 ÷ 0.8 + 等待；月运行成本按任务量估算。低位对齐一篇公开报价算账示例，高位是写明的风险假设。</p>
+        <div class="btn-row"><button class="btn" type="button" data-go="price">看价格口径与 2 条依据 →</button></div>
+      </div>
+      <div class="formula">
+        7 块人天相加<br>× 综合单价 2,000–3,200 元<br>= 参考价格区间
+        <small>预算装不下时会直接拦你：收窄试点 10–15 人天，或先做 2–4 人天的范围澄清。</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 对话 ============================ -->
+<section id="view-chat" class="view">
+  <div class="wrap chat-layer">
+    <div class="chat-banner" id="chatBanner" style="display:none"></div>
+    <div class="chat-wrap">
+      <div class="chat-card">
+        <div class="chat-top">
+          <div>
+            <div class="chat-title" id="chatTitle">正在诊断</div>
+            <div class="chat-sub" id="chatSub">第 1 / 10 问 · 第一次回答开始计时</div>
+          </div>
+          <div class="btn-row">
+            <span class="pill time" id="chatTimer">00:00</span>
+            <button class="btn btn-sm btn-ghost" id="btnChatRestart" type="button">重新开始</button>
+          </div>
+        </div>
+        <div class="chat-progress"><i id="chatBar"></i></div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="chat-ask" id="chatAsk"></div>
+      </div>
+      <aside class="side-card">
+        <div class="side-h"><b>实时画像</b><span class="tag" id="pfCount">0 / 10</span></div>
+        <div class="side-company" id="pfCompany">未命名企业</div>
+        <div id="pfRows"></div>
+        <div class="side-note">计时：第一次回答开始，生成报告停止；≤20 分钟为达成。<br>全部在本机浏览器计算，回答不上传到任何服务器。</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 报告 ============================ -->
+<section id="view-report" class="view">
+  <div class="wrap report-layer">
+    <div class="report-top" id="reportTop">
+      <span class="rep-banner" id="repBanner">诊断报告</span>
+      <div class="report-actions">
+        <button class="btn btn-sm" type="button" data-act="rediagnose">← 重新诊断</button>
+        <button class="btn btn-sm" type="button" data-act="download">下载 Markdown</button>
+        <button class="btn btn-sm" type="button" data-act="print">打印 / 存为 PDF</button>
+        <button class="btn btn-sm" type="button" data-act="copy">复制全文</button>
+      </div>
+    </div>
+    <div id="reportBody"></div>
+  </div>
+</section>
+
+<!-- ============================ 样例库 ============================ -->
+<section id="view-samples" class="view">
+  <div class="wrap page-head">
+    <div class="eyebrow">SAMPLE REPORTS · 全部虚构</div>
+    <h1>三份样例报告，<br>看同一套问题怎么长出三种答案。</h1>
+    <p class="lead">华辰精密部件、栖岸便利、清禾财税咨询都是虚构企业；每份报告都由本页的对话引擎生成，没有手工改写价格。</p>
+  </div>
+  <div class="wrap sec" style="padding-top:20px">
+    <div class="lib-grid" id="sampleLib"></div>
+  </div>
+  <div class="wrap sec" style="padding-top:0">
+    <div class="panel">
+      <h3>样例也是可复跑的测试用例</h3>
+      <p>三家企业的 10 题答案、有效报告检查（3 个建议、价格与工期合法、不少于 2,000 字、无收益承诺词）在 <code>src/test-engine.mjs</code> 里自动校验；<code>scripts/make-samples.mjs</code> 重新导出 Markdown 与 PDF。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 价格依据 ============================ -->
+<section id="view-price" class="view">
+  <div class="wrap page-head price-hero">
+    <div class="eyebrow">PRICE BASIS · 价格区间怎么来的</div>
+    <h1>区间是算出来的，<br>不是报出来的。</h1>
+    <p class="lead">所有数字都在“本模型假设 + 公开口径校验”的范围里：每一项假设写明取值、用途和来源状态；真实签约前，请用报告里的人天拆分向供应商要正式报价。</p>
+  </div>
+  <div class="wrap sec" style="padding-top:22px">
+    <div class="eq-grid">
+      <div class="eq-card">
+        <div class="lab">参考价格</div>
+        <div class="eq">人天 × ¥2,000–3,200</div>
+        <p>低位对齐公开算账示例的 ¥2,000/人天；高位 = 低位 × 1.6，作为风险 / 驻场假设，需询价确认。</p>
+      </div>
+      <div class="eq-card">
+        <div class="lab">工期（工作日）</div>
+        <div class="eq">人天 ÷ 并行人数 ÷ 0.8<br>＋ 等待 2–5 天</div>
+        <p>低位按 2 人并行、高位按 1.5 人；0.8 是有效工时系数；等待是资料、账号、评审。</p>
+      </div>
+      <div class="eq-card">
+        <div class="lab">上线后月运行成本</div>
+        <div class="eq">任务量 × ¥0.02–0.08<br>＋ ¥200–800 / 月</div>
+        <p>不含人工运维；月任务量按你的回答映射（如 100–500 次）。私有化部署的算力与模型许可另计。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h3>一、人天怎么拆：7 块相加，每块都能对上你的回答</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>人天块</th><th>怎么估</th><th>场景举例（区间）</th></tr></thead>
+          <tbody>
+            <tr><td>需求、工作流与交付</td><td>每个智能体有基础范围</td><td>知识库助手 5–8；报价助手 8–13；客服问答 6–10；资料整理 5–9；工单 / 线索 7–11；简报 6–9</td></tr>
+            <tr><td>资料整理与知识切片</td><td>按资料在哪取基础值，再乘该智能体的资料权重（0.5–1）</td><td>已整理知识库 1–2；在系统里 2–4；散落群聊/网盘 3–6；基本没有归档 4–8</td></tr>
+            <tr><td>平台入口</td><td>按协作平台取基础值，再乘入口权重（0.5–1）</td><td>企业微信 / 钉钉 / 飞书 / 网站 2–4；没有统一平台 3–6</td></tr>
+            <tr><td>系统对接</td><td>按系统能力取基础值，再乘系统权重（0.2–1）</td><td>无系统 0–1；只读接口 2–4；读写审批 4–7；有系统无接口 5–8</td></tr>
+            <tr><td>安全与部署</td><td>按数据边界取基础值</td><td>公有云 API 0–1；混合脱敏 1–3；必须私有化 4–8</td></tr>
+            <tr><td>评测集与回归</td><td>按每月发生次数取基础值</td><td>&lt;100 次 1–2；100–500 次 2–3；500–2000 次 3–5；&gt;2000 次 4–6</td></tr>
+            <tr><td>协作补位</td><td>按谁配合取基础值</td><td>业务 + IT 都有 0；缺一方 1–2；只有老板 / 不确定 2–3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">同一套回答下，7 块分别给出低位与高位；相加得到人天区间，再乘单价得到价格区间。高位不是“报高一点”，而是把接口不明、资料整理、私有化等风险按上限计入。</p>
+    </div>
+
+    <div class="panel">
+      <h3>二、两条公开依据（只作口径校验，不是报价承诺）</h3>
+      <div class="src">
+        <h4>1. AI 智能体怎么开发？开发报价和上线费用怎么算？<span class="tag ok">已读全文</span><span class="tag">腾讯云开发者社区 · 2026-12-03</span></h4>
+        <div class="u"><a href="https://cloud.tencent.com/developer/article/2800705" target="_blank" rel="noopener">https://cloud.tencent.com/developer/article/2800705</a></div>
+        <ul>
+          <li>文章用算账示例给出：项目估算 40 人天 × 综合单价 2,000 元/人天 = 8 万元；并强调这组数字只用于说明计算方法，实际询价还要确认税费、第三方服务、源码与运维。</li>
+          <li>文章示例：单次任务模型与工具成本 0.08 元，每月 3 万次 → 调用月费约 2,400 元；服务器和人工运维另计。</li>
+          <li>文章建议报价按“需求与原型、知识与流程、系统对接、评测与部署”拆分并标注预计人天。本工具的 7 块人天拆分正是这一思路的细化。</li>
+        </ul>
+      </div>
+      <div class="src">
+        <h4>2. AI 代开发项目怎么报价？人天成本核算与边界条款实战指南<span class="tag warn">仅搜索摘要</span><span class="tag">CSDN</span></h4>
+        <div class="u"><a href="https://www.csdn.net/detail/weixin_28729331/162193" target="_blank" rel="noopener">https://www.csdn.net/detail/weixin_28729331/162193</a></div>
+        <ul>
+          <li>搜索摘要给出的报价公式：对外报价 = 预估人天 × 单日成本 × 报价系数（把风险和售后摊进去）。本报告采用同方向的“人天 × 单价”口径。</li>
+          <li>该页面未能读取全文，只用于印证“按人天计价”的行业口径；不引用它的具体数字。</li>
+        </ul>
+      </div>
+      <p class="small muted">抓取日期：2026-12-18。链接仅作出处标注；本工具离线运行时不加载这些页面。</p>
+    </div>
+
+    <div class="panel">
+      <h3>三、预算闸门：先看预算装不装得下，再谈做几个</h3>
+      <ul>
+        <li><b>预算未定（b0）</b>：先做 2–4 人天范围澄清（按现单价约 ¥4,000–12,800），把场景、接口清单和资料量定死，再决定是否立项。</li>
+        <li><b>30 万以上（b40）</b>：三个都可在范围内；若必须私有化，算力硬件与模型许可单独询价。</li>
+        <li><b>低位就装不下（fitLow = 0）</b>：两条路——把首版收窄成“单入口、只读、不接系统”的试点（约 10–15 人天，按现单价约 ¥2.0–4.8 万）；或先做 2–4 人天澄清会。不要硬塞三个。</li>
+        <li><b>高位超预算（fitHigh = 0）</b>：只签第 1 个的阶段合同，首版做减法（单入口、只读、不接系统）；第 2、3 个等验收后再谈。</li>
+        <li><b>部分覆盖 / 全覆盖</b>：分阶段签合同；先做第 1 个，验收通过再启动下一个。</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>四、假设清单（全部写明，方便你逐条质疑）</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>假设</th><th>取值</th><th>性质 / 依据</th></tr></thead>
+          <tbody>
+            <tr><td>综合单价</td><td>¥2,000–3,200 / 人天</td><td>低位对齐公开文章算账示例的 ¥2,000；高位为本模型 +60% 风险/驻场合价，需询价确认</td></tr>
+            <tr><td>单次模型与工具成本</td><td>¥0.02–0.08 / 次</td><td>¥0.08 来自公开文章示例；¥0.02 为本模型低值假设，未含缓存/批处理优化</td></tr>
+            <tr><td>基础服务</td><td>¥200–800 / 月</td><td>服务器与基础服务假设，实际按部署方式询价</td></tr>
+            <tr><td>并行人数 / 有效系数</td><td>2 → 1.5 人 / 0.8</td><td>本模型工期换算假设，不是公开数据</td></tr>
+            <tr><td>等待</td><td>2–5 个工作日</td><td>资料、账号、评审等待假设</td></tr>
+            <tr><td>收窄试点 / 范围澄清</td><td>10–15 / 2–4 人天</td><td>本模型的预算闸门建议；按现单价换算，不是报价</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>不含项</h4>
+      <p>算力硬件、模型许可、第三方 API 费用、长期驻场、企业内部人力成本、正式税费差异，以及私有化部署的 GPU / 服务器。以上均需向供应商单独询价。</p>
+      <h4>红线</h4>
+      <p>不承诺收益数字（省多少人、省多少钱、多赚多少）、不替人做价格/合同/赔付决定、不编造数据。报告中的“答对率 ≥85%”等数字是内部验收阈值，不是对外效果承诺。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 使用说明 ============================ -->
+<section id="view-guide" class="view">
+  <div class="wrap page-head">
+    <div class="eyebrow">GUIDE · 使用说明</div>
+    <h1>10 个问题，20 分钟，<br>一份能带走的报告。</h1>
+    <p class="lead">这是一个单文件离线网页工具：双击 index.html 就能用。它用固定 10 问对话了解企业现状，由本地规则引擎生成诊断报告，支持下载 Markdown 与打印 / 存为 PDF。</p>
+  </div>
+  <div class="wrap sec" style="padding-top:20px">
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>三步用起来</h3>
+        <ol>
+          <li>在首页可选填企业称呼，点“开始诊断”。</li>
+          <li>逐题点一个选项，或直接在输入框打字（例：“我们大概 300 人，报价最慢”）。匹配不上会提示你点选项；不会编一个答案。</li>
+          <li>第 10 题答完立即出报告；点“下载 Markdown”或“打印 / 存为 PDF”带走。报告页右上角可“重新诊断”。</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>20 分钟怎么算</h3>
+        <p>第一次回答时开始计时，生成报告时停止；右上角始终能看到用时。≤20:00 记为“20 分钟目标达成”。</p>
+        <p>3 家样例的用时是演示值（栖岸便利 01:07、华辰精密 01:24、清禾财税 01:32），可在样例报告顶部看到；真实用时以你的对话为准。</p>
+      </div>
+      <div class="guide-card">
+        <h3>它能自己做什么 / 什么要人确认</h3>
+        <ul>
+          <li><b>规则内自动完成</b>：把回答解析成选项，计算画像、智能体组合、人天、价格区间、工期、预算闸门与报告文案。</li>
+          <li><b>必须人确认</b>：报告中的每个建议只是参考；对外报价、合同、付款、用工、赔付、客户个人信息，必须由授权人拍板。数据边界未确认前按私有化处理。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>数据与隐私</h3>
+        <p>全部计算在浏览器本地完成，不调用外部接口、不上传回答；样式、脚本、字体均无外链（字体用系统字体栈）。</p>
+        <p>使用记录只写入本机 <code>localStorage</code>（键 <code>saig31.log.v1</code>），最多 100 条；换浏览器或清缓存即清空。报告下载为本地 .md 文件。</p>
+      </div>
+      <div class="guide-card">
+        <h3>哪里可以改</h3>
+        <ul>
+          <li>问题与选项：<code>src/engine.js</code> 的 <code>QUESTIONS</code>；答案解析在 <code>parseAnswer</code>。</li>
+          <li>智能体库与文案：<code>AGENTS</code>；选 3 个的组合规则：<code>pickAgentIds</code>。</li>
+          <li>人天表与权重：<code>EFFORT</code>、<code>effortFor</code>；单价/工期/月运行口径：<code>PRICE_BASIS</code>、<code>runCost</code>。</li>
+          <li>样例企业：<code>SAMPLES</code>；页面结构与样式：<code>src/index.template.html</code>、<code>src/styles.css</code>、<code>src/app.js</code>。改完运行 <code>node build.mjs</code> 重新内联成单文件 <code>index.html</code>。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>已知边界</h3>
+        <ul>
+          <li>固定 10 问、规则引擎（不是大模型）：不处理自由文档解析，也不做联网检索；回答超出选项会要求你改选。</li>
+          <li>价格是参考估算：依据 2 条公开资料 + 写明的假设；其中 CSDN 一条仅有搜索摘要。签约前需重新询价。</li>
+          <li>3 家样例企业全部虚构，不能当作真实案例引用；报告不构成审计、供应商报价或收益承诺。</li>
+          <li>打印 PDF 版式在 Edge / Chromium 验证；其他浏览器可能略有分页差异。页面不收集手机号等个人信息。</li>
+        </ul>
+      </div>
+      <div class="guide-card wide">
+        <div class="side-h" style="margin-bottom:4px"><h3 style="margin:0">本机使用记录</h3><button class="btn btn-sm" id="btnClearLogs" type="button">清空记录</button></div>
+        <p class="small muted">只保存在当前浏览器 localStorage，用于证明工具被真实使用；不上传。最多保留 100 条，下面显示最近 12 条与总数。</p>
+        <ul id="guideLogs" class="log-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><b>企业 AI 转型快速诊断</b> · SAIG T06 · 数命 SPU 社区 · 黎黄陂路 OPC 市集</span>
+    <span>本地规则引擎 · 无外部接口 · 样例均为虚构演示 · 不承诺收益数字</span>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>/*
+ * SAIG #31 企业 AI 转型快速诊断 · 规则引擎 (UMD)
+ * 纯本地、零依赖：10 题对话 → 现状 / 3 个智能体建议 / 工期 / 价格区间 / 可下载报告
+ * 价格口径与来源见 PRICE_BASIS；所有企业样例均为虚构演示数据。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DiagEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ============================== 1. 问题（固定 10 问，顺序即对话顺序） ============================== */
+  var QUESTIONS = [
+    {
+      id: 'industry', group: '业务', q: '贵司属于哪个行业？', why: '不同行业先做的场景不一样，后面的建议会按行业筛选。',
+      options: [
+        { v: 'manufacturing', label: '制造业', kw: ['制造', '工厂', '生产', '零部件', '机械', '设备', '化工', '材料', '电子', '汽车'] },
+        { v: 'retail', label: '零售 / 连锁门店', kw: ['零售', '连锁', '便利店', '商超', '超市', '百货', '专卖店'] },
+        { v: 'food', label: '餐饮门店', kw: ['餐饮', '餐厅', '饭店', '咖啡', '奶茶', '小吃', '火锅', '烘焙', '面馆'] },
+        { v: 'service', label: '专业服务（财税 / 咨询 / 律所等）', kw: ['财税', '会计', '咨询', '律师', '律所', '设计', '代理', '培训', '人力', '专业服务'] },
+        { v: 'other', label: '其他行业', kw: ['其他', '其它', '物流', '农业', '建筑', '贸易', '电商'] }
+      ]
+    },
+    {
+      id: 'size', group: '业务', q: '贵司大概多少人？', why: '规模决定入口数量、维护人手和交付节奏。',
+      options: [
+        { v: 's50', label: '50 人以内', kw: ['50', '几十', '十来个', '十几', '小团队', '不到50'] },
+        { v: 's200', label: '51–200 人', kw: ['51', '100', '一百', '五十多', '100多', '一百多'] },
+        { v: 's1000', label: '201–1000 人', kw: ['201', '200', '300', '500', '八百', '几百', '两百', '200多', '三百'] },
+        { v: 'sbig', label: '1000 人以上', kw: ['1000', '一千', '两千', '上万', '上千', '5000', '万人'] }
+      ]
+    },
+    {
+      id: 'pain', group: '业务', q: '你现在最想先解决哪一个问题？', why: '只选一个最想先解决的；报告只把它排第一，其他留到后面。',
+      options: [
+        { v: 'service', label: '客服 / 售前重复回答多', kw: ['客服', '售前', '咨询多', '重复回答', '重复问题', '问得多', '售后咨询'] },
+        { v: 'quote', label: '报价、方案书做得慢', kw: ['报价', '方案书', '投标', '标书', '算价', '出方案'] },
+        { v: 'knowledge', label: '内部知识找不到，新人上手慢', kw: ['知识', '找不到', '新人', '上手', '培训', '文档', '制度', '查资料'] },
+        { v: 'ticket', label: '售后工单分派、跟进乱', kw: ['工单', '派单', '维修', '报修', '售后跟进', '跟进乱'] },
+        { v: 'lead', label: '销售线索跟进容易漏', kw: ['线索', '销售跟进', '客户跟进', '漏跟', '商机'] },
+        { v: 'report', label: '经营数据汇总慢（日报 / 周报）', kw: ['日报', '周报', '报表', '数据汇总', '月度报表', '经营数据', '汇总慢'] }
+      ]
+    },
+    {
+      id: 'volume', group: '业务', q: '这类事情每月大概发生多少次？', why: '量级用来算月运行成本，也决定首版要不要做批处理。',
+      options: [
+        { v: 'v100', label: '100 次以内', kw: ['100以内', '100 以内', '不到100', '不到 100', '很少', '几十次', '50次'] },
+        { v: 'v500', label: '100–500 次', kw: ['100-500', '100–500', '100到500', '300', '200', '三百', '两百'] },
+        { v: 'v2000', label: '500–2000 次', kw: ['500-2000', '500–2000', '500到2000', '1000', '一千', '八百', '一千五', '1500'] },
+        { v: 'vbig', label: '2000 次以上', kw: ['2000以上', '2000 以上', '每天很多', '几千', '上万', '3000', '5000'] },
+        { v: 'vunk', label: '不清楚', kw: ['不清楚', '不知道', '没统计', '说不清', '没算过'] }
+      ]
+    },
+    {
+      id: 'data', group: '数据', q: '相关的资料、问答、历史记录现在在哪？', why: '资料在哪，决定人天里“资料整理”占多少。',
+      options: [
+        { v: 'kb', label: '已经整理成文档 / 知识库', kw: ['知识库', '整理好', '已整理', '文档库', 'faq', '成册', '规范', '手册'] },
+        { v: 'scattered', label: '散落在群聊、网盘、个人电脑', kw: ['散落', '群聊', '网盘', '个人电脑', '电脑里', '到处', '分布', '聊天记录'] },
+        { v: 'systems', label: '在业务系统里（ERP / CRM / 工单等）', kw: ['erp', 'crm', '工单系统', '系统里', '数据库', '业务系统'] },
+        { v: 'none', label: '基本没有归档', kw: ['没有归档', '没归档', '没有整理', '基本没有', '没有资料', '空白'] },
+        { v: 'unk', label: '不清楚', kw: ['不清楚', '不知道', '说不清'] }
+      ]
+    },
+    {
+      id: 'platform', group: '数据', q: '员工日常在哪个平台上协作？', why: '入口放在员工每天用的地方，才会有人用。',
+      options: [
+        { v: 'wecom', label: '企业微信', kw: ['企业微信', '企微', 'wecom'] },
+        { v: 'dingtalk', label: '钉钉', kw: ['钉钉', 'dingtalk'] },
+        { v: 'feishu', label: '飞书', kw: ['飞书', 'lark', 'feishu'] },
+        { v: 'web', label: '有自己的网站 / 小程序', kw: ['网站', '小程序', '官网', '公众号', '自有平台', 'app'] },
+        { v: 'none', label: '没有统一平台', kw: ['没有统一', '没有平台', '微信群', '个人微信', '不统一', '都没有', '没有'] }
+      ]
+    },
+    {
+      id: 'systems', group: '数据', q: '业务系统（ERP / CRM / 工单等）能对接吗？', why: '有没有接口，直接决定要不要人工导表、以及对接人天。',
+      options: [
+        { v: 'readonly', label: '有系统，可提供只读接口', kw: ['只读', '查询接口', '读接口', '能查询', '接口查询'] },
+        { v: 'readwrite', label: '有系统，读写都要走审批', kw: ['读写', '写入', '审批', '回写', '能下单', '能修改'] },
+        { v: 'noapi', label: '有系统，但没有接口', kw: ['没有接口', '没接口', '无接口', '不能对接', '导表', '导出', 'excel', '表格导出'] },
+        { v: 'nosys', label: '基本没有业务系统', kw: ['没有系统', '没系统', '无系统', '没有业务系统', '基本没系统', '手工记账'] },
+        { v: 'unk', label: '不清楚', kw: ['不清楚', '不知道'] }
+      ]
+    },
+    {
+      id: 'boundary', group: '边界', q: '数据能不能出内网？', why: '数据边界决定部署方式、工期，也直接影响价格。',
+      options: [
+        { v: 'cloud', label: '可以用公有云大模型 API', kw: ['公有云', '可以出网', '能出网', '可以上云', 'saas', '云端', '上云'] },
+        { v: 'private', label: '必须私有化部署', kw: ['私有化', '本地部署', '本地化', '内网部署', '不出网', '不能出网', '不能出内网', '离线', '必须内网'] },
+        { v: 'hybrid', label: '混合：脱敏后可出内网', kw: ['混合', '脱敏'] },
+        { v: 'unk', label: '不清楚，需要建议', kw: ['不清楚', '不知道', '不确定', '没定'] }
+      ]
+    },
+    {
+      id: 'budget', group: '预算', q: '预算和启动节奏大概是哪一种？', why: '预算闸门会直接告诉你：现在能启动几个，哪一个需要收窄。',
+      options: [
+        { v: 'b5', label: '≤ 5 万，1 个月内先试点', kw: ['5万', '五万', '5 万', '5万以内', '试点', '一个月', '1个月'] },
+        { v: 'b15', label: '5–15 万，1–3 个月', kw: ['5-15', '5–15', '5到15', '10万', '十万', '15万', '8万'] },
+        { v: 'b30', label: '15–30 万，3 个月内', kw: ['15-30', '15–30', '15到30', '20万', '二十万', '30万', '三十万'] },
+        { v: 'b40', label: '30 万以上，系统改造', kw: ['30万以上', '30 万以上', '50万', '五十万', '100万', '百万', '系统改造'] },
+        { v: 'b0', label: '预算未定，先看方案', kw: ['未定', '不确定', '没定', '先看方案', '不知道', '不清楚', '没有预算'] }
+      ]
+    },
+    {
+      id: 'team', group: '协作', q: '谁可以配合这个项目？', why: '谁配合，决定能不能按期联调和验收。',
+      options: [
+        { v: 'both', label: '业务负责人 + IT 都有人', kw: ['都有人', '都有', '业务和it', '业务+it', 'it和业务', '业务负责人和it', '两边都有'] },
+        { v: 'biz', label: '只有业务负责人', kw: ['只有业务', '只有业务负责人', '业务负责人', '业务一个人'] },
+        { v: 'it', label: '只有 IT', kw: ['只有it', '只有 it', '只有技术', '只有it人员'] },
+        { v: 'boss', label: '暂时只有老板 / 还不确定', kw: ['老板', '不确定', '还不确定', '只有我', '暂时', '没人'] }
+      ]
+    }
+  ];
+
+  // 打字回答里的中文数字 → 阿拉伯数字（常见口语，够用即可）
+  function cn2num(t) {
+    var map = [
+      ['一千多', ' 1200 '], ['一千', ' 1000 '], ['两千多', ' 2500 '], ['两千', ' 2000 '],
+      ['两百多', ' 250 '], ['二百多', ' 250 '], ['一百多', ' 150 '], ['一百', ' 100 '],
+      ['两百', ' 200 '], ['二百', ' 200 '], ['五百', ' 500 '], ['三百', ' 300 '],
+      ['五十', ' 50 '], ['四十', ' 40 '], ['三十', ' 30 '], ['二十', ' 20 '],
+      ['几十', ' 30 '], ['十来个', ' 12 '], ['十几', ' 15 '], ['上千', ' 1500 '], ['上万', ' 10000 ']
+    ];
+    var s = t;
+    for (var i = 0; i < map.length; i++) s = s.split(map[i][0]).join(map[i][1]);
+    return s;
+  }
+  function numbers(t) {
+    var m = String(t).match(/\d+(?:\.\d+)?/g) || [];
+    return m.map(Number).filter(function (n) { return isFinite(n); });
+  }
+
+  function norm(t) { return String(t == null ? '' : t).trim().toLowerCase().replace(/\s+/g, ' '); }
+  function qById(id) { for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === id) return QUESTIONS[i]; return null; }
+  function optOf(id, v) {
+    var q = qById(id); if (!q) return null;
+    for (var i = 0; i < q.options.length; i++) if (q.options[i].v === v) return q.options[i];
+    return null;
+  }
+  function labelOf(id, v) { var o = optOf(id, v); return o ? o.label : '—'; }
+
+  // 把一句自然语言映射到一个选项；匹配不上返回 null（界面提示改选按钮）
+  function parseAnswer(id, text) {
+    var t = norm(text); if (!t) return null;
+    var q = qById(id); if (!q) return null;
+    var o, i;
+
+    if (id === 'size') {
+      if (/201\s*[–\-~到]\s*1000|51\s*[–\-~到]\s*200|50\s*(?:人)?\s*以内|不到\s*50/.test(t)) {
+        if (/201\s*[–\-~到]\s*1000/.test(t)) o = optOf(id, 's1000');
+        else if (/51\s*[–\-~到]\s*200/.test(t)) o = optOf(id, 's200');
+        else o = optOf(id, 's50');
+        return { value: o.v, label: o.label };
+      }
+      var ns = numbers(cn2num(t));
+      if (ns.length) {
+        var n = Math.max.apply(null, ns);
+        if (n > 1000 || /(?:1000|一千)\s*(?:多|人)?\s*(?:以上|\+)/.test(t)) o = optOf(id, 'sbig');
+        else if (n > 200) o = optOf(id, 's1000');
+        else if (n > 50) o = optOf(id, 's200');
+        else o = optOf(id, 's50');
+        return { value: o.v, label: o.label };
+      }
+    }
+    if (id === 'volume') {
+      if (/不清楚|不知道|没统计|说不清|没算过/.test(t)) { o = optOf(id, 'vunk'); return { value: o.v, label: o.label }; }
+      if (/500\s*[–\-~到]\s*2000|100\s*[–\-~到]\s*500/.test(t)) {
+        if (/500\s*[–\-~到]\s*2000/.test(t)) o = optOf(id, 'v2000');
+        else o = optOf(id, 'v500');
+        return { value: o.v, label: o.label };
+      }
+      if (/2000\s*(?:次)?\s*以上|2000\s*多|超过\s*2000|几千|上万/.test(t)) { o = optOf(id, 'vbig'); return { value: o.v, label: o.label }; }
+      var nv = numbers(cn2num(t));
+      if (nv.length) {
+        var n2 = Math.max.apply(null, nv);
+        if (n2 > 2000) o = optOf(id, 'vbig');
+        else if (n2 > 500) o = optOf(id, 'v2000');
+        else if (n2 > 100) o = optOf(id, 'v500');
+        else o = optOf(id, 'v100');
+        return { value: o.v, label: o.label };
+      }
+    }
+    if (id === 'budget') {
+      if (/未定|不确定|没定|先看方案|不知道|不清楚|没有预算/.test(t)) { o = optOf(id, 'b0'); return { value: o.v, label: o.label }; }
+      if (/30\s*万以上|三十万以上|五十万|50万|百万|100万/.test(t)) { o = optOf(id, 'b40'); return { value: o.v, label: o.label }; }
+      var nb = numbers(cn2num(t));
+      if (nb.length) {
+        var n3 = Math.max.apply(null, nb);
+        if (n3 <= 5) o = optOf(id, 'b5');
+        else if (n3 <= 15) o = optOf(id, 'b15');
+        else if (n3 <= 30) o = optOf(id, 'b30');
+        else o = optOf(id, 'b40');
+        return { value: o.v, label: o.label };
+      }
+    }
+    for (i = 0; i < q.options.length; i++) {
+      var ops = q.options[i];
+      for (var k = 0; k < ops.kw.length; k++) {
+        if (t.indexOf(ops.kw[k]) !== -1) return { value: ops.v, label: ops.label };
+      }
+    }
+    return null;
+  }
+
+  /* ============================== 2. 价格口径（可复核） ============================== */
+  var PRICE_BASIS = {
+    unitLow: 2000, unitHigh: 3200,              // 元 / 人天（综合单价假设，含税与项目管理需询价确认）
+    taskLow: 0.02, taskHigh: 0.08,              // 元 / 次（模型 + 工具调用；0.08 来自公开示例）
+    baseLow: 200, baseHigh: 800,                // 元 / 月（基础服务/服务器）
+    parLow: 2, parHigh: 1.5, eff: 0.8,          // 并行人数 2 → 1.5，有效系数 0.8
+    waitLow: 2, waitHigh: 5,                    // 客户配合等待（工作日）
+    pilot: [10, 15],                             // 预算装不下时的收窄试点人天
+    discovery: [2, 4],                           // 预算未定时的澄清会人天
+    sources: [
+      {
+        n: 1,
+        title: 'AI 智能体怎么开发？开发报价和上线费用怎么算？',
+        site: '腾讯云开发者社区',
+        date: '2026-12-03',
+        url: 'https://cloud.tencent.com/developer/article/2800705',
+        fetched: '已读取全文（2026-12-18）',
+        points: [
+          '文中用算账示例给出：项目估算 40 人天 × 综合单价 2,000 元/人天 = 8 万元；并强调这组数字只用于说明计算方法，实际询价还要确认税费、第三方服务、源码与运维。',
+          '文中示例：单次任务模型与工具成本 0.08 元，每月 3 万次 → 调用月费约 2,400 元；服务器和人工运维另计。',
+          '文中建议报价按“需求与原型、知识与流程、系统对接、评测与部署”拆分并标注预计人天。'
+        ]
+      },
+      {
+        n: 2,
+        title: 'AI 代开发项目怎么报价？人天成本核算与边界条款实战指南',
+        site: 'CSDN',
+        date: '未标注',
+        url: 'https://www.csdn.net/detail/weixin_28729331/162193',
+        fetched: '仅搜索摘要（未核实全文）',
+        points: [
+          '摘要给出的报价公式：对外报价 = 预估人天 × 单日成本 × 报价系数（把风险和售后摊进去）。本报告采用同方向的“人天 × 单价”口径。'
+        ]
+      }
+    ]
+  };
+
+  /* ============================== 3. 工作量模型 ============================== */
+  var EFFORT = {
+    data: { kb: [1, 2], systems: [2, 4], scattered: [3, 6], none: [4, 8], unk: [3, 6] },
+    platform: { wecom: [2, 4], dingtalk: [2, 4], feishu: [2, 4], web: [2, 4], none: [3, 6] },
+    systems: { readonly: [2, 4], readwrite: [4, 7], noapi: [5, 8], nosys: [0, 1], unk: [3, 6] },
+    boundary: { cloud: [0, 1], private: [4, 8], hybrid: [1, 3], unk: [2, 4] },
+    volume: { v100: [1, 2], v500: [2, 3], v2000: [3, 5], vbig: [4, 6], vunk: [2, 4] },
+    team: { both: [0, 0], biz: [1, 2], it: [1, 2], boss: [2, 3] }
+  };
+  var BUDGET_CAP = { b5: 50000, b15: 150000, b30: 300000, b40: null, b0: null };
+
+  function scalePair(p, w) {
+    var lo = Math.round(p[0] * w), hi = Math.round(p[1] * w);
+    if (hi < lo) hi = lo;
+    return [lo, hi];
+  }
+
+  /* ============================== 4. 智能体目录（建议库） ============================== */
+  var AGENTS = {
+    faq: {
+      id: 'faq', name: '客服 / 售前问答智能体', short: '客服问答', base: [6, 10], sysW: 0.6, dataW: 1, platW: 1,
+      who: '一线客服、门店店员、售前',
+      entryTpl: '放在 {platform} 的客服群或帮助台里；首版只开 1 个入口。',
+      why: '先接住重复、答案已在资料里的咨询；答不了就转人工，不让它猜。',
+      workflow: [
+        '客户提问 → 识别意图（产品、价格、营业时间、售后政策、投诉）。',
+        '从已审核的 FAQ / 商品资料中检索，回答末尾附上资料出处。',
+        '低置信、投诉、退款、价格例外，立即转人工并带上对话摘要。',
+        '每周汇总“没答上”的问题，交业务负责人补进知识库。'
+      ],
+      inputs: '已审核的商品资料、价目表、服务政策、50 条脱敏历史问答。',
+      outputs: '带出处的答复、转人工记录、未答问题周报。',
+      human: '价格例外、库存承诺、赔付、投诉处理必须由人确认或接管；首版不让 AI 直接发券或改价。',
+      mvp: '只做 1 个入口 + 只读问答；先跑通 50 条真实问题。',
+      notdo: '不做自动赔付、不主动承诺库存、不替客户下单、不自动改价。',
+      metrics: ['50 条真实问题离线评测答对率 ≥85%（内部验收阈值，不是对外效果承诺）。', '价格/政策类没有出处时，必须答“不确定并转人工”，不得编造。', '上线后记录：人工接管率、平均响应时间、未答问题清单。'],
+      deps: '至少 50 条已审核 FAQ + 1 名能拍板的业务负责人。'
+    },
+    quote: {
+      id: 'quote', name: '报价 / 方案书助手', short: '报价方案', base: [8, 13], sysW: 0.8, dataW: 1, platW: 1,
+      who: '销售、售前、报价员',
+      entryTpl: '放在 {platform} 的报价群，或接在现有报价单模板旁；输出草稿，不直接外发。',
+      why: '把产品目录、成本规则和历史报价变成可检索的依据，先生成草稿，再由销售改价、负责人拍板。',
+      workflow: [
+        '收集客户需求：型号、数量、交期、特殊材料、税率等。',
+        '从经批准的产品表/成本规则里取数，列出还缺的参数。',
+        '生成报价草稿 + 成本拆分表，每一条价格都标明来源和规则。',
+        '销售复核折扣与条款，负责人按权限审批后才可对外发出。',
+        '把签单/丢单原因记回知识库，每季度重审一次价格规则。'
+      ],
+      inputs: '产品目录、BOM/成本表、折扣权限、历史报价与合同条款（脱敏）。',
+      outputs: '带计算依据的报价草稿（表格或文档）、待确认参数清单、审批记录。',
+      human: '所有对外报价必须人工复核；折扣、账期、交期承诺只能由授权人确认；AI 不发送最终报价。',
+      mvp: '先做 1–2 类标准产品的报价草稿；不做非标产品的自动定价。',
+      notdo: '不自动改价、不自动发报价、不代人签合同、不使用未授权的历史客户信息。',
+      metrics: ['30 条历史需求回放：草稿一次通过人工审核的比例（只记录，不设对外承诺值）。', '每条报价可追溯到产品表或价格规则。', '缺参数时必须先问清，不得猜价格。'],
+      deps: '一份可用的产品价目表/BOM + 明确的折扣审批人。'
+    },
+    kb: {
+      id: 'kb', name: '内部知识库助手', short: '内部知识库', base: [5, 8], sysW: 0.5, dataW: 0.7, platW: 1,
+      who: '全体员工（首版先给 1 个部门）',
+      entryTpl: '放在 {platform} 的机器人或一个网页入口；按部门授权。',
+      why: '把散落的制度、流程、产品资料集中成可检索的来源，回答附出处；找不到就明说，并告诉员工该问谁。',
+      workflow: [
+        '先限定 1 个部门、1 个高频主题（如新人入职、报销、产品、SOP）。',
+        '把文档切成段、建立目录与负责人，标注保密等级和有效期。',
+        '员工提问 → 检索并给出带出处的回答；不知道就列出缺哪份资料。',
+        '低置信、人事、合同类问题转给对应负责人，不让 AI 作答。'
+      ],
+      inputs: 'SOP、产品文档、制度、常见问答、文档负责人名单。',
+      outputs: '带出处的回答、未覆盖问题清单、过期资料提醒。',
+      human: '人事、合同、客户数据类问题只允许人工答复；文档负责人每周确认过期内容。',
+      mvp: '选 1 个部门、50 条真实问题做样板；不接所有系统。',
+      notdo: '不自动修改文档、不把部门资料开放给全公司、不输出没有出处的承诺。',
+      metrics: ['50 条真实问题离线评测正确率（内部验收阈值 ≥85%）。', '每条回答必须带文档出处。', '记录：周活跃提问人数、未回答问题被补充的条数。'],
+      deps: '1 位部门文档负责人 + 50 条真实问题。'
+    },
+    ticket: {
+      id: 'ticket', name: '售后工单分派助手', short: '工单分派', base: [7, 11], sysW: 1, dataW: 1, platW: 1,
+      who: '售后客服、维修调度、区域服务商',
+      entryTpl: '接在现有工单系统或 {platform} 的售后群里；首版只给分派建议和摘要。',
+      why: '先把报修描述分类、补全、匹配知识，再分派给合适的人，减少来回追问。',
+      workflow: [
+        '客户报修 → 抽取产品、故障现象、地址、时间等要素；缺的自动追问。',
+        '查已有工单避免重复，按规则匹配服务人员与 SLA。',
+        '生成处理建议（只引用已审核的知识）和一页工单摘要。',
+        '涉及安全、在保争议、超权限赔付的转主管；人可一键改派。',
+        '关单前记录原因与是否一次解决。'
+      ],
+      inputs: '服务政策、产品型号、常见故障库、服务人员表、已授权工单接口。',
+      outputs: '结构化工单、派单建议、客户回复草稿、工单摘要。',
+      human: '改派、升级、费用与赔付须由人确认；首版不自动下单、不自动结案。',
+      mvp: '只接 1 个既有工单系统（只读/单向），只做分派建议与摘要。',
+      notdo: '不自动判断是否人为损坏、不自动承诺免费维修、不绕过权限读工单。',
+      metrics: ['30 条历史工单回放：分派建议正确率、摘要完整率（记录）。', '每条派单都有人工确认/改派入口。', '上线后记录：首次响应时间、一次解决率、重复派单次数。'],
+      deps: '可用的工单/维修规则 + 服务人员名单 + 接口权限。'
+    },
+    lead: {
+      id: 'lead', name: '销售线索跟进助手', short: '线索跟进', base: [7, 11], sysW: 1, dataW: 1, platW: 1,
+      who: '销售代表、渠道经理',
+      entryTpl: '放在 {platform} 的销售群，或接现有 CRM 的线索列表；首版只读 + 生成草稿。',
+      why: '把线索补全、分级、生成下一步话术和提醒，防止漏跟；最终判断和报价仍由销售做。',
+      workflow: [
+        '线索进来 → 去重、补全来源与需求关键词。',
+        '按“行业 / 规模 / 需求 / 时间”规则分级 A/B/C，并写出依据。',
+        '为每条线索生成下一步动作草稿与 3 句开场话术。',
+        '同步到现有 CRM 或跟进表并设提醒；销售可以改级或搁置。',
+        '每周复盘无效线索原因，调整分级规则。'
+      ],
+      inputs: '线索表、CRM 只读权限、销售话术、合规授权记录。',
+      outputs: '线索摘要、分级、跟进草稿、提醒清单。',
+      human: '销售确认分级与对外发送内容；不自动群发、不购买未知来源线索。',
+      mvp: '只读 CRM + 生成摘要/提醒；不做自动发邮件或短信。',
+      notdo: '不自动对外群发、不编造客户需求、不绕过“退订/勿扰”标记。',
+      metrics: ['记录：线索字段完整率、按时跟进率、无效线索占比（上线后按周）。', '每条分级都能打开判定依据。', '所有外发动作必须由人确认。'],
+      deps: '线索表 + CRM 只读权限（或手工导入）+ 销售负责人。'
+    },
+    brief: {
+      id: 'brief', name: '经营简报助手', short: '经营简报', base: [6, 9], sysW: 0.8, dataW: 0.8, platW: 0.5,
+      who: '店长、运营、老板',
+      entryTpl: '每天在 {platform} 的店长群/经营群推送一页简报，数据可来自导出表或只读接口。',
+      why: '把每天的销售、库存、工单导出表整理成一页摘要，标出异常；不预测收益，不替人拍板。',
+      workflow: [
+        '每天固定时间读取导出的 POS / 库存表（或由人上传文件）。',
+        '按事先确认的口径计算：销售额、客单、库存周转、缺货、异常波动。',
+        '生成一页简报：先结论，再三条异常，再明细链接。',
+        '负责人核对口径后在群内发布；异常由人查原因。',
+        '每周确认口径与缺失数据。'
+      ],
+      inputs: '每日销售/库存/排班导出表、指标口径说明。',
+      outputs: '一页图文简报、异常清单、口径变更记录。',
+      human: '经营决策与归因由人做；数据缺失或口径冲突时标注“不确定”，不补数。',
+      mvp: '只接 1 个数据来源 + 1 张固定模板；不做预测、不做自动下单。',
+      notdo: '不预测业绩、不推算“多赚多少”、不自动改价或补货。',
+      metrics: ['记录：简报按时产出率、口径核对通过率、异常被采纳并处理的条数。', '每个数字都能追溯到源表。', '首版只做一个数据源和一张模板。'],
+      deps: '可导出的源表 + 一份经确认的指标口径。'
+    },
+    doc: {
+      id: 'doc', name: '资料整理与 FAQ 提炼助手', short: '资料整理', base: [5, 9], sysW: 0.2, dataW: 0.6, platW: 0.5,
+      who: '业务骨干 + 资料管理员',
+      entryTpl: '一个共享文件夹或知识库的“待审核区”；不直接对客户。',
+      why: '资料散、没有统一口径时，先把文档归类、去重、提炼成待审核 FAQ；它是后续所有智能体的地基。',
+      workflow: [
+        '导入 1 个主题的文档（先 20–50 份）。',
+        '自动抽取主题、问题、答案草稿、有效期与来源。',
+        '按规则标出冲突、过期、缺负责人，生成待办。',
+        '业务负责人逐条勾选“通过 / 修改 / 作废”，只有通过的进入正式知识库。',
+        '每周产出未解决问题与文档负责人名单。'
+      ],
+      inputs: '现有文档、历史问答、业务术语表。',
+      outputs: '待审核 FAQ 表、冲突/过期清单、知识库目录。',
+      human: '每条 FAQ 必须由业务负责人确认后才能入库；AI 不直接对外发布。',
+      mvp: '只做一个主题（比如售后政策），目标 50 条已审核 FAQ。',
+      notdo: '不修改原始文档、不代替负责人拍板、不把未审核草稿直接给客户用。',
+      metrics: ['已审核 FAQ 条数（首期 50 条）、重复/过期条目识别数。', '每条 FAQ 有来源、负责人、有效期。', '未解决冲突清单每周清零或升级。'],
+      deps: '一个主题的 20–50 份文档 + 一位愿意审核的业务负责人。'
+    }
+  };
+
+  function pickAgentIds(pain, industry) {
+    switch (pain) {
+      case 'service':
+        if (industry === 'manufacturing') return ['faq', 'kb', 'ticket'];
+        if (industry === 'service') return ['faq', 'kb', 'lead'];
+        return ['faq', 'kb', 'brief'];
+      case 'quote':
+        if (industry === 'service') return ['quote', 'kb', 'lead'];
+        if (industry === 'manufacturing') return ['quote', 'kb', 'ticket'];
+        return ['quote', 'kb', 'brief'];
+      case 'knowledge':
+        return ['kb', 'doc', industry === 'service' ? 'quote' : 'faq'];
+      case 'ticket':
+        return ['ticket', 'kb', 'faq'];
+      case 'lead':
+        if (industry === 'manufacturing') return ['lead', 'quote', 'kb'];
+        if (industry === 'service') return ['lead', 'kb', 'quote'];
+        return ['lead', 'kb', 'faq'];
+      case 'report':
+        if (industry === 'manufacturing') return ['brief', 'kb', 'quote'];
+        if (industry === 'service') return ['brief', 'kb', 'lead'];
+        return ['brief', 'kb', 'ticket'];
+      default:
+        return ['kb', 'doc', 'faq'];
+    }
+  }
+
+  /* ============================== 5. 工作量 / 价格 / 工期 ============================== */
+  function effortFor(profile, agent, index) {
+    var A = profile.answers;
+    var parts = [
+      { name: '需求、工作流与交付', low: agent.base[0], high: agent.base[1] },
+      { name: '资料整理与知识切片', pair: scalePair(EFFORT.data[A.data] || [3, 6], agent.dataW) },
+      { name: '平台入口', pair: scalePair(EFFORT.platform[A.platform] || [3, 6], agent.platW) },
+      { name: '系统对接', pair: scalePair(EFFORT.systems[A.systems] || [3, 6], agent.sysW) },
+      { name: '安全与部署', pair: scalePair(EFFORT.boundary[A.boundary] || [2, 4], 1) },
+      { name: '评测集与回归', pair: scalePair(EFFORT.volume[A.volume] || [2, 4], 1) },
+      { name: '协作补位', pair: scalePair(EFFORT.team[A.team] || [1, 2], 1) }
+    ];
+    var daysLow = 0, daysHigh = 0;
+    var out = parts.map(function (p) {
+      var lo = p.low != null ? p.low : p.pair[0];
+      var hi = p.high != null ? p.high : p.pair[1];
+      daysLow += lo; daysHigh += hi;
+      return { name: p.name, low: lo, high: hi };
+    });
+    var priceLow = daysLow * PRICE_BASIS.unitLow;
+    var priceHigh = daysHigh * PRICE_BASIS.unitHigh;
+    var workLow = Math.ceil(daysLow / (PRICE_BASIS.parLow * PRICE_BASIS.eff)) + PRICE_BASIS.waitLow;
+    var workHigh = Math.ceil(daysHigh / (PRICE_BASIS.parHigh * PRICE_BASIS.eff)) + PRICE_BASIS.waitHigh;
+    if (workHigh < workLow) workHigh = workLow;
+
+    var advice = ['先做', '接着做', '最后做'][index] || '后续';
+    return {
+      advice: advice,
+      parts: out,
+      daysLow: daysLow, daysHigh: daysHigh,
+      priceLow: priceLow, priceHigh: priceHigh,
+      priceText: fmtRangeMoney(priceLow, priceHigh),
+      workLow: workLow, workHigh: workHigh,
+      workText: workLow + '–' + workHigh + ' 个工作日',
+      workWeeksLow: Math.ceil(workLow / 5), workWeeksHigh: Math.ceil(workHigh / 5),
+      phaseLabel: ''
+    };
+  }
+
+  function fmtMoney(y) {
+    if (y >= 10000) {
+      var w = y / 10000;
+      return '¥' + (Math.abs(w - Math.round(w)) < 0.05 ? String(Math.round(w)) : w.toFixed(1)) + ' 万';
+    }
+    return '¥' + Math.round(y).toLocaleString('en-US');
+  }
+  function fmtRangeMoney(lo, hi) {
+    var a = fmtMoney(lo), b = fmtMoney(hi);
+    return a + '–' + b.replace('¥', '');
+  }
+  function fmtYuan(y) { return '¥' + Math.round(y).toLocaleString('en-US'); }
+
+  function budgetFit(profile, agents, totals) {
+    var A = profile.answers;
+    var cap = BUDGET_CAP[A.budget];
+    var label = labelOf('budget', A.budget);
+    var res = { label: label, cap: cap, fitLow: 0, fitHigh: 0, level: 'ok', text: '', conflict: false };
+    if (A.budget === 'b0') {
+      var d = PRICE_BASIS.discovery;
+      res.level = 'unknown';
+      res.text = '预算未定：先做 ' + d[0] + '–' + d[1] + ' 人天的范围澄清会（按本报告单价约 ' + fmtRangeMoney(d[0] * PRICE_BASIS.unitLow, d[1] * PRICE_BASIS.unitHigh) + '），把第一个场景、接口清单和资料量定死，再决定是否立项。';
+      return res;
+    }
+    if (A.budget === 'b40') {
+      res.level = 'ok';
+      res.text = '预算 30 万以上：按顺序做这三个都在范围内；如果选私有化部署，算力硬件与模型许可通常另计，需要单独询价。';
+      return res;
+    }
+    var cum = 0, i;
+    for (i = 0; i < agents.length; i++) { cum += agents[i].priceLow; if (cum <= cap) res.fitLow = i + 1; }
+    cum = 0;
+    for (i = 0; i < agents.length; i++) { cum += agents[i].priceHigh; if (cum <= cap) res.fitHigh = i + 1; }
+    var budgetText = fmtMoney(cap);
+    if (res.fitLow === 0) {
+      res.level = 'conflict'; res.conflict = true;
+      var p = PRICE_BASIS.pilot;
+      res.text = '预算闸门：按当前范围，第 1 个的低位估算（' + agents[0].priceText + '）已经超过预算上限 ' + budgetText + '。两条路：A. 把首版收窄成“单入口、只读、不接业务系统”的试点（约 ' + p[0] + '–' + p[1] + ' 人天，按现单价约 ' + fmtRangeMoney(p[0] * PRICE_BASIS.unitLow, p[1] * PRICE_BASIS.unitHigh) + '）；B. 先做 2–4 人天范围澄清，再决定是否立项。不要硬塞三个。';
+    } else if (res.fitHigh === 0) {
+      res.level = 'tight';
+      res.text = '预算闸门：按低位估算，预算内可启动 ' + res.fitLow + ' 个（低位约 ' + fmtMoney(agents[0].priceLow) + '）；按高位（约 ' + fmtMoney(agents[0].priceHigh) + '）会超过 ' + budgetText + '。建议只签第 1 个的阶段合同，并把首版做减法：单入口、只读、不接系统；第 2、3 个等验收后再谈。';
+    } else if (res.fitHigh < agents.length) {
+      res.level = 'partial';
+      res.text = '预算闸门：在 ' + budgetText + '内，按高位可先做 ' + res.fitHigh + ' 个，按低位可覆盖 ' + res.fitLow + ' 个。建议分阶段签合同：先做第 1 个，验收通过再启动下一个；不要一次把三个都发包。';
+    } else {
+      res.level = 'ok';
+      res.text = '预算闸门：在 ' + budgetText + '内，按高位估算这三个都能按顺序做完（低位到高位 ' + fmtRangeMoney(totals.priceLow, totals.priceHigh) + '）。仍建议按顺序上线，先拿第 1 个的验收结果再继续。';
+    }
+    if (A.boundary === 'private') {
+      res.text += ' 另：你选了“必须私有化部署”，本模型只含部署人天，不含 GPU/服务器硬件与模型许可，这两项要单独询价。';
+    }
+    return res;
+  }
+
+  function runCost(profile) {
+    var A = profile.answers;
+    var map = { v100: [50, 100], v500: [100, 500], v2000: [500, 2000], vbig: [2000, 5000], vunk: [300, 1000] };
+    var tasks = map[A.volume] || [300, 1000];
+    var low = Math.round(tasks[0] * PRICE_BASIS.taskLow + PRICE_BASIS.baseLow);
+    var high = Math.round(tasks[1] * PRICE_BASIS.taskHigh + PRICE_BASIS.baseHigh);
+    var note = '月运行成本 = 月任务量 × 单次模型/工具调用（' + PRICE_BASIS.taskLow + '–' + PRICE_BASIS.taskHigh + ' 元）+ 基础服务（' + PRICE_BASIS.baseLow + '–' + PRICE_BASIS.baseHigh + ' 元/月）；不含人工运维。';
+    if (A.volume === 'vunk') note += ' 因为你选了“不清楚”，任务量暂按 300–1000 次/月假设，需上线前实测。';
+    if (A.boundary === 'private') note += ' 私有化部署的算力/模型许可不在此表内。';
+    return { tasksLow: tasks[0], tasksHigh: tasks[1], low: low, high: high, text: fmtYuan(low) + '–' + fmtYuan(high) + ' / 月', note: note };
+  }
+
+  function maturity(profile) {
+    var A = profile.answers;
+    var dataMap = { kb: 4, systems: 3, scattered: 2, none: 1, unk: 1 };
+    var sysMap = { readonly: 4, readwrite: 4, noapi: 2, nosys: 1, unk: 1 };
+    var teamMap = { both: 5, biz: 2, it: 2, boss: 1 };
+    function word(s) { return s >= 4 ? '较成熟' : (s >= 2 ? '起步中' : '待补'); }
+    return [
+      { key: 'data', name: '数据就绪度', score: dataMap[A.data] || 1, word: word(dataMap[A.data] || 1), note: '资料是否集中、有负责人、能检索。' },
+      { key: 'sys', name: '系统就绪度', score: sysMap[A.systems] || 1, word: word(sysMap[A.systems] || 1), note: '有没有系统、能不能拿到接口。' },
+      { key: 'team', name: '组织就绪度', score: teamMap[A.team] || 1, word: word(teamMap[A.team] || 1), note: '业务与 IT 是否都有人参与。' }
+    ];
+  }
+
+  function constraintsFor(profile) {
+    var A = profile.answers, out = [];
+    if (A.data === 'scattered') out.push('资料没集中：先挑 50 条真实问答做样板；不要一上来整理全部文档。');
+    if (A.data === 'none') out.push('几乎没有归档：第 2 个建议要先做资料整理与 FAQ 审核，否则问答没有依据。');
+    if (A.data === 'unk') out.push('不清楚资料在哪：先用 1 天做一次资料盘点，再决定首版范围。');
+    if (A.systems === 'noapi') out.push('有系统但没接口：首版用导表/人工上传兜底，不要承诺自动实时取数。');
+    if (A.systems === 'nosys') out.push('基本没有业务系统：首版只做知识问答或导表分析，系统对接先不做。');
+    if (A.systems === 'unk') out.push('接口情况不清楚：请在澄清会前让 IT 给出“能读什么、要谁审批”的清单。');
+    if (A.boundary === 'private') out.push('必须私有化：算力硬件与模型许可另算，工期和首版成本都会更高。');
+    if (A.boundary === 'unk') out.push('数据边界待确认：先用 1 天让 IT 明确“能否用公有云 API”，再定部署。');
+    if (A.team === 'biz' || A.team === 'it') out.push('协作角色不齐：指定 1 名业务负责人 + 1 名 IT / 供应商接口人，否则评审与联调会拖期。');
+    if (A.team === 'boss') out.push('暂时只有老板牵头：先指定日常对接人和验收人，不要由老板一个人兼需求、接口和验收。');
+    if (A.budget === 'b0') out.push('预算未定：先用 2–4 人天澄清会锁范围，再决定是否立项。');
+    if (A.budget === 'b5') out.push('预算 ≤5 万：只够做一个收窄的试点，三个建议不要同时启动。');
+    if (A.volume === 'vbig') out.push('每月 2000 次以上：先在一个渠道做评测和转人工兜底，再逐步放量。');
+    if (!out.length) out.push('主要前置条件基本齐：可以按顺序推进，仍建议先做 1 个智能体验收。');
+    return out.slice(0, 4);
+  }
+
+  function judgeText(profile, mats) {
+    var A = profile.answers;
+    var d = mats[0].score, s = mats[1].score;
+    var t = '';
+    if (d <= 2 || s <= 2) t = '先把地基补上再放量。首版智能体要窄、要有人工确认，先在一个渠道用 50 条真实问题跑通，不要同时接多个系统。';
+    else t = '具备起步条件。入口可以放在现有平台上，不需要重做系统；首版先选一个高频场景，8–12 周内拿第一份验收结果。';
+    if (A.boundary === 'private') t += ' 私有化会让部署和安全的人天明显增加，首版尽量只做一个场景。';
+    if (A.budget === 'b5') t += ' 预算 ≤5 万时只做一个收窄试点，不要三个一起上。';
+    t += ' 本报告不承诺节省多少人、或多赚多少钱；验收只看答对率、转人工记录、响应时间等行为指标。';
+    return t;
+  }
+
+  /* ============================== 6. 样例企业（全部虚构） ============================== */
+  var SAMPLES = [
+    {
+      id: 'huachen', name: '华辰精密部件', label: '华辰精密部件（虚构）',
+      meta: '制造业 · 201–1000 人 · 虚构', painText: '报价、方案书做得慢',
+      blurb: '销售报价靠翻 Excel 和历史邮件，方案书每次重写；资料散落在群聊/网盘；ERP 可只读查询；混合边界；预算 5–15 万；业务和 IT 都有人。',
+      answers: { industry: 'manufacturing', size: 's1000', pain: 'quote', volume: 'v500', data: 'scattered', platform: 'wecom', systems: 'readonly', boundary: 'hybrid', budget: 'b15', team: 'both' },
+      demoElapsed: 84
+    },
+    {
+      id: 'qian', name: '栖岸便利', label: '栖岸便利（虚构）',
+      meta: '零售连锁 · 51–200 人 · 12 家便利店 · 虚构', painText: '客服 / 售前重复回答多',
+      blurb: '12 家便利店的加盟咨询与门店问答重复；FAQ 已经整理；钉钉协作；POS/会员系统没有接口；混合边界；预算 ≤5 万先试点；只有业务负责人。',
+      answers: { industry: 'retail', size: 's200', pain: 'service', volume: 'v2000', data: 'kb', platform: 'dingtalk', systems: 'noapi', boundary: 'hybrid', budget: 'b5', team: 'biz' },
+      demoElapsed: 67
+    },
+    {
+      id: 'qinghe', name: '清禾财税咨询', label: '清禾财税咨询（虚构）',
+      meta: '专业服务 · 50 人以内 · 虚构', painText: '内部知识找不到，新人上手慢',
+      blurb: '政策、案例和底稿在个人电脑里；飞书协作；税控/CRM 没有接口；客户数据必须私有化部署；预算 15–30 万；只有业务负责人。',
+      answers: { industry: 'service', size: 's50', pain: 'knowledge', volume: 'v500', data: 'scattered', platform: 'feishu', systems: 'noapi', boundary: 'private', budget: 'b30', team: 'biz' },
+      demoElapsed: 92
+    }
+  ];
+
+  function getSample(id) {
+    for (var i = 0; i < SAMPLES.length; i++) if (SAMPLES[i].id === id) return SAMPLES[i];
+    return null;
+  }
+
+  function sampleProfile(id) {
+    var s = getSample(id); if (!s) return null;
+    return { name: s.name, answers: JSON.parse(JSON.stringify(s.answers)) };
+  }
+
+  /* ============================== 7. 生成报告 ============================== */
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateStr(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function dateTimeStr(d) { d = d || new Date(); return dateStr(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function hash4(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return ('0000' + h.toString(16)).slice(-4).toUpperCase();
+  }
+
+  function generateReport(profile, meta) {
+    meta = meta || {};
+    var A = profile.answers || {};
+    var name = (profile.name || '').trim() || '贵司';
+    var missing = [];
+    for (var i = 0; i < QUESTIONS.length; i++) if (!A[QUESTIONS[i].id]) missing.push(QUESTIONS[i].id);
+
+    var snap = {};
+    for (var j = 0; j < QUESTIONS.length; j++) snap[QUESTIONS[j].id] = labelOf(QUESTIONS[j].id, A[QUESTIONS[j].id]);
+    var ind = A.industry, pain = A.pain, platformLabel = labelOf('platform', A.platform);
+
+    var ids = pickAgentIds(pain, ind);
+    var agents = ids.map(function (id, idx) {
+      var a = AGENTS[id];
+      var eff = effortFor(profile, a, idx);
+      var adv = {
+        advice: eff.advice,
+        purpose: idx === 0 ? '它直接对应你最想解决的「' + snap.pain + '」；首版范围可控，先拿它的验收结果。'
+          : idx === 1 ? '把第 1 个用到的资料、入口和权限复用起来，减少第二次接入的成本。'
+            : '前面两个跑顺后再扩这一块，避免一次改太多流程。',
+        entry: a.entryTpl.replace('{platform}', platformLabel)
+      };
+      var res = {};
+      for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) res[k] = a[k];
+      for (var k2 in eff) if (Object.prototype.hasOwnProperty.call(eff, k2)) res[k2] = eff[k2];
+      for (var k3 in adv) if (Object.prototype.hasOwnProperty.call(adv, k3)) res[k3] = adv[k3];
+      return res;
+    });
+
+    // 阶段（按上限工期串行；累计周次向上取整，末段与总周数一致）
+    var wk1 = Math.ceil(agents[0].workHigh / 5);
+    var wk2 = Math.max(wk1 + 1, Math.ceil((agents[0].workHigh + agents[1].workHigh) / 5));
+    var wk3 = Math.max(wk2 + 1, Math.ceil((agents[0].workHigh + agents[1].workHigh + agents[2].workHigh) / 5));
+    agents[0].phaseLabel = '第 1–' + wk1 + ' 周';
+    agents[1].phaseLabel = '第 ' + (wk1 + 1) + '–' + wk2 + ' 周';
+    agents[2].phaseLabel = '第 ' + (wk2 + 1) + '–' + wk3 + ' 周';
+
+    var totals = { daysLow: 0, daysHigh: 0, priceLow: 0, priceHigh: 0, workLow: 0, workHigh: 0 };
+    agents.forEach(function (a) {
+      totals.daysLow += a.daysLow; totals.daysHigh += a.daysHigh;
+      totals.priceLow += a.priceLow; totals.priceHigh += a.priceHigh;
+      totals.workLow += a.workLow; totals.workHigh += a.workHigh;
+    });
+    totals.priceText = fmtRangeMoney(totals.priceLow, totals.priceHigh);
+    totals.daysText = totals.daysLow + '–' + totals.daysHigh + ' 人天';
+    totals.workText = totals.workLow + '–' + totals.workHigh + ' 个工作日';
+    totals.workWeeksLow = Math.ceil(totals.workLow / 5); totals.workWeeksHigh = wk3;
+
+    var budget = budgetFit(profile, agents, totals);
+    var run = runCost(profile);
+    var mats = maturity(profile);
+    var constraints = constraintsFor(profile);
+    var a1 = agents[0];
+
+    var elapsedSec = meta.elapsedSec != null ? meta.elapsedSec : 0;
+    var twentyPass = elapsedSec <= 1200;
+    var gd = meta.date ? new Date(meta.date) : new Date();
+    var id = meta.id || ('DX-' + dateStr(gd).replace(/-/g, '') + '-' + hash4(JSON.stringify(profile.answers) + name));
+
+    var headline = '先做「' + a1.name + '」：' + a1.daysLow + '–' + a1.daysHigh + ' 人天，参考 ' + a1.priceText + '，约 ' + a1.workLow + '–' + a1.workHigh + ' 个工作日出首版。';
+    if (budget.conflict) headline += ' 但按当前预算，标准范围装不下，先看“预算闸门”的收窄方案。';
+
+    var judge = judgeText(profile, mats);
+
+    var phases = [
+      { label: agents[0].phaseLabel, title: agents[0].advice + ' · ' + agents[0].name, goal: '先花 1–2 周确认范围与接口，按“' + agents[0].mvp + '”上线试点；验收看：' + agents[0].metrics[0] },
+      { label: agents[1].phaseLabel, title: agents[1].advice + ' · ' + agents[1].name, goal: '复用第 1 个的入口、权限和资料；交付后看：' + agents[1].metrics[0] },
+      { label: agents[2].phaseLabel, title: agents[2].advice + ' · ' + agents[2].name, goal: '前两个稳定后再扩；交付后看：' + agents[2].metrics[0] }
+    ];
+
+    var redlines = [
+      '不承诺收益数字：本报告不写“省多少人、省多少钱、多赚多少”，也没有任何效果保证。',
+      '不替人做决定：价格、合同、付款、用工、赔付、客户个人信息等，必须由授权人确认。',
+      '不编造数据：资料不够时，智能体应回答“不确定/没写到”并转人工；验收看真实记录。',
+      '最小权限：只给完成当前任务需要的系统权限；对外发送、写入类动作必须有人工确认。',
+      '数据边界：未确认能否出内网前，先按私有化/本地处理；所有样例企业均为虚构演示。',
+      '价格是参考区间：基于公开口径与本模型假设，不是供应商报价，签约前需按真实接口与资料量重新询价。'
+    ];
+
+    var nextSteps = [
+      '把这份报告转给业务负责人和 IT，请每人标出“不同意的一条”，澄清会上先吵这个。',
+      '约一次 45 分钟澄清会，带 3 样东西：50 条真实问答、现有系统接口清单、预算与验收拍板人。',
+      '先签第 1 个的阶段合同（按人天和验收指标），验收通过后再决定第 2 个是否启动。'
+    ];
+
+    var snapCards = {
+      industry: snap.industry, size: snap.size, pain: snap.pain, volume: snap.volume,
+      data: snap.data, platform: snap.platform, systems: snap.systems, boundary: snap.boundary,
+      budget: snap.budget, team: snap.team
+    };
+
+    var report = {
+      version: VERSION, id: id, name: name, sample: !!meta.sample, generatedAt: dateTimeStr(gd), generatedDate: dateStr(gd),
+      answerCount: QUESTIONS.length, missing: missing,
+      elapsedSec: elapsedSec, elapsedLabel: fmtTime(elapsedSec), twentyPass: twentyPass, generateMs: meta.generateMs != null ? meta.generateMs : null,
+      title: '给「' + name + '」的 AI 转型快速诊断',
+      headline: headline, judge: judge,
+      snapshot: snapCards, maturity: mats, constraints: constraints,
+      agents: agents, totals: totals, budget: budget, runCost: run,
+      priceBasis: PRICE_BASIS, phases: phases, nextSteps: nextSteps, redlines: redlines,
+      sources: PRICE_BASIS.sources
+    };
+    report.markdown = buildMarkdown(report);
+    return report;
+  }
+
+  /* ============================== 8. Markdown 报告 ============================== */
+  function buildMarkdown(r) {
+    var L = [];
+    var push = function (s) { L.push(s == null ? '' : s); };
+    push('# ' + r.title);
+    push('');
+    push('> 诊断编号：' + r.id + ' ｜ 生成时间：' + r.generatedAt + ' ｜ 作答 ' + r.answerCount + ' 题 ｜ 用时 ' + r.elapsedLabel + '（20 分钟目标：' + (r.twentyPass ? '达成' : '超出') + '）');
+    if (r.sample) push('> 样例说明：本报告为虚构企业「' + r.name + '」的演示数据，由本地规则引擎生成，不代表任何真实企业。');
+    push('> 本报告为参考版：不构成审计、供应商报价或收益承诺；价格区间为估算，签约前需重新询价。');
+    push('');
+    push('## 一句话结论');
+    push('');
+    push(r.headline);
+    push('');
+    push('## 一、现状');
+    push('');
+    push('| 维度 | 你的回答 |');
+    push('| --- | --- |');
+    push('| 行业 | ' + r.snapshot.industry + ' |');
+    push('| 规模 | ' + r.snapshot.size + ' |');
+    push('| 最想先解决 | ' + r.snapshot.pain + ' |');
+    push('| 发生频次 | ' + r.snapshot.volume + ' |');
+    push('| 资料在哪 | ' + r.snapshot.data + ' |');
+    push('| 协作平台 | ' + r.snapshot.platform + ' |');
+    push('| 业务系统 | ' + r.snapshot.systems + ' |');
+    push('| 数据边界 | ' + r.snapshot.boundary + ' |');
+    push('| 预算与节奏 | ' + r.snapshot.budget + ' |');
+    push('| 配合角色 | ' + r.snapshot.team + ' |');
+    push('');
+    push('**起步条件（基于 10 个回答的规则评分，不是审计结论）**');
+    push('');
+    r.maturity.forEach(function (m) { push('- ' + m.name + '：' + m.score + ' / 5 · ' + m.word + '（' + m.note + '）'); });
+    push('');
+    push('**诊断判断**：' + r.judge);
+    push('');
+    push('**三个约束**');
+    push('');
+    r.constraints.forEach(function (c, i) { push((i + 1) + '. ' + c); });
+    push('');
+    push('## 二、3 个可落地的智能体建议');
+    push('');
+    push('> 按“先做 → 接着做 → 最后做”排序；每个都能单独验收，不要求一次全做。');
+    push('');
+    r.agents.forEach(function (a, i) {
+      push('### ' + pad2(i + 1) + '｜' + a.name + '（' + a.advice + '）');
+      push('');
+      push('- **为什么是它**：' + a.purpose);
+      push('- **给谁用**：' + a.who);
+      push('- **入口**：' + a.entry);
+      push('- **工作流**：');
+      a.workflow.forEach(function (w, k) { push('  ' + (k + 1) + '. ' + w); });
+      push('- **需要的数据**：' + a.inputs);
+      push('- **产出**：' + a.outputs);
+      push('- **人工确认 / 转人工**：' + a.human);
+      push('- **首版范围**：' + a.mvp);
+      push('- **首版不做**：' + a.notdo);
+      push('- **验收建议（行为指标，不是收益承诺）**：' + a.metrics.join(' '));
+      push('- **估算**：' + a.daysLow + '–' + a.daysHigh + ' 人天 ｜ 参考 ' + a.priceText + ' ｜ ' + a.workLow + '–' + a.workHigh + ' 个工作日 ｜ 稳妥节奏 ' + a.phaseLabel);
+      push('- **前置条件**：' + a.deps);
+      push('- **人天拆分**：' + a.parts.map(function (p) { return p.name + ' ' + p.low + '–' + p.high; }).join('；'));
+      push('');
+    });
+    push('## 三、工期与价格区间');
+    push('');
+    push('| 顺序 | 智能体 | 人天 | 参考价格 | 工期（工作日） |');
+    push('| --- | --- | --- | --- | --- |');
+    r.agents.forEach(function (a, i) {
+      push('| ' + (i + 1) + ' | ' + a.short + '（' + a.advice + '） | ' + a.daysLow + '–' + a.daysHigh + ' | ' + a.priceText + ' | ' + a.workLow + '–' + a.workHigh + ' |');
+    });
+    push('| 合计 | 按顺序串行 | ' + r.totals.daysText + ' | ' + r.totals.priceText + ' | ' + r.totals.workText + ' |');
+    push('');
+    push('**' + r.budget.text + '**');
+    push('');
+    push('**上线后每月参考运行成本**：' + r.runCost.text + '（假设月任务量 ' + r.runCost.tasksLow + '–' + r.runCost.tasksHigh + ' 次）。' + r.runCost.note);
+    push('');
+    push('### 价格怎么算的');
+    push('');
+    push('- **人天**：由 7 块相加——需求/工作流与交付、资料整理、平台入口、系统对接、安全与部署、评测集与回归、协作补位；每块随你的 10 个回答查表取值。');
+    push('- **单价**：取 ' + fmtYuan(PRICE_BASIS.unitLow) + '–' + fmtYuan(PRICE_BASIS.unitHigh) + ' / 人天（综合单价假设，含税与项目管理需询价确认）。低位对齐公开文章中的 2,000 元/人天算账示例；高位为本模型加的 60% 风险/驻场系数。');
+    push('- **价格**：参考价 = 人天 × 单价；不是供应商报价。');
+    push('- **工期**：工作日 = 人天 ÷ 并行人数（低位按 ' + PRICE_BASIS.parLow + ' 人、高位按 ' + PRICE_BASIS.parHigh + ' 人）÷ 有效系数 ' + PRICE_BASIS.eff + '，再加 ' + PRICE_BASIS.waitLow + '–' + PRICE_BASIS.waitHigh + ' 天资料/账号等待。');
+    push('- **运行成本**：' + r.runCost.note);
+    push('- **不含**：算力硬件、模型许可、第三方 API 费用、长期驻场、企业内部人力成本、正式税费差异（以供应商报价为准）。');
+    push('');
+    push('### 依据（公开资料，只作口径校验，不是报价承诺）');
+    push('');
+    PRICE_BASIS.sources.forEach(function (s) {
+      push(s.n + '. ' + s.title + '（' + s.site + (s.date && s.date !== '未标注' ? '，' + s.date : '') + '）' + s.url + '  — ' + s.fetched);
+      s.points.forEach(function (p) { push('   - ' + p); });
+    });
+    push('');
+    push('## 四、落地节奏（按每个智能体的上限工期串行，稳妥版）');
+    push('');
+    r.phases.forEach(function (p) { push('- **' + p.label + '｜' + p.title + '**：' + p.goal); });
+    push('- 合计：' + r.totals.workLow + '–' + r.totals.workHigh + ' 个工作日（约 ' + r.totals.workWeeksLow + '–' + r.totals.workWeeksHigh + ' 周，串行）；并行需要额外人手，总人天不变。');
+    push('');
+    push('## 五、边界与人工确认（红线）');
+    push('');
+    r.redlines.forEach(function (x) { push('- ' + x); });
+    push('');
+    push('## 下一步（只需三件事）');
+    push('');
+    r.nextSteps.forEach(function (x, i) { push((i + 1) + '. ' + x); });
+    push('');
+    push('---');
+    push('数命 SPU 社区 · SAIG T06 赛席 · 本报告由本地规则引擎生成，未调用外部接口、未上传任何数据。样例企业均为虚构演示。');
+    return L.join('\n') + '\n';
+  }
+
+  /* ============================== 9. 自检 ============================== */
+  function checkReport(rep) {
+    var errs = [];
+    if (!rep) return ['report is empty'];
+    if (!rep.agents || rep.agents.length !== 3) errs.push('必须正好 3 个智能体建议');
+    var ids = {};
+    (rep.agents || []).forEach(function (a) { if (ids[a.id]) errs.push('智能体重复: ' + a.id); ids[a.id] = 1; });
+    if (!(rep.totals.priceLow > 0) || !(rep.totals.priceHigh >= rep.totals.priceLow)) errs.push('价格区间不合法');
+    if (!(rep.totals.workLow > 0)) errs.push('工期不合法');
+    if (!rep.snapshot || Object.keys(rep.snapshot).length !== 10) errs.push('现状快照必须 10 项');
+    if (rep.missing && rep.missing.length) errs.push('缺答案: ' + rep.missing.join(','));
+    if (!rep.priceBasis || !rep.priceBasis.sources || !rep.priceBasis.sources.length) errs.push('缺价格依据来源');
+    if (!rep.markdown || rep.markdown.length < 2000) errs.push('Markdown 报告过短');
+    // 红线：不能出现收益承诺类措辞
+    var bad = [/提升\s*\d+%/, /提高\s*\d+%/, /节省\s*\d+/, /多赚\s*\d+/, /增收\s*\d+/, /降本\s*\d+/, /保证收益/, /回报率/];
+    bad.forEach(function (re) { if (re.test(rep.markdown)) errs.push('疑似收益承诺: ' + re); });
+    if (!/不承诺收益数字/.test(rep.markdown)) errs.push('缺少“不承诺收益数字”红线声明');
+    return errs;
+  }
+
+  return {
+    VERSION: VERSION,
+    QUESTIONS: QUESTIONS,
+    AGENTS: AGENTS,
+    SAMPLES: SAMPLES,
+    PRICE_BASIS: PRICE_BASIS,
+    BUDGET_CAP: BUDGET_CAP,
+    parseAnswer: parseAnswer,
+    qById: qById,
+    labelOf: labelOf,
+    optOf: optOf,
+    fmtTime: fmtTime,
+    fmtMoney: fmtMoney,
+    fmtRangeMoney: fmtRangeMoney,
+    generateReport: generateReport,
+    buildMarkdown: buildMarkdown,
+    checkReport: checkReport,
+    getSample: getSample,
+    sampleProfile: sampleProfile,
+    effortFor: effortFor
+  };
+});
+</script>
+<script>/* SAIG #31 企业 AI 转型快速诊断 · 应用层（原生 JS，单文件离线运行，零外部接口） */
+(function () {
+  'use strict';
+  var E = window.DiagEngine;
+  if (!E) { console.error('DiagEngine 未加载'); return; }
+
+  var QUESTIONS = E.QUESTIONS;
+  var LOG_KEY = 'saig31.log.v1';
+  var Q_SHORT = { industry: '行业', size: '规模', pain: '最想解决', volume: '月频次', data: '资料在哪', platform: '平台', systems: '系统', boundary: '数据边界', budget: '预算', team: '协作' };
+  var SNAP_LABEL = { industry: '行业', size: '规模', pain: '最想先解决', volume: '发生频次', data: '资料在哪', platform: '协作平台', systems: '业务系统', boundary: '数据边界', budget: '预算', team: '协作' };
+
+  var S = {
+    view: 'home', active: false, reporting: false,
+    name: '', answers: {}, answerTexts: {}, qIndex: 0,
+    startAt: null, elapsedBase: 0, timerId: null,
+    demoFromSample: null, report: null, reportSource: '',
+    logs: []
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtLogTime(ts) {
+    var d = new Date(ts);
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function toast(msg) {
+    var box = document.getElementById('toastWrap'); if (!box) return;
+    var el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+  }
+
+  /* ---------------- 计时 ---------------- */
+  function currentElapsed() {
+    var base = S.elapsedBase || 0;
+    if (S.startAt) return base + Math.max(1, Math.round((Date.now() - S.startAt) / 1000));
+    return base;
+  }
+  function tickTimer() {
+    var t = E.fmtTime(currentElapsed());
+    var ct = document.getElementById('chatTimer'); if (ct) ct.textContent = t;
+    var tt = document.getElementById('topTimer'); if (tt && S.view === 'chat' && S.active) { tt.classList.remove('hide'); tt.textContent = t; }
+  }
+  function startTimer() { if (S.timerId) return; S.timerId = setInterval(tickTimer, 500); tickTimer(); }
+  function stopTimer() { if (S.timerId) { clearInterval(S.timerId); S.timerId = null; } }
+
+  /* ---------------- 使用记录（本地） ---------------- */
+  function loadLogs() {
+    try { var raw = localStorage.getItem(LOG_KEY); var a = raw ? JSON.parse(raw) : []; S.logs = Array.isArray(a) ? a.slice(-100) : []; }
+    catch (e) { S.logs = []; }
+  }
+  function saveLogs() { try { localStorage.setItem(LOG_KEY, JSON.stringify(S.logs.slice(-100))); } catch (e) { /* 容量满或禁用时忽略 */ } }
+  function addLog(kind, text) {
+    S.logs.push({ t: Date.now(), k: kind, x: text || '' });
+    if (S.logs.length > 100) S.logs = S.logs.slice(-100);
+    saveLogs();
+    if (S.view === 'guide') renderLogs();
+  }
+  function renderLogs() {
+    var box = document.getElementById('guideLogs'); if (!box) return;
+    if (!S.logs.length) {
+      box.innerHTML = '<li class="log-empty">还没有使用记录。完成一次诊断、下载或打印后，这里会出现记录（只保存在本机浏览器）。</li>';
+      return;
+    }
+    var rows = S.logs.slice(-12).reverse().map(function (e) {
+      return '<li><span class="lt">' + esc(fmtLogTime(e.t)) + '</span><span class="lk">' + esc(e.k) + '</span><span>' + esc(e.x || '') + '</span></li>';
+    }).join('');
+    box.innerHTML = rows + '<li class="log-empty">共 ' + S.logs.length + ' 条，仅显示最近 12 条；只保存在本机浏览器，不上传。</li>';
+  }
+  function clearLogs() {
+    S.logs = []; saveLogs(); renderLogs(); toast('已清空本机使用记录');
+  }
+
+  /* ---------------- 视图 ---------------- */
+  function showView(view) {
+    if (['home', 'chat', 'report', 'samples', 'price', 'guide'].indexOf(view) < 0) view = 'home';
+    S.view = view;
+    document.body.setAttribute('data-view', view);
+    $$('.view').forEach(function (sec) { sec.classList.toggle('on', sec.id === 'view-' + view); });
+    var active = view === 'report' ? (S.reportSource === 'sample' ? 'samples' : 'chat') : view;
+    $$('#nav button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-go') === active); });
+    var tt = document.getElementById('topTimer');
+    if (tt) {
+      if (view === 'chat' && S.active) { tt.classList.remove('hide'); tt.textContent = E.fmtTime(currentElapsed()); }
+      else if (view === 'report' && S.report) { tt.classList.remove('hide'); tt.textContent = E.fmtTime(S.report.elapsedSec); }
+      else tt.classList.add('hide');
+    }
+    if (view === 'guide') renderLogs();
+    if (view === 'chat') { var mc = document.getElementById('chatMsgs'); if (mc) mc.scrollTop = mc.scrollHeight; }
+    window.scrollTo(0, 0);
+  }
+  function go(view) {
+    if (view === 'chat') {
+      if (!S.active) { startChat(); return; }
+      showView('chat'); return;
+    }
+    showView(view);
+  }
+
+  /* ---------------- 对话 ---------------- */
+  function startChat() {
+    var ci = document.getElementById('companyInput');
+    S.name = ci ? String(ci.value || '').trim() : '';
+    stopTimer();
+    S.active = true; S.reporting = false;
+    S.answers = {}; S.answerTexts = {}; S.qIndex = 0;
+    S.startAt = null; S.elapsedBase = 0;
+    S.demoFromSample = null; S.report = null; S.reportSource = '';
+    renderChat(); renderSide(); showView('chat');
+    addLog('开始诊断', '进入 10 问对话' + (S.name ? ' · ' + S.name : ' · 未填企业称呼'));
+    setTimeout(function () { var el = document.getElementById('chatInput'); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } }, 60);
+  }
+
+  function replaySample(id, step, elapsed) {
+    var smp = E.getSample(id); if (!smp) return;
+    stopTimer();
+    step = (step == null || !isFinite(step)) ? 10 : Math.max(0, Math.min(10, Math.floor(step)));
+    S.name = smp.name;
+    S.answers = {}; S.answerTexts = {};
+    for (var i = 0; i < step; i++) {
+      var q = QUESTIONS[i]; var v = smp.answers[q.id];
+      if (!v) break;
+      S.answers[q.id] = v; S.answerTexts[q.id] = E.labelOf(q.id, v);
+    }
+    S.qIndex = Math.min(step, Object.keys(S.answers).length);
+    S.startAt = null;
+    if (elapsed != null && isFinite(elapsed)) S.elapsedBase = elapsed;
+    else S.elapsedBase = S.qIndex >= 10 ? smp.demoElapsed : 0;
+    S.demoFromSample = id; S.reporting = false; S.report = null; S.reportSource = ''; S.active = true;
+    renderChat(); renderSide(); showView('chat');
+  }
+
+  function chatMsgsHTML() {
+    var html = '';
+    for (var i = 0; i < S.qIndex; i++) {
+      var q = QUESTIONS[i]; if (!q) continue;
+      var label = E.labelOf(q.id, S.answers[q.id]);
+      var shown = S.answerTexts[q.id] || label;
+      html += '<div class="msg"><span class="avatar">诊</span><div class="bubble"><div class="qn">问题 ' + (i + 1) + ' / 10</div>' + esc(q.q) + '</div></div>';
+      html += '<div class="msg me"><span class="avatar">你</span><div class="bubble">' + esc(shown) + (shown !== label ? '<span class="ans-note">已识别为：' + esc(label) + '</span>' : '') + '</div></div>';
+    }
+    if (S.qIndex < 10) {
+      var cq = QUESTIONS[S.qIndex];
+      html += '<div class="msg"><span class="avatar">诊</span><div class="bubble"><div class="qn">问题 ' + (S.qIndex + 1) + ' / 10 · ' + esc(cq.group) + '</div>' + esc(cq.q) + '<div class="why">' + esc(cq.why) + '</div></div></div>';
+    } else {
+      html += '<div class="chat-done"><div class="big">10 个问题，答完了。</div><div class="muted small">' +
+        (S.demoFromSample ? '这是样例回放；点击下方按钮查看虚构样例报告。' : '报告已生成，正在打开。') + '</div>' +
+        (S.demoFromSample ? '<div class="btn-row" style="justify-content:center;margin-top:10px"><button class="btn btn-primary" type="button" data-act="report-from-chat">查看诊断报告 →</button></div>' : '') + '</div>';
+    }
+    return html;
+  }
+  function chatAskHTML() {
+    if (S.qIndex >= 10) return '';
+    var q = QUESTIONS[S.qIndex];
+    var opts = q.options.map(function (o) {
+      return '<button type="button" class="opt" data-v="' + esc(o.v) + '">' + esc(o.label) + '</button>';
+    }).join('');
+    return '<div class="opts">' + opts + '</div>' +
+      '<div class="chat-form"><input class="chat-input" id="chatInput" type="text" maxlength="120" autocomplete="off" placeholder="也可以直接打字，例如：' + esc(q.options[0].label) + '" aria-label="回答第 ' + (S.qIndex + 1) + ' 问"><button class="btn btn-primary" id="chatSend" type="button">发送</button></div>' +
+      '<div class="chat-hint">点最接近你的一项；打字也认，但只按关键词与数字识别，识别不了会请你改选，不会替你猜。</div>' +
+      '<div class="chat-err" id="chatErr" role="alert"></div>';
+  }
+  function renderChat() {
+    var banner = document.getElementById('chatBanner');
+    if (banner) {
+      if (S.demoFromSample) {
+        var smp = E.getSample(S.demoFromSample);
+        banner.style.display = 'flex';
+        banner.innerHTML = '<b>样例回放 · 虚构演示</b><span>' + esc(smp.label) + ' · ' + esc(smp.meta) + ' · 已填 ' + S.qIndex + ' / 10 问；继续作答会基于这位虚构企业生成报告。</span><button class="btn btn-sm" type="button" data-sample-open="' + esc(smp.id) + '">直接看样例报告 →</button>';
+      } else { banner.style.display = 'none'; banner.innerHTML = ''; }
+    }
+    var title = document.getElementById('chatTitle');
+    if (title) title.textContent = S.demoFromSample ? ('样例回放 · ' + S.name) : (S.qIndex >= 10 ? ('诊断完成 · ' + (S.name || '贵司')) : ('正在诊断 · ' + (S.name || '贵司')));
+    var sub = document.getElementById('chatSub');
+    if (sub) sub.textContent = S.qIndex >= 10 ? ('10 / 10 已完成 · 用时 ' + E.fmtTime(currentElapsed())) : ('第 ' + (S.qIndex + 1) + ' / 10 问 · ' + (S.startAt ? '计时中' : '第一次回答开始计时'));
+    var bar = document.getElementById('chatBar'); if (bar) bar.style.width = (S.qIndex / 10 * 100) + '%';
+    var ct = document.getElementById('chatTimer'); if (ct) ct.textContent = E.fmtTime(currentElapsed());
+    var msgs = document.getElementById('chatMsgs');
+    if (msgs) { msgs.innerHTML = chatMsgsHTML(); msgs.scrollTop = msgs.scrollHeight; }
+    var ask = document.getElementById('chatAsk'); if (ask) ask.innerHTML = chatAskHTML();
+  }
+  function renderSide() {
+    var cnt = document.getElementById('pfCount'); if (cnt) cnt.textContent = S.qIndex + ' / 10';
+    var comp = document.getElementById('pfCompany'); if (comp) comp.textContent = S.name || '未命名企业';
+    var box = document.getElementById('pfRows'); if (!box) return;
+    var rows = QUESTIONS.map(function (q, i) {
+      var done = i < S.qIndex && !!S.answers[q.id];
+      var cur = i === S.qIndex && S.qIndex < 10;
+      var cls = cur ? 'cur' : (done ? '' : 'todo');
+      var val = done ? E.labelOf(q.id, S.answers[q.id]) : (cur ? '正在回答' : '待答');
+      return '<div class="pf-row ' + cls + '"><span class="k">' + Q_SHORT[q.id] + '</span><span class="v">' + esc(val) + '</span></div>';
+    }).join('');
+    rows += '<div class="pf-done"><span>已回答 ' + S.qIndex + ' / 10</span><span>' + (S.qIndex < 10 ? '下一题：' + Q_SHORT[QUESTIONS[S.qIndex].id] : '完成') + '</div>';
+    box.innerHTML = rows;
+  }
+  function setChatErr(msg) { var el = document.getElementById('chatErr'); if (el) el.textContent = msg || ''; }
+
+  function acceptAnswer(value, label, rawText) {
+    if (!S.active || S.qIndex >= 10) return;
+    var q = QUESTIONS[S.qIndex];
+    if (!S.startAt) { S.startAt = Date.now(); startTimer(); }
+    S.answers[q.id] = value;
+    S.answerTexts[q.id] = rawText ? rawText : label;
+    S.qIndex += 1;
+    renderChat(); renderSide();
+    if (S.qIndex >= 10) finishDiagnosis();
+  }
+  function chooseOption(v) {
+    if (!S.active || S.qIndex >= 10) return;
+    var q = QUESTIONS[S.qIndex]; var o = E.optOf(q.id, v); if (!o) return;
+    acceptAnswer(o.v, o.label, null);
+  }
+  function submitTyped() {
+    if (!S.active || S.qIndex >= 10) return;
+    var input = document.getElementById('chatInput'); if (!input) return;
+    var raw = String(input.value || '').trim();
+    if (!raw) { setChatErr('先点一个选项，或输入一句回答。'); input.focus(); return; }
+    var q = QUESTIONS[S.qIndex];
+    var r = E.parseAnswer(q.id, raw);
+    if (!r) { setChatErr('没识别出这个回答。可以点上面的选项，或换个说法（例如“300 人”、“报价最慢”）。'); input.focus(); return; }
+    acceptAnswer(r.value, r.label, raw);
+  }
+
+  function finishDiagnosis() {
+    if (S.reporting || S.qIndex < 10) return;
+    S.reporting = true;
+    var elapsed = currentElapsed();
+    stopTimer();
+    S.elapsedBase = elapsed; S.startAt = null;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var rep = E.generateReport({ name: S.name, answers: S.answers }, { sample: !!S.demoFromSample, elapsedSec: elapsed });
+    var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+    rep.generateMs = Math.max(0, Math.round(t1 - t0));
+    rep.demoFromSample = S.demoFromSample || null;
+    S.report = rep;
+    S.reportSource = S.demoFromSample ? 'sample' : 'live';
+    S.active = false;
+    renderReport();
+    showView('report');
+    addLog(S.demoFromSample ? '样例报告' : '生成报告', rep.name + ' · 用时 ' + rep.elapsedLabel + ' · ' + rep.totals.priceText);
+    toast(rep.sample ? '虚构样例报告已生成 · 用时 ' + rep.elapsedLabel : '报告已生成 · 用时 ' + rep.elapsedLabel);
+    S.reporting = false;
+  }
+
+  /* ---------------- 样例 / 首页 ---------------- */
+  function sampleReport(id) {
+    var s = E.getSample(id); if (!s) return null;
+    var r = E.generateReport(E.sampleProfile(id), { sample: true, elapsedSec: s.demoElapsed });
+    r.demoSample = s;
+    return r;
+  }
+  function prescHTML(r) {
+    return '<div class="presc">' +
+      '<div class="presc-top"><span>样例处方 · 虚构演示</span><span>' + esc(r.name) + '</span></div>' +
+      '<h3>先做「' + esc(r.agents[0].name) + '」</h3>' +
+      '<div class="pc-meta">' + r.agents[0].daysLow + '–' + r.agents[0].daysHigh + ' 人天 · 约 ' + r.agents[0].workLow + '–' + r.agents[0].workHigh + ' 个工作日出首版</div>' +
+      '<p class="pc-line">' + esc(r.headline) + '</p>' +
+      r.agents.map(function (x, i) {
+        return '<div class="presc-row"><span class="no">0' + (i + 1) + '</span><span class="nm">' + esc(x.name) + '<small>' + esc(x.short) + ' · ' + esc(x.advice) + '</small></span><span class="pr">' + esc(x.priceText) + '</span></div>';
+      }).join('') +
+      '<div class="presc-total"><span>三项合计 · ' + esc(r.totals.daysText) + '</span><b>' + esc(r.totals.priceText) + '</b></div>' +
+      '<div class="presc-stamp">虚构<br>样例</div>' +
+      '<div class="presc-foot">由 10 个问题生成 · 不含硬件 / 许可 / 驻场 · 不承诺收益数字</div>' +
+      '</div>';
+  }
+  function homeCardHTML(s, i) {
+    var r = sampleReport(s.id);
+    return '<div class="sample-card">' +
+      '<div class="sc-top"><span class="tag fict">虚构演示</span><span>0' + (i + 1) + ' / 03</span></div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<div class="sc-meta">' + esc(s.meta) + '</div>' +
+      '<div class="sc-pain">最想先解决：' + esc(s.painText) + '</div>' +
+      '<p class="sc-blurb">' + esc(s.blurb) + '</p>' +
+      '<div class="sc-nums"><div><b>' + E.fmtTime(s.demoElapsed) + '</b>样例用时</div><div><b>' + esc(r.totals.priceText) + '</b>参考价格</div><div><b>' + esc(r.agents[0].short) + '</b>先做</div></div>' +
+      '<div class="sc-actions"><button class="btn btn-sm btn-primary" type="button" data-sample-open="' + esc(s.id) + '">看诊断报告</button><button class="btn btn-sm" type="button" data-sample-replay="' + esc(s.id) + '">看对话回放</button></div>' +
+      '</div>';
+  }
+  function libCardHTML(s, i) {
+    var r = sampleReport(s.id);
+    return '<div class="lib-card">' +
+      '<div class="sc-top"><span class="tag fict">虚构演示</span><span>0' + (i + 1) + ' / 03</span></div>' +
+      '<h3>' + esc(s.label) + '</h3>' +
+      '<div class="sc-pain">最想先解决：' + esc(s.painText) + '</div>' +
+      '<p class="sc-blurb">' + esc(s.blurb) + '</p>' +
+      '<div class="lib-nums"><div><b>' + esc(r.totals.priceText) + '</b>参考价格</div><div><b>' + esc(r.totals.daysText) + '</b>人天</div><div><b>' + esc(r.totals.workText) + '</b>工期（串行）</div><div><b>' + E.fmtTime(s.demoElapsed) + '</b>样例用时</div></div>' +
+      '<div class="lib-actions"><button class="btn btn-sm btn-primary" type="button" data-sample-open="' + esc(s.id) + '">打开诊断报告</button><button class="btn btn-sm" type="button" data-sample-replay="' + esc(s.id) + '">回放 10 问对话</button></div>' +
+      '</div>';
+  }
+  function renderHome() {
+    var box = document.getElementById('homePresc');
+    if (box) { var r = sampleReport('huachen'); if (r) box.innerHTML = prescHTML(r); }
+    var hs = document.getElementById('homeSamples');
+    if (hs) hs.innerHTML = E.SAMPLES.map(function (s, i) { return homeCardHTML(s, i); }).join('');
+  }
+  function renderSampleLib() {
+    var box = document.getElementById('sampleLib');
+    if (box) box.innerHTML = E.SAMPLES.map(function (s, i) { return libCardHTML(s, i); }).join('');
+  }
+  function openSample(id) {
+    var smp = E.getSample(id); if (!smp) return;
+    var frozen = currentElapsed(); stopTimer(); S.elapsedBase = frozen; S.startAt = null;
+    var rep = E.generateReport(E.sampleProfile(id), { sample: true, elapsedSec: smp.demoElapsed });
+    rep.demoFromSample = id;
+    S.report = rep; S.reportSource = 'sample'; S.demoFromSample = null; S.active = false;
+    renderReport(); showView('report');
+    addLog('样例报告', smp.label);
+  }
+
+  /* ---------------- 报告 ---------------- */
+  function agentHTML(a, i) {
+    var parts = a.parts.map(function (p) { return '<i style="flex:' + (p.high || 0.01) + '"></i>'; }).join('');
+    var legend = a.parts.map(function (p) { return '<span><b></b>' + esc(p.name) + ' ' + p.low + '–' + p.high + '</span>'; }).join('');
+    return '<article class="agent">' +
+      '<div class="ag-head">' +
+        '<div class="ag-idx">0' + (i + 1) + '</div>' +
+        '<div class="ag-t">' +
+          '<div><span class="advice a' + (i + 1) + '">' + esc(a.advice) + '</span><span class="ag-short">' + esc(a.short) + '</span></div>' +
+          '<h3>' + esc(a.name) + '</h3>' +
+          '<p class="ag-why">' + esc(a.why) + '</p>' +
+        '</div>' +
+        '<div class="ag-price">' +
+          '<div class="n">' + esc(a.priceText) + '</div>' +
+          '<div class="s">' + a.daysLow + '–' + a.daysHigh + ' 人天 · ' + a.workLow + '–' + a.workHigh + ' 个工作日</div>' +
+          '<div class="s">' + esc(a.phaseLabel) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ag-grid">' +
+        '<div class="ag-col">' +
+          '<div class="ag-h">为什么是它</div>' +
+          '<p class="ag-why">' + esc(a.purpose) + '</p>' +
+          '<div class="ag-h">给谁用 · 入口</div>' +
+          '<div class="kv"><span class="k">使用者</span><span class="v">' + esc(a.who) + '</span></div>' +
+          '<div class="kv"><span class="k">入口</span><span class="v">' + esc(a.entry) + '</span></div>' +
+          '<div class="ag-h">工作流</div>' +
+          '<ol class="ag-steps">' + a.workflow.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ol>' +
+          '<div class="ag-h">要准备的数据</div>' +
+          '<p class="judge">' + esc(a.inputs) + '</p>' +
+          '<div class="ag-h">产出</div>' +
+          '<p class="judge">' + esc(a.outputs) + '</p>' +
+        '</div>' +
+        '<div class="ag-col">' +
+          '<div class="ag-h">人工确认 <em>不可省</em></div>' +
+          '<p class="judge">' + esc(a.human) + '</p>' +
+          '<div class="ag-two">' +
+            '<div class="ag-box do"><div class="bt">首版就做</div><p>' + esc(a.mvp) + '</p></div>' +
+            '<div class="ag-box dont"><div class="bt">首版不做</div><p>' + esc(a.notdo) + '</p></div>' +
+          '</div>' +
+          '<div class="ag-h">验收看行为，不看收益</div>' +
+          '<ul class="ag-metrics">' + a.metrics.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' +
+          '<div class="ag-h">人天怎么拆 <em>' + a.daysLow + '–' + a.daysHigh + ' 人天</em></div>' +
+          '<div class="parts-wrap"><div class="parts">' + parts + '</div><div class="pl">' + legend + '</div></div>' +
+          '<p class="ag-deps"><b>前置条件：</b>' + esc(a.deps) + '</p>' +
+        '</div>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function reportHTML(r) {
+    var snap = ['industry', 'size', 'pain', 'volume', 'data', 'platform', 'systems', 'boundary', 'budget', 'team'].map(function (k) {
+      return '<div class="snap"><div class="k">' + SNAP_LABEL[k] + '</div><div class="v">' + esc(r.snapshot[k] || '—') + '</div></div>';
+    }).join('');
+    var mats = r.maturity.map(function (m) {
+      return '<div class="mat"><div class="mat-line"><span class="mat-name">' + esc(m.name) + '</span><span class="mat-bar"><i style="width:' + (m.score * 20) + '%"></i></span><span class="mat-score"><b>' + m.score + '</b> / 5 · ' + esc(m.word) + '</span></div><p class="mat-note">' + esc(m.note) + '</p></div>';
+    }).join('');
+    var constrs = r.constraints.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+    var agents = r.agents.map(agentHTML).join('');
+    var rows = r.agents.map(function (a, i) {
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(a.name) + '</b><div class="small muted">' + esc(a.advice) + ' · ' + esc(a.phaseLabel) + '</div></td><td class="num">' + a.daysLow + '–' + a.daysHigh + '</td><td class="num">' + esc(a.priceText) + '</td><td class="num">' + a.workLow + '–' + a.workHigh + '</td></tr>';
+    }).join('');
+    var sources = r.priceBasis.sources.map(function (s) {
+      var isFull = /全文/.test(s.fetched || '');
+      return '<div class="src"><h4>' + s.n + '. ' + esc(s.title) + ' <span class="tag ' + (isFull ? 'ok' : 'warn') + '">' + esc(s.fetched || '') + '</span> <span class="tag">' + esc(s.site) + ((s.date && s.date !== '未标注') ? ' · ' + esc(s.date) : '') + '</span></h4>' +
+        '<div class="u"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></div>' +
+        '<ul>' + (s.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    var phases = r.phases.map(function (p) {
+      return '<div class="phase"><div class="wk">' + esc(p.label) + '</div><h4>' + esc(p.title) + '</h4><p>' + esc(p.goal) + '</p></div>';
+    }).join('');
+    var redlines = r.redlines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var next = r.nextSteps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var metaMs = r.generateMs != null ? '<span>本机生成耗时 <b>' + r.generateMs + ' ms</b></span>' : '';
+    return '<div class="report">' +
+      (r.sample ? '<div class="rep-banner sample" style="margin:0 0 12px">虚构示例 · 这是虚构企业的演示数据，不代表任何真实企业</div>' : '') +
+      '<div class="rep-hero">' +
+        '<div class="rep-eyebrow">AI TRANSFORMATION DIAGNOSIS · ' + (r.sample ? '虚构样例' : '企业 AI 转型快速诊断') + '</div>' +
+        '<h1>给「<span>' + esc(r.name) + '</span>」的<br>AI 转型快速诊断</h1>' +
+        '<div class="rep-meta">' +
+          '<span>诊断编号 <b>' + esc(r.id) + '</b></span>' +
+          '<span>生成时间 <b>' + esc(r.generatedAt) + '</b></span>' +
+          '<span>作答 <b>' + r.answerCount + ' / 10 题</b></span>' +
+          '<span>用时 <b>' + esc(r.elapsedLabel) + '</b> · 20 分钟目标 <b class="' + (r.twentyPass ? 'ok' : 'warn') + '">' + (r.twentyPass ? '达成' : '超出') + '</b></span>' +
+          '<span class="' + (r.sample ? 'warn' : 'ok') + '">' + (r.sample ? '虚构演示数据' : '真实作答') + '</span>' + metaMs +
+        '</div>' +
+      '</div>' +
+      '<div class="hero-concl">' +
+        '<div class="hc-label">一句话结论</div>' +
+        '<div class="hc-text">' + esc(r.headline) + '</div>' +
+        '<div class="hc-note">只给方向与区间，不承诺收益数字；正式报价需按你的接口与资料量重新询价。</div>' +
+      '</div>' +
+      '<section class="rep-sec">' +
+        '<div class="rs-head"><span class="rs-num">01</span><h2>现状：十个回答拼出的画像</h2><span class="rs-sub">起点判断 + 前置约束</span></div>' +
+        '<div class="snap-grid">' + snap + '</div>' +
+        '<div class="diag-grid">' +
+          '<div class="card-soft"><h3>起步条件 <small>1–5 分，按你的回答打分</small></h3>' + mats + '</div>' +
+          '<div class="card-soft"><h3>诊断判断</h3><p class="judge">' + esc(r.judge) + '</p><h3 style="margin-top:14px">先要解决的约束</h3><ol class="constr">' + constrs + '</ol></div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="rep-sec">' +
+        '<div class="rs-head"><span class="rs-num">02</span><h2>三个可落地的智能体建议</h2><span class="rs-sub">按顺序做：先做一个，验收通过再续</span></div>' + agents +
+      '</section>' +
+      '<section class="rep-sec">' +
+        '<div class="rs-head"><span class="rs-num">03</span><h2>工期与价格区间</h2><span class="rs-sub">按你的接口、资料与预算估算</span></div>' +
+        '<div class="table-wrap"><table class="rep-table"><thead><tr><th>顺序</th><th>智能体</th><th style="text-align:right">人天</th><th style="text-align:right">参考价格</th><th style="text-align:right">出首版（工作日）</th></tr></thead><tbody>' + rows +
+          '<tr class="total"><td colspan="2">三项合计 · 按顺序串行（第 1 个验收后启动下一个）</td><td class="num">' + esc(r.totals.daysText) + '</td><td class="num">' + esc(r.totals.priceText) + '</td><td class="num">' + esc(r.totals.workText) + '</td></tr>' +
+        '</tbody></table></div>' +
+        '<div class="gate ' + esc(r.budget.level) + '"><b>预算闸门</b> · ' + esc(r.budget.text) + '</div>' +
+        '<div class="cost-row"><span>上线后月运行成本（估算）</span><span class="big">' + esc(r.runCost.text) + '</span><span>月任务量按 ' + r.runCost.tasksLow + '–' + r.runCost.tasksHigh + ' 次估算</span></div>' +
+        '<p class="cost-note">' + esc(r.runCost.note) + '</p>' +
+        '<div class="formula-grid">' +
+          '<div><b>价格：</b>人天 × 综合单价 ¥2,000–3,200 / 人天；低位对齐公开算账示例的 ¥2,000，高位为写入假设的 +60%。</div>' +
+          '<div><b>工期：</b>人天 ÷ 并行人数（低位 2 人、高位 1.5 人）÷ 0.8 有效系数 + 等待 2–5 个工作日，逐项向上取整。</div>' +
+        '</div>' +
+        '<h4 style="font-family:var(--serif);font-size:16px;margin:16px 0 6px">口径校验：公开依据</h4>' + sources +
+        '<p class="cost-note">不含项：算力硬件、模型许可、第三方 API 费用、长期驻场、企业内部人力成本、税费差异，以及私有化部署的 GPU / 服务器；这些都要单独询价。</p>' +
+      '</section>' +
+      '<section class="rep-sec">' +
+        '<div class="rs-head"><span class="rs-num">04</span><h2>落地节奏</h2><span class="rs-sub">按上限工期串行；第 1 个验收通过，再启动下一个</span></div>' +
+        '<div class="phases">' + phases + '</div>' +
+      '</section>' +
+      '<section class="rep-sec">' +
+        '<div class="rs-head"><span class="rs-num">05</span><h2>边界与人工确认</h2><span class="rs-sub">这些红线不随任何需求放宽</span></div>' +
+        '<ul class="redlines">' + redlines + '</ul>' +
+        '<div class="card-soft" style="margin-top:18px"><h3>下一步：3 件可以马上做的事</h3><ol class="next">' + next + '</ol></div>' +
+      '</section>' +
+      '<div class="rep-foot"><span><b>企业 AI 转型快速诊断</b> · 数命 SPU 社区 · SAIG T06</span><span>本地规则引擎 · 未调用外部接口 · ' + (r.sample ? '虚构样例，不代表真实企业' : '结果仅为参考，不构成报价或收益承诺') + '</span></div>' +
+      '</div>';
+  }
+
+  function renderReport() {
+    var r = S.report; if (!r) return;
+    var banner = document.getElementById('repBanner');
+    if (banner) {
+      banner.className = 'rep-banner' + (r.sample ? ' sample' : '');
+      banner.textContent = r.sample ? '虚构示例 · 不代表真实企业，数据仅供演示' : '真实对话生成 · 本地规则引擎，未调用外部接口';
+    }
+    var body = document.getElementById('reportBody'); if (body) body.innerHTML = reportHTML(r);
+  }
+
+  function downloadMd() {
+    var r = S.report; if (!r) return;
+    var name = 'AI转型诊断-' + r.name + '-' + r.id + '.md';
+    try {
+      var blob = new Blob([r.markdown], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      addLog('下载', 'Markdown · ' + name);
+      toast('已开始下载 Markdown：' + name);
+    } catch (e) { toast('下载未成功：' + (e && e.message ? e.message : '浏览器限制')); }
+  }
+  function doPrint() {
+    var r = S.report; if (!r) return;
+    addLog('打印', '打印 / 存为 PDF · ' + r.id);
+    try { window.print(); toast('已打开打印对话框；目标选“另存为 PDF”'); }
+    catch (e) { toast('当前浏览器未打开打印；请用“下载 Markdown”'); }
+  }
+  function copyMd() {
+    var r = S.report; if (!r) return;
+    var text = r.markdown;
+    function done() { addLog('复制', '复制 Markdown 全文 · ' + r.id); toast('已复制报告全文'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand && document.execCommand('copy'); ta.remove();
+        if (ok) done(); else toast('浏览器未允许复制；请用“下载 Markdown”或手动选择报告正文。');
+      } catch (e) { toast('浏览器未允许复制；请用“下载 Markdown”。'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  /* ---------------- 事件 ---------------- */
+  function doAction(act) {
+    if (act === 'rediagnose') { startChat(); return; }
+    if (act === 'report-from-chat') {
+      if (S.report) { renderReport(); showView('report'); }
+      else finishDiagnosis();
+      return;
+    }
+    if (act === 'download') { downloadMd(); return; }
+    if (act === 'print') { doPrint(); return; }
+    if (act === 'copy') { copyMd(); return; }
+  }
+
+  function onClick(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var goBtn = t.closest('[data-go]');
+    if (goBtn) { go(goBtn.getAttribute('data-go')); return; }
+    if (t.closest('#btnStart')) { startChat(); return; }
+    if (t.closest('#brandBtn')) { showView('home'); return; }
+    if (t.closest('#btnChatRestart')) { startChat(); return; }
+    var so = t.closest('[data-sample-open]');
+    if (so) { openSample(so.getAttribute('data-sample-open')); return; }
+    var sr = t.closest('[data-sample-replay]');
+    if (sr) { replaySample(sr.getAttribute('data-sample-replay'), 10, null); return; }
+    var opt = t.closest('#chatAsk .opt');
+    if (opt) { chooseOption(opt.getAttribute('data-v')); return; }
+    if (t.closest('#chatSend')) { submitTyped(); return; }
+    var act = t.closest('[data-act]');
+    if (act) { doAction(act.getAttribute('data-act')); return; }
+    if (t.closest('#btnClearLogs')) { clearLogs(); return; }
+  }
+  function onKeydown(e) {
+    if (e.key !== 'Enter') return;
+    var t = e.target; if (!t) return;
+    if (t.id === 'chatInput') { e.preventDefault(); submitTyped(); }
+    else if (t.id === 'companyInput') { e.preventDefault(); startChat(); }
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    loadLogs();
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKeydown);
+    renderHome();
+    renderSampleLib();
+    renderSide();
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
+    if (q) {
+      var demo = q.get('demo');
+      if (demo === 'chat') {
+        var stepRaw = q.get('step'); var elRaw = q.get('elapsed');
+        var step = stepRaw == null ? 0 : parseInt(stepRaw, 10);
+        var el = elRaw == null ? null : parseInt(elRaw, 10);
+        replaySample(q.get('sample') || 'huachen', step, el);
+        return;
+      }
+      if (demo === 'report') { openSample(q.get('sample') || 'huachen'); return; }
+      if (q.get('sample')) { openSample(q.get('sample')); return; }
+      if (demo === 'price' || demo === 'samples' || demo === 'guide') { showView(demo); return; }
+    }
+    showView('home');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  // 供 e2e / 截图脚本做只读探针（不改变状态）
+  window.SAIG31 = {
+    state: function () {
+      return {
+        view: S.view, active: S.active, qIndex: S.qIndex, name: S.name,
+        answers: JSON.parse(JSON.stringify(S.answers)),
+        reportId: S.report ? S.report.id : null,
+        reportSample: S.report ? !!S.report.sample : null,
+        elapsed: currentElapsed(), logs: S.logs.length
+      };
+    },
+    version: E.VERSION
+  };
+})();
+</script>
+</body>
+</html>
