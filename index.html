@@ -35,6 +35,12 @@
   a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
   a.btn:hover{border-color:#3a5c86}
   a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  .shots{margin-top:30px}
+  .shots h3{font-size:19px;margin:0 0 12px}
+  .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
   .empty{margin-top:18px;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;line-height:1.7}
   footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
 </style>
@@ -63,11 +69,37 @@
         <div class="links">
           <a class="btn primary" href="SAIG10-dashboard/?reset=1&demo=1" target="_blank" rel="noopener">打开演示</a>
           <a class="btn" href="SAIG10-dashboard/" target="_blank" rel="noopener">正常入口</a>
-          <a class="btn" href="SAIG10-dashboard/%E4%B8%80%E9%A1%B5%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">一页使用说明</a>
+          <a class="btn" href="SAIG10-dashboard/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">一页使用说明</a>
         </div>
       </div>
     </article>
   </div>
+
+  <section class="shots">
+    <h3>#10 关键截图（5 张）</h3>
+    <div class="shotgrid">
+      <a class="shot" href="SAIG10-dashboard/screenshots/01-overview-1440.png" target="_blank" rel="noopener">
+        <img src="SAIG10-dashboard/screenshots/01-overview-1440.png" alt="01 看板总览" loading="lazy">
+        <span>01 · 看板总览（地图 + 列表 + 详情三联动）</span>
+      </a>
+      <a class="shot" href="SAIG10-dashboard/screenshots/02-linkage-1440.png" target="_blank" rel="noopener">
+        <img src="SAIG10-dashboard/screenshots/02-linkage-1440.png" alt="02 三联动" loading="lazy">
+        <span>02 · 地图 / 列表 / 模拟抓拍三联动</span>
+      </a>
+      <a class="shot" href="SAIG10-dashboard/screenshots/03-review-action-1440.png" target="_blank" rel="noopener">
+        <img src="SAIG10-dashboard/screenshots/03-review-action-1440.png" alt="03 人工复核处置" loading="lazy">
+        <span>03 · 人工复核：快捷备注 + 已处置</span>
+      </a>
+      <a class="shot" href="SAIG10-dashboard/screenshots/04-ledger-1440.png" target="_blank" rel="noopener">
+        <img src="SAIG10-dashboard/screenshots/04-ledger-1440.png" alt="04 处置记录哈希链" loading="lazy">
+        <span>04 · 处置记录与哈希链校验</span>
+      </a>
+      <a class="shot" href="SAIG10-dashboard/screenshots/05-report-1440.png" target="_blank" rel="noopener">
+        <img src="SAIG10-dashboard/screenshots/05-report-1440.png" alt="05 值班日报" loading="lazy">
+        <span>05 · 值班日报实时汇总导出</span>
+      </a>
+    </div>
+  </section>
 
   <div class="empty">
     其余订单正在逐单上线：每完成一单，就把它加进同一个仓库的独立目录。<br>
