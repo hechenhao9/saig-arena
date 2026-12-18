@@ -37,6 +37,22 @@
   a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
   footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
 </style>
+<style>
+  .dlbox{margin:18px 0 6px;padding:16px 18px;border:1px solid #2b5a7a;border-radius:14px;background:linear-gradient(180deg,#10223a,#0d1828);color:#e6f1ff}
+  .dlbox-h{font-size:18px;font-weight:800;letter-spacing:.2px}
+  .dlbox-p{margin:6px 0 12px;font-size:13.5px;line-height:1.7;color:#b9cfe4}
+  .dltiles{display:flex;flex-wrap:wrap;gap:10px}
+  .dltile{flex:1 1 200px;min-width:180px;display:block;padding:12px 14px;border:1px solid #2f6f9e;border-radius:12px;background:#12304d;color:#eaf5ff;text-decoration:none}
+  .dltile:hover{background:#184066}
+  .dltile b{display:block;font-size:15px}
+  .dltile span{display:block;margin-top:3px;font-size:12px;color:#9fc3e0}
+  .dlbox-meta{margin:12px 0 0;font-size:13px;line-height:1.8;color:#b9cfe4}
+  .dlbox-meta a{color:#7cc4ff}
+  .dlbox details{margin-top:10px;font-size:13px;color:#a9c4dc}
+  .dlbox details summary{cursor:pointer}
+  .dlbox details ul{margin:8px 0 0;padding-left:20px;line-height:1.8}
+  .dlbox code{background:#0f1829;border:1px solid #24405e;border-radius:4px;padding:1px 6px;font-size:12.5px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -53,9 +69,23 @@
     </div>
   </header>
 
-  <div class="notice">
-    <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压提交包 <code>SAIG01-crowd.zip</code> → 双击 <code>start.cmd</code>（或 <code>powershell -ExecutionPolicy Bypass -File run.ps1</code>）→ 浏览器打开 <code>http://127.0.0.1:8001/</code>。需要 Python 3.10+（实测 3.12），CPU 即可，模型权重随包；缺依赖时启动脚本自动 <code>pip install -r requirements.txt</code>。端口被占：<code>run.ps1 -Port 8002</code>。
-  </div>
+    <section class="dlbox" id="download">
+    <div class="dlbox-h">直接下载 · 选你的系统，双击就能用</div>
+    <p class="dlbox-p">点一个按钮下载 <b>启动文件（约 3 KB）</b> → 双击它：会自动取完整包（<b>69.6 MB</b>）并打开浏览器，<b>不用敲命令</b>。需要 Python 3.10+（没装会提示官网地址）。</p>
+    <div class="dltiles">
+      <a class="dltile" href="../downloads/launchers/SAIG01-crowd-win.bat" download><b>Windows 版</b><span>下载 .bat → 双击</span></a>
+      <a class="dltile" href="../downloads/launchers/SAIG01-crowd-mac.zip" download><b>macOS 版</b><span>下载 .zip → 解压后双击 start.command</span></a>
+      <a class="dltile" href="../downloads/launchers/SAIG01-crowd-linux.tar.gz" download><b>Linux 版</b><span>下载 .tar.gz → 解压后运行 start.sh</span></a>
+    </div>
+    <p class="dlbox-meta">也可以直接下完整包：<a href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG01-crowd.zip" download>SAIG01-crowd.zip（69.6 MB）</a><br>打开后地址 <code>http://127.0.0.1:8001/</code> · <b>仅本机浏览器</b>（不做局域网访问）· 首次启动会自动装依赖（约几分钟）</p>
+    <details><summary>手动启动 / 换端口 / 重置数据</summary>
+      <ul>
+        <li>Windows 手动：解压完整包后双击 <code>start.cmd</code>，或在目录里执行 <code>python app.py --port 8001</code>（首次先 <code>python -m pip install -r requirements.txt</code>，启动文件会自动做）。</li>
+        <li>macOS / Linux 手动：在目录里执行 <code>python3 app.py --port 8001</code>。</li>
+        <li>换端口：把上面的数字换成别的（如 <code>8100</code>），浏览器也打开对应端口。</li>
+      </ul>
+    </details>
+  </section>
 
   <h2>关键截图（5 张，点击看大图）</h2>
   <div class="shotgrid">
@@ -81,7 +111,7 @@
     <div class="cardbox">
       <h3>三步上手</h3>
       <ol>
-        <li>双击 <code>start.cmd</code>（或 <code>run.ps1</code>）→ 打开 <code>http://127.0.0.1:8001/</code>；画布出现图片即预热完成</li>
+        <li>点上方「Windows 版」（或其他系统）→ 双击下载到的启动文件 → 浏览器自动打开 <code>http://127.0.0.1:8001/</code>；画布出现图片即预热完成</li>
         <li>「换一张图」选本地图片，或「选择示例图片」挑 8 张 COCO128 之一</li>
         <li>「画监测区域」（≥3 点双击闭合）、「画出入口线」（点两下）→ 改阈值看四级变化；「保存到本机」留配置</li>
       </ol>
@@ -130,7 +160,7 @@
 
   <footer>
     SAIG #01 · 大客流风险识别与预警 · 演示素材为公开数据集 COCO128，识别结果仅作提示、须人工复核。<br>
-    GitHub Pages 仅托管本展示页；运行请按上方方式在本地启动。
+    GitHub Pages 仅托管本展示页；要运行请点上方「直接下载」，双击启动文件即可。
   </footer>
 </div>
 </body>
