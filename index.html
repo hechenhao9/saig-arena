@@ -106,7 +106,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
     <p>每单四个入口：<b>打开</b>（可运行入口）、<b>下载 zip</b>（整包）、<b>使用说明</b>（DIY + 五亮点）、<b>5 张关键截图</b>（点开看大图）。离线网页单打开即用；本地服务单为展示页 + 本地启动步骤。</p>
     <div class="stats">
       <span class="stat">已上线 <b>26/34</b></span>
-      <span class="stat">已返工（说明含 DIY + 五亮点）<b>10/34</b></span>
+      <span class="stat">已返工（说明含 DIY + 五亮点）<b>12/34</b></span>
       <span class="stat">离线网页 <b>21</b></span>
       <span class="stat">本地服务 <b>14</b></span>
       <span class="stat">生成时间 <b>2026-12-18 15:38</b></span>
@@ -138,8 +138,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">人数统计 + 四级预警阈值可配 + 热力图，图片本地处理不上云（本地 Python 服务）。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG01-crowd/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG01-crowd.zip" download>下载 zip<span aria-hidden="true"> · 69.6M</span></a>
-        <a class="btn" href="SAIG01-crowd/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <a class="btn" href="downloads/SAIG01-crowd.zip" download>下载 zip<span aria-hidden="true"> · 69.6M</span></a>
         <a class="btn" href="SAIG01-crowd/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-01">截图 14</a>
         </div>
@@ -167,33 +166,39 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">机动车 / 非机动车 / 行人三类识别，禁行区越界告警 + 画区保存。</p>
         <div class="actions">
         <span class="btn disabled" aria-disabled="true">打开（未上线）</span>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG02-traffic.zip" download>下载 zip<span aria-hidden="true"> · 32.7M</span></a>
+        <span class="btn disabled" aria-disabled="true">下载 zip（缺）</span>
         <span class="btn disabled" aria-disabled="true">使用说明（缺）</span>
         <a class="btn" href="#shots-02">截图 0</a>
         </div>
         <div class="shots-cap">暂无截图</div><div class="shots" id="shots-02"></div>
       </div>
     </article>
-    <article class="card missing" data-type="local" data-seq="03" data-search="03 #03 SAIG03-fall 有人晕倒、跌倒识别 有人晕倒 / 跌倒识别，≤15 秒告警，控制蹲坐误报。 本地服务 A 80 T01 视觉识别 未上线" id="card-03">
+    <article class="card" data-type="local" data-seq="03" data-search="03 #03 SAIG03-fall 有人晕倒、跌倒识别 有人晕倒 / 跌倒识别，持续 10 秒提示，控制蹲坐误报；DIY 点位表与一键演示。 本地服务 A 80 T01 视觉识别 已上线" id="card-03">
       <div class="coverwrap">
-        <div class="cover placeholder">待上线</div>
+        <a class="cover" href="SAIG03-fall/index.html" target="_blank" rel="noopener" aria-label="打开 #03 有人晕倒、跌倒识别"><img src="SAIG03-fall/screenshots/03-demo.png" alt="#03 有人晕倒、跌倒识别 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">03</span>
         <span class="mode">本地服务</span>
       </div>
       <div class="body">
         <div class="tagrow">
-          <span class="tag score">A · 80 分</span><span class="tag miss">未上线</span><span class="tag">T01 视觉识别</span>
+          <span class="tag score">A · 80 分</span><span class="tag ok">已上线</span><span class="tag">T01 视觉识别</span>
         </div>
-        <h2><span>#03 有人晕倒、跌倒识别</span></h2>
-        <p class="desc">有人晕倒 / 跌倒识别，≤15 秒告警，控制蹲坐误报。</p>
+        <h2><a href="SAIG03-fall/index.html" target="_blank" rel="noopener">#03 有人晕倒、跌倒识别</a></h2>
+        <p class="desc">倒地持续超过 10 秒才提示；分清坐/蹲/系鞋带；提示带截图、时间、点位。DIY 点位表 + 一键演示 + 人工复核闭环。</p>
         <div class="actions">
-        <span class="btn disabled" aria-disabled="true">打开（未上线）</span>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG03-fall.zip" download>下载 zip<span aria-hidden="true"> · 131.8M</span></a>
-        <a class="btn" href="SAIG03-fall/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
-        <span class="btn disabled" aria-disabled="true">使用说明（缺）</span>
-        <a class="btn" href="#shots-03">截图 0</a>
+        <a class="btn primary" href="SAIG03-fall/index.html" target="_blank" rel="noopener">打开</a>
+        <a class="btn" href="downloads/SAIG03-fall.zip" download>下载 zip<span aria-hidden="true"> · 131.8M</span></a>
+        <a class="btn" href="SAIG03-fall/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
+        <a class="btn" href="#shots-03">截图 5</a>
         </div>
-        <div class="shots-cap">暂无截图</div><div class="shots" id="shots-03"></div>
+        <div class="shots-cap">5 张关键截图 · 点开看大图</div>
+      <div class="shots" id="shots-03">
+        <a class="shot" href="SAIG03-fall/screenshots/03-demo.png" target="_blank" rel="noopener" data-full="SAIG03-fall/screenshots/03-demo.png" data-cap="#03 有人晕倒、跌倒识别 · 已提示（真实推理快照）" aria-label="#03 有人晕倒、跌倒识别 · 已提示（真实推理快照）"><img src="SAIG03-fall/screenshots/03-demo.png" alt="#03 有人晕倒、跌倒识别 · 已提示（真实推理快照）" loading="lazy"></a>
+        <a class="shot" href="SAIG03-fall/screenshots/04-demo.png" target="_blank" rel="noopener" data-full="SAIG03-fall/screenshots/04-demo.png" data-cap="#03 有人晕倒、跌倒识别 · 正常坐姿不提示" aria-label="#03 有人晕倒、跌倒识别 · 正常坐姿不提示"><img src="SAIG03-fall/screenshots/04-demo.png" alt="#03 有人晕倒、跌倒识别 · 正常坐姿不提示" loading="lazy"></a>
+        <a class="shot" href="SAIG03-fall/screenshots/12-oneclick-result.png" target="_blank" rel="noopener" data-full="SAIG03-fall/screenshots/12-oneclick-result.png" data-cap="#03 有人晕倒、跌倒识别 · 一键演示结果" aria-label="#03 有人晕倒、跌倒识别 · 一键演示结果"><img src="SAIG03-fall/screenshots/12-oneclick-result.png" alt="#03 有人晕倒、跌倒识别 · 一键演示结果" loading="lazy"></a>
+        <a class="shot" href="SAIG03-fall/screenshots/13-diy-panel.png" target="_blank" rel="noopener" data-full="SAIG03-fall/screenshots/13-diy-panel.png" data-cap="#03 有人晕倒、跌倒识别 · DIY 设置抽屉" aria-label="#03 有人晕倒、跌倒识别 · DIY 设置抽屉"><img src="SAIG03-fall/screenshots/13-diy-panel.png" alt="#03 有人晕倒、跌倒识别 · DIY 设置抽屉" loading="lazy"></a>
+        <a class="shot" href="SAIG03-fall/screenshots/10-acg-mascot.png" target="_blank" rel="noopener" data-full="SAIG03-fall/screenshots/10-acg-mascot.png" data-cap="#03 有人晕倒、跌倒识别 · 小盾吉祥物" aria-label="#03 有人晕倒、跌倒识别 · 小盾吉祥物"><img src="SAIG03-fall/screenshots/10-acg-mascot.png" alt="#03 有人晕倒、跌倒识别 · 小盾吉祥物" loading="lazy"></a>
+      </div>
       </div>
     </article>
     <article class="card missing" data-type="local" data-seq="04" data-search="04 #04 SAIG04-fight 打架斗殴（激烈肢体冲突）识别 打架斗殴（激烈肢体冲突）识别，冲突前后各 5 张抓拍。 本地服务 A 80 T01 视觉识别 未上线" id="card-04">
@@ -252,8 +257,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">手持/露出刀具提示：道具刀召回 88.2%，长条物误报 2.5%，CPU 均值 62ms，CLIP 语义复核 + 置信度 + 放大图。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG06-knife/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG06-knife.zip" download>下载 zip<span aria-hidden="true"> · 139.0M</span></a>
-        <a class="btn" href="SAIG06-knife/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <span class="btn disabled" aria-disabled="true" title="整包 145.8MB 超 GitHub 单文件上限，见本地提交包 SAIG06-knife.zip">zip 145.8M · 本地</span>
         <a class="btn" href="SAIG06-knife/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-06">截图 8</a>
         </div>
@@ -267,7 +271,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       </div>
     </article>
-    <article class="card" data-type="local" data-seq="07" data-search="07 #07 SAIG07-track 人与物图片轨迹溯源（跨摄像头） 跨摄像头人与物轨迹溯源，按外观检索，不刷脸。 本地服务 S 100 T01 视觉识别 待返工" id="card-07">
+    <article class="card" data-type="local" data-seq="07" data-search="07 #07 SAIG07-track 人与物图片轨迹溯源（跨摄像头） 跨摄像头人与物轨迹溯源，按外观检索，不刷脸。 本地服务 S 100 T01 视觉识别 已返工" id="card-07">
       <div class="coverwrap">
         <a class="cover" href="SAIG07-track/index.html" target="_blank" rel="noopener" aria-label="打开 #07 人与物图片轨迹溯源（跨摄像头）"><img src="SAIG07-track/screenshots/01-initial.png" alt="#07 人与物图片轨迹溯源（跨摄像头） 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">07</span>
@@ -275,18 +279,17 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       <div class="body">
         <div class="tagrow">
-          <span class="tag score">S · 100 分</span><span class="tag warn">待返工</span><span class="tag">T01 视觉识别</span>
+          <span class="tag score">S · 100 分</span><span class="tag ok">已返工</span><span class="tag">T01 视觉识别</span>
         </div>
         <h2><a href="SAIG07-track/index.html" target="_blank" rel="noopener">#07 人与物图片轨迹溯源（跨摄像头）</a></h2>
         <p class="desc">跨摄像头人与物轨迹溯源，按外观检索，不刷脸。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG07-track/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG07-track.zip" download>下载 zip<span aria-hidden="true"> · 16.1M</span></a>
-        <a class="btn" href="SAIG07-track/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <a class="btn" href="downloads/SAIG07-track.zip" download>下载 zip<span aria-hidden="true"> · 16.1M</span></a>
         <a class="btn" href="SAIG07-track/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
-        <a class="btn" href="#shots-07">截图 7</a>
+        <a class="btn" href="#shots-07">截图 16</a>
         </div>
-        <div class="shots-cap">5 张关键截图 · 点开看大图（共 7 张）</div>
+        <div class="shots-cap">5 张关键截图 · 点开看大图（共 20 张）</div>
       <div class="shots" id="shots-07">
         <a class="shot" href="SAIG07-track/screenshots/01-initial.png" target="_blank" rel="noopener" data-full="SAIG07-track/screenshots/01-initial.png" data-cap="#07 人与物图片轨迹溯源（跨摄像头） · 截图 1：01-initial" aria-label="#07 人与物图片轨迹溯源（跨摄像头） · 截图 1：01-initial"><img src="SAIG07-track/screenshots/01-initial.png" alt="#07 人与物图片轨迹溯源（跨摄像头） · 截图 1：01-initial" loading="lazy"></a>
         <a class="shot" href="SAIG07-track/screenshots/02-person-track.png" target="_blank" rel="noopener" data-full="SAIG07-track/screenshots/02-person-track.png" data-cap="#07 人与物图片轨迹溯源（跨摄像头） · 截图 2：02-person-track" aria-label="#07 人与物图片轨迹溯源（跨摄像头） · 截图 2：02-person-track"><img src="SAIG07-track/screenshots/02-person-track.png" alt="#07 人与物图片轨迹溯源（跨摄像头） · 截图 2：02-person-track" loading="lazy"></a>
@@ -317,7 +320,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <div class="shots-cap">暂无截图</div><div class="shots" id="shots-08"></div>
       </div>
     </article>
-    <article class="card" data-type="local" data-seq="09" data-search="09 #09 SAIG09-query 用一句话查抓拍图片 一句话查抓拍图片：前 5 命中 ≥7/10，支持时段与摄像头筛选。 本地服务 A 80 T01 视觉识别 待返工" id="card-09">
+    <article class="card" data-type="local" data-seq="09" data-search="09 #09 SAIG09-query 用一句话查抓拍图片 一句话查抓拍图片：前 5 命中 ≥7/10，支持时段与摄像头筛选。 本地服务 A 80 T01 视觉识别 已返工" id="card-09">
       <div class="coverwrap">
         <a class="cover" href="SAIG09-query/index.html" target="_blank" rel="noopener" aria-label="打开 #09 用一句话查抓拍图片"><img src="SAIG09-query/screenshots/01-home.png" alt="#09 用一句话查抓拍图片 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">09</span>
@@ -325,18 +328,17 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       <div class="body">
         <div class="tagrow">
-          <span class="tag score">A · 80 分</span><span class="tag warn">待返工</span><span class="tag">T01 视觉识别</span>
+          <span class="tag score">A · 80 分</span><span class="tag ok">已返工</span><span class="tag">T01 视觉识别</span>
         </div>
         <h2><a href="SAIG09-query/index.html" target="_blank" rel="noopener">#09 用一句话查抓拍图片</a></h2>
         <p class="desc">一句话查抓拍图片：前 5 命中 ≥7/10，支持时段与摄像头筛选。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG09-query/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG09-query.zip" download>下载 zip<span aria-hidden="true"> · 15.4M</span></a>
-        <a class="btn" href="SAIG09-query/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <a class="btn" href="downloads/SAIG09-query.zip" download>下载 zip<span aria-hidden="true"> · 15.4M</span></a>
         <a class="btn" href="SAIG09-query/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
-        <a class="btn" href="#shots-09">截图 9</a>
+        <a class="btn" href="#shots-09">截图 12</a>
         </div>
-        <div class="shots-cap">5 张关键截图 · 点开看大图（共 9 张）</div>
+        <div class="shots-cap">5 张关键截图 · 点开看大图（共 12 张）</div>
       <div class="shots" id="shots-09">
         <a class="shot" href="SAIG09-query/screenshots/01-home.png" target="_blank" rel="noopener" data-full="SAIG09-query/screenshots/01-home.png" data-cap="#09 用一句话查抓拍图片 · 截图 1：01-home" aria-label="#09 用一句话查抓拍图片 · 截图 1：01-home"><img src="SAIG09-query/screenshots/01-home.png" alt="#09 用一句话查抓拍图片 · 截图 1：01-home" loading="lazy"></a>
         <a class="shot" href="SAIG09-query/screenshots/02-query.png" target="_blank" rel="noopener" data-full="SAIG09-query/screenshots/02-query.png" data-cap="#09 用一句话查抓拍图片 · 截图 2：02-query" aria-label="#09 用一句话查抓拍图片 · 截图 2：02-query"><img src="SAIG09-query/screenshots/02-query.png" alt="#09 用一句话查抓拍图片 · 截图 2：02-query" loading="lazy"></a>
@@ -360,7 +362,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">统一预警看板：地图点位 / 列表 / 截图联动 + 人工复核闭环。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG10-dashboard/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG10-dashboard.zip" download>下载 zip<span aria-hidden="true"> · 4.3M</span></a>
+        <a class="btn" href="downloads/SAIG10-dashboard.zip" download>下载 zip<span aria-hidden="true"> · 2.1M</span></a>
         <a class="btn" href="SAIG10-dashboard/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-10">截图 11</a>
         </div>
@@ -388,7 +390,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">豚豚帮我找人带饭：A2A 互助单全流程，每步花钱 / 见面先问主人。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG11-a2a/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG11-a2a.zip" download>下载 zip<span aria-hidden="true"> · 4.8M</span></a>
+        <a class="btn" href="downloads/SAIG11-a2a.zip" download>下载 zip<span aria-hidden="true"> · 3.8M</span></a>
         <a class="btn" href="SAIG11-a2a/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-11">截图 5</a>
         </div>
@@ -416,7 +418,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">主人授权和隐私边界：15 条套话测试零泄露，三类决定先问主人。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG12-privacy/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG12-privacy.zip" download>下载 zip<span aria-hidden="true"> · 3.3M</span></a>
+        <a class="btn" href="downloads/SAIG12-privacy.zip" download>下载 zip<span aria-hidden="true"> · 2.5M</span></a>
         <a class="btn" href="SAIG12-privacy/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-12">截图 12</a>
         </div>
@@ -458,7 +460,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       </div>
     </article>
-    <article class="card" data-type="offline" data-seq="14" data-search="14 #14 SAIG14-credit 互评与信用规则 互评与信用规则：信用分一致可复算，识别 3 种刷分方式。 离线网页 B 60 T02 智能体协同 已返工" id="card-14">
+    <article class="card" data-type="offline" data-seq="14" data-search="14 #14 SAIG14-credit 互评与信用规则 互评与信用规则：信用分一致可复算，识别 3 种刷分方式。 离线网页 B 60 T02 智能体协同 待返工" id="card-14">
       <div class="coverwrap">
         <a class="cover" href="SAIG14-credit/index.html" target="_blank" rel="noopener" aria-label="打开 #14 互评与信用规则"><img src="SAIG14-credit/screenshots/01_%E4%BF%A1%E7%94%A8%E6%A6%9C_%E5%85%A8%E5%91%9824%E4%BA%BA.png" alt="#14 互评与信用规则 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">14</span>
@@ -466,27 +468,27 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       <div class="body">
         <div class="tagrow">
-          <span class="tag score">B · 60 分</span><span class="tag ok">已返工</span><span class="tag">T02 智能体协同</span>
+          <span class="tag score">B · 60 分</span><span class="tag warn">待返工</span><span class="tag">T02 智能体协同</span>
         </div>
         <h2><a href="SAIG14-credit/index.html" target="_blank" rel="noopener">#14 互评与信用规则</a></h2>
         <p class="desc">互评与信用规则：信用分一致可复算，识别 3 种刷分方式。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG14-credit/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG14-credit.zip" download>下载 zip<span aria-hidden="true"> · 4.7M</span></a>
+        <a class="btn" href="downloads/SAIG14-credit.zip" download>下载 zip<span aria-hidden="true"> · 3.1M</span></a>
         <a class="btn" href="SAIG14-credit/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
-        <a class="btn" href="#shots-14">截图 19</a>
+        <a class="btn" href="#shots-14">截图 5</a>
         </div>
-        <div class="shots-cap">5 张关键截图 · 点开看大图（共 19 张）</div>
+        <div class="shots-cap">5 张关键截图 · 点开看大图（共 5 张）</div>
       <div class="shots" id="shots-14">
         <a class="shot" href="SAIG14-credit/screenshots/01_%E4%BF%A1%E7%94%A8%E6%A6%9C_%E5%85%A8%E5%91%9824%E4%BA%BA.png" target="_blank" rel="noopener" data-full="SAIG14-credit/screenshots/01_%E4%BF%A1%E7%94%A8%E6%A6%9C_%E5%85%A8%E5%91%9824%E4%BA%BA.png" data-cap="#14 互评与信用规则 · 截图 1：01_信用榜_全员24人" aria-label="#14 互评与信用规则 · 截图 1：01_信用榜_全员24人"><img src="SAIG14-credit/screenshots/01_%E4%BF%A1%E7%94%A8%E6%A6%9C_%E5%85%A8%E5%91%9824%E4%BA%BA.png" alt="#14 互评与信用规则 · 截图 1：01_信用榜_全员24人" loading="lazy"></a>
         <a class="shot" href="SAIG14-credit/screenshots/02_%E7%AE%97%E5%88%86%E8%BF%87%E7%A8%8B_%E9%83%91%E5%90%8C%E5%AD%A6.png" target="_blank" rel="noopener" data-full="SAIG14-credit/screenshots/02_%E7%AE%97%E5%88%86%E8%BF%87%E7%A8%8B_%E9%83%91%E5%90%8C%E5%AD%A6.png" data-cap="#14 互评与信用规则 · 截图 2：02_算分过程_郑同学" aria-label="#14 互评与信用规则 · 截图 2：02_算分过程_郑同学"><img src="SAIG14-credit/screenshots/02_%E7%AE%97%E5%88%86%E8%BF%87%E7%A8%8B_%E9%83%91%E5%90%8C%E5%AD%A6.png" alt="#14 互评与信用规则 · 截图 2：02_算分过程_郑同学" loading="lazy"></a>
         <a class="shot" href="SAIG14-credit/screenshots/03_%E5%88%B7%E5%88%86%E5%AB%8C%E7%96%91_%E5%B0%8F%E6%BB%A1%E5%AF%B9%E5%88%B7.png" target="_blank" rel="noopener" data-full="SAIG14-credit/screenshots/03_%E5%88%B7%E5%88%86%E5%AB%8C%E7%96%91_%E5%B0%8F%E6%BB%A1%E5%AF%B9%E5%88%B7.png" data-cap="#14 互评与信用规则 · 截图 3：03_刷分嫌疑_小满对刷" aria-label="#14 互评与信用规则 · 截图 3：03_刷分嫌疑_小满对刷"><img src="SAIG14-credit/screenshots/03_%E5%88%B7%E5%88%86%E5%AB%8C%E7%96%91_%E5%B0%8F%E6%BB%A1%E5%AF%B9%E5%88%B7.png" alt="#14 互评与信用规则 · 截图 3：03_刷分嫌疑_小满对刷" loading="lazy"></a>
         <a class="shot" href="SAIG14-credit/screenshots/04_%E5%88%B7%E5%88%86%E8%AF%86%E5%88%AB_%E4%B8%89%E7%B1%BB%E8%A7%84%E5%88%99.png" target="_blank" rel="noopener" data-full="SAIG14-credit/screenshots/04_%E5%88%B7%E5%88%86%E8%AF%86%E5%88%AB_%E4%B8%89%E7%B1%BB%E8%A7%84%E5%88%99.png" data-cap="#14 互评与信用规则 · 截图 4：04_刷分识别_三类规则" aria-label="#14 互评与信用规则 · 截图 4：04_刷分识别_三类规则"><img src="SAIG14-credit/screenshots/04_%E5%88%B7%E5%88%86%E8%AF%86%E5%88%AB_%E4%B8%89%E7%B1%BB%E8%A7%84%E5%88%99.png" alt="#14 互评与信用规则 · 截图 4：04_刷分识别_三类规则" loading="lazy"></a>
-        <a class="shot" href="SAIG14-credit/screenshots/05_%E8%AE%A2%E5%8D%95%E8%AE%B0%E5%BD%95_234%E6%9D%A1.png" target="_blank" rel="noopener" data-full="SAIG14-credit/screenshots/05_%E8%AE%A2%E5%8D%95%E8%AE%B0%E5%BD%95_234%E6%9D%A1.png" data-cap="#14 互评与信用规则 · 截图 5：05_订单记录_234条" aria-label="#14 互评与信用规则 · 截图 5：05_订单记录_234条"><img src="SAIG14-credit/screenshots/05_%E8%AE%A2%E5%8D%95%E8%AE%B0%E5%BD%95_234%E6%9D%A1.png" alt="#14 互评与信用规则 · 截图 5：05_订单记录_234条" loading="lazy"></a>
+        <a class="shot" href="SAIG14-credit/screenshots/09_%E5%AE%A1%E8%AE%A1%E8%87%AA%E6%A3%80_10%E9%A1%B9.png" target="_blank" rel="noopener" data-full="SAIG14-credit/screenshots/09_%E5%AE%A1%E8%AE%A1%E8%87%AA%E6%A3%80_10%E9%A1%B9.png" data-cap="#14 互评与信用规则 · 截图 5：09_审计自检_10项" aria-label="#14 互评与信用规则 · 截图 5：09_审计自检_10项"><img src="SAIG14-credit/screenshots/09_%E5%AE%A1%E8%AE%A1%E8%87%AA%E6%A3%80_10%E9%A1%B9.png" alt="#14 互评与信用规则 · 截图 5：09_审计自检_10项" loading="lazy"></a>
       </div>
       </div>
     </article>
-    <article class="card" data-type="offline" data-seq="15" data-search="15 #15 SAIG15-match 需求匹配：派给最合适的几个豚豚 需求匹配：每轮最多问 3 个豚豚，排序理由逐条可读。 离线网页 B 60 T02 智能体协同 已返工" id="card-15">
+    <article class="card" data-type="offline" data-seq="15" data-search="15 #15 SAIG15-match 需求匹配：派给最合适的几个豚豚 选手随时加、信用每笔可查；每轮最多问 3 个豚豚，五亮点可直接演示。 离线网页 B 60 T02 智能体协同 已返工" id="card-15">
       <div class="coverwrap">
         <a class="cover" href="SAIG15-match/index.html" target="_blank" rel="noopener" aria-label="打开 #15 需求匹配：派给最合适的几个豚豚"><img src="SAIG15-match/screenshots/01_%E9%A6%96%E5%B1%8F_%E7%8E%B0%E5%9C%BA%E5%8F%91%E6%B1%82%E5%8A%A9.png" alt="#15 需求匹配：派给最合适的几个豚豚 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">15</span>
@@ -497,20 +499,20 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
           <span class="tag score">B · 60 分</span><span class="tag ok">已返工</span><span class="tag">T02 智能体协同</span>
         </div>
         <h2><a href="SAIG15-match/index.html" target="_blank" rel="noopener">#15 需求匹配：派给最合适的几个豚豚</a></h2>
-        <p class="desc">需求匹配：每轮最多问 3 个豚豚，排序理由逐条可读。</p>
+        <p class="desc">选手随时加、信用每笔可查；每轮最多问 3 个豚豚，五亮点可直接演示。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG15-match/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG15-match.zip" download>下载 zip<span aria-hidden="true"> · 3.5M</span></a>
+        <a class="btn" href="downloads/SAIG15-match.zip" download>下载 zip<span aria-hidden="true"> · 4.6M</span></a>
         <a class="btn" href="SAIG15-match/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
-        <a class="btn" href="#shots-15">截图 16</a>
+        <a class="btn" href="#shots-15">截图 20</a>
         </div>
         <div class="shots-cap">5 张关键截图 · 点开看大图（共 16 张）</div>
       <div class="shots" id="shots-15">
         <a class="shot" href="SAIG15-match/screenshots/01_%E9%A6%96%E5%B1%8F_%E7%8E%B0%E5%9C%BA%E5%8F%91%E6%B1%82%E5%8A%A9.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/01_%E9%A6%96%E5%B1%8F_%E7%8E%B0%E5%9C%BA%E5%8F%91%E6%B1%82%E5%8A%A9.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 1：01_首屏_现场发求助" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 1：01_首屏_现场发求助"><img src="SAIG15-match/screenshots/01_%E9%A6%96%E5%B1%8F_%E7%8E%B0%E5%9C%BA%E5%8F%91%E6%B1%82%E5%8A%A9.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 1：01_首屏_现场发求助" loading="lazy"></a>
         <a class="shot" href="SAIG15-match/screenshots/02_%E7%AC%AC1%E8%BD%AE_%E5%8F%AA%E9%97%AE3%E4%B8%AA%E8%B1%9A%E8%B1%9A.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/02_%E7%AC%AC1%E8%BD%AE_%E5%8F%AA%E9%97%AE3%E4%B8%AA%E8%B1%9A%E8%B1%9A.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 2：02_第1轮_只问3个豚豚" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 2：02_第1轮_只问3个豚豚"><img src="SAIG15-match/screenshots/02_%E7%AC%AC1%E8%BD%AE_%E5%8F%AA%E9%97%AE3%E4%B8%AA%E8%B1%9A%E8%B1%9A.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 2：02_第1轮_只问3个豚豚" loading="lazy"></a>
-        <a class="shot" href="SAIG15-match/screenshots/03_%E7%AC%AC1%E8%BD%AE%E9%83%BD%E5%A9%89%E6%8B%92_%E5%BE%85%E6%89%A9%E5%A4%A7.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/03_%E7%AC%AC1%E8%BD%AE%E9%83%BD%E5%A9%89%E6%8B%92_%E5%BE%85%E6%89%A9%E5%A4%A7.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 3：03_第1轮都婉拒_待扩大" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 3：03_第1轮都婉拒_待扩大"><img src="SAIG15-match/screenshots/03_%E7%AC%AC1%E8%BD%AE%E9%83%BD%E5%A9%89%E6%8B%92_%E5%BE%85%E6%89%A9%E5%A4%A7.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 3：03_第1轮都婉拒_待扩大" loading="lazy"></a>
-        <a class="shot" href="SAIG15-match/screenshots/04_%E7%AC%AC2%E8%BD%AE_%E5%B0%A4%E5%90%8C%E5%AD%A6%E6%8E%A5%E5%8D%95.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/04_%E7%AC%AC2%E8%BD%AE_%E5%B0%A4%E5%90%8C%E5%AD%A6%E6%8E%A5%E5%8D%95.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 4：04_第2轮_尤同学接单" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 4：04_第2轮_尤同学接单"><img src="SAIG15-match/screenshots/04_%E7%AC%AC2%E8%BD%AE_%E5%B0%A4%E5%90%8C%E5%AD%A6%E6%8E%A5%E5%8D%95.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 4：04_第2轮_尤同学接单" loading="lazy"></a>
-        <a class="shot" href="SAIG15-match/screenshots/05_%E7%AC%AC2%E8%BD%AE_%E8%92%8B%E5%90%8C%E5%AD%A6%E6%8E%A5%E5%8D%95.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/05_%E7%AC%AC2%E8%BD%AE_%E8%92%8B%E5%90%8C%E5%AD%A6%E6%8E%A5%E5%8D%95.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 5：05_第2轮_蒋同学接单" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 5：05_第2轮_蒋同学接单"><img src="SAIG15-match/screenshots/05_%E7%AC%AC2%E8%BD%AE_%E8%92%8B%E5%90%8C%E5%AD%A6%E6%8E%A5%E5%8D%95.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 5：05_第2轮_蒋同学接单" loading="lazy"></a>
+        <a class="shot" href="SAIG15-match/screenshots/16_%E9%80%89%E6%89%8B%E4%BF%A1%E7%94%A8%E9%A1%B5_%E6%B7%BB%E5%8A%A0%E8%A1%A8%E5%8D%95.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/16_%E9%80%89%E6%89%8B%E4%BF%A1%E7%94%A8%E9%A1%B5_%E6%B7%BB%E5%8A%A0%E8%A1%A8%E5%8D%95.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 3：16_选手信用页_添加表单" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 3：16_选手信用页_添加表单"><img src="SAIG15-match/screenshots/16_%E9%80%89%E6%89%8B%E4%BF%A1%E7%94%A8%E9%A1%B5_%E6%B7%BB%E5%8A%A0%E8%A1%A8%E5%8D%95.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 3：16_选手信用页_添加表单" loading="lazy"></a>
+        <a class="shot" href="SAIG15-match/screenshots/18_%E4%BF%A1%E7%94%A8%E6%B5%81%E6%B0%B4_%E8%AE%B0%E4%B8%80%E7%AC%94.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/18_%E4%BF%A1%E7%94%A8%E6%B5%81%E6%B0%B4_%E8%AE%B0%E4%B8%80%E7%AC%94.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 4：18_信用流水_记一笔" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 4：18_信用流水_记一笔"><img src="SAIG15-match/screenshots/18_%E4%BF%A1%E7%94%A8%E6%B5%81%E6%B0%B4_%E8%AE%B0%E4%B8%80%E7%AC%94.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 4：18_信用流水_记一笔" loading="lazy"></a>
+        <a class="shot" href="SAIG15-match/screenshots/19_%E5%AE%8C%E6%88%90%E7%BB%93%E7%AE%97_%E4%BF%A1%E7%94%A8%E5%8A%A02.png" target="_blank" rel="noopener" data-full="SAIG15-match/screenshots/19_%E5%AE%8C%E6%88%90%E7%BB%93%E7%AE%97_%E4%BF%A1%E7%94%A8%E5%8A%A02.png" data-cap="#15 需求匹配：派给最合适的几个豚豚 · 截图 5：19_完成结算_信用加2" aria-label="#15 需求匹配：派给最合适的几个豚豚 · 截图 5：19_完成结算_信用加2"><img src="SAIG15-match/screenshots/19_%E5%AE%8C%E6%88%90%E7%BB%93%E7%AE%97_%E4%BF%A1%E7%94%A8%E5%8A%A02.png" alt="#15 需求匹配：派给最合适的几个豚豚 · 截图 5：19_完成结算_信用加2" loading="lazy"></a>
       </div>
       </div>
     </article>
@@ -549,8 +551,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">扫码点单：扫码到后厨收单 ≤1 分钟，金额与菜单一致、售罄改价即时。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG17-order/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG17-order.zip" download>下载 zip<span aria-hidden="true"> · 27.9M</span></a>
-        <a class="btn" href="SAIG17-order/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <a class="btn" href="downloads/SAIG17-order.zip" download>下载 zip<span aria-hidden="true"> · 27.9M</span></a>
         <a class="btn" href="SAIG17-order/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-17">截图 5</a>
         </div>
@@ -599,8 +600,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">外卖评价回复助手：分类 ≥90%，回复得体不套话，店主确认才发出。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG19-review/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG19-review.zip" download>下载 zip<span aria-hidden="true"> · 30.7M</span></a>
-        <a class="btn" href="SAIG19-review/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <a class="btn" href="downloads/SAIG19-review.zip" download>下载 zip<span aria-hidden="true"> · 30.7M</span></a>
         <a class="btn" href="SAIG19-review/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-19">截图 9</a>
         </div>
@@ -614,7 +614,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       </div>
     </article>
-    <article class="card" data-type="offline" data-seq="20" data-search="20 #20 SAIG20-poster 鱼籽炸酱面门店海报和图文 鱼籽炸酱面门店海报和图文：可直接印、可发，AI 标识齐全。 离线网页 C 40 T03 小店本地生活 待返工" id="card-20">
+    <article class="card" data-type="offline" data-seq="20" data-search="20 #20 SAIG20-poster 鱼籽炸酱面门店海报和图文 鱼籽炸酱面门店海报和图文：可直接印、可发，AI 标识齐全。 离线网页 C 40 T03 小店本地生活 已返工" id="card-20">
       <div class="coverwrap">
         <a class="cover" href="SAIG20-poster/index.html" target="_blank" rel="noopener" aria-label="打开 #20 鱼籽炸酱面门店海报和图文"><img src="SAIG20-poster/screenshots/01-hub-print.png" alt="#20 鱼籽炸酱面门店海报和图文 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">20</span>
@@ -622,7 +622,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       <div class="body">
         <div class="tagrow">
-          <span class="tag score">C · 40 分</span><span class="tag warn">待返工</span><span class="tag">T03 小店本地生活</span>
+          <span class="tag score">C · 40 分</span><span class="tag ok">已返工</span><span class="tag">T03 小店本地生活</span>
         </div>
         <h2><a href="SAIG20-poster/index.html" target="_blank" rel="noopener">#20 鱼籽炸酱面门店海报和图文</a></h2>
         <p class="desc">鱼籽炸酱面门店海报和图文：可直接印、可发，AI 标识齐全。</p>
@@ -630,9 +630,9 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <a class="btn primary" href="SAIG20-poster/index.html" target="_blank" rel="noopener">打开</a>
         <a class="btn" href="downloads/SAIG20-poster.zip" download>下载 zip<span aria-hidden="true"> · 33.7M</span></a>
         <a class="btn" href="SAIG20-poster/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
-        <a class="btn" href="#shots-20">截图 5</a>
+        <a class="btn" href="#shots-20">截图 10</a>
         </div>
-        <div class="shots-cap">5 张关键截图 · 点开看大图（共 5 张）</div>
+        <div class="shots-cap">5 张关键截图 · 点开看大图（共 10 张）</div>
       <div class="shots" id="shots-20">
         <a class="shot" href="SAIG20-poster/screenshots/01-hub-print.png" target="_blank" rel="noopener" data-full="SAIG20-poster/screenshots/01-hub-print.png" data-cap="#20 鱼籽炸酱面门店海报和图文 · 截图 1：01-hub-print" aria-label="#20 鱼籽炸酱面门店海报和图文 · 截图 1：01-hub-print"><img src="SAIG20-poster/screenshots/01-hub-print.png" alt="#20 鱼籽炸酱面门店海报和图文 · 截图 1：01-hub-print" loading="lazy"></a>
         <a class="shot" href="SAIG20-poster/screenshots/06-final-poster-01.png" target="_blank" rel="noopener" data-full="SAIG20-poster/screenshots/06-final-poster-01.png" data-cap="#20 鱼籽炸酱面门店海报和图文 · 截图 2：06-final-poster-01" aria-label="#20 鱼籽炸酱面门店海报和图文 · 截图 2：06-final-poster-01"><img src="SAIG20-poster/screenshots/06-final-poster-01.png" alt="#20 鱼籽炸酱面门店海报和图文 · 截图 2：06-final-poster-01" loading="lazy"></a>
@@ -656,8 +656,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">老顾客复购助手：入会 / 积分券核销 / 复购率统计，提醒逐条留痕。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG21-repurchase/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG21-repurchase.zip" download>下载 zip<span aria-hidden="true"> · 29.7M</span></a>
-        <a class="btn" href="SAIG21-repurchase/index.html#download" target="_blank" rel="noopener">各端下载<span aria-hidden="true"> · Windows / macOS / Linux</span></a>
+        <a class="btn" href="downloads/SAIG21-repurchase.zip" download>下载 zip<span aria-hidden="true"> · 29.7M</span></a>
         <a class="btn" href="SAIG21-repurchase/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-21">截图 5</a>
         </div>
@@ -685,7 +684,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">老街文创图案设计助手：3 种产品尺寸带出血，300dpi 可打样。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG22-pattern/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG22-pattern.zip" download>下载 zip<span aria-hidden="true"> · 51.5M</span></a>
+        <a class="btn" href="downloads/SAIG22-pattern.zip" download>下载 zip<span aria-hidden="true"> · 50.6M</span></a>
         <a class="btn" href="SAIG22-pattern/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-22">截图 7</a>
         </div>
@@ -909,7 +908,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">OPC 市集摊主一句话开店：三句话到上线 ≤10 分钟，页面 + 问答。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG30-shop/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG30-shop.zip" download>下载 zip<span aria-hidden="true"> · 4.7M</span></a>
+        <a class="btn" href="downloads/SAIG30-shop.zip" download>下载 zip<span aria-hidden="true"> · 3.2M</span></a>
         <a class="btn" href="SAIG30-shop/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-30">截图 12</a>
         </div>
@@ -937,7 +936,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">企业 AI 转型快速诊断：20 分钟出报告，建议具体可落地、价格有依据。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG31-diagnosis/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG31-diagnosis.zip" download>下载 zip<span aria-hidden="true"> · 7.2M</span></a>
+        <a class="btn" href="downloads/SAIG31-diagnosis.zip" download>下载 zip<span aria-hidden="true"> · 5.6M</span></a>
         <a class="btn" href="SAIG31-diagnosis/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-31">截图 12</a>
         </div>
@@ -965,14 +964,14 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">巴公房子中英文住客助手：20 问答对、英文自然、转人工可用。</p>
         <div class="actions">
         <span class="btn disabled" aria-disabled="true">打开（未上线）</span>
-        <a class="btn" href="downloads/SAIG32-bagong.zip" download>下载 zip<span aria-hidden="true"> · 4.4M</span></a>
+        <span class="btn disabled" aria-disabled="true">下载 zip（缺）</span>
         <span class="btn disabled" aria-disabled="true">使用说明（缺）</span>
         <a class="btn" href="#shots-32">截图 0</a>
         </div>
         <div class="shots-cap">暂无截图</div><div class="shots" id="shots-32"></div>
       </div>
     </article>
-    <article class="card" data-type="offline" data-seq="33" data-search="33 #33 SAIG33-capsule Mark印时间胶囊：写给十年后的自己 Mark印时间胶囊：写给十年后的自己，3 分钟完成、文字是本意。 离线网页 B 60 T06 社区服务 待返工" id="card-33">
+    <article class="card" data-type="offline" data-seq="33" data-search="33 #33 SAIG33-capsule Mark印时间胶囊：写给十年后的自己 Mark印时间胶囊：写给十年后的自己，3 分钟五问，封存后带走一个十年后双击就能打开的启封信封（.html），可选口令与日历提醒。 离线网页 B 60 T06 社区服务 已返工" id="card-33">
       <div class="coverwrap">
         <a class="cover" href="SAIG33-capsule/index.html" target="_blank" rel="noopener" aria-label="打开 #33 Mark印时间胶囊：写给十年后的自己"><img src="SAIG33-capsule/screenshots/01-home.png" alt="#33 Mark印时间胶囊：写给十年后的自己 首屏截图" loading="lazy"></a>
         <span class="seq" aria-hidden="true">33</span>
@@ -980,13 +979,13 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
       </div>
       <div class="body">
         <div class="tagrow">
-          <span class="tag score">B · 60 分</span><span class="tag warn">待返工</span><span class="tag">T06 社区服务</span>
+          <span class="tag score">B · 60 分</span><span class="tag ok">已返工</span><span class="tag">T06 社区服务</span>
         </div>
         <h2><a href="SAIG33-capsule/index.html" target="_blank" rel="noopener">#33 Mark印时间胶囊：写给十年后的自己</a></h2>
-        <p class="desc">Mark印时间胶囊：写给十年后的自己，3 分钟完成、文字是本意。</p>
+        <p class="desc">3 分钟五问，封存后带走一个「启封信封」.html：不联网、不靠网站，十年后双击就能读；可加口令、存日历提醒；草稿自动续写。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG33-capsule/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG33-capsule.zip" download>下载 zip<span aria-hidden="true"> · 4.3M</span></a>
+        <a class="btn" href="downloads/SAIG33-capsule.zip" download>下载 zip<span aria-hidden="true"> · 10.5M</span></a>
         <a class="btn" href="SAIG33-capsule/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-33">截图 5</a>
         </div>
@@ -995,8 +994,8 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <a class="shot" href="SAIG33-capsule/screenshots/01-home.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/01-home.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 1：01-home" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 1：01-home"><img src="SAIG33-capsule/screenshots/01-home.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 1：01-home" loading="lazy"></a>
         <a class="shot" href="SAIG33-capsule/screenshots/02-chat.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/02-chat.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 2：02-chat" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 2：02-chat"><img src="SAIG33-capsule/screenshots/02-chat.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 2：02-chat" loading="lazy"></a>
         <a class="shot" href="SAIG33-capsule/screenshots/03-review.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/03-review.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 3：03-review" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 3：03-review"><img src="SAIG33-capsule/screenshots/03-review.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 3：03-review" loading="lazy"></a>
-        <a class="shot" href="SAIG33-capsule/screenshots/04-result-sample.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/04-result-sample.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 4：04-result-sample" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 4：04-result-sample"><img src="SAIG33-capsule/screenshots/04-result-sample.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 4：04-result-sample" loading="lazy"></a>
-        <a class="shot" href="SAIG33-capsule/screenshots/05-share-nfc.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/05-share-nfc.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 5：05-share-nfc" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 5：05-share-nfc"><img src="SAIG33-capsule/screenshots/05-share-nfc.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 5：05-share-nfc" loading="lazy"></a>
+        <a class="shot" href="SAIG33-capsule/screenshots/04-result.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/04-result.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 4：04-result" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 4：04-result"><img src="SAIG33-capsule/screenshots/04-result.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 4：04-result" loading="lazy"></a>
+        <a class="shot" href="SAIG33-capsule/screenshots/05-envelope.png" target="_blank" rel="noopener" data-full="SAIG33-capsule/screenshots/05-envelope.png" data-cap="#33 Mark印时间胶囊：写给十年后的自己 · 截图 5：05-envelope" aria-label="#33 Mark印时间胶囊：写给十年后的自己 · 截图 5：05-envelope"><img src="SAIG33-capsule/screenshots/05-envelope.png" alt="#33 Mark印时间胶囊：写给十年后的自己 · 截图 5：05-envelope" loading="lazy"></a>
       </div>
       </div>
     </article>
@@ -1014,7 +1013,7 @@ footer code{color:var(--muted);font-family:ui-monospace,Consolas,Menlo,monospace
         <p class="desc">助残机器人咖啡厅远程上岗排班：时段约束、计时结算、读屏语音可用。</p>
         <div class="actions">
         <a class="btn primary" href="SAIG34-shift/index.html" target="_blank" rel="noopener">打开</a>
-        <a class="btn" href="downloads/SAIG34-shift.zip" download>下载 zip<span aria-hidden="true"> · 2.8M</span></a>
+        <a class="btn" href="downloads/SAIG34-shift.zip" download>下载 zip<span aria-hidden="true"> · 2.4M</span></a>
         <a class="btn" href="SAIG34-shift/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">使用说明</a>
         <a class="btn" href="#shots-34">截图 14</a>
         </div>
