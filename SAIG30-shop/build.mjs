@@ -19,5 +19,13 @@ for (const [token, code] of Object.entries(parts)) {
   if (code.includes('</script')) throw new Error('内联脚本含 </script> 序列，需转义');
   html = html.replace(token, () => code);
 }
+// T06 二次元增强层（原创 SVG 吉祥物 + 气泡台词 + 贴纸；右下角「简洁模式」一键关）
+// 注意：app.js 内部也含 '</head>' / '</body>' 字符串，必须只改文档最后出现的那一处
+{
+  const hi = html.lastIndexOf('</head>');
+  html = html.slice(0, hi) + '<style>\n' + read('src/anime.css') + '\n</style>\n' + html.slice(hi);
+  const bi = html.lastIndexOf('</body>');
+  html = html.slice(0, bi) + '<script>\n' + read('src/anime.js') + '\n</script>\n' + html.slice(bi);
+}
 fs.writeFileSync(path.join(here, 'index.html'), html, 'utf8');
 console.log('built index.html', Buffer.byteLength(html), 'bytes');

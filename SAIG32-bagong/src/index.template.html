@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>巴公房子 · 住客助手｜Bagong House Resident Assistant</title>
+<meta name="description" content="巴公房子中英文住客助手：入住、早餐、Wi-Fi、周边、交通与建筑历史，史实标注出处，一键转前台，不收集证件信息。">
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#askInput" data-i18n="a11y.skip">跳到提问框</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" data-act="home" aria-label="巴公房子 Bagong House">
+      <span class="brand-mark" aria-hidden="true"><span id="brandSeal">巴</span></span>
+      <span class="brand-txt"><strong id="brandName">巴公房子</strong><small id="brandSub">BAGONG HOUSE · 1910</small></span>
+    </a>
+    <nav class="tabs" role="tablist" data-i18n-aria="a11y.tabs">
+      <button class="tab" role="tab" id="tab-chat" data-tab="chat" aria-controls="panel-chat" aria-selected="true" data-i18n="nav.chat">问助手</button>
+      <button class="tab" role="tab" id="tab-library" data-tab="library" aria-controls="panel-library" aria-selected="false" data-i18n="nav.library">问答库</button>
+      <button class="tab" role="tab" id="tab-sources" data-tab="sources" aria-controls="panel-sources" aria-selected="false" data-i18n="nav.sources">出处</button>
+      <button class="tab" role="tab" id="tab-desk" data-tab="desk" aria-controls="panel-desk" aria-selected="false"><span data-i18n="nav.desk">前台工作台</span><span class="count" id="ticketBadge"></span></button>
+      <button class="tab" role="tab" id="tab-diy" data-tab="diy" aria-controls="panel-diy" aria-selected="false">DIY 配置</button>
+    </nav>
+    <div class="top-actions">
+      <div class="lang" role="group" data-i18n-aria="a11y.lang">
+        <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="btn btn-primary btn-handoff" type="button" data-act="handoff" data-i18n="nav.handoff">转前台</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">EST. 1910 · HANKOU · WUHAN</p>
+      <h1>
+        <span class="h-zh" id="heroZh">一栋红楼，住进百年汉口。</span>
+        <span class="h-en" id="heroEn">A red-brick landmark, and the guide to it.</span>
+      </h1>
+      <p class="lede" id="heroLede" data-i18n="hero.lede"></p>
+      <dl class="facts">
+        <div><dt data-i18n="fact.checkin"></dt><dd id="factCheckin"></dd></div>
+        <div><dt data-i18n="fact.breakfast"></dt><dd id="factBreakfast"></dd></div>
+        <div><dt data-i18n="fact.checkout"></dt><dd id="factCheckout"></dd></div>
+        <div><dt data-i18n="fact.desk"></dt><dd id="factDesk"></dd></div>
+      </dl>
+      <div class="today" id="todayCard">
+        <div class="today-top"><span class="new-badge">新</span><b id="todayTitle">今天的新发现</b><span class="today-n" id="todayN"></span></div>
+        <p id="todayTip"></p>
+        <div class="today-act">
+          <button class="btn btn-sm btn-primary" type="button" data-act="tryTip" id="tryTipBtn">试一下 →</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-act="nextTip" id="nextTipBtn">换一条</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-act="showKeys">快捷键 ?</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="sun"></span>
+      <!--__HERO_SVG__-->
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- ───────── 问助手 ───────── -->
+  <section class="panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+    <div class="chat-layout">
+      <div class="chat-card">
+        <div class="chat-head">
+          <span class="status"><i class="dot"></i><span data-i18n="chat.status"></span></span>
+          <span class="mini" id="corpusNote" data-i18n="chat.corpus"></span>
+        </div>
+        <div class="thread" id="thread" aria-live="polite"></div>
+        <div class="quick" id="quick"></div>
+        <form class="askbar" id="askForm" novalidate autocomplete="off">
+          <label class="sr-only" for="askInput" data-i18n="chat.label"></label>
+          <input id="askInput" name="q" type="text" maxlength="300" autocomplete="off" autocapitalize="sentences" data-i18n-ph="chat.placeholder">
+          <button class="btn btn-primary send" id="sendBtn" type="submit" data-i18n="chat.send"></button>
+        </form>
+        <div class="ask-foot"><span id="askHint" data-i18n="chat.hint"></span><span id="charCount">0 / 300</span></div>
+      </div>
+
+      <aside class="side">
+        <div class="side-card">
+          <h3 data-i18n="side.about"></h3>
+          <ul class="timeline">
+            <li><b>1910</b><span data-i18n="side.t1"></span></li>
+            <li><b>2021</b><span data-i18n="side.t2"></span></li>
+            <li><b>2024</b><span data-i18n="side.t3"></span></li>
+          </ul>
+          <button class="more" type="button" data-act="history" data-i18n="side.more"></button>
+        </div>
+        <div class="side-card">
+          <h3 data-i18n="side.numbers"></h3>
+          <div class="side-figs">
+            <div class="side-fig"><b>10</b><span data-i18n="side.n1"></span></div>
+            <div class="side-fig"><b>56<span class="u" data-i18n="side.n2u"></span></b><span data-i18n="side.n2"></span></div>
+            <div class="side-fig"><b>45</b><span data-i18n="side.n3"></span></div>
+          </div>
+          <button class="more" type="button" data-act="toSource" data-arg="S1" data-i18n="side.nsrc"></button>
+        </div>
+        <div class="side-card help">
+          <h3 data-i18n="side.helpTitle"></h3>
+          <p data-i18n="side.helpBody"></p>
+          <button class="btn btn-primary" type="button" data-act="handoff" data-i18n="side.helpBtn"></button>
+          <div class="hours" data-i18n="side.helpNote"></div>
+          <div class="quickcopy">
+            <button class="mini" type="button" data-act="copySsid" id="copySsidBtn">复制 WiFi 名称</button>
+            <button class="mini" type="button" data-act="copyPass" id="copyPassBtn">复制 WiFi 密码</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ───────── 问答库 ───────── -->
+  <section class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="kicker" data-i18n="lib.kicker"></p>
+        <h2 data-i18n="lib.title"></h2>
+        <p id="libSub" data-i18n="lib.sub"></p>
+      </div>
+    </div>
+    <div class="filters">
+      <div id="libFilters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <div class="lib-search">
+        <span class="lib-count" id="libCount"></span>
+        <input id="libSearch" type="search" autocomplete="off" data-i18n-ph="lib.searchPh">
+      </div>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+  </section>
+
+  <!-- ───────── 出处 ───────── -->
+  <section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="kicker" data-i18n="src.kicker"></p>
+        <h2 data-i18n="src.title"></h2>
+        <p data-i18n="src.sub"></p>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule-card">
+        <h3 data-i18n="src.rulesTitle"></h3>
+        <ol>
+          <li data-i18n="src.r1"></li>
+          <li data-i18n="src.r2"></li>
+          <li data-i18n="src.r3"></li>
+          <li data-i18n="src.r4"></li>
+        </ol>
+      </div>
+      <div class="rule-card">
+        <h3 data-i18n="src.limitTitle"></h3>
+        <ul>
+          <li data-i18n="src.l1"></li>
+          <li data-i18n="src.l2"></li>
+          <li data-i18n="src.l3"></li>
+        </ul>
+        <p class="muted" style="margin:8px 0 0" data-i18n="src.note"></p>
+      </div>
+    </div>
+    <div class="src-list" id="srcList"></div>
+  </section>
+
+  <!-- ───────── 前台工作台 ───────── -->
+  <section class="panel" id="panel-desk" role="tabpanel" aria-labelledby="tab-desk" hidden>
+    <div class="panel-head">
+      <div>
+        <p class="kicker" data-i18n="desk.kicker"></p>
+        <h2 data-i18n="desk.title"></h2>
+        <p data-i18n="desk.sub"></p>
+      </div>
+    </div>
+    <div class="desk-banner"><span aria-hidden="true">▣</span><span><b data-i18n="desk.privacyTitle"></b> <span data-i18n="desk.privacy"></span></span></div>
+    <div class="stats" id="deskStats"></div>
+    <div class="desk-grid">
+      <div class="desk-card">
+        <header><h3 data-i18n="desk.tickets"></h3><span class="muted" id="ticketSummary"></span></header>
+        <div class="body" id="ticketList"></div>
+        <div class="body" style="padding-top:0"><button class="btn btn-ghost btn-sm" type="button" data-act="clearTickets" id="clearTicketsBtn" data-i18n="desk.clearTickets"></button></div>
+      </div>
+      <div class="desk-card">
+        <header><h3 data-i18n="desk.log"></h3><span class="muted" id="logSummary"></span></header>
+        <div class="body" id="logList"></div>
+        <div class="body" style="padding-top:0"><button class="btn btn-ghost btn-sm" type="button" data-act="clearLog" id="clearLogBtn" data-i18n="desk.clearLog"></button></div>
+      </div>
+    </div>
+    <div class="desk-card qa-self">
+      <header><h3 data-i18n="desk.quality"></h3><button class="btn btn-ghost btn-sm" type="button" data-act="rerun" data-i18n="desk.rerun"></button></header>
+      <div class="body" id="selfTest"></div>
+    </div>
+  </section>
+
+  <!-- ───────── DIY 配置 ───────── -->
+  <section class="panel" id="panel-diy" role="tabpanel" aria-labelledby="tab-diy" hidden>
+    <div class="panel-head">
+      <div>
+        <p>DIY</p>
+        <h2>DIY 配置：不改代码，把这一页变成你的</h2>
+        <p>品牌、主色、主标题、前台电话、匹配松紧即时生效；换自己的 CSV / JSON 题库，一键演示、一键导出记录。改动保存在本机浏览器，刷新不丢。</p>
+      </div>
+    </div>
+    <div class="diy-grid">
+      <div class="diy-card wide">
+        <header><h3>品牌与参数</h3><span>输入即预览 · 自动保存</span></header>
+        <div class="diy-body">
+          <div class="diy-form">
+            <label class="f"><span>品牌中文名</span><input data-cfg="brandZh" id="diyBrandZh" maxlength="20" autocomplete="off"></label>
+            <label class="f"><span>品牌英文名</span><input data-cfg="brandEn" id="diyBrandEn" maxlength="40" autocomplete="off"></label>
+            <label class="f"><span>徽标字（1–2 字）</span><input data-cfg="logoText" id="diyLogo" maxlength="2" autocomplete="off"></label>
+            <label class="f"><span>主色</span><span class="color-row"><input type="color" data-cfg="primary" id="diyPrimary"><code id="diyPrimaryHex"></code></span></label>
+            <label class="f"><span>前台电话</span><input data-cfg="phone" id="diyPhone" maxlength="30" autocomplete="off"></label>
+            <label class="f"><span>客房分机</span><input data-cfg="ext" id="diyExt" maxlength="6" autocomplete="off"></label>
+            <label class="f"><span>主标题（中文）</span><input data-cfg="heroZh" id="diyHeroZh" maxlength="30" autocomplete="off"></label>
+            <label class="f"><span>主标题（英文）</span><input data-cfg="heroEn" id="diyHeroEn" maxlength="70" autocomplete="off"></label>
+            <label class="f span2"><span>开头说明（中文）</span><input data-cfg="ledeZh" id="diyLedeZh" maxlength="140" autocomplete="off"></label>
+            <label class="f span2"><span>开头说明（英文）</span><input data-cfg="ledeEn" id="diyLedeEn" maxlength="240" autocomplete="off"></label>
+            <label class="f"><span>匹配松紧 1.5–10（越高越保守）</span><input type="number" data-cfg="threshold" id="diyThreshold" min="1.5" max="10" step="0.1"></label>
+            <label class="f"><span>管理员口令（4–8 位数字）</span><input type="password" inputmode="numeric" data-cfg="pin" id="diyPin" maxlength="8" autocomplete="off"><small>清空 / 导入替换 / 恢复题库时校验，默认 1910</small></label>
+          </div>
+          <div class="diy-actions">
+            <button type="button" data-act="saveCfg" id="saveCfgBtn">保存并应用</button>
+            <button type="button" data-act="resetCfg" id="resetCfgBtn">恢复默认外观</button>
+            <span class="diy-saved muted" id="diySaved"></span>
+          </div>
+        </div>
+      </div>
+      <div class="diy-card">
+        <header><h3>换数据：导入自己的题库（CSV / JSON）</h3></header>
+        <div class="diy-body">
+          <p>列：id, cat, demo, src, question_zh, question_en, answer_zh, answer_en, keywords_zh, keywords_en。cat 取 stay / facility / area / transport / history；src 用 S1–S6，多个用 | 分隔；关键词用 | 或 、分隔。校验不过会逐行报错，原题库不动。</p>
+          <div class="diy-actions">
+            <button type="button" data-act="dlSample" id="dlSampleBtn">下载 CSV 样表</button>
+            <label class="btn btn-ghost btn-sm file-btn"><span>选择 CSV / JSON 文件</span><input type="file" id="diyFile" accept=".csv,.json,text/csv,application/json"></label>
+            <button type="button" class="btn btn-primary" data-act="importQA" id="importBtn">一键导入并应用</button>
+            <button type="button" data-act="resetQA" id="resetQABtn">恢复默认题库</button>
+          </div>
+          <div class="diy-status" id="diyDataset"></div>
+          <div class="diy-report" id="diyReport" role="status"></div>
+        </div>
+      </div>
+      <div class="diy-card">
+        <header><h3>一键功能</h3></header>
+        <div class="diy-body">
+          <div class="diy-actions">
+            <button type="button" class="btn btn-primary" data-act="oneDemo" id="oneDemoBtn">一键演示（提问 → 出处 → 转接单 → 工作台）</button>
+            <button type="button" data-act="exportAll" id="exportAllBtn">一键导出使用记录 JSON</button>
+            <button type="button" data-act="clearAll" id="clearAllBtn">一键清空本机使用数据</button>
+          </div>
+          <p>约 2 秒走完：自动问一条历史题（带出处）→ 生成一张 305 房的转接单 → 打开前台工作台。运行中按钮锁定，结束后可重复运行。</p>
+          <div class="diy-status" id="oneClickStatus" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b data-i18n="footer.left"></b></span>
+    <span data-i18n="footer.right"></span>
+    <button class="linkbtn" type="button" data-act="showKeys" id="footerKeysBtn">功能地图（按 ?）</button>
+  </div>
+</footer>
+
+<!-- 转前台弹窗 -->
+<div class="backdrop" id="handoffModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hfTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="hfTitle" data-i18n="modal.title"></h2>
+        <p data-i18n="modal.sub"></p>
+      </div>
+      <button class="x" type="button" data-act="closeModal" data-i18n-aria="a11y.close">×</button>
+    </div>
+    <div id="hfForm">
+      <div class="modal-body">
+        <div class="field"><label data-i18n="modal.context"></label><div class="val" id="hfQuestion"></div></div>
+        <div class="field"><label data-i18n="modal.langLbl"></label><div class="val" id="hfLang"></div></div>
+        <div class="field"><label for="hfRoom" data-i18n="modal.room"></label><input id="hfRoom" maxlength="8" autocomplete="off" data-i18n-ph="modal.roomPh"></div>
+        <div class="field"><label for="hfNote" data-i18n="modal.note"></label><textarea id="hfNote" maxlength="120" data-i18n-ph="modal.notePh"></textarea></div>
+        <div class="privacy-line"><span aria-hidden="true">▣</span><span data-i18n="modal.privacy"></span></div>
+        <div class="field" style="margin-bottom:4px"><label data-i18n="modal.preview"></label><div class="preview" id="hfPreview"></div></div>
+        <p class="err" id="hfErr" role="alert"></p>
+      </div>
+      <div class="modal-foot">
+        <div class="left" id="hfPhone"></div>
+        <button class="btn btn-ghost" type="button" data-act="closeModal" data-i18n="modal.close"></button>
+        <button class="btn btn-ghost" type="button" data-act="copyTicket" data-i18n="modal.copy"></button>
+        <button class="btn btn-primary" type="button" data-act="createTicket" data-i18n="modal.create"></button>
+      </div>
+    </div>
+    <div id="hfSuccess" hidden>
+      <div class="modal-body success">
+        <div class="seal-big" aria-hidden="true">✓</div>
+        <h3 data-i18n="modal.done"></h3>
+        <div class="no-lg" id="hfNo"></div>
+        <p id="hfDoneMeta"></p>
+        <div class="preview" id="hfDonePreview" style="text-align:left;margin-top:12px"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-act="closeModal" data-i18n="modal.close"></button>
+        <button class="btn btn-ghost" type="button" data-act="copyTicket" data-i18n="modal.copy"></button>
+        <button class="btn btn-primary" type="button" data-act="viewDesk" data-i18n="modal.viewDesk"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- 管理员口令弹窗 -->
+<div class="backdrop" id="pinModal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="pinTitle">需要管理员口令</h2>
+        <p id="pinDesc"></p>
+      </div>
+      <button class="x" type="button" data-act="pinCancel" aria-label="关闭">×</button>
+    </div>
+    <form id="pinForm" novalidate autocomplete="off">
+      <div class="modal-body">
+        <div class="field"><label for="pinInput">管理员口令</label><input id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="输入 4–8 位口令"></div>
+        <p class="err" id="pinErr" role="alert"></p>
+        <p class="muted" style="margin:0">默认口令 1910；可在「DIY 配置」里修改。</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-act="pinCancel" data-i18n="modal.close"></button>
+        <button class="btn btn-primary" type="submit">确认<></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 快捷键与功能地图 -->
+<div class="backdrop" id="keysModal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="keysTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="keysTitle">快捷键与功能地图</h2>
+        <p>按一次键就到，不用找菜单。</p>
+      </div>
+      <button class="x" type="button" data-act="closeKeys" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body keys">
+      <div class="keyrow"><kbd>/</kbd><span>聚焦提问框</span></div>
+      <div class="keyrow"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd><span>问助手 / 问答库 / 出处 / 前台工作台 / DIY 配置</span></div>
+      <div class="keyrow"><kbd>L</kbd><span>中文 ⇄ English</span></div>
+      <div class="keyrow"><kbd>H</kbd><span>打开「转前台」</span></div>
+      <div class="keyrow"><kbd>?</kbd><span>打开这张功能地图</span></div>
+      <div class="keyrow"><kbd>Esc</kbd><span>关闭弹窗</span></div>
+      <p class="muted">方向键 ← → 在标签栏切换；Enter 发送问题。全部功能在本地离线运行，不上传任何输入。</p>
+    </div>
+    <div class="modal-foot"><button class="btn btn-primary" type="button" data-act="closeKeys">知道了</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>

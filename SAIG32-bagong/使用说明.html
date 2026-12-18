@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#32 巴公房子中英文住客助手 · 一页使用说明</title>
+<style>
+  :root{--ink:#1e2233;--ink2:#3d4257;--muted:#6b7086;--line:#d6d4e4;--line-soft:#e8e6f2;--accent:#e0578a;--violet:#7c5cff;--bg:#f4f2fb;--paper:#fdfcff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:920px;margin:28px auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:34px 40px 30px;box-shadow:0 16px 40px rgba(40,35,80,.08)}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px}
+  .top a{color:var(--violet);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:8px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:28px 0 8px;padding:0 0 6px 10px;border-bottom:2px solid var(--line-soft);border-left:4px solid var(--accent);color:var(--ink2)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .tblwrap{overflow-x:auto;margin:8px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;min-width:60px}
+  th{background:#efeaff}
+  code{background:#f0edfa;border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:#1e2233;color:#e9e6ff;padding:12px 14px;border-radius:8px;overflow-x:auto}
+  pre code{background:none;border:0;color:inherit}
+  blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--violet);background:#f3f0ff;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+  footer{margin-top:26px;font-size:12.5px;color:var(--muted)}
+  .badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;background:linear-gradient(90deg,#ffb7cc,#c8b6ff);color:#3b2a5a;font-weight:700;margin-left:6px}
+  @media (max-width:680px){.page{margin:0;border:0;border-radius:0;padding:20px 16px} table{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./index.html">打开成品</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+<h1 class="lead-title">#32 巴公房子中英文住客助手 · 一页使用说明</h1>
+<p><strong>一句话</strong>：住进巴公房子的外宾和选手，打开一个网页就能用中文或英文问入住、设施、周边、交通和这栋楼的历史；历史答案条条挂出处；答不了、不满意，一键把问题和房号转给前台；全程不收集证件信息。</p>
+<h2>一、怎么打开</h2>
+<ul><li><strong>A 离线单文件</strong>：双击 <code>index.html</code>（单文件 <strong>215,477 字节</strong>，CSS/SVG/JS 全部内联，无网络字体、无 CDN、无外链资源）。断网可用，<code>?demo=1…6</code> 是六个演示直达参数。</li><li><strong>B 在线版</strong>：GitHub Pages <code>https://hechenhao9.github.io/saig-arena/SAIG32-bagong/</code>（同一份 <code>index.html</code>）。</li><li><strong>演示直达</strong>：<code>?demo=1</code> 中文历史问答+出处 · <code>?demo=2</code> 英文入住问答 · <code>?demo=3</code> 一键转前台 · <code>?demo=4</code> 问答库 · <code>?demo=5</code> 出处页 · <code>?demo=6</code> 前台工作台 · <code>?lang=en</code> 英文界面。</li></ul>
+<h2>二、怎么用（3 步）</h2>
+<ol><li><strong>问</strong>：在「问助手」输入中文或英文问题（或点快捷芯片）。答案带分类、正文、出处芯片；点「对照英文/对照中文」「复制答案」；点「没解决？转前台」或右上角「转前台」。</li><li><strong>核</strong>：切「问答库」看全部 40 组中英对照；切「出处」看 S1–S6 的标题、发布方、日期与原文链接；切「前台工作台」看转接单、提问记录、并现场复跑质量自检。</li><li><strong>交接</strong>：转接弹窗自动带上刚才的问题和语言，填房号（可不填）与一句补充 →「生成转接单」→ 出现单号 <code>BG-MMDD-NNN</code> →「查看前台工作台」→「标记已处理」。转接单存在本机，刷新不丢。</li></ol>
+<h2>三、五个别人没有的点（R7）</h2>
+<div class="tblwrap"><table><thead><tr><th>#</th><th>名字</th><th>谁、什么痛点</th><th>怎么触发（≤2 步）</th><th>实现在哪</th><th>实测证据</th><th>为什么别人没有</th></tr></thead><tbody><tr><td>1</td><td>出处芯片直达原文</td><td>住客不信「百年故事」的传说，想自己核对</td><td>问「巴公房子有什么历史？」→ 点答案下的 S1 / S2 / S5 芯片（新窗口，<code>noopener</code>）</td><td><code>src/app.js</code> <code>sourceChip()</code>（约 293 行）</td><td>R7-6：3 个芯片 href 指向 wuhan.gov.cn 原文，<code>_blank</code> + <code>noopener noreferrer</code></td><td>大多数问答页只放一句「资料来自网络」，这里每条历史答案都挂可点的政府/地方志原文</td></tr><tr><td>2</td><td>一键转前台带上下文</td><td>客人不想把问题再讲一遍，前台不知道是谁问的</td><td>答案下点「没解决？转前台」→ 填房号 →「生成转接单」；或点一次「一键演示」</td><td><code>src/app.js</code> <code>openHandoff()</code> / <code>createTicket()</code> / <code>ticketText()</code></td><td>E5：转接单 BG-1218-001 带问题与 305 房进工作台；D5：一键演示 1815–1868 ms 跑完并生成单</td><td>通用 FAQ 只会说「请联系前台」；这里是真单据 + 工作台 + 本机持久化</td></tr><tr><td>3</td><td>双语调光</td><td>外宾看不懂中文答案、前台不会英文解释</td><td>答案下点「对照英文」→ 再点「复制答案」</td><td><code>src/app.js</code> <code>answerBody()</code> 的 <code>otherLang</code> / <code>copyAns</code></td><td>R7-3 答案下出现英文原文；R7-4 复制提示「答案已复制」、WiFi 提示「已复制 WiFi 名称：BagongHouse-Guest」</td><td>中英双份界面常见，「同一条答案双语对照 + 一键复制给同行」少见</td></tr><tr><td>4</td><td>今天的新发现 + 键盘地图</td><td>客人不知道这页还能干什么；前台天天鼠标点</td><td>首屏今日卡片点「换一条」；按 <code>?</code> 打开功能地图，按 <code>1–5</code> 切标签、<code>L</code> 切语言、<code>H</code> 转前台、<code>/</code> 聚焦输入</td><td><code>src/app.js</code> <code>TIPS</code> / <code>renderTip()</code> / <code>onKeydown()</code></td><td>R7-1：8 条轮换并记住（8/8 → 1/8，刷新仍在 1/8）；R7-2：<code>?</code> 打开 6 行快捷键、Esc 关闭，数字键切到「问答库」、L 切英文</td><td>多数工具介绍一次就没了；这里每天轮换一条真有用的小发现，并配全键盘地图</td></tr><tr><td>5</td><td>现场质量自检可复跑</td><td>客户不信「20 题都对」的口头保证</td><td>前台工作台 →「重新运行」质量自检</td><td><code>src/engine.js</code> <code>runSelfTest()</code>；<code>src/app.js</code> <code>renderSelftest()</code></td><td>R7-7：现场跑出「验收 20 题 20 / 20 · 题库中英自匹配 40 / 40 · 题库外 6 问走转人工 6 / 6」；E1 引擎 20/20</td><td>演示页通常放截图或录屏；这里断言在浏览器里实时计算，改阈值、换题库后结果实时变</td></tr></tbody></table></div>
+<blockquote>另加 DIY（见下）：换品牌/主色/标题/电话、换自己的 CSV 题库、一键演示、一键导出记录、一键清空，全部不改代码。</blockquote>
+<h2>四、三分钟改成你自己的（DIY）</h2>
+<p>进「DIY 配置」标签（或按数字键 <code>5</code>）。输入即预览、自动存本机，刷新不丢；「恢复默认外观」可一键还原。</p>
+<div class="tblwrap"><table><thead><tr><th>想改什么</th><th>在哪改（字段）</th><th>默认值</th><th>改成什么 / 范围</th></tr></thead><tbody><tr><td>1. 品牌中文名 / 英文名</td><td>DIY → 品牌与参数 →「品牌中文名」「品牌英文名」</td><td>巴公房子 / Bagong House</td><td>任意 ≤20 / ≤40 字；标题、页签、气泡署名同步变</td></tr><tr><td>2. 徽标字</td><td>「徽标字（1–2 字）」</td><td>巴</td><td>1–2 个字，左上角红章与每条答案头像同步变</td></tr><tr><td>3. 主色</td><td>「主色」色板</td><td><code>#9b3a2b</code> 砖红</td><td>任意色；深色会自动加深一档</td></tr><tr><td>4. 主标题 / 开头说明 / 前台电话 / 分机</td><td>「主标题（中/英）」「开头说明（中/英）」「前台电话」「客房分机」</td><td>一栋红楼，住进百年汉口。/ A red-brick landmark…；电话为【待问：前台电话】</td><td>改成酒店自己的话与真实号码；填入号码后转接弹窗出现「拨打」链接</td></tr><tr><td>5. 匹配松紧 / 管理员口令</td><td>「匹配松紧 1.5–10」「管理员口令（4–8 位数字）」</td><td>4.4 / 1910</td><td>调高更保守（更容易转人工）；口令用于导入替换、恢复题库、清空数据</td></tr></tbody></table></div>
+<p><strong>换自己的数据（R2）</strong>：DIY →「换数据」→「下载 CSV 样表」照着填（列：<code>id, cat, demo, src, question_zh, question_en, answer_zh, answer_en, keywords_zh, keywords_en</code>）→「选择 CSV / JSON 文件」→ 页面逐行校验并显示「校验通过：N 条」或「第 X 行 · 字段 …」→ 点「一键导入并应用」→ 输入口令 → 题库、快捷问、首页统计立刻换成你的；刷新仍保留。校验不过时原题库不动。JSON 接受数组或 <code>{items:[...]}</code>，字段可扁平或按 <code>q/a/kw</code> 嵌套。「恢复默认题库」口令确认后回到出厂 40 条。</p>
+<p><strong>一键按钮（R3）</strong>：</p>
+<ul><li>「一键演示（提问 → 出处 → 转接单 → 工作台）」：约 2 秒自动走完四步，运行中按钮锁定，可重复运行；结果写在按钮下方状态行。</li><li>「一键导出使用记录 JSON」：导出 <code>{exportedAt, app, brand, config, datasetSource, datasetCount, logs, tickets}</code>，<strong>不含口令</strong>。</li><li>「一键清空本机使用数据」：口令确认后清空提问记录与转接单（保留外观配置）。</li></ul>
+<h2>五、可核对数字</h2>
+<ul><li><code>node src/test-engine.mjs</code> → 引擎自测 <strong>20/20</strong>，40 条中英自匹配 <strong>40/40</strong>，6 条表外问题全部走转人工，非法输入与证件号检测通过。</li><li><code>node scripts/e2e.mjs</code> → <strong>31/31 PASS</strong>（约 30 秒，无头 Edge）。包含：UI 逐题 20/20（10 中 + 10 英）、问答库 40 卡、切英文、转人工→工作台→刷新仍在、证件号不落盘且 0 个证件字段、空输入/超长输入、手机 390px 五个面板无横向溢出、零外链请求、零 JS 异常、DIY 三测与 R7 五项。</li><li>交付物自带截图 <strong>17 张</strong>（含 15–17 二次元、18–22 DIY/五亮点，见 <code>screenshots/</code>）。</li><li>文档：<code>README.md</code>、<code>demo-script.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>、<code>交付说明.md</code>。</li></ul>
+<h2>六、可改位置（改源码后 <code>node build.mjs</code> 重新生成 <code>index.html</code>）</h2>
+<div class="tblwrap"><table><thead><tr><th>想改什么</th><th>位置</th></tr></thead><tbody><tr><td>40 组问答、6 条出处、演示政策、前台电话占位</td><td><code>src/engine.js</code>：<code>QA</code>、<code>SOURCES</code>、<code>CONFIG</code>、<code>TEST20</code>、<code>POPULAR</code></td></tr><tr><td>匹配权重、阈值、证件号检测、自检</td><td><code>src/engine.js</code>：<code>scoreEntry()</code>、<code>THRESHOLD</code>、<code>containsSensitiveId()</code>、<code>runSelfTest()</code></td></tr><tr><td>界面文案（中英对照）、DIY、转接弹窗、快捷键</td><td><code>src/app.js</code>：<code>T</code>、<code>TIPS</code>、<code>runOneClick()</code>、<code>validateEntries()</code></td></tr><tr><td>版式、配色变量</td><td><code>src/styles.css</code>（<code>--brick</code> 等 CSS 变量）</td></tr><tr><td>首屏红楼线稿</td><td><code>src/hero.svg.txt</code></td></tr></tbody></table></div>
+<h2>七、边界与红线</h2>
+<ul><li><strong>不收集证件信息</strong>：页面没有任何证件/护照/姓名/手机字段。输入命中 18 位身份证、15 位旧证或「1–2 位字母 + 7–9 位数字」护照样式时，不写入提问记录，只回隐私提示；那条输入仅当前会话内存可见，刷新即清。</li><li><strong>数据只在本机</strong>：提问记录（最多 30 条显示）、转接单、DIY 配置存 localStorage（键 <code>bgh.log.v1</code> / <code>bgh.tickets.v1</code> / <code>bgh.config.v1</code> / <code>bgh.qa.v1</code> / <code>bgh.tips.v1</code> / <code>bgh.lang.v1</code>），不上传；清缓存或「一键清空」即删。</li><li><strong>不编造</strong>：入住 15:00 / 退房 12:00、早餐 07:00–10:00 一楼餐厅、WiFi 名 <code>BagongHouse-Guest</code>、22:00–08:00 静音等为订单允许的「自拟住宿须知」，页面逐条标「演示口径」；前台电话是【待问：前台电话】占位，WiFi 密码是【待酒店确认】；真实政策以酒店与预订确认为准。</li><li><strong>历史只写有出处的</strong>：S1–S6 见「出处」页与 <code>来源与许可.md</code>；维基百科 S6 标为二手来源；设计者等有争议的说法不写。</li><li><strong>规则匹配不是大模型</strong>：关键词加权 + 字符二元组相似度，低于阈值不硬答、给转人工；改题库后质量以页面「质量自检」为准。</li><li><strong>实测范围</strong>：Edge 桌面/无头、390×844 视口；未在微信内置浏览器与真机 Safari 上实测。</li></ul>
+<h2>八、二次元元素（3 处 · 怎么关）</h2>
+<ul><li>原创自绘吉祥物「<strong>小巴狐</strong>」：右下角 SVG 狐狸（红砖屋顶帽 + 尾巴，<code>#animeMascot</code>，viewBox 0 0 100 100，眨眼/星星动画），点它换台词（5 条，中英双语，随页面语言切换）；贴纸「<strong>巴</strong>」(<code>#animeSticker</code>)；顶部 3px 粉紫渐变条（<code>body::before</code>）；气泡台词框 <code>#animeBubble</code> 自动出现。</li><li>全部自绘，不用任何已有 IP 或已有卡通形象。</li><li>怎么关：点右下角「🍃 简洁模式」(<code>#animeToggle</code>) 或按 <code>T</code> 键 → 立刻关闭动效并隐藏气泡（<code>html[data-anime="off"]</code>），状态记在 <code>localStorage['saig32.anime.v1']</code>，刷新仍记住；再点一次「🌸 开启动效」恢复。</li><li>截图：<code>screenshots/15-anime-mascot.png</code>（吉祥物+气泡）、<code>16-anime-simple-mode.png</code>（简洁模式，气泡已隐藏）、<code>17-anime-mobile.png</code>（390 宽）。</li><li>实测（<code>团队/t06_anime_test.mjs SAIG32-bagong</code>）：<strong>10 / 10 passed</strong>，0 个控制台错误。</li></ul>
+<h2>九、DIY 三测与五亮点实测留证（R6 / R7）</h2>
+<p><code>团队/test32_diy.mjs</code>（Edge headless、file://）→ <strong>20 / 20 PASS</strong>：</p>
+<ul><li><strong>R6-1</strong>：改 <code>#diyBrandZh</code>=「青禾酒店 · 住客助手」、<code>#diyBrandEn</code>=Qinghe House、<code>#diyLogo</code>=禾、<code>#diyPrimary</code>=#1f6f5c → 页头 <code>#brandName</code> / <code>#brandSeal</code> / CSS 变量 <code>--brick</code> 即时生效，localStorage <code>bgh.config.v1</code> 同步写入；刷新后仍是（PASS）；点「恢复默认外观」(<code>#resetCfgBtn</code>) 回到「巴公房子 / #9b3a2b / 巴」（PASS）。</li><li><strong>R6-2</strong>：点「下载样表」(→ <code>bagong-qa-sample.csv</code>)；坏 CSV（demo=maybe）被拒「校验未通过，共 1 处，题库未改动：第 2 行 · 字段 demo：只能填 true 或 false（当前“maybe”）」，导入按钮保持禁用（PASS）；好 CSV 预览「校验通过：2 条」→ 点导入 → PIN 弹窗，错口令「口令不正确，请重试。」被拒，口令 1910 通过 → <code>#diyDataset</code> 显示「当前题库：2 条（自定义 · 已存本机）」，<code>bgh.qa.v1</code> 存 2 条（PASS）；点「恢复默认题库」+ 口令 → 回 40 条（PASS）。</li><li><strong>R6-3</strong>：点一次 <code>#oneDemoBtn</code>（连点两次只触发一次，按钮禁用），<strong>1816 ms</strong> 内四步走完，提示「④ 完成：转接单已生成，已进入前台工作台」，自动切到 <code>desk</code> 并生成 1 张转接单（≤3 s，PASS）；「导出全部数据」下载 <code>bagong-usage-YYYYMMDD-HHmm.json</code>（含 config / datasetCount=40 / logs / tickets，PASS）；390 宽无横向溢出（PASS）。</li><li><strong>R7 可发现性</strong>：首屏「今天的新发现」显示 <code>8 / 8</code>，点「换一条」<code>#nextTipBtn</code> 文本变化并写 <code>bgh.tips.v1</code>（PASS）；<code>?</code> 打开快捷键地图（10 个 kbd）、Esc 关闭（PASS）；数字键 4 → 前台工作台、5 → DIY（PASS）。</li></ul>
+  <footer>#32 巴公房子中英文住客助手 · 一页使用说明 · 一页使用说明（由 一页使用说明.md 渲染）<span class="badge">T06 二次返工</span></footer>
+</div>
+</body>
+</html>

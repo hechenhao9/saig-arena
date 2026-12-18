@@ -5,17 +5,47 @@
   const QR = window.QRCode;
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  // 首屏还是模板原样时先留一份，给“一键整包”里的离线单店页用
+  const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
   const LS_LOG = 'saig30.log.v1';
   const LS_LAST = 'saig30.last.v1';
   const LS_QA = 'saig30.qa.v1';
+  const LS_DIY = 'saig30.diy.v1';
+  const LS_DIYSHOPS = 'saig30.diyshops.v1';
+  const LS_USE = 'saig30.use.v1';
+  const LS_TIP = 'saig30.tip.v1';
+
+  const DIY_DEFAULT = {
+    brandName: '一句话开店',
+    unitName: 'OPC 市集 · 黎黄陂路',
+    logoText: '摊',
+    primaryColor: '#9c3b2a',
+    heroTitle: '三句话，开一间能回答问题的店。',
+    ctaText: '生成店铺页并上线',
+    maxProducts: 8,
+    adminPin: '2468'
+  };
+  let DIY = Object.assign({}, DIY_DEFAULT);
+  let DIY_SHOPS = [];
+  let USE = { count: 0, days: [], lastDay: '', shops: 0, tip: 0 };
+  let SAVED_TIP = 0;
+
+  const DISCOVERIES = [
+    '在店铺页问「能刷卡吗？」——智能体会直说没写到，并给联系方式，不编造。',
+    '三句话里写「全城第一」再点上线——夸大体检会拦下，并指出原句附近怎么改。',
+    '「DIY 配置 → 换自己的数据」导入摊位 CSV——页面立即切到你的店，不改一行代码。',
+    '「DIY 配置 → 一键生成并下载整包」——店铺页、立牌、清单、问答样例和说明一次打包。',
+    '按 ? 打开功能地图，按 1–6 直接切功能；Esc 关闭弹窗。',
+    '在地址后加 ?fill=sample-xiaoman&timer=37 —— 演示状态可复现，截图不会跑偏。'
+  ];
 
   const GLYPH = { coffee: '咖', drinks: '饮', food: '食', books: '书', plants: '花', craft: '作', general: '摊' };
   const THEME_HEX = {
     coffee: ['#6f452b', '#efe1d0'], food: ['#b2432b', '#f6e0d4'], books: ['#2f4d57', '#dfe9e7'],
     plants: ['#3f6b45', '#e0ecd8'], craft: ['#9a5a2c', '#f1e2d0'], drinks: ['#2b6a66', '#dcecea'], general: ['#8b3a2c', '#f0ddd4']
   };
-  const VIEW_NAMES = { editor: '开店编辑', shop: '店铺页', gallery: '样例库', qa: '质检台', guide: '使用说明' };
+  const VIEW_NAMES = { editor: '开店编辑', shop: '店铺页', gallery: '样例库', qa: '质检台', guide: '使用说明', diy: 'DIY 配置' };
 
   const S = {
     view: 'editor',
@@ -82,7 +112,7 @@
     try { localStorage.setItem(LS_LOG, JSON.stringify(S.logs.slice(-199))); } catch (e) { /* ignore */ }
   }
   function log(type, detail) {
-    const item = { t: Date.now(), type, detail };
+    const item = { t: Date.now(), type, detail, who: DIY.unitName || '本机用户' };
     S.logs.push(item); saveLogs();
     if (S.server.ok) {
       try {
@@ -145,6 +175,7 @@
     if (!any) {
       empty.style.display = ''; live.style.display = 'none';
       state.textContent = '等待输入'; state.className = 'tag line';
+      updatePackHint();
       return;
     }
     const shop = E.parseThree(sentences);
@@ -175,6 +206,7 @@
       box.innerHTML = '<span>!</span><div><b>先改一下这些词：</b><ul>' + ad.hits.slice(0, 4).map(h => '<li>“' + esc(h.word) + '” · ' + esc(h.kind) + '</li>').join('') + '</ul></div>';
       state.textContent = '有 ' + ad.hits.length + ' 处要改'; state.className = 'tag bad';
     }
+    updatePackHint();
   }
   function onSentenceInput() {
     timerStart();
@@ -210,6 +242,12 @@
     const sentences = readSentences();
     if (!sentences.some(Boolean)) { toast('先写三句话，或者从下面选一个样例填进去'); return; }
     const shop = E.parseThree(sentences);
+    if (shop.products.length > DIY.maxProducts) {
+      log('上限拦截', '「' + shop.name + '」解析到 ' + shop.products.length + ' 款商品，超过上限 ' + DIY.maxProducts + ' 款');
+      toast('这家店解析到 ' + shop.products.length + ' 款商品，超过当前上限 ' + DIY.maxProducts + ' 款；可在「DIY 配置」调高上限或删减商品');
+      showView('diy');
+      return;
+    }
     const ad = E.adCheck(shop);
     if (!ad.ok) { log('体检拦截', shop.name + ' · ' + ad.hits.map(h => h.word).slice(0, 5).join('、')); showAdModal(ad); return; }
     S.publishing = true;
@@ -222,6 +260,7 @@
       try { localStorage.setItem(LS_LAST, JSON.stringify(shop)); } catch (e) { /* ignore */ }
       await ensurePublish(shop);
       S.chat = []; S.chatCount = 0;
+      USE.shops = (USE.shops || 0) + 1; saveUse(); renderDiscovery();
       log('上线', '「' + shop.name + '」' + shop.products.length + ' 款商品 · 用时 ' + fmtClock(shop.elapsedSec) + ' · ' + (S.publish && S.publish.mode === 'server' ? '已发布短链 ' + S.publish.short : '本机离线链接'));
       showView('shop');
       renderShop();
@@ -268,6 +307,7 @@
     $$('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.view === v ? 'page' : 'false'));
     if (v === 'qa') renderQA();
     if (v === 'gallery') renderGallery();
+    if (v === 'diy') renderDiy();
     if (v === 'shop') { drawQR(); }
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
@@ -570,9 +610,526 @@
       box.innerHTML = '<div class="log-empty">还没有记录。上线一间店、问智能体一句话，这里就会出现带时间的记录。</div>';
       return;
     }
-    box.innerHTML = '<table class="log-table"><thead><tr><th>时间</th><th>类型</th><th>内容</th></tr></thead><tbody>' +
-      rows.map(r => '<tr><td class="time">' + esc(hhmm(r.t)) + '</td><td><span class="tag line">' + esc(r.type) + '</span></td><td>' + esc(r.detail) + '</td></tr>').join('') +
+    box.innerHTML = '<table class="log-table"><thead><tr><th>时间</th><th>操作者</th><th>类型</th><th>内容</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td class="time">' + esc(hhmm(r.t)) + '</td><td>' + esc(r.who || '本机用户') + '</td><td><span class="tag line">' + esc(r.type) + '</span></td><td>' + esc(r.detail) + '</td></tr>').join('') +
       '</tbody></table>';
+  }
+
+  // ───────────────── DIY：品牌 / 换数据 / 一键整包 / 企业留痕 ─────────────────
+  function fullTime(ts) {
+    const d = new Date(ts), p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function dayKey(ts) {
+    const d = new Date(ts || Date.now()), p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvText(rows) { return rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'; }
+  function hexToRgb(hex) {
+    const h = String(hex || '').replace('#', '');
+    return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+  }
+  function rgbToHex(r, g, b) {
+    const c = n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function mixHex(a, b, t) {
+    const x = hexToRgb(a), y = hexToRgb(b);
+    return rgbToHex(x.r + (y.r - x.r) * t, x.g + (y.g - x.g) * t, x.b + (y.b - x.b) * t);
+  }
+  function textLen(s) { return Array.from(String(s || '').trim()).length; }
+  function setText(id, value) { const el = document.getElementById(id); if (el) el.textContent = value; }
+
+  function readDiyForm() {
+    const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    return {
+      brandName: val('diyBrandName'), unitName: val('diyUnitName'), logoText: val('diyLogoText'),
+      primaryColor: val('diyPrimaryColor'), heroTitle: val('diyHeroTitle'), ctaText: val('diyCtaText'),
+      maxProducts: Number(val('diyMaxProducts')), adminPin: val('diyAdminPin')
+    };
+  }
+  function fillDiyForm(d) {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    set('diyBrandName', d.brandName); set('diyUnitName', d.unitName); set('diyLogoText', d.logoText);
+    set('diyPrimaryColor', d.primaryColor); set('diyHeroTitle', d.heroTitle); set('diyCtaText', d.ctaText);
+    set('diyMaxProducts', d.maxProducts); set('diyAdminPin', d.adminPin);
+    const picker = document.getElementById('diyColorPicker');
+    if (picker && /^#[0-9a-f]{6}$/i.test(d.primaryColor)) picker.value = d.primaryColor;
+  }
+  function validateDiy(d) {
+    const errors = [];
+    const data = {
+      brandName: String(d.brandName || '').trim(), unitName: String(d.unitName || '').trim(),
+      logoText: String(d.logoText || '').trim(), primaryColor: String(d.primaryColor || '').trim().toLowerCase(),
+      heroTitle: String(d.heroTitle || '').trim(), ctaText: String(d.ctaText || '').trim(),
+      maxProducts: Number(d.maxProducts), adminPin: String(d.adminPin || '').trim()
+    };
+    if (textLen(data.brandName) < 2 || textLen(data.brandName) > 16) errors.push('品牌名要 2–16 个字');
+    if (textLen(data.unitName) < 2 || textLen(data.unitName) > 24) errors.push('单位名要 2–24 个字');
+    if (textLen(data.logoText) < 1 || textLen(data.logoText) > 2) errors.push('Logo 文字要 1–2 个字');
+    if (!/^#[0-9a-f]{6}$/.test(data.primaryColor)) errors.push('主色要写成 #RRGGBB');
+    else {
+      const c = hexToRgb(data.primaryColor), lum = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
+      if (lum > 0.82) errors.push('主色太浅，纸色背景上对比不足（亮度要低于 82%）');
+    }
+    if (textLen(data.heroTitle) < 4 || textLen(data.heroTitle) > 40) errors.push('主标题要 4–40 个字');
+    if (textLen(data.ctaText) < 2 || textLen(data.ctaText) > 16) errors.push('按钮文案要 2–16 个字');
+    if (!Number.isInteger(data.maxProducts) || data.maxProducts < 1 || data.maxProducts > 12) errors.push('商品上限要填 1–12 的整数');
+    if (!/^\d{4,8}$/.test(data.adminPin)) errors.push('管理员 PIN 要 4–8 位数字');
+    return { ok: errors.length === 0, error: errors[0] || '', errors, data };
+  }
+  function setDiyMsg(id, text, bad) {
+    const el = document.getElementById(id); if (!el) return;
+    el.textContent = text || '';
+    el.className = 'diy-msg' + (text ? (bad ? ' bad' : '') : '');
+  }
+  function applyDiy(d, opts) {
+    const prev = DIY, lenient = !!(opts && opts.lenient);
+    const next = Object.assign({}, DIY_DEFAULT, d || {});
+    DIY = next;
+    const pickText = (key, min, max) => {
+      const v = String(next[key] == null ? '' : next[key]).trim(), n = textLen(v);
+      if (n >= min && n <= max) return v;
+      return lenient ? prev[key] : DIY_DEFAULT[key];
+    };
+    const brand = pickText('brandName', 2, 16), unit = pickText('unitName', 2, 24);
+    const logo = pickText('logoText', 1, 2), hero = pickText('heroTitle', 4, 40), cta = pickText('ctaText', 2, 16);
+    let color = String(next.primaryColor || '').toLowerCase(), colorOk = /^#[0-9a-f]{6}$/.test(color);
+    if (colorOk) { const c = hexToRgb(color); colorOk = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255 <= 0.82; }
+    if (!colorOk) color = lenient ? prev.primaryColor : DIY_DEFAULT.primaryColor;
+    if (color !== DIY_DEFAULT.primaryColor && /^#[0-9a-f]{6}$/.test(color)) {
+      document.body.style.setProperty('--accent', color);
+      document.body.style.setProperty('--accent-2', mixHex(color, '#000000', 0.22));
+      document.body.style.setProperty('--accent-soft', mixHex(color, '#f7f1e3', 0.78));
+    } else {
+      document.body.style.removeProperty('--accent');
+      document.body.style.removeProperty('--accent-2');
+      document.body.style.removeProperty('--accent-soft');
+    }
+    setText('brandSeal', logo); setText('brandName', brand); setText('brandSub', unit);
+    setText('heroTitle', hero); setText('ctaText', cta); setText('footBrand', brand);
+    document.title = brand + ' · ' + hero;
+  }
+  function saveDiy() { try { localStorage.setItem(LS_DIY, JSON.stringify(DIY)); } catch (e) { /* storage off */ } }
+  function loadDiy() {
+    const seed = (typeof window !== 'undefined') ? window.__SAIG_BOOT_DIY__ : null;
+    if (seed) {
+      const sv = validateDiy(Object.assign({}, DIY_DEFAULT, seed));
+      if (sv.ok) { DIY = sv.data; try { localStorage.setItem(LS_DIY, JSON.stringify(DIY)); } catch (e) { /* file mode */ } return; }
+    }
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_DIY) || 'null');
+      if (raw) { const v = validateDiy(Object.assign({}, DIY_DEFAULT, raw)); if (v.ok) { DIY = v.data; return; } }
+    } catch (e) { /* ignore damaged settings */ }
+    DIY = Object.assign({}, DIY_DEFAULT);
+  }
+  function saveDiyShops() { try { localStorage.setItem(LS_DIYSHOPS, JSON.stringify(DIY_SHOPS)); } catch (e) { /* storage off */ } }
+  function loadDiyShops() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_DIYSHOPS) || '[]');
+      DIY_SHOPS = Array.isArray(raw) ? raw.filter(x => x && x.id && Array.isArray(x.sentences) && x.sentences.length === 3).map(x => ({
+        id: String(x.id), owner: String(x.owner || ''), sentences: x.sentences.map(s => String(s || '').slice(0, 300))
+      })) : [];
+    } catch (e) { DIY_SHOPS = []; }
+  }
+  function renderDiyShops() {
+    const sel = $('#diyShopSelect'), box = $('#diyShops'), loadBtn = $('#btnDiyLoadShop');
+    if (!sel || !box) return;
+    if (!DIY_SHOPS.length) {
+      sel.innerHTML = '<option value="">还没有导入店铺</option>'; sel.disabled = true;
+      if (loadBtn) loadBtn.disabled = true;
+      box.innerHTML = '<div class="log-empty">还没有自己的数据。先下载样表，或直接导入一份 CSV / JSON。</div>';
+      return;
+    }
+    sel.disabled = false; if (loadBtn) loadBtn.disabled = false;
+    sel.innerHTML = DIY_SHOPS.map(x => '<option value="' + esc(x.id) + '">' + esc(x.id) + ' · ' + esc(x.owner) + '</option>').join('');
+    box.innerHTML = DIY_SHOPS.map(x => '<div class="diy-shop-row"><b>' + esc(x.id) + '</b><span>' + esc(x.owner) + '</span><span class="muted">' + esc(String(x.sentences[0]).slice(0, 30)) + (String(x.sentences[0]).length > 30 ? '…' : '') + '</span></div>').join('');
+  }
+  function updatePackHint() {
+    const hint = $('#diyPackHint'); if (!hint) return;
+    if (S.shop) { hint.textContent = '将打包当前店铺「' + S.shop.name + '」：店铺页、立牌、商品清单、数据、问答样例、使用记录和说明。'; return; }
+    const s = readSentences();
+    if (s.some(Boolean)) { hint.textContent = '将用编辑器里的三句话先生成店铺，再打包：店铺页、立牌、商品清单、数据、问答样例、使用记录和说明。'; return; }
+    hint.textContent = '还没有店铺。先写三句话，或在「换自己的数据」里载入一条，再回来点一键整包。';
+  }
+  function renderDiy() {
+    fillDiyForm(DIY); renderDiyShops(); updatePackHint();
+    setDiyMsg('diyMsg', '', false); setDiyMsg('diyPackMsg', '', false);
+  }
+  function onDiyInput(e) {
+    let raw = readDiyForm();
+    if (e && e.target && e.target.id === 'diyColorPicker') {
+      const el = $('#diyPrimaryColor'); if (el) el.value = String(raw.primaryColor).toLowerCase();
+      raw = readDiyForm();
+    }
+    if (e && e.target && e.target.id === 'diyPrimaryColor' && /^#[0-9a-f]{6}$/i.test(raw.primaryColor)) {
+      const picker = $('#diyColorPicker'); if (picker) picker.value = raw.primaryColor;
+    }
+    const v = validateDiy(raw);
+    if (v.ok) {
+      applyDiy(v.data); saveDiy();
+      setDiyMsg('diyMsg', '已自动保存到本机，刷新后仍在。', false);
+    } else {
+      applyDiy(raw, { lenient: true });
+      setDiyMsg('diyMsg', '还没保存：' + v.error, true);
+    }
+  }
+  function saveDiyFromForm() {
+    const v = validateDiy(readDiyForm());
+    if (!v.ok) { setDiyMsg('diyMsg', v.error, true); toast('先改一下：' + v.error); return; }
+    applyDiy(v.data); saveDiy(); fillDiyForm(DIY);
+    setDiyMsg('diyMsg', '已保存到本机；下次打开仍是这套设置。', false);
+    log('保存 DIY', '品牌「' + DIY.brandName + '」 · 主色 ' + DIY.primaryColor + ' · 商品上限 ' + DIY.maxProducts);
+    toast('DIY 设置已保存');
+  }
+  function resetDiy() {
+    DIY = Object.assign({}, DIY_DEFAULT); saveDiy(); applyDiy(DIY); fillDiyForm(DIY);
+    setDiyMsg('diyMsg', '已恢复默认设置。', false); log('恢复默认', '恢复默认品牌、配色与参数'); toast('已恢复默认');
+  }
+
+  // ── 换数据：CSV / JSON 解析与校验 ──
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    if (q) throw new Error('CSV 引号没有闭合');
+    row.push(cell); rows.push(row);
+    return rows;
+  }
+  function parseShopRows(raw) {
+    let text = String(raw || '').replace(/^\ufeff/, '').trim();
+    if (!text) return { ok: false, error: '文件是空的，没有可导入的数据' };
+    let records = [];
+    try {
+      if (text[0] === '[' || text[0] === '{') {
+        const j = JSON.parse(text);
+        const arr = Array.isArray(j) ? j : (j && Array.isArray(j.rows) ? j.rows : null);
+        if (!arr) return { ok: false, error: 'JSON 顶层要用数组，或 {"rows": [...]} 结构' };
+        records = arr.map((r, i) => ({
+          at: '第 ' + (i + 1) + ' 项', id: r['摊位号'] != null ? r['摊位号'] : r.id,
+          owner: r['摊主'] != null ? r['摊主'] : r.owner,
+          s1: r['第一句'] != null ? r['第一句'] : r.s1,
+          s2: r['第二句'] != null ? r['第二句'] : r.s2,
+          s3: r['第三句'] != null ? r['第三句'] : r.s3
+        }));
+      } else {
+        const rows = parseCSV(text);
+        const head = (rows[0] || []).map(x => String(x).trim());
+        const need = ['摊位号', '摊主', '第一句', '第二句', '第三句'];
+        const miss = need.filter(k => head.indexOf(k) < 0);
+        if (miss.length) return { ok: false, error: '表头缺少列：' + miss.join('、') + '（需要：' + need.join(',') + '）' };
+        const ix = {}; need.forEach(k => { ix[k] = head.indexOf(k); });
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r || r.every(c => String(c).trim() === '')) continue;
+          records.push({ at: '第 ' + (i + 1) + ' 行', id: r[ix['摊位号']], owner: r[ix['摊主']], s1: r[ix['第一句']], s2: r[ix['第二句']], s3: r[ix['第三句']] });
+        }
+      }
+    } catch (e) { return { ok: false, error: '解析失败：' + (e && e.message ? e.message : '格式不对') }; }
+    if (!records.length) return { ok: false, error: '没有数据行（表头下面至少要有 1 条摊位）' };
+    const out = [], seen = {};
+    for (let i = 0; i < records.length; i++) {
+      const r = records[i], at = r.at || ('第 ' + (i + 1) + ' 条');
+      const id = String(r.id == null ? '' : r.id).trim(), owner = String(r.owner == null ? '' : r.owner).trim();
+      const ss = [r.s1, r.s2, r.s3].map(x => String(x == null ? '' : x).trim());
+      if (!id) return { ok: false, error: at + ' · 摊位号：不能为空' };
+      if (!/^[A-Za-z0-9_\-\u4e00-\u9fff]{1,24}$/.test(id)) return { ok: false, error: at + ' · 摊位号：只能是 1–24 位汉字、字母、数字、下划线或连字符' };
+      if (seen[id] != null) return { ok: false, error: at + ' · 摊位号：与' + seen[id] + '重复（' + id + '）' };
+      seen[id] = at;
+      if (!owner) return { ok: false, error: at + ' · 摊主：不能为空' };
+      if (textLen(owner) > 20) return { ok: false, error: at + ' · 摊主：超过 20 个字' };
+      const names = ['第一句', '第二句', '第三句'];
+      for (let k = 0; k < 3; k++) {
+        if (!ss[k]) return { ok: false, error: at + ' · ' + names[k] + '：不能为空' };
+        if (ss[k].length > 300) return { ok: false, error: at + ' · ' + names[k] + '：' + ss[k].length + ' 字，超过 300 字上限' };
+      }
+      out.push({ id, owner, sentences: ss });
+    }
+    return { ok: true, rows: out };
+  }
+  function downloadDiyTemplate() {
+    const rows = [
+      ['摊位号', '摊主', '第一句', '第二句', '第三句'],
+      ['B01', '小满', '我叫小满，在黎黄陂路市集摆一个手冲咖啡摊，摊名叫小满手冲。', '卖茉莉浅烘18元一杯、桂花中烘20元一杯；都现点现做；自带杯减2元。', '每周六周日在黎黄陂路市集B区7号摊，下午1点到7点，微信号 xiaoman_coffee。'],
+      ['B02', '阿梅', '我叫阿梅，在黎黄陂路市集摆一个小吃摊，摊名叫阿梅藕粉。', '卖现冲藕粉10元一碗、糊汤粉12元一碗、米酒8元一杯；藕粉有原味和桂花两种。', '每周五、六、日在中庭C区3号摊，上午10点到下午4点，微信号 amei_oufen。']
+    ];
+    downloadBlob(new Blob(['\ufeff' + csvText(rows)], { type: 'text/csv;charset=utf-8' }), '摊位导入样表.csv');
+    log('下载样表', '摊位导入样表.csv');
+    toast('样表已下载；可以直接用 Excel 改完再存成 CSV');
+  }
+  async function importDiyText(text, filename) {
+    const p = parseShopRows(text);
+    if (!p.ok) {
+      setDiyMsg('diyMsg', '导入失败：' + p.error, true);
+      log('导入失败', String(filename || '数据') + ' · ' + p.error);
+      toast('导入失败，原有数据没动：' + p.error);
+      return;
+    }
+    const map = {};
+    DIY_SHOPS.forEach((x, i) => { map[x.id] = i; });
+    const merged = DIY_SHOPS.slice();
+    p.rows.forEach(r => { if (map[r.id] != null) merged[map[r.id]] = r; else { map[r.id] = merged.length; merged.push(r); } });
+    DIY_SHOPS = merged; saveDiyShops(); renderDiyShops();
+    const sel = $('#diyShopSelect'); if (sel) sel.value = p.rows[0].id;
+    setDiyMsg('diyMsg', '已导入 ' + p.rows.length + ' 条并合并到本机；正在打开第一条「' + p.rows[0].id + '」。', false);
+    log('导入数据', String(filename || '粘贴数据') + ' · ' + p.rows.length + ' 条 · 校验通过');
+    toast('已导入 ' + p.rows.length + ' 条自有数据');
+    await loadDiyShop(p.rows[0].id);
+  }
+  async function loadDiyShop(id) {
+    const row = DIY_SHOPS.find(x => x.id === id);
+    if (!row) { toast('先选一条已导入的店铺'); return; }
+    clearTimeout(previewTimer);
+    fillEditor(row.sentences.slice(), true);
+    timerReset(); showView('editor'); renderPreview();
+    log('载入导入店铺', '摊位号 ' + row.id + ' · 摊主 ' + row.owner);
+    await publish();
+  }
+
+  // ── 一键整包：纯前端 ZIP（store 不压缩，文件名 UTF-8） ──
+  const CRC_TABLE = (function () {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+    return t;
+  })();
+  function crc32(u8) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 255] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files) {
+    const enc = new TextEncoder(), parts = [], central = [];
+    let offset = 0;
+    const d = new Date(), dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF;
+    const dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+    for (const f of files) {
+      const name = enc.encode(f.name);
+      const data = f.data instanceof Uint8Array ? f.data : enc.encode(String(f.data == null ? '' : f.data));
+      const crc = crc32(data);
+      const lh = new Uint8Array(30 + name.length), lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true); lv.setUint16(28, 0, true); lh.set(name, 30);
+      parts.push(lh, data);
+      const ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      ch.set(name, 46); central.push(ch);
+      offset += lh.length + data.length;
+    }
+    const cdSize = central.reduce((n, p) => n + p.length, 0);
+    const eo = new Uint8Array(22), ev = new DataView(eo.buffer);
+    ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+    return new Blob(parts.concat(central, [eo]), { type: 'application/zip' });
+  }
+  function injectPackBoot(html, enc, withHash) {
+    let js = 'window.__SAIG_BOOT_DIY__=' + JSON.stringify(Object.assign({}, DIY)) + ';';
+    if (withHash) js += 'try{location.hash=' + JSON.stringify('#shop=' + enc) + ';}catch(e){}';
+    const tag = '<' + 'script>' + js + '<' + '/script>';
+    const marker = '<!-- ' + 'INJECT_SHOP_HASH' + ' -->';
+    if (html.indexOf(marker) >= 0) return html.replace(marker, tag);
+    const at = html.lastIndexOf('</body>');
+    return at < 0 ? html + tag : html.slice(0, at) + tag + html.slice(at);
+  }
+  function safeFilePart(s) { return String(s || 'shop').replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 30) || 'shop'; }
+  function logsCsv() {
+    const rows = [['时间', '操作者', '类型', '内容']];
+    S.logs.forEach(r => rows.push([fullTime(r.t), r.who || '本机用户', r.type, r.detail]));
+    return '\ufeff' + csvText(rows);
+  }
+  function exportLogsCsv() {
+    if (!S.logs.length) { toast('还没有使用记录可导出'); return; }
+    downloadBlob(new Blob([logsCsv()], { type: 'text/csv;charset=utf-8' }), '一句话开店-使用记录.csv');
+    log('导出记录', S.logs.length + ' 条记录 → CSV');
+    toast('使用记录已导出');
+  }
+  function clearAllLocalData() {
+    const input = $('#diyPinConfirm'), pin = input ? input.value.trim() : '';
+    if (pin !== DIY.adminPin) {
+      setDiyMsg('diyMsg', '口令不对，没有清空任何数据。', true);
+      toast('口令不对，数据没动'); if (input) input.focus();
+      return;
+    }
+    const doomed = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('saig30.') === 0) doomed.push(k); }
+    doomed.forEach(k => localStorage.removeItem(k));
+    S.logs = []; S.shop = null; S.publish = null; S.origin = ''; S.chat = []; S.chatCount = 0; S.askSeq = 0;
+    DIY = Object.assign({}, DIY_DEFAULT); DIY_SHOPS = []; USE = { count: 0, days: [], lastDay: '', shops: 0, tip: 0 }; SAVED_TIP = 0;
+    applyDiy(DIY); fillEditor(['', '', ''], true); timerReset(); document.body.dataset.theme = 'general';
+    fillDiyForm(DIY); renderDiyShops(); renderQA(); renderDiscovery();
+    if (input) input.value = '';
+    log('清空本机数据', '口令确认 · 仅清空 saig30.* 本机数据');
+    setDiyMsg('diyMsg', '本机数据已清空；已保留默认设置，并新增一条清空记录。', false);
+    toast('本机数据已清空');
+  }
+  async function posterBlobFor(shop, qrUrl) {
+    const cv = await renderPosterCanvas(shop, { qrUrl: qrUrl || '' });
+    return await new Promise((resolve, reject) => cv.toBlob(b => b ? resolve(b) : reject(new Error('立牌生成失败')), 'image/png'));
+  }
+  async function makePack() {
+    const btn = $('#btnDiyPack'); if (!btn || S.packing) return;
+    S.packing = true; btn.disabled = true; btn.textContent = '正在打包…';
+    setDiyMsg('diyPackMsg', '正在生成店铺页、立牌和清单…', false);
+    const t0 = performance.now();
+    try {
+      let shop = S.shop;
+      if (!shop) {
+        const sentences = readSentences();
+        if (!sentences.some(Boolean)) throw new Error('还没有店铺：先写三句话，或到「换自己的数据」里载入一条');
+        shop = E.parseThree(sentences);
+        if (shop.products.length > DIY.maxProducts) { showView('diy'); throw new Error('商品 ' + shop.products.length + ' 款，超过当前上限 ' + DIY.maxProducts + ' 款，请先调高上限或删减'); }
+        const ad = E.adCheck(shop);
+        if (!ad.ok) { log('体检拦截', shop.name + ' · ' + ad.hits.map(h => h.word).slice(0, 5).join('、')); showAdModal(ad); throw new Error('体检没过：先按弹窗提示改词，再点整包'); }
+        timerStop(); shop.elapsedSec = Math.round(S.timer.elapsed || 0); shop.createdAt = Date.now();
+        S.shop = shop; S.origin = 'new'; S.publish = null; S.chat = []; S.chatCount = 0;
+        await ensurePublish(shop);
+        USE.shops = (USE.shops || 0) + 1; saveUse(); renderDiscovery();
+        log('上线', '「' + shop.name + '」' + shop.products.length + ' 款商品 · 一键整包时生成');
+        renderShop(); renderChat(); drawQR();
+      }
+      const enc = await E.encodeShop(shop);
+      const standalone = injectPackBoot(PRISTINE_HTML, enc, true);
+      const cleanEntry = injectPackBoot(PRISTINE_HTML, enc, false);
+      const poster = await posterBlobFor(shop, S.publish && S.publish.url ? S.publish.url : '');
+      const qa = E.runSelfTest(shop);
+      const prodRows = [['序号', '商品', '价格', '说明', '单位']];
+      shop.products.forEach((p, i) => prodRows.push([i + 1, p.name, E.priceText(p), p.desc || '', p.unit || '']));
+      const qaMd = ['# 「' + shop.name + '」智能体问答样例', '', '> 本地规则引擎，只依据摊主三句话回答。自检 ' + qa.passed + '/' + qa.total + ' 通过。', '']
+        .concat(qa.items.map(it => '## ' + String(it.no).padStart(2, '0') + ' · [' + it.type + '] ' + it.q + '\n\n答：' + it.answer + '\n\n依据：' + (it.basis || '—') + '\n\n自检：' + (it.pass ? '通过' : '待改') + '\n'))
+        .join('\n');
+      const readme = [
+        '一句话开店 · 整包使用说明',
+        '==========================',
+        '1. 双击「店铺页.html」：离线也能用的店铺页，直接打开智能体对话。',
+        '2. 「index.html」：同一个工具的干净入口，三句话、样例、质检、DIY 都在。',
+        '3. 「摊位立牌.png」：900×1260，可直接打印；二维码指向生成本包时的分享地址。',
+        '4. 「商品清单.csv」「店铺数据.json」「智能体问答样例.md」：可编辑、可导入其他工具。',
+        '5. 「使用记录.csv」：本机关键操作留痕，可留档可审计。',
+        '',
+        '本包由「' + DIY.unitName + '」的本机工具生成，数据只留本机；未上传任何服务器。',
+        '店铺：' + shop.name + ' / 摊主：' + (shop.owner || '未写'),
+        '提示：立牌上的二维码若要能被手机扫开，请在「店铺页」用本机 server 或已部署的链接重新生成。'
+      ].join('\n');
+      const files = [
+        { name: '店铺页.html', data: standalone },
+        { name: 'index.html', data: cleanEntry },
+        { name: '摊位立牌.png', data: new Uint8Array(await poster.arrayBuffer()) },
+        { name: '商品清单.csv', data: '\ufeff' + csvText(prodRows) },
+        { name: '店铺数据.json', data: JSON.stringify(shop, null, 2) },
+        { name: '智能体问答样例.md', data: qaMd },
+        { name: '使用记录.csv', data: logsCsv() },
+        { name: '使用说明.txt', data: readme }
+      ];
+      const zip = zipStore(files);
+      downloadBlob(zip, '一句话开店-' + safeFilePart(shop.name) + '-整包.zip');
+      const ms = Math.round(performance.now() - t0);
+      log('一键整包', '「' + shop.name + '」 · ' + files.length + ' 个文件 · ' + Math.round(zip.size / 1024) + ' KB · ' + ms + ' ms');
+      setDiyMsg('diyPackMsg', '已生成并开始下载：' + files.length + ' 个文件 · ' + Math.round(zip.size / 1024) + ' KB · ' + ms + ' ms。', false);
+      toast('整包已生成并开始下载');
+    } catch (e) {
+      const msg = e && e.message ? e.message : '打包失败';
+      setDiyMsg('diyPackMsg', '未完成：' + msg, true);
+      log('整包失败', msg);
+      toast('整包没生成：' + msg);
+    } finally {
+      S.packing = false; btn.disabled = false; btn.textContent = '一键生成并下载整包（ZIP）';
+    }
+  }
+
+  // ───────────────── 第5点：今天的新发现 / 使用里程碑 / 功能地图 ─────────────────
+  function loadUse() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_USE) || 'null');
+      if (raw && typeof raw === 'object') USE = Object.assign({ count: 0, days: [], lastDay: '', shops: 0, tip: 0 }, raw);
+    } catch (e) { /* ignore */ }
+    if (!Array.isArray(USE.days)) USE.days = [];
+    SAVED_TIP = Number(localStorage.getItem(LS_TIP) || 0) || 0;
+  }
+  function saveUse() { try { localStorage.setItem(LS_USE, JSON.stringify(USE)); } catch (e) { /* ignore */ } }
+  function touchUsage() {
+    const today = dayKey();
+    USE.count = (Number(USE.count) || 0) + 1;
+    if (USE.lastDay !== today) { if (USE.days.indexOf(today) < 0) USE.days.push(today); USE.lastDay = today; }
+    saveUse();
+  }
+  function renderDiscovery() {
+    const el = $('#discoveryText'); if (!el) return;
+    const total = DISCOVERIES.length;
+    const idx = ((Number(USE.count) || 1) + SAVED_TIP) % total;
+    el.textContent = DISCOVERIES[idx];
+    const pill = $('#usagePill');
+    if (pill) pill.textContent = '已用 ' + Math.max(1, (USE.days || []).length) + ' 天 · 累计上线 ' + (Number(USE.shops) || 0) + ' 家';
+  }
+  function nextDiscovery() {
+    SAVED_TIP = (SAVED_TIP + 1) % DISCOVERIES.length;
+    try { localStorage.setItem(LS_TIP, String(SAVED_TIP)); } catch (e) { /* ignore */ }
+    renderDiscovery();
+    toast('换了一条新发现');
+  }
+  function showShortcutMap() {
+    $('#modalTitle').textContent = '功能地图 · 快捷键';
+    $('#modalBody').innerHTML =
+      '<p>主任务 3 步内完成；下面这些键在输入框外按下就生效。</p>' +
+      '<ul class="shortcut-list">' +
+      '<li><kbd>?</kbd> 打开这张功能地图</li>' +
+      '<li><kbd>1</kbd> 开一间店　<kbd>2</kbd> 我的店铺　<kbd>3</kbd> 样例库</li>' +
+      '<li><kbd>4</kbd> 质检台　<kbd>5</kbd> 使用说明　<kbd>6</kbd> DIY 配置</li>' +
+      '<li><kbd>Esc</kbd> 关闭弹窗</li></ul>' +
+      '<p><b>今天的新发现</b> 每次打开轮换一条；「DIY 配置 → 一键生成并下载整包」一次拿齐店铺页、立牌、清单、问答样例与记录。</p>' +
+      '<p class="muted">所有数据只在本机浏览器；换客户时在 DIY 里改品牌、导入 CSV，不用改代码。</p>';
+    $('#modalMask').classList.add('open');
+    log('打开功能地图', '快捷键说明');
+  }
+  function bindDiyEvents() {
+    const form = $('#diyForm');
+    if (form) form.addEventListener('input', onDiyInput);
+    const color = $('#diyColorPicker'); if (color) color.addEventListener('input', onDiyInput);
+    const save = $('#btnDiySave'); if (save) save.addEventListener('click', saveDiyFromForm);
+    const reset = $('#btnDiyReset'); if (reset) reset.addEventListener('click', resetDiy);
+    const tpl = $('#btnDiyTemplate'); if (tpl) tpl.addEventListener('click', downloadDiyTemplate);
+    const file = $('#diyFile');
+    if (file) file.addEventListener('change', async () => {
+      const f = file.files && file.files[0]; if (!f) return;
+      try { await importDiyText(await f.text(), f.name); } catch (e) { setDiyMsg('diyMsg', '导入失败：' + (e && e.message ? e.message : '读文件出错'), true); }
+      file.value = '';
+    });
+    const loadBtn = $('#btnDiyLoadShop');
+    if (loadBtn) loadBtn.addEventListener('click', () => { const s = $('#diyShopSelect'); if (s) loadDiyShop(s.value); });
+    const exp = $('#btnDiyExportLog'); if (exp) exp.addEventListener('click', exportLogsCsv);
+    const clr = $('#btnDiyClear'); if (clr) clr.addEventListener('click', clearAllLocalData);
+    const pack = $('#btnDiyPack'); if (pack) pack.addEventListener('click', makePack);
+    const next = $('#btnDiscoveryNext'); if (next) next.addEventListener('click', nextDiscovery);
+    const map = $('#btnShortcutMap'); if (map) map.addEventListener('click', showShortcutMap);
+    document.addEventListener('keydown', e => {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === '?') { e.preventDefault(); showShortcutMap(); return; }
+      const mapKeys = { '1': 'editor', '2': 'shop', '3': 'gallery', '4': 'qa', '5': 'guide', '6': 'diy' };
+      if (mapKeys[e.key]) {
+        const v = mapKeys[e.key];
+        if (v === 'shop' && !S.shop) { toast('还没有店铺：先在「开一间店」写三句话'); return; }
+        e.preventDefault(); showView(v);
+      }
+    });
   }
 
   // ───────────────── 分享 / 复制 / 立牌 ─────────────────
@@ -595,14 +1152,16 @@
     while (text.length > 1 && ctx.measureText(text + '…').width > maxW) text = text.slice(0, -1);
     return text + '…';
   }
-  async function makePoster() {
-    const shop = S.shop;
-    if (!shop) return;
-    if (typeof QR === 'undefined') { toast('二维码组件未加载'); return; }
+  async function renderPosterCanvas(shop, opts) {
+    if (!shop) return null;
+    if (typeof QR === 'undefined') throw new Error('二维码组件未加载');
     const W = 900, H = 1260;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const c = cv.getContext('2d');
-    const [accent, soft] = THEME_HEX[shop.category] || THEME_HEX.general;
+    let [accent, soft] = THEME_HEX[shop.category] || THEME_HEX.general;
+    if (DIY.primaryColor && DIY.primaryColor.toLowerCase() !== DIY_DEFAULT.primaryColor.toLowerCase()) {
+      accent = DIY.primaryColor; soft = mixHex(accent, '#f7f1e3', 0.78);
+    }
     // 背景
     c.fillStyle = '#f7f1e3'; c.fillRect(0, 0, W, H);
     c.fillStyle = soft; c.fillRect(0, 0, W, 420);
@@ -647,7 +1206,7 @@
     if (shop.location) { c.fillText(fitText(c, '位置  ' + shop.location, 520), 70, iy); iy += 46; }
     if (shop.contact) { c.fillText(fitText(c, '联系  ' + shop.contact, 520), 70, iy); iy += 46; }
     // 二维码
-    const qurl = S.publish ? S.publish.url : '';
+    const qurl = (opts && opts.qrUrl) || (S.publish ? S.publish.url : '') || location.href;
     try {
       const qcv = document.createElement('canvas');
       await QR.toCanvas(qcv, qurl || location.href, { width: 300, margin: 1, errorCorrectionLevel: 'M', color: { dark: '#1f1a15', light: '#fffdf7' } });
@@ -667,7 +1226,15 @@
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     c.fillStyle = '#a2988a'; c.font = '400 18px "PingFang SC","Microsoft YaHei",sans-serif';
     c.fillText('一句话开店 · 本地生成 · 数据不出机', 70, 1196);
-    cv.toBlob(blob => { if (blob) downloadBlob(blob, '摊位立牌-' + shop.name + '.png'); else toast('立牌生成失败'); }, 'image/png');
+    return cv;
+  }
+  async function makePoster() {
+    const shop = S.shop;
+    if (!shop) return;
+    try {
+      const cv = await renderPosterCanvas(shop, {});
+      cv.toBlob(blob => { if (blob) downloadBlob(blob, '摊位立牌-' + shop.name + '.png'); else toast('立牌生成失败'); }, 'image/png');
+    } catch (e) { toast('立牌生成失败：' + (e && e.message ? e.message : '看看浏览器是否支持 canvas')); }
   }
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -691,7 +1258,7 @@
 
   // ───────────────── 启动 / 路由 ─────────────────
   async function boot() {
-    loadLogs();
+    loadLogs(); loadDiy(); loadDiyShops(); applyDiy(DIY); loadUse(); touchUsage();
     await probeServer();
     document.body.dataset.theme = 'general';
 
@@ -726,11 +1293,13 @@
     $('#modalClose').addEventListener('click', () => $('#modalMask').classList.remove('open'));
     $('#modalMask').addEventListener('click', e => { if (e.target === $('#modalMask')) $('#modalMask').classList.remove('open'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modalMask').classList.remove('open'); });
+    bindDiyEvents();
 
     // 样例选择 chips
     renderSampleChips();
     renderGallery();
     renderPreview();
+    fillDiyForm(DIY); renderDiyShops(); renderDiscovery();
     timerDisplay();
 
     // 路由参数（演示/截图/分享）

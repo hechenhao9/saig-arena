@@ -1,0 +1,367 @@
+{
+  "pass": 90,
+  "fail": 0,
+  "ms": 27032,
+  "rows": [
+    {
+      "name": "A1 标题",
+      "ok": true
+    },
+    {
+      "name": "A2 初始状态 63 且有效",
+      "ok": true
+    },
+    {
+      "name": "A3 统计条 63/63·0·20·21",
+      "ok": true
+    },
+    {
+      "name": "A4 表格 3 行 × 21 格 × 63 岗位",
+      "ok": true
+    },
+    {
+      "name": "A5 导航当前页 schedule",
+      "ok": true
+    },
+    {
+      "name": "A6 首屏无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "A7 页脚含虚构声明",
+      "ok": true
+    },
+    {
+      "name": "A8 跳转链接 #main",
+      "ok": true
+    },
+    {
+      "name": "A9 srStatus role=status aria-live",
+      "ok": true
+    },
+    {
+      "name": "A10 表单控件都有可访问名称",
+      "ok": true
+    },
+    {
+      "name": "A11 表格 caption 与 th scope",
+      "ok": true
+    },
+    {
+      "name": "B1 逐条校验 0 违规（时段/技能/一天一班/上限）",
+      "ok": true
+    },
+    {
+      "name": "B2 覆盖每人 3–4 班",
+      "ok": true
+    },
+    {
+      "name": "B3 按伙伴 20 卡",
+      "ok": true
+    },
+    {
+      "name": "B4 按伙伴切换 aria-pressed",
+      "ok": true
+    },
+    {
+      "name": "B5 每人显示「时段、技能与周上限都满足」",
+      "ok": true
+    },
+    {
+      "name": "B6 换一版后仍 63/63 且有效",
+      "ok": true
+    },
+    {
+      "name": "B7 换一版排法确实改变",
+      "ok": true
+    },
+    {
+      "name": "B8 换一版后统计条仍 63/63",
+      "ok": true
+    },
+    {
+      "name": "B9 导出排班 CSV 文件名/64 行",
+      "ok": true
+    },
+    {
+      "name": "B10 CSV 含 63 条 + 表头",
+      "ok": true
+    },
+    {
+      "name": "C1 计时页视图与今日 9 岗位",
+      "ok": true
+    },
+    {
+      "name": "C2 开始按钮可用/结束禁用",
+      "ok": true
+    },
+    {
+      "name": "C3 开始上岗写入 activeWork",
+      "ok": true
+    },
+    {
+      "name": "C4 计时器在走",
+      "ok": true
+    },
+    {
+      "name": "C5 进行中时按钮互斥",
+      "ok": true
+    },
+    {
+      "name": "C6 结束上岗生成 1 条计时记录",
+      "ok": true
+    },
+    {
+      "name": "C7 计时记录字段正确（分钟≥1，来源 clock）",
+      "ok": true
+    },
+    {
+      "name": "C8 本周记录表出现 1 行",
+      "ok": true
+    },
+    {
+      "name": "C9 刷新后记录仍在（64），视图回到默认排班",
+      "ok": true
+    },
+    {
+      "name": "C10 补录 12:00–15:00 生成 180 分钟记录",
+      "ok": true
+    },
+    {
+      "name": "C11 本周记录表 2 行",
+      "ok": true
+    },
+    {
+      "name": "C12 结束早于开始被拒绝且不新增记录",
+      "ok": true
+    },
+    {
+      "name": "C13 错误信息 role=alert",
+      "ok": true
+    },
+    {
+      "name": "C14 计时页无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "D1 培训页 20 人下拉 + 3 课程卡",
+      "ok": true
+    },
+    {
+      "name": "D2 3 个进度条 role=progressbar",
+      "ok": true
+    },
+    {
+      "name": "D3 已完成的 safety 按钮禁用",
+      "ok": true
+    },
+    {
+      "name": "D4 开始学习写入 activeTraining",
+      "ok": true
+    },
+    {
+      "name": "D5 学习计时在走",
+      "ok": true
+    },
+    {
+      "name": "D6 结束培训打卡新增 1 条（54→55）",
+      "ok": true
+    },
+    {
+      "name": "D7 培训记录表有行",
+      "ok": true
+    },
+    {
+      "name": "D8 培训不产生工资记录",
+      "ok": true
+    },
+    {
+      "name": "E1 结算默认上周，总额 ¥5,074.93",
+      "ok": true
+    },
+    {
+      "name": "E2 汇总 20 行 + 明细 63 行",
+      "ok": true
+    },
+    {
+      "name": "E3 有异常标记",
+      "ok": true
+    },
+    {
+      "name": "E4 公式说明含四舍五入与例子",
+      "ok": true
+    },
+    {
+      "name": "E5 打印调用一次",
+      "ok": true
+    },
+    {
+      "name": "E6 导出上周结算 CSV 22 行",
+      "ok": true
+    },
+    {
+      "name": "E7 本周有 2 条记录与金额",
+      "ok": true
+    },
+    {
+      "name": "E8 本周明细 2 行",
+      "ok": true
+    },
+    {
+      "name": "F1 20 张伙伴卡",
+      "ok": true
+    },
+    {
+      "name": "F2 页面含虚构声明",
+      "ok": true
+    },
+    {
+      "name": "F3 页面无手机号样式数字",
+      "ok": true
+    },
+    {
+      "name": "G1 7 张说明卡",
+      "ok": true
+    },
+    {
+      "name": "G2 使用记录已出现",
+      "ok": true
+    },
+    {
+      "name": "G3 日志含上岗/补录/培训/导出",
+      "ok": true
+    },
+    {
+      "name": "G4 A+ 变大到 lg",
+      "ok": true
+    },
+    {
+      "name": "G5 最大为 xl 不再变化",
+      "ok": true
+    },
+    {
+      "name": "G6 回到 std",
+      "ok": true
+    },
+    {
+      "name": "G7 朗读本页记录日志",
+      "ok": true
+    },
+    {
+      "name": "G8 朗读后无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "H1 语音对话框打开且焦点在麦克风",
+      "ok": true
+    },
+    {
+      "name": "H2 对话框 role=dialog aria-modal",
+      "ok": true
+    },
+    {
+      "name": "H3 「打开结算」切到结算并关闭对话框",
+      "ok": true
+    },
+    {
+      "name": "H4 未识别指令留在对话框并提示",
+      "ok": true
+    },
+    {
+      "name": "H5 「大字」生效并关闭",
+      "ok": true
+    },
+    {
+      "name": "H6 「打开上岗计时」进入计时页",
+      "ok": true
+    },
+    {
+      "name": "H7 语音「开始上岗」写入 activeWork",
+      "ok": true
+    },
+    {
+      "name": "H8 语音「结束上岗」生成记录（65→66）",
+      "ok": true
+    },
+    {
+      "name": "H9 Esc 关闭对话框且焦点回到触发按钮",
+      "ok": true
+    },
+    {
+      "name": "H10 点击麦克风给出状态或中文提示（无崩溃）",
+      "ok": true
+    },
+    {
+      "name": "H11 关闭按钮生效",
+      "ok": true
+    },
+    {
+      "name": "H12 空指令给出提示且不关闭",
+      "ok": true
+    },
+    {
+      "name": "H13 超长输入 400 字不崩溃并提示没听懂",
+      "ok": true
+    },
+    {
+      "name": "I1 切页后 srStatus 有播报",
+      "ok": true
+    },
+    {
+      "name": "J1 重置演示数据：63 条记录、0 日志、回到排班",
+      "ok": true
+    },
+    {
+      "name": "J2 重置后无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "K1 手机首屏无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K2 手机排班表在容器内可横向滚动",
+      "ok": true
+    },
+    {
+      "name": "K3 手机视图 clock 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K3 手机视图 training 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K3 手机视图 settle 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K3 手机视图 people 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K3 手机视图 help 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K4 手机可切换本周",
+      "ok": true
+    },
+    {
+      "name": "K5 手机语音对话框不溢出",
+      "ok": true
+    },
+    {
+      "name": "K6 手机大字号下无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "K7 手机端无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "K8 手机端语义标题存在",
+      "ok": true
+    }
+  ]
+}

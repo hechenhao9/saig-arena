@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-font="std">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>同频 · 远程上岗台 — 助残机器人咖啡厅排班与计时</title>
+<style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <button type="button" class="brand" id="brandBtn" aria-label="同频 · 远程上岗台，回到排班">
+      <span class="seal" id="brandSeal" aria-hidden="true">同</span>
+      <span class="brand-text">
+        <strong class="brand-name" id="brandName">同频 · 远程上岗台</strong>
+        <span class="brand-sub">助残机器人咖啡厅 · 排班 / 培训 / 计时结算</span>
+      </span>
+    </button>
+    <nav class="nav" id="nav" aria-label="主要功能">
+      <button type="button" class="nav-btn" data-go="schedule">排班</button>
+      <button type="button" class="nav-btn" data-go="clock">上岗计时</button>
+      <button type="button" class="nav-btn" data-go="training">培训打卡</button>
+      <button type="button" class="nav-btn" data-go="settle">结算</button>
+      <button type="button" class="nav-btn" data-go="people">伙伴</button>
+      <button type="button" class="nav-btn" data-go="help">说明</button>
+      <button type="button" class="nav-btn" data-go="diy">设置<span class="new" aria-hidden="true">新</span></button>
+    </nav>
+    <div class="tools" role="group" aria-label="无障碍与朗读">
+      <span class="font-chip" id="fontState">字号 · 标准</span>
+      <button type="button" class="tool" id="btnFontDown" aria-label="缩小字号" title="缩小字号">A−</button>
+      <button type="button" class="tool" id="btnFontUp" aria-label="放大字号" title="放大字号">A+</button>
+      <button type="button" class="tool tool-strong" id="btnVoice">语音指令<span class="new" aria-hidden="true">新</span></button>
+      <button type="button" class="tool" id="btnRead">朗读本页</button>
+    </div>
+  </div>
+</header>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ 排班 ============ -->
+  <section class="view on" id="view-schedule" aria-labelledby="h-schedule">
+    <div class="page-head">
+      <div>
+        <p class="kicker">WEEKLY ROSTER · 每周排班</p>
+        <h1 id="h-schedule" tabindex="-1">这一周，谁在什么时候上线。</h1>
+        <p class="lead">只把班排进本人勾选的时段：一天最多一班、每周不超过上限、岗位技能对得上。三个岗位 × 三个班段 × 七天，自动补齐 63 个岗位。</p>
+      </div>
+      <div class="head-side">
+        <div class="week-card">
+          <span class="week-k">本周</span>
+          <strong id="weekRange">—</strong>
+          <span class="week-sub" id="weekSub">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="排班查看方式">
+        <button type="button" class="seg-btn" data-schedview="slot" aria-pressed="true">按班次</button>
+        <button type="button" class="seg-btn" data-schedview="partner" aria-pressed="false">按伙伴</button>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btnReroll">换一版排班</button>
+        <button type="button" class="btn" id="btnOneClick">一键整包</button>
+        <button type="button" class="btn" id="btnSchCsv">导出排班 CSV</button>
+        <button type="button" class="btn" id="btnSchPrint">打印</button>
+      </div>
+    </div>
+
+    <div class="alert" id="schedAlert" role="alert" hidden></div>
+    <div class="stat-strip" id="statStrip"></div>
+
+    <div class="discover" id="discoverBar" aria-label="今天的新发现">
+      <span class="disc-k">今天的新发现</span>
+      <span class="disc-t" id="discoverText">点「下一条」看一个省时间的用法；按 ? 看全部快捷键。</span>
+      <span class="disc-tools">
+        <button type="button" class="disc-btn" id="btnDiscoverAct">试一试</button>
+        <button type="button" class="disc-btn" id="btnDiscoverNext">下一条</button>
+      </span>
+    </div>
+    <div id="scheduleBody"></div>
+
+    <div class="rule-grid">
+      <div class="rule"><b>只在可工作时段里排</b><p>每位伙伴自己勾了 4 天、每天 1–2 个班段；排班只从这些格子里选。</p></div>
+      <div class="rule"><b>一天最多一班</b><p>同一天不会把同一个人排进两个班段，保证休息与通勤时间。</p></div>
+      <div class="rule"><b>每周不超过上限</b><p>每人每周上限 3 或 4 班，排满 63 个岗位的同时不超个人上限。</p></div>
+      <div class="rule"><b>岗位技能匹配</b><p>点单接待、机器人操作、吧台补货三个岗位，只排给具备对应技能的伙伴。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 上岗计时 ============ -->
+  <section class="view" id="view-clock" aria-labelledby="h-clock" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">CLOCK-IN · 上岗计时</p>
+        <h1 id="h-clock" tabindex="-1">上线就计时，结束就结算。</h1>
+        <p class="lead">选择今天有班的伙伴，点「开始上岗」开始计时，点「结束上岗」自动生成一条出勤记录。按真实秒数计，分钟向上取整。</p>
+      </div>
+    </div>
+
+    <div class="clock-grid">
+      <div class="clock-card">
+        <div class="clock-top">
+          <label for="clockEmp" class="on-dark-label">今天值班的伙伴</label>
+          <select id="clockEmp" class="select-dark" aria-describedby="clockShift"></select>
+          <p class="clock-shift" id="clockShift"></p>
+        </div>
+        <p class="clock-label" id="clockWho">请选择伙伴</p>
+        <div class="clock-big" id="clockBig" role="timer" aria-label="上岗已计时">00:00:00</div>
+        <p class="clock-rate" id="clockRate"></p>
+        <div class="clock-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btnClockStart">开始上岗</button>
+          <button type="button" class="btn btn-danger btn-lg" id="btnClockStop">结束上岗</button>
+        </div>
+        <p class="clock-state" id="clockState"></p>
+        <p class="fine">计费口径：按实际秒数计算，分钟向上取整（不足 1 分钟按 1 分钟）；金额 = 分钟 ÷ 60 × 时薪，四舍五入到分。开始后刷新页面不会丢掉计时；请在计时结束后再关闭浏览器。</p>
+        <p class="fine">只有今天排了班的伙伴可以在这里开始计时；如遇临时替班，请用下方「值班主管补录」。</p>
+      </div>
+
+      <aside class="today-card" aria-labelledby="todayTitle">
+        <h2 id="todayTitle">今天，谁在线</h2>
+        <p class="today-sub" id="todayRosterSub"></p>
+        <div class="today-list" id="todayRoster"></div>
+      </aside>
+    </div>
+
+    <div class="panel" aria-labelledby="weekRecTitle">
+      <div class="panel-head">
+        <h2 id="weekRecTitle">本周计时记录</h2>
+        <span class="panel-sub" id="weekRecCount"></span>
+      </div>
+      <div id="weekRecords"></div>
+
+      <details class="manual-box" id="manualBox">
+        <summary>值班主管补录一条</summary>
+        <form id="manualForm" class="form-grid" novalidate>
+          <div class="field span2"><label for="mEmp">伙伴</label><select id="mEmp"></select></div>
+          <div class="field"><label for="mDate">日期（本周内）</label><input type="date" id="mDate"></div>
+          <div class="field"><label for="mStart">开始</label><input type="time" id="mStart" value="12:00"></div>
+          <div class="field"><label for="mEnd">结束</label><input type="time" id="mEnd" value="15:00"></div>
+          <div class="field"><label for="mRole">岗位</label><select id="mRole"><option value="order">点单接待</option><option value="robot">机器人操作</option><option value="stock">吧台补货</option></select></div>
+          <div class="field span4"><label for="mNote">备注（选填，最多 40 字）</label><input type="text" id="mNote" maxlength="40" placeholder="如：临时替班（可不填）"></div>
+          <div class="form-actions span2"><button type="submit" class="btn btn-primary">补录出勤</button></div>
+          <p class="form-err span2" id="manualErr" role="alert"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 培训打卡 ============ -->
+  <section class="view" id="view-training" aria-labelledby="h-training" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">LEARNING · 培训打卡</p>
+        <h1 id="h-training" tabindex="-1">先学会，再上线。</h1>
+        <p class="lead">安全与机器人操作、服务与沟通、隐私与应急，每门 30 分钟。选择伙伴开始学习，结束时打卡累计时长；培训时长单独统计，不计薪。</p>
+      </div>
+    </div>
+
+    <div class="train-top">
+      <label for="trainEmp">选择伙伴</label>
+      <select id="trainEmp"></select>
+      <p class="train-summary" id="trainSummary"></p>
+    </div>
+
+    <div id="trainActive"></div>
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="panel" aria-labelledby="trainRecTitle">
+      <div class="panel-head">
+        <h2 id="trainRecTitle">培训记录</h2>
+        <span class="panel-sub" id="trainRecCount"></span>
+      </div>
+      <div id="trainRecords"></div>
+    </div>
+    <p class="fine">完成标准按累计分钟数计算（每门 ≥ 30 分钟）。这条打卡记录只存在本机浏览器中，用来演示培训与上岗的衔接。</p>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <section class="view" id="view-settle" aria-labelledby="h-settle" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">PAYROLL · 计时结算</p>
+        <h1 id="h-settle" tabindex="-1">每一分钟，都算清楚。</h1>
+        <p class="lead">按实际出勤分钟 × 时薪计算，每条记录单独四舍五入到分。排班归排班、实际归实际：迟到早退只标记异常，金额仍按实际出勤分钟算。</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="结算周期">
+        <button type="button" class="seg-btn" data-settle="last" aria-pressed="true">上周 · 演示考勤</button>
+        <button type="button" class="seg-btn" data-settle="cur" aria-pressed="false">本周 · 实时记录</button>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btnSettleCsv">导出结算 CSV</button>
+        <button type="button" class="btn" id="btnSettlePrint">打印</button>
+      </div>
+    </div>
+
+    <div id="settleBody"></div>
+  </section>
+
+  <!-- ============ 伙伴 ============ -->
+  <section class="view" id="view-people" aria-labelledby="h-people" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">TEAM · 伙伴名册</p>
+        <h1 id="h-people" tabindex="-1">20 位伙伴，20 种顺手的方式。</h1>
+        <p class="lead">每个人勾选自己方便工作的时段、擅长或想尝试的岗位，以及顺手的操作方式。排班尊重这些选择，也尊重每个人的节奏。</p>
+      </div>
+    </div>
+    <p class="fiction-note"><strong>全部为虚构演示设定。</strong>名册只包含排班所需的字段：化名、可工作时段、岗位技能、时薪与每周上限；没有电话、住址、证件号等任何真实个人信息。</p>
+    <div class="people-grid" id="peopleGrid"></div>
+  </section>
+
+
+  <!-- ============ 设置（DIY） ============ -->
+  <section class="view" id="view-diy" aria-labelledby="h-diy" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">SETUP · 三分钟改成你自己的（DIY）</p>
+        <h1 id="h-diy" tabindex="-1">换成你们单位的名字、名册和规则。</h1>
+        <p class="lead">不用改代码：改品牌与参数，页面即时预览；导入自己的名册 CSV，排班、考勤、结算一起换成新数据；点一次「一键生成整包」，排班、考勤、结算与使用记录合成一份文件下载。</p>
+      </div>
+      <div class="head-side">
+        <div class="week-card diy-chip-card"><span class="week-k">主色预览</span><span class="diy-chip" id="diyChip" aria-hidden="true">预览</span><span class="week-sub">改主色时同步变</span></div>
+      </div>
+    </div>
+
+    <div class="guide-grid diy-grid">
+      <article class="guide-card diy-card">
+        <span class="gk">01 · 品牌与参数（不改代码）</span>
+        <h2>改完即时预览，保存后刷新还在</h2>
+        <div class="diy-form">
+          <label class="field" for="diyBrand"><span>品牌 / 系统名</span><input type="text" id="diyBrand" maxlength="24" autocomplete="off" placeholder="例如：同频 · 远程上岗台"></label>
+          <label class="field" for="diyUnit"><span>单位 / 机构名</span><input type="text" id="diyUnit" maxlength="30" autocomplete="off" placeholder="例如：数命 SPU 社区"></label>
+          <label class="field field-sm" for="diyLogo"><span>Logo 文字（1–2 字）</span><input type="text" id="diyLogo" maxlength="2" autocomplete="off" placeholder="同"></label>
+          <div class="field field-wide">
+            <span id="lblDiyColor">主色</span>
+            <span class="diy-color">
+              <input type="color" id="diyPrimary" aria-labelledby="lblDiyColor" value="#2c6b60">
+              <button type="button" class="swatch" data-color="#2c6b60" aria-label="墨绿" style="background:#2c6b60"></button>
+              <button type="button" class="swatch" data-color="#3a4f9a" aria-label="靛蓝" style="background:#3a4f9a"></button>
+              <button type="button" class="swatch" data-color="#8b3c1d" aria-label="赭红" style="background:#8b3c1d"></button>
+              <button type="button" class="swatch" data-color="#4a5a2a" aria-label="橄榄" style="background:#4a5a2a"></button>
+              <button type="button" class="swatch" data-color="#2b2b2b" aria-label="石墨" style="background:#2b2b2b"></button>
+            </span>
+          </div>
+          <label class="field" for="diyHeadline"><span>排班页大标题</span><input type="text" id="diyHeadline" maxlength="32" autocomplete="off"></label>
+          <label class="field field-sm" for="diyGrace"><span>迟到 / 早退标记容差（分钟，0–30）</span><input type="number" id="diyGrace" min="0" max="30" step="1" inputmode="numeric"></label>
+          <label class="field field-sm" for="diyPin"><span>管理员 PIN（4–8 位数字）</span><input type="text" id="diyPin" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+        </div>
+        <div class="diy-actions">
+          <button type="button" class="btn btn-primary" id="btnDiySave">保存并应用</button>
+          <button type="button" class="btn" id="btnDiyReset">恢复默认设置</button>
+        </div>
+        <p class="diy-msg" id="diyMsg" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="guide-card diy-card">
+        <span class="gk">02 · 换数据（导入自己的名册 CSV）</span>
+        <h2>导入后，排班、考勤、结算全部换成你的员工</h2>
+        <p class="fine">列名：编号, 姓名, 时薪, 每周最多班次, 可工作时段, 岗位技能。时段写成「周一上午;周三下午」，技能写成「点单接待;机器人操作」。先校验再导入：哪一行哪个字段不对，逐条列出来，原数据一点不动。</p>
+        <p class="diy-sum" id="diyStaffSummary"></p>
+        <div class="diy-actions">
+          <button type="button" class="btn" id="btnDiySample">下载样表</button>
+          <label class="btn file-btn" for="diyCsvFile">选择 CSV 文件<input type="file" id="diyCsvFile" accept=".csv,text/csv" class="sr-only"></label>
+          <button type="button" class="btn btn-primary" id="btnDiyImport">导入名册</button>
+          <button type="button" class="btn" id="btnDiyRestoreStaff">恢复演示名册</button>
+        </div>
+        <div class="alert diy-err" id="diyCsvErr" role="alert" hidden></div>
+      </article>
+
+      <article class="guide-card diy-card">
+        <span class="gk">03 · 一键功能</span>
+        <h2>一键生成整包：排班 + 考勤 + 结算 + 使用记录</h2>
+        <p class="fine">点一次：校验并补齐本周排班 → 确认上周有考勤可算 → 算出上周结算 → 下载一份 Markdown 整包（名册、本周全部排班、逐人结算与最近记录）。点后按钮锁定防连点，失败可再点一次。</p>
+        <p class="diy-sum" id="diySchedSummary"></p>
+        <div class="diy-actions"><button type="button" class="btn btn-primary btn-lg" id="btnOneClickDiy">一键生成整包并下载</button></div>
+      </article>
+
+      <article class="guide-card diy-card">
+        <span class="gk">04 · 数据只留本机</span>
+        <h2>管理员 PIN 保护清空</h2>
+        <p class="fine">名册、设置、考勤与使用记录都只存在这台设备的浏览器里，不上传。要彻底清空（含品牌、名册与设置），输入管理员 PIN 后点清空；默认 PIN 3400，可在左侧自己改。清空不可撤销。</p>
+        <div class="diy-actions diy-clear">
+          <label class="field field-sm" for="diyPinConfirm"><span>管理员 PIN</span><input type="text" id="diyPinConfirm" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="默认 3400"></label>
+          <button type="button" class="btn btn-danger" id="btnDiyClear">清空本机全部数据</button>
+        </div>
+        <p class="fine"><a href="使用说明.html">打开「三分钟改成你自己的（DIY）」完整说明 →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 说明 ============ -->
+  <section class="view" id="view-help" aria-labelledby="h-help" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">FIELD GUIDE · 使用说明</p>
+        <h1 id="h-help" tabindex="-1">给现场值班主管的一页说明。</h1>
+        <p class="lead">三件事：排班、培训与计时、结算。下面写清楚每一步做什么、钱怎么算、无障碍与语音怎么用，以及这个演示工具的边界。</p>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="gk">01 · 怎么用</span>
+        <h2>四步，从排班到结算</h2>
+        <ol>
+          <li><b>排班</b>：打开就是本周 63 个岗位的排班表；可切换「按伙伴」查看每个人 3–4 班，点「换一版排班」可换一版同样满足约束的排法。</li>
+          <li><b>培训打卡</b>：选择伙伴，点「开始学习」，结束时点「结束并打卡」。每门课累计 30 分钟算完成。</li>
+          <li><b>上岗计时</b>：选择今天有班的伙伴 →「开始上岗」→「结束上岗」，自动生成出勤记录与金额。临时替班用「值班主管补录」。</li>
+          <li><b>结算</b>：查看「上周 · 演示考勤」或「本周 · 实时记录」，核对逐条明细，导出 CSV 或打印。</li>
+        </ol>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">02 · 排班规则</span>
+        <h2>63 个岗位，硬约束先满足</h2>
+        <ul>
+          <li>7 天 × 3 个班段（09:00–12:00 / 12:00–15:00 / 15:00–18:00）× 3 个岗位（点单接待 / 机器人操作 / 吧台补货）= <b>63</b> 个岗位。</li>
+          <li>只在本人可工作时段内排；一天最多一班；每周不超过个人上限（3 或 4 班）；岗位必须匹配技能。</li>
+          <li>求解用最大流算法补齐全部岗位，再做均衡：每位伙伴每周 3–4 班。页面上的校验条会显示是否 <b>63/63、0 冲突</b>。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">03 · 无障碍与语音</span>
+        <h2>能看大、能读出、能说一句话就到</h2>
+        <ul>
+          <li><b>字号</b>：右上角 A− / A+ 切换「标准 / 大字 / 超大」（16 / 18 / 20px 基准），表格可横向滚动，手机上也能用。</li>
+          <li><b>读屏</b>：完整语义结构（跳转链接、导航当前页、表头 scope、进度条 role、表单 label、状态播报 #srStatus）。键盘 Tab 可以走完所有操作。</li>
+          <li><b>语音</b>：点「语音指令」，按住麦克风说话，或直接打字；指令由本页确定性规则解析，例如「打开排班」「开始上岗」「结束上岗」「去培训」「看结算」「大字」「朗读本页」「换一版排班」。</li>
+          <li><b>朗读本页</b>：点一下，浏览器朗读当前页面的要点（title/状态也会同步播报）。</li>
+          <li>语音听写由浏览器提供（建议 Chrome / Edge，需麦克风与联网）；不支持听写时，文字指令一样可用，<b>不影响其他功能</b>。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">04 · 计费口径</span>
+        <h2>时间怎么记，钱怎么算</h2>
+        <ul>
+          <li><b>计时</b>：点「开始上岗」记下时间戳，点「结束上岗」算时长；分钟向上取整，不足 1 分钟按 1 分钟（billMinutesFromMs）。</li>
+          <li><b>金额</b>：<code>金额 = 分钟 ÷ 60 × 时薪</code>，每条记录四舍五入到分；总额 = 逐条相加，也等于按伙伴汇总逐行相加。</li>
+          <li><b>例子</b>：180 分钟 × ¥26 = ¥78.00；183 分钟 × ¥26 = ¥79.30；185 分钟 × ¥25.5 = ¥78.63。</li>
+          <li><b>补录</b>：值班主管可按实际起止时间补录，必须落在本周且结束晚于开始。</li>
+          <li><b>培训</b>不计薪，只累计课程分钟数；迟到、早退、超班只做标记，不改变按实际分钟计算的金额。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">05 · 数据与边界</span>
+        <h2>都在本机，都是虚构演示</h2>
+        <ul>
+          <li>本演示面向<b>残疾人同胞</b>在家远程上岗的场景；20 位伙伴全部是<b>虚拟员工</b>（虚构化名与虚构演示设定），不使用、不展示任何真实员工或顾客信息。这是一套流程演示工具，不是真实薪酬系统。</li>
+          <li>数据只存在这台设备的浏览器 localStorage（键 <code>saig34.state.v1</code>）与使用记录（<code>saig34.log.v1</code>），不上传服务器。</li>
+          <li>「上周演示考勤」是为演示结算而生成的虚构记录（含少量迟到、早退、超班样例）；「本周」只显示你在本机新增的计时与补录。</li>
+          <li>换设备 / 清浏览器数据会丢失；演示数据按周重置。没有登录和多账号，正式使用需要接入你们的排班与薪酬系统。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">06 · 语音指令怎么用</span>
+        <h2>可以直接照着说</h2>
+        <div class="table-wrap">
+          <table class="data-table cmd-table">
+            <caption class="sr-only">语音与文字指令示例</caption>
+            <thead><tr><th scope="col">说 / 打</th><th scope="col">会发生什么</th></tr></thead>
+            <tbody>
+              <tr><td>打开排班</td><td>回到排班表；「按伙伴」可点页面上的切换</td></tr>
+              <tr><td>开始上岗 / 结束上岗</td><td>对当前选中的伙伴开始或结束计时（需今日有班）</td></tr>
+              <tr><td>打开上岗计时</td><td>切到计时页</td></tr>
+              <tr><td>去培训 / 培训打卡</td><td>切到培训页</td></tr>
+              <tr><td>看结算 / 打开结算</td><td>切到结算页（默认上周演示）</td></tr>
+              <tr><td>大字 / 小字 / 标准字</td><td>调整全页字号</td></tr>
+              <tr><td>朗读本页</td><td>朗读当前页面要点</td></tr>
+              <tr><td>换一版排班</td><td>用新种子重排，仍满足全部约束</td></tr>
+              <tr><td>关闭</td><td>关闭语音对话框</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">语音识别受浏览器、麦克风与网络影响；识别不到时请重试或打字。快捷键：Esc 关闭对话框；表单与按钮都可用 Tab / Shift+Tab 到达。</p>
+      </article>
+
+      <article class="guide-card guide-wide">
+        <span class="gk">07 · 使用记录与重置</span>
+        <h2>本机使用记录</h2>
+        <p class="fine">每次开始/结束上岗、补录、培训打卡、换版、导出、朗读、字号调整与语音指令都会留下一条记录（不包含任何真实个人信息），方便现场看这个工具是否真的被用起来。只保存在当前浏览器。</p>
+        <div class="log-head"><span id="helpLogCount" class="panel-sub"></span><span class="log-actions"><button type="button" class="btn btn-sm" id="btnClearLogs">清空记录</button><button type="button" class="btn btn-sm" id="btnReset">重置演示数据</button></span></div>
+        <ul class="log-list" id="helpLogs"></ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span id="footBrand">同频 · 远程上岗台｜20 位虚拟员工均为虚构演示设定 · 只有排班所需字段</span>
+  <span id="footUnit">数命 SPU 社区 · SAIG T06 赛席 · B60 · 本地运行，数据留在本机</span>
+  <span class="usage-line" id="usageLine"></span>
+</footer>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-mask" id="keyMask" hidden>
+  <div class="key-dialog" role="dialog" aria-modal="true" aria-labelledby="keyTitle" tabindex="-1">
+    <p class="kicker">SHORTCUTS · 快捷键与功能地图</p>
+    <h2 id="keyTitle">按 ? 随时打开这张地图。</h2>
+    <ul class="key-list">
+      <li><kbd>?</kbd><span>打开 / 关闭这张快捷键与功能地图</span></li>
+      <li><kbd>1</kbd><span>排班</span></li>
+      <li><kbd>2</kbd><span>上岗计时</span></li>
+      <li><kbd>3</kbd><span>培训打卡</span></li>
+      <li><kbd>4</kbd><span>结算</span></li>
+      <li><kbd>5</kbd><span>伙伴</span></li>
+      <li><kbd>6</kbd><span>说明</span></li>
+      <li><kbd>7</kbd><span>设置（DIY：品牌、名册、一键整包）</span></li>
+      <li><kbd>R</kbd><span>换一版排班（仍在 63/63 内）</span></li>
+      <li><kbd>V</kbd><span>打开语音 / 文字指令</span></li>
+      <li><kbd>+</kbd><span>放大字号；<kbd>−</kbd> 缩小字号</span></li>
+      <li><kbd>Esc</kbd><span>关闭对话框</span></li>
+    </ul>
+    <p class="fine">输入框里打字时这些单键不触发。所有按钮都可以用 Tab / Shift+Tab 到达，Enter 或空格执行。多一个记不住也没关系：这张地图每次按 ? 都在。</p>
+    <div class="diy-actions"><button type="button" class="btn btn-primary" id="btnKeyClose">知道了</button></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="voiceMask" hidden>
+  <div class="voice-dialog" role="dialog" aria-modal="true" aria-labelledby="voiceTitle" aria-describedby="voiceDesc" tabindex="-1">
+    <button type="button" class="modal-x" id="btnVoiceClose" aria-label="关闭语音指令">×</button>
+    <p class="kicker">VOICE · 语音与文字指令</p>
+    <h2 id="voiceTitle">说一句话，就去到那里。</h2>
+    <p class="voice-desc" id="voiceDesc">语音听写由浏览器提供（建议 Chrome / Edge，需要麦克风与联网）。不方便说话就直接打字，指令效果完全一样。</p>
+    <div class="voice-live" id="voiceLive" aria-live="polite">还没有开始听。</div>
+    <button type="button" class="mic-btn" id="btnMic">按下开始说话</button>
+    <p class="voice-err" id="voiceErr" role="alert"></p>
+    <form id="voiceForm" class="voice-form" novalidate>
+      <label for="voiceInput">或者打字下指令</label>
+      <div class="row"><input type="text" id="voiceInput" autocomplete="off" placeholder="例如：打开排班 / 开始上岗 / 大字"><button type="submit" class="btn btn-primary btn-sm">执行</button></div>
+    </form>
+    <div class="chips" id="voiceChips">
+      <button type="button" data-cmd="打开排班">打开排班</button>
+      <button type="button" data-cmd="打开上岗计时">打开上岗计时</button>
+      <button type="button" data-cmd="开始上岗">开始上岗</button>
+      <button type="button" data-cmd="结束上岗">结束上岗</button>
+      <button type="button" data-cmd="去培训">去培训</button>
+      <button type="button" data-cmd="看结算">看结算</button>
+      <button type="button" data-cmd="大字">大字</button>
+      <button type="button" data-cmd="朗读本页">朗读本页</button>
+      <button type="button" data-cmd="换一版排班">换一版排班</button>
+      <button type="button" data-cmd="设置">设置</button>
+    </div>
+    <p class="voice-hint">能说的：打开排班 / 打开上岗计时 / 开始上岗 / 结束上岗 / 去培训 / 看结算 / 看伙伴 / 设置 / 帮助 / 大字 / 小字 / 标准字 / 朗读本页 / 换一版排班 / 关闭。</p>
+  </div>
+</div>
+
+<script>/*__INLINE_ENGINE__*/</script>
+<script>/*__INLINE_APP__*/</script>
+</body>
+</html>

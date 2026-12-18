@@ -1,0 +1,38 @@
+{
+  "id": "9q4xw3wn",
+  "isSample": false,
+  "name": "星野香薰",
+  "owner": "阿星",
+  "tagline": "手作香薰 · 2 款",
+  "category": "craft",
+  "products": [
+    {
+      "name": "雪松香薰",
+      "price": 38.0,
+      "unit": "瓶",
+      "desc": ""
+    },
+    {
+      "name": "柑橘香薰",
+      "price": 32.0,
+      "unit": "瓶",
+      "desc": ""
+    }
+  ],
+  "location": "星河创意市集A区2号摊",
+  "hours": "每周六 10:00–18:00",
+  "hoursRaw": "",
+  "contact": "微信 xingye_aroma",
+  "contactValue": "xingye_aroma",
+  "notes": [
+    "是大豆蜡手工灌装",
+    "两瓶减5元"
+  ],
+  "sentences": [
+    "我叫阿星，在星河创意市集摆一个手作香薰摊，摊名叫星野香薰。",
+    "卖雪松香薰38元一瓶、柑橘香薰32元一瓶；都是大豆蜡手工灌装；两瓶减5元。",
+    "每周六在星河创意市集A区2号摊，上午10点到下午6点，微信号 xingye_aroma。"
+  ],
+  "elapsedSec": 0,
+  "createdAt": 1797570491500
+}

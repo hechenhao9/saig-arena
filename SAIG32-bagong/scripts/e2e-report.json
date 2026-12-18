@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-18T05:15:12.988Z",
+  "passed": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "E1 引擎自测 20/20",
+      "pass": true,
+      "evidence": "{\"passed\":20,\"total\":20}"
+    },
+    {
+      "name": "E0 题库 40 + 出处 6 + 五个标签",
+      "pass": true,
+      "evidence": "{\"n\":40,\"sources\":6,\"tabs\":5,\"title\":\"巴公房子 · 住客助手｜Bagong House Resident Assistant\"}"
+    },
+    {
+      "name": "E2 UI 逐题 20/20（含中英各 10 题）",
+      "pass": true,
+      "evidence": "passed 20/20"
+    },
+    {
+      "name": "E3 问答库 40 张卡片",
+      "pass": true,
+      "evidence": "qa-card=40"
+    },
+    {
+      "name": "E4 切英文：界面与问答库同步",
+      "pass": true,
+      "evidence": "{\"lang\":\"en\",\"cards\":40,\"enHasEn\":true}"
+    },
+    {
+      "name": "E5 一键转人工：预览→转接单→前台工作台",
+      "pass": true,
+      "evidence": "ticketNo=BG-1218-001 · previewHas305=true · deskHas305=true"
+    },
+    {
+      "name": "E5b 刷新后转接单仍在",
+      "pass": true,
+      "evidence": "tickets=1"
+    },
+    {
+      "name": "E6 隐私红线：证件号不落盘、无证件采集字段",
+      "pass": true,
+      "evidence": "privacyBubble=true · leaked=false · idFields=0"
+    },
+    {
+      "name": "E7a 空输入：提示且不发送",
+      "pass": true,
+      "evidence": "{\"invalid\":true,\"hint\":\"请先输入问题，例如“几点可以入住？”。\"}"
+    },
+    {
+      "name": "E7b 超长输入：截断到 300 字且不崩溃",
+      "pass": true,
+      "evidence": "{\"logs\":23,\"qlen\":120,\"errs\":0}"
+    },
+    {
+      "name": "R7-1 今天的新发现：轮换并记住",
+      "pass": true,
+      "evidence": "{\"before\":\"8 / 8\",\"after\":\"1 / 8\",\"idx\":\"0\",\"tip\":\"问一句「这栋楼什么时候建的」，答案下面直接挂出处芯片，点一下回到原始报道。\"}"
+    },
+    {
+      "name": "R7-1b 刷新后仍停在上一条发现",
+      "pass": true,
+      "evidence": "{\"n\":\"1 / 8\",\"idx\":\"0\"}"
+    },
+    {
+      "name": "R7-2 按 ? 打开功能地图、Esc 关闭",
+      "pass": true,
+      "evidence": "keyrows=6 · closed=true"
+    },
+    {
+      "name": "R7-2b 数字键切标签、L 切语言",
+      "pass": true,
+      "evidence": "tab2=true · langAfterL=en"
+    },
+    {
+      "name": "R7-3 对照另一种语言：答案下方出现英文原文",
+      "pass": true,
+      "evidence": "Built in 1910 for the Russian tea merchants the Panov brothers (known "
+    },
+    {
+      "name": "R7-4 复制答案 / 复制 WiFi 均有反馈",
+      "pass": true,
+      "evidence": "copy=\"答案已复制\" · wifi=\"已复制 WiFi 名称：BagongHouse-Guest\""
+    },
+    {
+      "name": "R7-5 上次问过：快捷芯片复用",
+      "pass": true,
+      "evidence": "recentChips=2"
+    },
+    {
+      "name": "R7-6 出处芯片直达原始报道（新窗口 + noopener）",
+      "pass": true,
+      "evidence": "[\"https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml|_blank|noopener noreferrer\",\"https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml|_blank|noopener noreferrer\",\"https://web.archive.org/web/20210417115736/http:/dfz.wuhan.gov.cn/lsmc/shgc/202001/t20200114_803621.shtml|_blank|noopener noreferrer\"]"
+    },
+    {
+      "name": "R7-7 现场质量自检可复跑：20/20 · 40/40 · 6/6",
+      "pass": true,
+      "evidence": "验收 20 题 20 / 20题库中英自匹配 40 / 40题库外 6 问走转人工 6 / 6匹配引擎：关键词加权 + 字符二元组相似度；分数低于阈值时不硬答，转人工。测试在浏览器现场运行，不是预录结果。全部正确转人工：Do you have a gym? · I  there "
+    },
+    {
+      "name": "E8 手机 390px 五个面板无横向溢出",
+      "pass": true,
+      "evidence": "all 5 tabs fit"
+    },
+    {
+      "name": "D1a 改品牌名/Logo/主色/主标题即时生效",
+      "pass": true,
+      "evidence": "{\"brand\":\"汉口测试驿站\",\"seal\":\"测\",\"hero\":\"测试主标题：一栋红楼\",\"brick\":\"#1f5f6b\",\"title\":\"汉口测试驿站 · 住客助手｜Hankou Test House Resident Assistant\",\"saved\":true}"
+    },
+    {
+      "name": "D1b 刷新后配置仍在",
+      "pass": true,
+      "evidence": "{\"brand\":\"汉口测试驿站\",\"seal\":\"测\",\"brick\":\"#1f5f6b\"}"
+    },
+    {
+      "name": "D1c 恢复默认：品牌名与主色回到初始",
+      "pass": true,
+      "evidence": "{\"brand\":\"巴公房子\",\"brick\":\"#9b3a2b\"}"
+    },
+    {
+      "name": "D2 非法 CSV：逐字段报错、原题库不动",
+      "pass": true,
+      "evidence": "{\"report\":\"校验未通过，共 3 处，题库未改动：第 2 行 · 字段 demo：只能填 true 或 false（当前“maybe”）第 2 行 · 字段 cat：未知分类“nope”（可用 stay / facility / area / transport / history）第 2 行\",\"n\":40,\"disabled\":true}"
+    },
+    {
+      "name": "D3 导入自己的 CSV：校验通过→PIN→2 条生效→刷新保留",
+      "pass": true,
+      "evidence": "{\"report\":\"校验通过：2 条（good.csv）。点「一键导入并应用」替换当前题库。\",\"pinShown\":true,\"imported\":2,\"libAfter\":2,\"customAnswer\":\"sample_built\",\"persisted\":{\"n\":2,\"src\":\"saved\"}}"
+    },
+    {
+      "name": "D4a 错误 PIN 被拒，题库不变",
+      "pass": true,
+      "evidence": "{\"err\":\"口令不正确，请重试。\",\"open\":true,\"n\":2}"
+    },
+    {
+      "name": "D4b 正确 PIN 恢复默认 40 条题库",
+      "pass": true,
+      "evidence": "{\"n\":40,\"modalHidden\":true}"
+    },
+    {
+      "name": "D5 一键演示：防连点、≤3 秒出结果、生成转接单",
+      "pass": true,
+      "evidence": "elapsed=1879ms · locked=true · tickets 1→2 · status=\"④ 完成：转接单已生成，已进入前台工作台（1828 ms）\""
+    },
+    {
+      "name": "D6 一键导出使用记录 JSON（不含 PIN）",
+      "pass": true,
+      "evidence": "{\"st\":\"已导出：bagong-usage-20261218-1315.json（26 条提问记录，2 张转接单）\",\"len\":5450,\"keys\":[\"exportedAt\",\"app\",\"brand\",\"config\",\"datasetSource\",\"datasetCount\",\"logs\",\"tickets\"],\"logs\":26,\"tickets\":2,\"hasPin\":false,\"count\":40}"
+    },
+    {
+      "name": "E9 零外链请求（断网可跑）",
+      "pass": true,
+      "evidence": "requests=6, all local"
+    },
+    {
+      "name": "E10 全程零 JS 异常",
+      "pass": true,
+      "evidence": "[]"
+    }
+  ],
+  "fatal": null
+}

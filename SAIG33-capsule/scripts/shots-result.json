@@ -1,0 +1,102 @@
+{
+  "shots": [
+    {
+      "file": "01-home.png",
+      "view": "view-home",
+      "sw": 1440,
+      "y": 0,
+      "h": 1906,
+      "errs": 0
+    },
+    {
+      "file": "02-chat.png",
+      "view": "view-chat",
+      "sw": 1440,
+      "y": 0,
+      "h": 900,
+      "errs": 0
+    },
+    {
+      "file": "03-review.png",
+      "view": "view-review",
+      "sw": 1440,
+      "y": 300,
+      "h": 1388,
+      "errs": 0
+    },
+    {
+      "file": "04-result-sample.png",
+      "view": "view-result",
+      "sw": 1440,
+      "y": 0,
+      "h": 926,
+      "errs": 0
+    },
+    {
+      "file": "05-share-nfc.png",
+      "view": "view-result",
+      "sw": 1440,
+      "y": 525,
+      "h": 1513,
+      "errs": 0
+    },
+    {
+      "file": "06-list.png",
+      "view": "view-list",
+      "sw": 1440,
+      "y": 0,
+      "h": 900,
+      "errs": 0
+    },
+    {
+      "file": "07-samples.png",
+      "view": "view-samples",
+      "sw": 1440,
+      "y": 0,
+      "h": 1403,
+      "errs": 0
+    },
+    {
+      "file": "08-guide.png",
+      "view": "view-guide",
+      "sw": 1440,
+      "y": 0,
+      "h": 1692,
+      "errs": 0
+    },
+    {
+      "file": "09-mobile-home.png",
+      "view": "view-home",
+      "sw": 390,
+      "y": 0,
+      "h": 4327,
+      "errs": 0
+    },
+    {
+      "file": "10-mobile-chat.png",
+      "view": "view-chat",
+      "sw": 390,
+      "y": 0,
+      "h": 1404,
+      "errs": 0
+    },
+    {
+      "file": "11-mobile-review.png",
+      "view": "view-review",
+      "sw": 390,
+      "y": 300,
+      "h": 2137,
+      "errs": 0
+    },
+    {
+      "file": "12-mobile-result.png",
+      "view": "view-result",
+      "sw": 390,
+      "y": 0,
+      "h": 1530,
+      "errs": 0
+    }
+  ],
+  "desktopErrs": [],
+  "mobileErrs": []
+}

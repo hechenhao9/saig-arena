@@ -1,0 +1,110 @@
+{
+  "pass": 25,
+  "fail": 0,
+  "ms": 10063,
+  "rows": [
+    {
+      "name": "T1a DIY 页打开，标题可见",
+      "ok": true,
+      "ms": 136
+    },
+    {
+      "name": "T1b 输入即时预览：页脚单位与主色已变",
+      "ok": true
+    },
+    {
+      "name": "T1c 刷新后仍在（单位名 + 主色）",
+      "ok": true
+    },
+    {
+      "name": "T1d 三测 1 耗时 < 3000ms",
+      "ok": true
+    },
+    {
+      "name": "T2 导入 6 人名册：名册/伙伴/排班跟着变",
+      "ok": true,
+      "ms": 836
+    },
+    {
+      "name": "T2b 三测 2 耗时 < 3000ms",
+      "ok": true
+    },
+    {
+      "name": "T2c 错表报出行号与字段",
+      "ok": true
+    },
+    {
+      "name": "T2d 导入失败不覆盖原名册（仍 6 人）",
+      "ok": true
+    },
+    {
+      "name": "T2e 恢复演示名册 20 人",
+      "ok": true
+    },
+    {
+      "name": "T3 一键整包：1 次点击出文件，3 秒内",
+      "ok": true,
+      "ms": 127
+    },
+    {
+      "name": "T3b 整包含名册/排班/结算/记录四段",
+      "ok": true
+    },
+    {
+      "name": "T3c 连点两次只生成 1 次",
+      "ok": true
+    },
+    {
+      "name": "T3d 整包大小 > 3000 字节",
+      "ok": true
+    },
+    {
+      "name": "H-a 今天的新发现轮换 ≥5 条且各不相同",
+      "ok": true
+    },
+    {
+      "name": "H-b 新发现进度刷新后记住",
+      "ok": true
+    },
+    {
+      "name": "H-c 按 ? 打开快捷键地图",
+      "ok": true
+    },
+    {
+      "name": "H-d 地图列出 ≥10 条快捷键",
+      "ok": true
+    },
+    {
+      "name": "H-e Esc 关闭地图",
+      "ok": true
+    },
+    {
+      "name": "H-f 单键 7 直达设置页",
+      "ok": true
+    },
+    {
+      "name": "H-g 单键 1 回到排班页",
+      "ok": true
+    },
+    {
+      "name": "H-h 使用足迹显示天数与操作次数",
+      "ok": true
+    },
+    {
+      "name": "H-i 容差改为 10 分钟并保存",
+      "ok": true
+    },
+    {
+      "name": "H-j 错 PIN 不清空",
+      "ok": true
+    },
+    {
+      "name": "H-k 正确 PIN 清空并恢复默认",
+      "ok": true
+    },
+    {
+      "name": "Z1 全程无 JS 错误",
+      "ok": true
+    }
+  ]
+}

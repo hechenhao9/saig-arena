@@ -15,10 +15,10 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#editor" aria-label="一句话开店">
-      <span class="seal">摊</span>
+      <span class="seal" id="brandSeal">摊</span>
       <span>
-        <span class="brand-name">一句话开店</span><br>
-        <span class="brand-sub">OPC 市集 · 黎黄陂路</span>
+        <span class="brand-name" id="brandName">一句话开店</span><br>
+        <span class="brand-sub" id="brandSub">OPC 市集 · 黎黄陂路</span>
       </span>
     </a>
     <nav class="nav" id="nav" aria-label="主导航">
@@ -27,6 +27,7 @@
       <button type="button" data-view="gallery">样例库</button>
       <button type="button" data-view="qa">质检台</button>
       <button type="button" data-view="guide">使用说明</button>
+      <button type="button" data-view="diy">DIY 配置<span class="nav-new">新</span></button>
     </nav>
     <div class="top-meta">
       <div class="timer-pill" id="timerPill" title="第一次输入自动开始计时，点击“生成店铺页并上线”停止">
@@ -44,9 +45,17 @@
       <div class="editor-head">
         <div>
           <p class="kicker">STEP 01 · 说三句话</p>
-          <h1>三句话，开一间能回答问题的店。</h1>
+          <h1 id="heroTitle">三句话，开一间能回答问题的店。</h1>
           <p class="lead">照平常说话就行：你是谁、卖什么多少钱、几点在哪怎么联系。下面实时拆成店铺页，第一次输入开始计时，点上线停止——目标 10 分钟以内。</p>
         </div>
+        <aside class="discovery-card" id="discoveryBar" aria-label="今天的新发现">
+          <div class="discovery-head"><span class="new-badge">新</span><span>今天的新发现</span><span class="usage-pill" id="usagePill">第 1 天</span></div>
+          <p id="discoveryText">按 ? 打开功能地图；按 1–6 可以直接切功能。</p>
+          <div class="discovery-actions">
+            <button type="button" class="link-btn" id="btnDiscoveryNext">换一条</button>
+            <button type="button" class="link-btn" id="btnShortcutMap">? 功能地图</button>
+          </div>
+        </aside>
       </div>
 
       <div class="editor-grid">
@@ -71,7 +80,7 @@
           </div>
 
           <div class="editor-actions">
-            <button type="button" class="btn accent" id="btnPublish">生成店铺页并上线 <span class="arr">→</span></button>
+            <button type="button" class="btn accent" id="btnPublish"><span id="ctaText">生成店铺页并上线</span> <span class="arr">→</span></button>
             <button type="button" class="btn ghost" id="btnClear">清空重写</button>
             <span class="muted" style="font-size:12.5px">生成后可直接扫码分享、打印摊位立牌</span>
           </div>
@@ -291,11 +300,85 @@
       </div>
     </div>
   </section>
+  <!-- ══════════ 视图 6 · DIY 配置 ══════════ -->
+  <section class="view" id="view-diy">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="kicker">DIY · 3 分钟改成你自己的</p>
+          <h1>不改代码，换成你自己的店。</h1>
+          <p class="lead">改品牌名、Logo 文字、主色、首页文案和商品上限，预览立刻生效并保存在本机；导入自己的摊位表，一键生成整包物料。所有数据只留在这台电脑。</p>
+        </div>
+      </div>
+      <div class="diy-grid">
+        <div class="card diy-card">
+          <h3>01 · 品牌与界面</h3>
+          <p class="diy-tip">输入即预览；点“保存设置”写入本机 localStorage，刷新后保留。</p>
+          <div class="diy-form" id="diyForm">
+            <label class="diy-field"><span>品牌 / 系统名</span><input id="diyBrandName" type="text" maxlength="16" autocomplete="off"><em>默认：一句话开店（2–16 字）</em></label>
+            <label class="diy-field"><span>单位 / 主办方名（副标题）</span><input id="diyUnitName" type="text" maxlength="24" autocomplete="off"><em>默认：OPC 市集 · 黎黄陂路</em></label>
+            <div class="diy-row">
+              <label class="diy-field"><span>Logo 文字（1–2 字）</span><input id="diyLogoText" type="text" maxlength="2" autocomplete="off"><em>默认：摊</em></label>
+              <label class="diy-field"><span>主色</span><span class="diy-color"><input id="diyColorPicker" type="color" aria-label="选择主色"><input id="diyPrimaryColor" type="text" maxlength="7" autocomplete="off"></span><em>默认：#9c3b2a</em></label>
+            </div>
+            <label class="diy-field"><span>首页主标题</span><input id="diyHeroTitle" type="text" maxlength="40" autocomplete="off"><em>默认：三句话，开一间能回答问题的店。</em></label>
+            <label class="diy-field"><span>上线按钮文案</span><input id="diyCtaText" type="text" maxlength="16" autocomplete="off"><em>默认：生成店铺页并上线</em></label>
+            <label class="diy-field"><span>商品上限（1–12 款）</span><input id="diyMaxProducts" type="number" min="1" max="12" step="1"><em>默认：8；超过上限会被拦下并提示</em></label>
+            <label class="diy-field"><span>管理员口令（4–8 位数字）</span><input id="diyAdminPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><em>默认：2468；用于清空本机数据时确认</em></label>
+          </div>
+          <div class="diy-msg" id="diyMsg" role="status"></div>
+          <div class="diy-actions">
+            <button type="button" class="btn accent" id="btnDiySave">保存设置</button>
+            <button type="button" class="btn ghost" id="btnDiyReset">恢复默认</button>
+          </div>
+        </div>
+
+        <div class="diy-side">
+          <div class="card diy-card">
+            <h3>02 · 换自己的数据</h3>
+            <p class="diy-tip">支持 CSV / JSON。表头固定：摊位号、摊主、第一句、第二句、第三句；每句 ≤300 字。校验失败会指出第几行哪个字段，不覆盖现有数据。</p>
+            <div class="diy-actions left">
+              <button type="button" class="btn ghost sm" id="btnDiyTemplate">下载样表（CSV）</button>
+              <label class="btn ghost sm file-btn">选择 CSV / JSON<input id="diyFile" type="file" accept=".csv,.json,text/csv,application/json"></label>
+            </div>
+            <div class="diy-shopbar">
+              <select id="diyShopSelect" aria-label="已导入摊位"></select>
+              <button type="button" class="btn accent sm" id="btnDiyLoadShop">载入所选</button>
+            </div>
+            <div id="diyShops" class="diy-shops"></div>
+          </div>
+
+          <div class="card diy-card">
+            <h3>03 · 一键出整包</h3>
+            <p class="diy-tip" id="diyPackHint">当前还没有店铺。写好三句话后点下面按钮，会先自动生成店铺，再打包下载。</p>
+            <div class="diy-actions left">
+              <button type="button" class="btn accent" id="btnDiyPack">一键生成并下载整包（ZIP）</button>
+            </div>
+            <div class="diy-msg" id="diyPackMsg" role="status"></div>
+            <p class="diy-tip" style="margin-top:10px">整包含：可运行的店铺页.html、index.html、摊位立牌.png、商品清单.csv、店铺数据.json、智能体问答样例.md、使用记录.csv、使用说明.txt。</p>
+          </div>
+
+          <div class="card diy-card">
+            <h3>04 · 企业数据与留痕</h3>
+            <p class="diy-tip">使用记录包含时间、操作者、类型、内容，可导出 CSV。数据只在本机；清空不会影响同站点的其他作品。</p>
+            <div class="diy-actions left">
+              <button type="button" class="btn ghost sm" id="btnDiyExportLog">导出使用记录（CSV）</button>
+            </div>
+            <div class="diy-clear">
+              <input id="diyPinConfirm" type="password" inputmode="numeric" maxlength="8" placeholder="输入管理员口令" autocomplete="off">
+              <button type="button" class="btn danger sm" id="btnDiyClear">清空本机数据</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap foot-in">
-    <span>一句话开店 · SAIG T06 数命 SPU 社区席 · 黎黄陂路市集</span>
+    <span><span id="footBrand">一句话开店</span> · SAIG T06 数命 SPU 社区席 · 黎黄陂路市集</span>
     <span>单文件离线运行 · 无外部请求 · 虚构样例与演示数据已标注</span>
   </div>
 </footer>
@@ -310,6 +393,7 @@
   </div>
 </div>
 
+<!-- INJECT_SHOP_HASH -->
 <script>
 /*__INLINE_QR__*/
 </script>

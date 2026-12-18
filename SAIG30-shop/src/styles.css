@@ -402,8 +402,57 @@ select.sel{border:1px solid var(--line-strong);background:#fffdf8;border-radius:
 footer.site-foot{border-top:1px solid var(--line);padding:20px 0 34px;font-size:12px;color:var(--ink-3)}
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-/* ───────── 响应式 ───────── */
+/* ───────── DIY 配置 ───────── */
+.btn.danger{background:#fff3f0;color:var(--bad);border-color:#e3b4ad;box-shadow:none}
+.btn.danger:hover{background:#fbe5e1;border-color:var(--bad)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.diy-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px;align-items:start;padding-bottom:44px}
+.diy-side{display:flex;flex-direction:column;gap:16px}
+.diy-card{padding:20px 22px}
+.diy-card h3{font-size:16px;margin:0 0 6px}
+.diy-tip{font-size:12.5px;color:var(--ink-3);margin:0 0 12px;line-height:1.65}
+.diy-form{display:flex;flex-direction:column;gap:11px}
+.diy-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.diy-field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink-2);min-width:0}
+.diy-field input[type="text"],.diy-field input[type="number"],.diy-field input[type="password"]{
+  width:100%;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);padding:8px 10px;
+  font-size:14px;font-weight:500;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.diy-field input:focus,.diy-clear input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.diy-field em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.diy-color{display:flex;gap:6px;align-items:center}
+.diy-color input[type="color"]{width:38px;height:35px;padding:2px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);flex:0 0 auto}
+.diy-color input[type="text"]{flex:1 1 auto;min-width:0;text-transform:lowercase}
+.diy-msg{min-height:18px;font-size:12.5px;font-weight:700;color:var(--ok);margin-top:6px;word-break:break-word}
+.diy-msg.bad{color:var(--bad)}
+.diy-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+.diy-actions.left{justify-content:flex-start;margin-top:8px}
+.file-btn{position:relative;overflow:hidden;cursor:pointer}
+.file-btn input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.diy-shopbar{display:flex;gap:8px;margin-top:10px}
+.diy-shopbar select{flex:1 1 auto;min-width:0;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);padding:7px 9px;font-size:13px;color:var(--ink)}
+.diy-shops{margin-top:9px;display:flex;flex-direction:column;gap:6px;max-height:170px;overflow:auto;font-size:12.5px;color:var(--ink-2)}
+.diy-shop-row{display:flex;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding:4px 2px}
+.diy-shop-row b{font-weight:700;color:var(--ink)}
+.diy-shop-row span{color:var(--ink-3);font-size:11.5px}
+.diy-clear{display:flex;gap:8px;margin-top:12px}
+.diy-clear input{flex:1 1 auto;min-width:0;border:1px solid var(--line-strong);border-radius:9px;background:var(--card);padding:7px 10px;font-size:13px;outline:none}
+/* 第5点：今天的新发现 / 新角标 / 功能地图 */
+.discovery-card{flex:0 1 355px;min-width:0;border:1px solid var(--line);background:linear-gradient(135deg,#fffdf7,#f7efe1);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-s)}
+.discovery-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.usage-pill{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);background:#fff8ec;border:1px solid var(--line);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.new-badge,.nav-new{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff7ea;font-weight:800;border-radius:999px;line-height:1}
+.new-badge{font-size:10px;padding:3px 6px}
+.nav-new{font-size:9px;padding:2px 4px;margin-left:4px;vertical-align:1px}
+.discovery-card p{margin:9px 0 8px;font-size:13.5px;line-height:1.65;color:var(--ink);min-height:44px}
+.discovery-actions{display:flex;gap:14px;align-items:center}
+.discovery-actions .link-btn{font-size:12.5px;padding:0;background:none;border:0}
+.shortcut-list{list-style:none;margin:10px 0;padding:0;font-size:14px;line-height:1.9}
+.shortcut-list kbd{display:inline-block;min-width:24px;text-align:center;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fffaf0;font-family:var(--mono);font-size:12.5px}
 @media (max-width:1020px){
+  .editor-head{flex-wrap:wrap}
+  .discovery-card{flex-basis:100%}
+  .diy-grid{grid-template-columns:1fr}
   .editor-grid{grid-template-columns:1fr}
   .preview-col{position:static;order:-1}
   .shop-layout{grid-template-columns:1fr}
@@ -444,6 +493,8 @@ footer.site-foot{border-top:1px solid var(--line);padding:20px 0 34px;font-size:
   .qr-tile canvas{width:112px;height:112px}
   .qr-tile .cap{max-width:110px;line-height:1.5;align-self:center}
   .qa-card{padding:16px 14px}
+  .diy-card{padding:16px 14px}
+  .diy-row{grid-template-columns:1fr}
   .gate{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

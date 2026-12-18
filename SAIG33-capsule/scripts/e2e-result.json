@@ -1,0 +1,352 @@
+{
+  "ts": "2026-12-18T04:10:06.533Z",
+  "ms": 41893,
+  "pass": 86,
+  "fail": 0,
+  "results": [
+    {
+      "name": "A1 title",
+      "ok": true
+    },
+    {
+      "name": "A2 h1",
+      "ok": true
+    },
+    {
+      "name": "A3 样例卡 3+3",
+      "ok": true
+    },
+    {
+      "name": "A4 导航 5 项",
+      "ok": true
+    },
+    {
+      "name": "A5 hero 卡片已绘制",
+      "ok": true
+    },
+    {
+      "name": "A6 页脚声明",
+      "ok": true
+    },
+    {
+      "name": "A7 首页 server ok",
+      "ok": true
+    },
+    {
+      "name": "B1 开始写信进入对话并计时",
+      "ok": true
+    },
+    {
+      "name": "B2 计时在走",
+      "ok": true
+    },
+    {
+      "name": "B3 第 1 句",
+      "ok": true
+    },
+    {
+      "name": "B4 空答被拦",
+      "ok": true
+    },
+    {
+      "name": "B5 第 2 句",
+      "ok": true
+    },
+    {
+      "name": "B6 第 5 句",
+      "ok": true
+    },
+    {
+      "name": "B7 上一句/回改",
+      "ok": true
+    },
+    {
+      "name": "B8 回改后回到第 5 句",
+      "ok": true
+    },
+    {
+      "name": "B9 落款空 → 默认此刻的我 → review",
+      "ok": true
+    },
+    {
+      "name": "B10 四行都是原话+只补句末标点",
+      "ok": true
+    },
+    {
+      "name": "B11 落款默认此刻的我",
+      "ok": true
+    },
+    {
+      "name": "B12 reviewMeta 未保存/封存日",
+      "ok": true
+    },
+    {
+      "name": "B13 预览卡已绘",
+      "ok": true
+    },
+    {
+      "name": "B14 未勾确认→封存禁用",
+      "ok": true
+    },
+    {
+      "name": "B15 本机服务在线 → 分享可选",
+      "ok": true
+    },
+    {
+      "name": "B16 选加密链接 → 显示同意与警告、封存禁用",
+      "ok": true
+    },
+    {
+      "name": "B17 只勾本人确认仍禁用",
+      "ok": true
+    },
+    {
+      "name": "B18 两项都勾→封存可用",
+      "ok": true
+    },
+    {
+      "name": "B19 改回仅本机→封存仍可用",
+      "ok": true
+    },
+    {
+      "name": "B20 本机封存成功",
+      "ok": true
+    },
+    {
+      "name": "B21 结果页文案",
+      "ok": true
+    },
+    {
+      "name": "B22 结果元信息",
+      "ok": true
+    },
+    {
+      "name": "B23 信件内容保留原话",
+      "ok": true
+    },
+    {
+      "name": "B24 本机说明",
+      "ok": true
+    },
+    {
+      "name": "B25 本机模式无 NFC 面板/无封存封面",
+      "ok": true
+    },
+    {
+      "name": "B26 结果卡片已绘",
+      "ok": true
+    },
+    {
+      "name": "B27 封存后计时冻结",
+      "ok": true
+    },
+    {
+      "name": "B28 卡片 PNG 1800×2520 下载",
+      "ok": true
+    },
+    {
+      "name": "B29 复制全文",
+      "ok": true
+    },
+    {
+      "name": "B30 使用记录写入 localStorage",
+      "ok": true
+    },
+    {
+      "name": "B31 本机索引保存密文(无明文)",
+      "ok": true
+    },
+    {
+      "name": "B32 我的胶囊 1 条并解密缩略图",
+      "ok": true
+    },
+    {
+      "name": "B33 从本机记录重新打开",
+      "ok": true
+    },
+    {
+      "name": "B34 移除本机记录",
+      "ok": true
+    },
+    {
+      "name": "B35 使用说明页可见使用记录",
+      "ok": true
+    },
+    {
+      "name": "C1 再写一封重置",
+      "ok": true
+    },
+    {
+      "name": "C2 跳过一句留空不补",
+      "ok": true
+    },
+    {
+      "name": "C3 落款小周",
+      "ok": true
+    },
+    {
+      "name": "C4 切换深海主题",
+      "ok": true
+    },
+    {
+      "name": "C5 分享条件满足 → 可封存",
+      "ok": true
+    },
+    {
+      "name": "C6 分享封存生成短链+密钥在#k",
+      "ok": true
+    },
+    {
+      "name": "C7 分享结果页 + NFC 面板",
+      "ok": true
+    },
+    {
+      "name": "C8 服务器只存密文",
+      "ok": true
+    },
+    {
+      "name": "C9 服务端事件记录",
+      "ok": true
+    },
+    {
+      "name": "C10 密文可读 200",
+      "ok": true
+    },
+    {
+      "name": "C11 写卡说明 txt 下载",
+      "ok": true
+    },
+    {
+      "name": "C12 非支持浏览器 NFC 写入提示",
+      "ok": true
+    },
+    {
+      "name": "C13 主流程无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "D1 加密链接解密并停在启封封面",
+      "ok": true
+    },
+    {
+      "name": "D2 链接打开不显示 NFC 面板/分享入口",
+      "ok": true
+    },
+    {
+      "name": "D3 提前打开 → 显示信件原文",
+      "ok": true
+    },
+    {
+      "name": "D4 提前打开写入记录",
+      "ok": true
+    },
+    {
+      "name": "D5 缺 key → 提示缺少密钥",
+      "ok": true
+    },
+    {
+      "name": "D6 错 key → 打不开且不泄内容",
+      "ok": true
+    },
+    {
+      "name": "D7 不存在 → 404 提示",
+      "ok": true
+    },
+    {
+      "name": "D8 链接页无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "E1 demo chat 回放 step3/01:24 冻结",
+      "ok": true
+    },
+    {
+      "name": "E2 demo review 样例（星野/02:31/封存禁用）",
+      "ok": true
+    },
+    {
+      "name": "E3 demo capsule 样例（老周/麦田）",
+      "ok": true
+    },
+    {
+      "name": "E4 demo capsule&share=1 生成样例加密链接+二维码",
+      "ok": true
+    },
+    {
+      "name": "E5 demo samples",
+      "ok": true
+    },
+    {
+      "name": "E6 demo guide 显示记录",
+      "ok": true
+    },
+    {
+      "name": "E7 清空使用记录",
+      "ok": true
+    },
+    {
+      "name": "E8 demo list 空态",
+      "ok": true
+    },
+    {
+      "name": "E9 样例页无 JS 错误",
+      "ok": true
+    },
+    {
+      "name": "F1 file:// 打开（server ok=false，安全上下文/WebCrypto 可用）",
+      "ok": true
+    },
+    {
+      "name": "F2 离线 review：分享禁用并说明",
+      "ok": true
+    },
+    {
+      "name": "F3 离线只勾本人确认→可本机封存",
+      "ok": true
+    },
+    {
+      "name": "F4 离线封存生成本机胶囊（AES-GCM）",
+      "ok": true
+    },
+    {
+      "name": "F5 离线导出 PNG 有效",
+      "ok": true
+    },
+    {
+      "name": "F6 离线本机索引保存 1 条",
+      "ok": true
+    },
+    {
+      "name": "F7 离线我的胶囊可读",
+      "ok": true
+    },
+    {
+      "name": "G1 手机首页无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "G2 手机首页导航 5 项",
+      "ok": true
+    },
+    {
+      "name": "G3 手机对话无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "G4 手机对话当前问题在视口内",
+      "ok": true
+    },
+    {
+      "name": "G5 手机 review 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "G6 手机 result 无横向溢出",
+      "ok": true
+    },
+    {
+      "name": "G7 手机 result 卡片可见",
+      "ok": true
+    }
+  ]
+}

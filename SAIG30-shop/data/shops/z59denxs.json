@@ -1,0 +1,45 @@
+{
+  "id": "z59denxs",
+  "isSample": false,
+  "name": "小满手冲",
+  "owner": "小满",
+  "tagline": "手冲咖啡 · 3 款",
+  "category": "coffee",
+  "products": [
+    {
+      "name": "茉莉浅烘",
+      "price": 18.0,
+      "unit": "杯",
+      "desc": "浅烘，有茉莉花香和柑橘酸质"
+    },
+    {
+      "name": "桂花中烘",
+      "price": 20.0,
+      "unit": "杯",
+      "desc": "中烘，带桂花香"
+    },
+    {
+      "name": "冷萃",
+      "price": 22.0,
+      "unit": "杯",
+      "desc": "低温慢萃，200毫升"
+    }
+  ],
+  "location": "黎黄陂路市集B区7号摊",
+  "hours": "每周六、日 13:00–19:00",
+  "hoursRaw": "",
+  "contact": "微信 xiaoman_coffee",
+  "contactValue": "xiaoman_coffee",
+  "notes": [
+    "现点现做",
+    "自带杯减2元",
+    "可以微信预留"
+  ],
+  "sentences": [
+    "我叫小满，在黎黄陂路市集摆一个手冲咖啡摊，摊名叫小满手冲。",
+    "卖茉莉浅烘18元一杯、桂花中烘20元一杯、冷萃22元一杯；茉莉浅烘是浅烘，有茉莉花香和柑橘酸质；桂花中烘是中烘，带桂花香；冷萃是低温慢萃，200毫升；都现点现做；自带杯减2元。",
+    "每周六周日在黎黄陂路市集B区7号摊，下午1点到7点，微信号 xiaoman_coffee，可以微信预留。"
+  ],
+  "elapsedSec": 0,
+  "createdAt": 1797570702114
+}

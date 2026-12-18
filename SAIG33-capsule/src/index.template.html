@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mark印 · 时间胶囊 — 写给十年后的自己</title>
+<meta name="description" content="用三分钟，回答五个问题，给十年后的自己写一封信。信里每一句都是你的原话；本人确认后才保存，内容只本人可见。">
+<style>/*__INLINE_CSS__*/</style>
+<style>/*__INLINE_EXTCSS__*/</style>
+</head>
+<body data-view="home">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" id="brandBtn" type="button" aria-label="回到首页">
+      <span class="seal" aria-hidden="true">印</span>
+      <span class="brand-text">
+        <span class="brand-name">Mark印 · 时间胶囊</span>
+        <span class="brand-sub">写给十年后的自己 · MARK 印 × 数命 SPU 社区</span>
+      </span>
+    </button>
+    <nav class="nav" id="nav" aria-label="页面导航">
+      <button type="button" data-go="home" class="on">首页</button>
+      <button type="button" data-go="chat">写一封信</button>
+      <button type="button" data-go="list">我的胶囊</button>
+      <button type="button" data-go="samples">示例</button>
+      <button type="button" data-go="guide">使用说明</button>
+    </nav>
+    <div class="top-meta">
+      <span class="pill time" id="topTimer" hidden>00:00</span>
+      <span class="pill static-pill">本地计算 · 不上传</span>
+      <button class="pill diy-pill" type="button" id="btnDiy" title="DIY：改品牌 / 文案 / 启封年限，不用改代码">⚙ DIY 设置<b class="new-badge">新</b></button>
+      <button class="pill" type="button" id="btnMap" title="快捷键与功能地图（按 ?）">? 地图</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= 首页 ======================= -->
+<section class="view on" id="view-home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="kicker">MARK 印 · 时间胶囊</div>
+        <h1 class="hero-title">用三分钟，<br>给十年后的自己<br>写一封信。</h1>
+        <p class="hero-lead">不用会写。我问五句，你答五句——信里每一句都是你的原话，我只替你加上句末标点。写给谁、说什么，都由你决定。</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" id="btnStart" type="button">开始写信 <span aria-hidden="true">→</span></button>
+          <button class="btn btn-line btn-lg" id="btnSeeSample" type="button" data-sample-open="acheng">看一封示例信</button>
+          <button class="btn btn-line" id="btnOneClickHome" type="button" data-oc="1" title="一键生成企业活动整包（ZIP，6 个文件）">⚡ 一键活动整包</button>
+        </div>
+        <div class="hero-facts">
+          <span><b>5</b> 个问题</span>
+          <span><b>3</b> 分钟</span>
+          <span><b>1</b> 张可写入 NFC 的卡片</span>
+          <span>本人确认后才保存</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-watermark">信</span>
+        <figure class="hero-card-wrap">
+          <canvas id="heroCard" width="900" height="1260"></canvas>
+          <figcaption class="hero-cap"><span>示例 · 虚构演示 · 阿澄《深海》</span><span>900 × 1260</span></figcaption>
+        </figure>
+        <span class="hero-chip">示例 · 虚构演示</span>
+      </div>
+    </div>
+
+    <div class="discovery" id="discoveryBar" role="status">
+      <span class="dv-tag">✨ 今天的新发现 <b class="new-badge">新</b></span>
+      <span class="dv-text" id="dvText">…</span>
+      <span class="dv-no" id="dvNo">1 / 7</span>
+      <button class="linklike" type="button" id="dvNext">换一条 →</button>
+    </div>
+
+    <div class="strip">
+      <div class="step-card">
+        <div class="step-no">01</div>
+        <h3>我问五句，你答五句</h3>
+        <p>此刻在忙什么、想记住哪件小事、想问什么、想说一句什么、怎么落款。可以跳过任何一句，也可以按“上一句”回去改。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">02</div>
+        <h3>你先看一遍，再点头封存</h3>
+        <p>封存前先把整封信摊开给你看：每一行标着“来自你的第几句”，不满意就改。只有你勾选“这封信写的是我自己的意思”，才允许封存。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-no">03</div>
+        <h3>存本机、加密链接，或写进 NFC 卡</h3>
+        <p>默认只存在这台设备。也可以生成一把钥匙只在链接 # 后面的加密链接，打印成卡片、写入 NFC 卡——只有拿到完整链接或卡的人才读得到。</p>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <div class="kicker">SAMPLE LETTERS · 示例信</div>
+        <h2 class="section-title">三个虚构的人，三封写给十年的信</h2>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" data-go="samples">看全部示例 →</button>
+    </div>
+    <div class="sample-grid" id="homeSamples"></div>
+  </div>
+</section>
+
+<!-- ======================= 写信（对话） ======================= -->
+<section class="view" id="view-chat">
+  <div class="wrap">
+    <div class="chat-banner" id="chatBanner" hidden>
+      <span id="chatBannerText">示例回放 · 虚构演示</span>
+      <button class="linklike" type="button" id="chatBannerLink">直接看这封信 →</button>
+    </div>
+    <div class="chat-grid">
+      <div class="chat-card">
+        <div class="chat-head">
+          <div class="row">
+            <div class="chat-title" id="chatTitle">写给十年后的自己</div>
+            <button class="linklike" type="button" id="btnChatRestart">重新开始</button>
+          </div>
+          <div class="chat-sub" id="chatSub">点“开始写信”即计时 · 封存时停止 · 目标 3 分钟内</div>
+          <div class="chat-progress" aria-hidden="true"><i id="chatBar"></i></div>
+        </div>
+        <div class="chat-body">
+          <div class="chat-meta"><span id="chatStepNo">第 1 / 5 句</span><span>·</span><span id="chatTag">此刻</span></div>
+          <h2 class="q-title" id="chatQuestion">此刻的你，正在忙什么？</h2>
+          <p class="q-hint" id="chatHint"></p>
+          <p class="q-why" id="chatWhy"></p>
+          <div class="q-example" id="chatExBox"><b>示例（只是示例，不会替你填）</b><span id="chatEx"></span></div>
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" type="text" autocomplete="off" maxlength="120" placeholder="用你自己的话写一句……" aria-label="你的回答">
+            <button class="btn btn-primary" id="chatNext" type="button">下一句 →</button>
+          </div>
+          <div class="chat-err" id="chatErr" role="alert"></div>
+          <div class="chat-foot">
+            <div class="left">
+              <button class="linklike" type="button" id="btnPrev">← 上一句</button>
+              <button class="linklike" type="button" id="btnSkip">跳过这句</button>
+            </div>
+            <span id="chatCounter">0 / 120</span>
+          </div>
+        </div>
+      </div>
+      <aside class="side-card">
+        <div class="timer-cap">从开始写信算起 · 目标 3:00</div>
+        <div class="timer-big" id="sideTimer">00:00</div>
+        <div class="side-letter" id="sideLetter" aria-live="polite"></div>
+        <div class="side-note" id="sideNote">你写下的每一句只会出现在这封信里。封存之前，什么都不会被保存——刷新页面，草稿就没了。</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 审核确认 ======================= -->
+<section class="view" id="view-review">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">REVIEW · 只看你的原话</div>
+      <h1 class="page-title">这是你的信。<br>先读一遍，再决定要不要封。</h1>
+      <p class="page-lead">正文的每一句都来自你刚才的回答，我只补了句末标点；跳过的句子就空着，不会替你补。封存之前，什么都不会保存。</p>
+    </div>
+    <div class="review-grid">
+      <article class="paper" id="letterPaper" aria-label="信件预览">
+        <div class="paper-head"><span>MARK 印 · 时间胶囊</span><span id="reviewMeta">封存前预览</span></div>
+        <div id="letterLines"></div>
+        <div class="lp-date" id="letterDate"></div>
+        <div class="lp-note">正文只来自你的五句回答（可跳过）；称呼、落款提示与日期是这封信的固定格式。点每行右侧的“改这句”可以回去重写。</div>
+      </article>
+      <div class="review-side">
+        <div class="side-block">
+          <h3>给这张卡片选一幅画</h3>
+          <div class="themes" id="themePicker"></div>
+          <div class="card-mini-wrap"><canvas id="reviewCard" width="900" height="1260"></canvas></div>
+        </div>
+        <div class="side-block">
+          <h3>封存之后，放在哪里？</h3>
+          <div class="mode-row">
+            <label class="mode-opt on" id="modeLocalBox"><input type="radio" name="saveMode" id="saveModeLocal" value="local" checked>仅保存在本机<small>存在这台设备的浏览器里，默认。</small></label>
+            <label class="mode-opt" id="modeShareBox"><input type="radio" name="saveMode" id="saveModeShare" value="share">加密链接 / 写进 NFC 卡<small>内容会离开本机，存到这台电脑的胶囊服务。</small></label>
+          </div>
+          <div class="warn" id="shareUnavailable" hidden>要用加密链接写卡，请先双击文件夹里的 <b>run.ps1</b>（或 start.cmd），再用它给出的本机地址打开本页。当前是离线文件，只能“仅保存在本机”。</div>
+          <div class="warn" id="shareWarn" hidden>加密链接里含密钥：<b>任何拿到完整链接或 NFC 卡的人都能读到这封信</b>。发给谁、把卡送给谁，由你决定。服务器只存密文，没有你的密钥打不开。</div>
+          <div class="privacy-line">启封日期：<b id="reviewOpenDate">2036 年 12 月 18 日</b>（十年后）</div>
+          <label class="check" style="margin-top:14px"><input type="checkbox" id="confirmOwn"><span>这封信写的是<b>我自己的意思</b>，我确认现在封存。</span></label>
+          <label class="check" id="confirmShareBox" hidden><input type="checkbox" id="confirmShare"><span>我同意生成含密钥的链接（内容会离开本机，拿到链接的人能读到）。</span></label>
+          <div class="seal-row">
+            <button class="btn btn-primary" id="btnSeal" type="button">确认封存 →</button>
+            <button class="btn btn-ghost" id="btnBackChat" type="button">← 回去改某一句</button>
+          </div>
+          <div class="seal-err" id="sealErr" role="alert"></div>
+          <div class="privacy-line">点下“确认封存”之前，什么都不会被保存。封存后随时可以回来重看——时间只是提醒，不是锁。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 结果 / 胶囊 ======================= -->
+<section class="view" id="view-result">
+  <div class="wrap">
+    <div class="result-top">
+      <span class="res-badge" id="resBanner">已封存 · 仅本人可见</span>
+      <div class="art-actions" style="margin-top:0">
+        <button class="btn btn-line btn-sm" type="button" id="btnAgain">再写一封</button>
+        <button class="btn btn-line btn-sm" type="button" data-go="list">我的胶囊</button>
+      </div>
+    </div>
+    <div class="link-error" id="linkError" hidden>
+      <h2>这枚胶囊暂时打不开</h2>
+      <p id="linkErrText"></p>
+      <p class="muted">请确认链接是完整的（<code>#k=</code> 后面那一串不能丢），或者回到首页重新写一封。</p>
+      <button class="btn btn-primary" type="button" data-go="home">回到首页</button>
+    </div>
+    <div id="resultContent">
+      <div class="result-grid">
+        <div class="result-art">
+          <canvas id="resCard" width="900" height="1260"></canvas>
+          <div class="art-actions">
+            <button class="btn btn-primary btn-sm" id="btnCardPng" type="button">下载卡片 PNG</button>
+            <button class="btn btn-line btn-sm" id="btnCopyLetter" type="button">复制全文</button>
+          </div>
+        </div>
+        <div class="result-main">
+          <h2 class="res-title" id="resTitle">写给十年后的自己</h2>
+          <div class="res-meta" id="resMeta"></div>
+          <div class="res-sealed" id="resSealedCover" hidden>
+            <div class="rs-lock" aria-hidden="true">封</div>
+            <h3 id="resSealedTitle">这封信，要等到 2036 年 12 月 18 日才启封。</h3>
+            <p id="resSealedNote"></p>
+            <button class="btn btn-primary" id="btnOpenEarly" type="button">提前打开这封信</button>
+            <p class="rs-small">时间只是提醒，不是锁。你随时可以现在就打开。</p>
+          </div>
+          <div class="res-letter" id="resLetter"></div>
+          <div class="res-actions" id="resShareActions" hidden>
+            <button class="btn btn-primary btn-sm" id="btnGoNfc" type="button">写进 NFC 卡 / 扫码分享 ↓</button>
+          </div>
+          <div class="local-note" id="localNote"></div>
+        </div>
+      </div>
+      <div class="nfc-panel" id="nfcPanel" hidden>
+        <div class="nfc-head">
+          <div>
+            <div class="nfc-kicker">NFC · 卡片 · 二维码</div>
+            <h2 class="nfc-title">把这条加密链接，写进一张卡。</h2>
+            <p class="nfc-sub">链接 = 胶囊地址 + 密钥（在 <code>#k=</code> 后面）。地址指向这台电脑上的密文，密钥只在你手里和链接里。任何拿到完整链接或卡的人都能读到这封信。</p>
+          </div>
+          <div><span class="nfc-tag">NTAG213 约 144 字节</span><span class="nfc-tag">建议 NTAG215</span></div>
+        </div>
+        <div class="nfc-grid">
+          <div class="nfc-steps">
+            <h3>怎么把链接写进 NFC 卡</h3>
+            <ol>
+              <li>点“下载写卡说明”或在手机上下载一个支持写入的 NFC 工具（安卓：NFC Tools 等）。</li>
+              <li>在工具里选“写入记录 → URL / URI”，粘贴右侧这条完整链接。</li>
+              <li>把 NTAG213 / 215 / 216 贴到手机背面的 NFC 区域，写入后贴到卡片或礼物上。</li>
+              <li>十年后，手机解锁后碰一下卡片——它会打开这枚胶囊。密钥就在链接里。</li>
+            </ol>
+            <p class="nfc-note" id="nfcNote">说明：网页里的一键写入只在支持 <code>NDEFReader</code> 的浏览器可用（安卓 Chrome，且需 HTTPS 或 localhost）。本机 <code>http</code> 局域网地址通常不能用一键写入，请用写卡工具；点下面的按钮也会告诉你当前浏览器行不行。</p>
+          </div>
+          <div class="qr-wrap">
+            <canvas id="nfcQr" width="380" height="380"></canvas>
+            <span>扫码看这枚胶囊</span>
+          </div>
+          <div>
+            <div class="timer-cap" style="color:#c9c0ad;margin-bottom:6px">完整链接（含密钥）</div>
+            <textarea class="nfc-url" id="nfcUrl" rows="3" readonly></textarea>
+            <div class="nfc-actions">
+              <button class="btn btn-light btn-sm" id="btnCopyLink2" type="button">复制链接</button>
+              <button class="btn btn-outline-light btn-sm" id="btnNfcWrite" type="button">用手机 NFC 写入</button>
+              <button class="btn btn-outline-light btn-sm" id="btnNfcTxt" type="button">下载写卡说明</button>
+            </div>
+            <div class="nfc-note" id="nfcStatus"></div>
+            <div class="nfc-note"><b>请守住这把钥匙。</b>不要公开贴到网上，不要把卡交给不信任的人；密钥丢了，这封信就再也打不开；密钥被复制，拿到的人都能读。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 我的胶囊 ======================= -->
+<section class="view" id="view-list">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">MY CAPSULES · 只在这台设备</div>
+      <h1 class="page-title">我的时间胶囊</h1>
+      <p class="page-lead">这里列出的是保存在这台设备浏览器里的胶囊记录（本机记录与加密链接的索引）。清浏览器数据、换设备就看不到了——想带走，就下载卡片或把链接写进 NFC 卡。</p>
+    </div>
+    <div class="sec-head" style="margin-bottom:14px">
+      <h2 class="section-title" style="font-size:26px">这枚设备上的记录</h2>
+      <button class="btn btn-primary btn-sm" type="button" data-go="chat">写一封新的 →</button>
+    </div>
+    <div class="capsule-list" id="capsuleList"></div>
+    <div class="empty" id="listEmpty" hidden>这台设备上还没有胶囊。写一封，或者先看看 <button class="linklike" type="button" data-sample-open="acheng">阿澄的示例信</button>。</div>
+    <div style="height:48px"></div>
+  </div>
+</section>
+
+<!-- ======================= 示例 ======================= -->
+<section class="view" id="view-samples">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">SAMPLES · 全部虚构</div>
+      <h1 class="page-title">三封示例信，<br>看同一组问题怎么长出三种语气。</h1>
+      <p class="page-lead">阿澄、小满、老周都是虚构的人（示例 · 虚构演示）。他们回答了同样的五个问题，信里没有一个字是引擎替他们写的——包括这句：先平安，再开心。</p>
+    </div>
+    <div class="sample-grid" id="sampleGrid"></div>
+    <div class="guide-card guide-wide" style="margin-bottom:48px">
+      <h3><span class="gn">＋</span>为什么这封信能相信是“你自己的意思”</h3>
+      <p>引擎只做四件事：按顺序排好你的五句回答、给缺标点的句子补上标点、加固定的称呼/落款/日期、把你的第四句印到卡片上。跳过的问题就空着；没有润色、没有扩写、没有“AI 帮你写得更美”。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 使用说明 ======================= -->
+<section class="view" id="view-guide">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="kicker">GUIDE · 5 分钟上手</div>
+      <h1 class="page-title">使用说明</h1>
+      <p class="page-lead">一个单文件离线工具 + 可选的 Python 本机服务：陪用户聊 3 分钟，整理出一封只由本人原话组成的信，配一张 900×1260 的卡片，生成可写入 NFC 卡的加密链接页面。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3><span class="gn">01</span>三分钟怎么走</h3>
+        <ol>
+          <li>点“开始写信”：从这一刻开始计时，封存时停止；目标 ≤03:00。</li>
+          <li>五个问题各写一句。每题都有“跳过这句”和“← 上一句”；回车 = 下一句。</li>
+          <li>先看整封信（每行标“来自你的第几句”），点“改这句”可以回去改。</li>
+          <li>勾选“这封信写的是我自己的意思”，再点“确认封存”。</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3><span class="gn">02</span>什么保存了、什么没保存</h3>
+        <ul>
+          <li><b>封存前：</b>什么都不保存（答案只在内存里）；刷新页面，草稿就没了。</li>
+          <li><b>仅本机：</b>用 AES-GCM 加密后存进浏览器 localStorage（键 <code>saig33.v1</code>）；密钥也在本机。它防“别人翻本机缓存”，不防能打开这个浏览器的人。</li>
+          <li><b>加密链接：</b>把密文（iv + ct）POST 到本机服务，存在 <code>data/capsules/&lt;id&gt;.json</code>；密钥是随机 256 位，只放在链接的 <code>#k=</code> 后面。服务器不存密钥，日志只记条数与动作，不记内容。</li>
+          <li><b>删除：</b>“我的胶囊”里可以移除本机记录；服务端密文文件需自行删除（文件在文件夹里）。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3><span class="gn">03</span>NFC 写卡与扫码</h3>
+        <ul>
+          <li>先用本机服务模式封存（双击 <code>run.ps1</code> 或 <code>start.cmd</code>），拿到完整加密链接与二维码。</li>
+          <li>安卓 Chrome 在 HTTPS / localhost 下支持网页一键写（<code>NDEFReader</code>）；本机 <code>http://192.168.x.x:8766</code> 通常不支持，请用手机写卡工具（NFC Tools 等）。</li>
+          <li>NTAG213（约 144 字节）能装约 70–90 字符的链接，建议 NTAG215 更宽松；先用工具测容量。</li>
+          <li>链接里带密钥：谁拿到完整链接或卡，谁就能读。卡片请当信物保管，别发到公开群里。</li>
+          <li>本机服务只在这台电脑开着时能打开；十年后若机器换了，链接不会自己活着——请把密文文件和密钥一起备份。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3><span class="gn">04</span>哪里可以自己改</h3>
+        <ul>
+          <li>问题、提示、示例：<code>src/core.js</code> 的 <code>STEPS</code>；主题配色在 <code>THEMES</code>。</li>
+          <li>示例信：<code>RAW_SAMPLES</code>（务必标明“虚构示例”）。</li>
+          <li>卡片版式与配色：<code>src/card.js</code> 的 <code>drawCard</code> / <code>PALETTES</code>。</li>
+          <li>页面样式与布局：<code>src/styles.css</code>；页面结构：<code>src/index.template.html</code>。</li>
+          <li>改完运行 <code>node build.mjs</code> 重新生成单文件 <code>index.html</code>；本机服务端口在 <code>server.py</code>（默认 8766）。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3><span class="gn">05</span>它能自己做的 / 必须人来定的</h3>
+        <ul>
+          <li><b>它能做：</b>把五句回答原样排成信、补句末标点、加固定称呼/落款/日期、画卡片、用 WebCrypto 加密、存本机或生成加密链接、画二维码、尝试 NFC 写入、记使用条数。</li>
+          <li><b>要人确认：</b>信里的字是不是你的本意、是否公开、把链接/卡交给谁、是否提前打开、是否备份密文与密钥。</li>
+          <li><b>它不做：</b>不润色、不改写、不编造经历、不收集手机号/账号、不删服务端文件、不保证十年后链接仍在。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3><span class="gn">06</span>已知边界</h3>
+        <ul>
+          <li>时间只是提醒：从加密链接打开时，想现在看就点“提前打开”；不是时间锁。</li>
+          <li>内容只本人可见是默认与设计目标：但任何拿到完整链接或 NFC 卡的人都可读。</li>
+          <li>WebCrypto 需要较新的浏览器；没有它就无法封存或打开胶囊。</li>
+          <li>iframe / 无痕 / file:// 下 localStorage 可能不可用；请用 run.ps1 打开的 http 地址，或接受“本机不保存”的提示。</li>
+          <li>文件模式（file://）不能生成加密链接；NFC 写卡需手机浏览器能力，未在真机 NFC 硬件上自动化验证。</li>
+        </ul>
+      </div>
+      <div class="guide-card guide-wide" id="logsCard">
+        <h3><span class="gn">≡</span>使用记录（本机）</h3>
+        <p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)">只记动作与时间，不记信件内容。保存在本机 localStorage 的 <code>saig33.log.v1</code>；如果本机服务在线，会同时把动作名 POST 到 <code>/api/events</code>（只含动作与时间戳）。</p>
+        <ul class="log-list" id="guideLogs"></ul>
+        <div class="row-btns">
+          <button class="btn btn-line btn-sm" type="button" id="btnExportLogs">导出使用记录 CSV</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnClearLogs">清空本机记录</button>
+        </div>
+      </div>
+      <div class="guide-card guide-wide" id="guideDiyCard">
+        <h3><span class="gn">⚙</span>三分钟改成你自己的（DIY）· 企业活动用</h3>
+        <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted)">不用改一行代码：点右上角「⚙ DIY 设置」（或按 <kbd>D</kbd>），改单位名 / 印章字 / 主色 / 首页文案 / 启封年限 → 保存；刷新后仍保留，点「恢复默认」一键回到出厂。</p>
+        <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.9">
+          <li><b>换数据：</b>DIY 设置里「下载样表 CSV」→ 按列填（createdAt, now, memory, question, wish, sign, theme, elapsedSec）→「导入并封存」：每行变成一枚加密胶囊，错行会被点名（第几行、哪个字段），可「撤销上次导入」。</li>
+          <li><b>一键整包：</b>点首页「⚡ 一键活动整包」或 DIY 面板里的按钮，一次生成 ZIP（活动配置 / 样表 / 名单 / 使用记录 / 活动说明 / 品牌卡片 PNG）。</li>
+          <li><b>管理员：</b>管理员 PIN 默认 <code>2026</code>（DIY 里可改）；清空本机数据需输入 PIN 并二次确认。</li>
+          <li><b>快捷键：</b><code>1–5</code> 切页 · <code>?</code> 功能地图 · <code>D</code> DIY · <code>T</code> 二次元动效 / 简洁模式 · <code>Ctrl/⌘+Enter</code> 写信下一句。</li>
+        </ul>
+        <div class="row-btns" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" type="button" id="btnDiyFromGuide">打开 DIY 设置</button>
+          <button class="btn btn-line btn-sm" type="button" id="btnMapFromGuide">看快捷键地图</button>
+        </div>
+      </div>
+    </div>
+    <div style="height:30px"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <span>Mark印 · 时间胶囊 ｜ 数命 SPU 社区 · SAIG T06 赛席 · B60</span>
+    <span>单文件离线运行 · 无外部字体/图片/接口 · 示例与模拟数据已标注</span>
+  </div>
+</footer>
+
+<!-- ============ T06 DIY 设置 / 功能地图 / 一键整包 ============ -->
+<div class="ovl" id="diyModal" hidden>
+  <div class="ovl-card" role="dialog" aria-modal="true" aria-label="DIY 设置">
+    <div class="ovl-head">
+      <h2>三分钟改成你自己的（DIY）</h2>
+      <button class="ovl-x" type="button" id="diyClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="ovl-body">
+      <div class="diy-grid">
+        <label class="fld"><span>单位 / 品牌名</span><input id="diyBrandName" type="text" maxlength="30" autocomplete="off"></label>
+        <label class="fld"><span>品牌副标题</span><input id="diyBrandSub" type="text" maxlength="48" autocomplete="off"></label>
+        <label class="fld"><span>印章字（Logo 文字，1–2 个字）</span><input id="diySealChar" type="text" maxlength="2" autocomplete="off"></label>
+        <label class="fld"><span>主色</span><span class="color-row"><input id="diyPrimary" type="color" value="#b1452f"><code id="diyPrimaryVal">#b1452f</code><button class="linklike" type="button" id="diyPrimaryReset">用默认色</button></span></label>
+        <label class="fld"><span>首页大标题（换行 = 分行）</span><textarea id="diyHeroTitle" rows="3" maxlength="80"></textarea></label>
+        <label class="fld"><span>首页导语</span><textarea id="diyHeroLead" rows="3" maxlength="120"></textarea></label>
+        <label class="fld"><span>页脚单位行</span><input id="diyFootOrg" type="text" maxlength="60" autocomplete="off"></label>
+        <label class="fld"><span>启封年限（1–30 年）</span><input id="diyOpenYears" type="number" min="1" max="30" step="1" value="10"></label>
+        <label class="fld"><span>管理员 PIN（4–8 位数字）</span><input id="diyPin" type="text" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+      </div>
+      <div class="diy-preview" id="diyPreview">预览：…</div>
+      <div class="diy-msg" id="diyMsg" role="alert"></div>
+      <div class="row-btns">
+        <button class="btn btn-primary" type="button" id="btnDiySave">保存并应用</button>
+        <button class="btn btn-line" type="button" id="btnDiyReset">恢复默认</button>
+        <button class="btn btn-ghost" type="button" id="btnDiyClose2">关闭</button>
+      </div>
+      <hr class="ovl-hr">
+      <h3 class="ovl-h">换数据：批量导入 → 每人一枚加密胶囊</h3>
+      <p class="ovl-p">CSV / JSON 都可以；列名：<code>createdAt, now, memory, question, wish, sign, theme, elapsedSec</code>（theme 取 stars / dawn / sea / mountain / field）。逐行校验：错行会点名“第几行、哪个字段”；导入只追加，不覆盖已有胶囊。</p>
+      <div class="row-btns">
+        <button class="btn btn-line btn-sm" type="button" id="btnDiySample">下载样表 CSV</button>
+        <label class="btn btn-line btn-sm file-btn">选择文件<input id="diyFile" type="file" accept=".csv,.json,text/csv,application/json"></label>
+        <button class="btn btn-primary btn-sm" type="button" id="btnDiyImport">导入并封存</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btnDiyUndo">撤销上次导入</button>
+      </div>
+      <div class="diy-msg" id="diyImportMsg" role="status"></div>
+      <ul class="diy-errors" id="diyImportErrors"></ul>
+      <hr class="ovl-hr">
+      <h3 class="ovl-h">一键功能</h3>
+      <div class="row-btns">
+        <button class="btn btn-primary" type="button" id="btnOneClick" data-oc="1">🚀 一键生成活动整包（ZIP，6 个文件）</button>
+        <span class="oc-status" id="oneClickMsg"></span>
+      </div>
+      <p class="ovl-p">整包内容：活动配置.json · 导入样表.csv · 胶囊名单.csv · 使用记录.csv · 活动说明.txt · 品牌卡片.png（1800×2520）。</p>
+      <hr class="ovl-hr">
+      <h3 class="ovl-h">管理员</h3>
+      <div class="row-btns">
+        <input class="pin-input" id="diyPinCheck" type="text" inputmode="numeric" maxlength="8" placeholder="输入管理员 PIN（默认 2026）" aria-label="管理员 PIN">
+        <button class="btn btn-ghost btn-sm" type="button" id="btnClearAll">清空所有本机数据</button>
+        <span class="oc-status" id="clearMsg" role="status"></span>
+      </div>
+      <p class="ovl-p">清空会移除本机的胶囊索引（saig33.v1）、使用记录与 DIY 配置；已下载的卡片 PNG 与导出的链接不受影响。</p>
+    </div>
+  </div>
+</div>
+
+<div class="ovl" id="mapModal" hidden>
+  <div class="ovl-card ovl-card-sm" role="dialog" aria-modal="true" aria-label="功能地图">
+    <div class="ovl-head">
+      <h2>功能地图 · 快捷键</h2>
+      <button class="ovl-x" type="button" id="mapClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="ovl-body">
+      <ul class="map-list" id="mapList"></ul>
+      <p class="ovl-p">按 <kbd>?</kbd> 随时打开这张地图，按 <kbd>Esc</kbd> 关闭。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>/*__INLINE_VENDOR__*/</script>
+<script>/*__INLINE_CORE__*/</script>
+<script>/*__INLINE_CARD__*/</script>
+<script>/*__INLINE_CRYPTO__*/</script>
+<script>/*__INLINE_APP__*/</script>
+<script>/*__INLINE_EXT__*/</script>
+</body>
+</html>

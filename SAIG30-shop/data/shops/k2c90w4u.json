@@ -1,0 +1,40 @@
+{
+  "id": "k2c90w4u",
+  "isSample": false,
+  "name": "周记糖画",
+  "owner": "周师傅",
+  "tagline": "糖画 · 2 款",
+  "category": "general",
+  "products": [
+    {
+      "name": "生肖糖画",
+      "price": 15.0,
+      "unit": "个",
+      "desc": ""
+    },
+    {
+      "name": "凤凰糖画",
+      "price": 25.0,
+      "unit": "个",
+      "desc": ""
+    }
+  ],
+  "location": "黎黄陂路市集C区5号摊位",
+  "hours": "每周六、日 10:00–18:00",
+  "hoursRaw": "",
+  "contact": "微信 zhou_tanghua",
+  "contactValue": "zhou_tanghua",
+  "notes": [
+    "是现熬麦芽糖现画",
+    "小朋友可以自己点图案",
+    "买两个减3元",
+    "可以提前微信留一个"
+  ],
+  "sentences": [
+    "我叫周师傅，在黎黄陂路市集摆一个糖画摊，摊名叫周记糖画。",
+    "卖生肖糖画15元一个、凤凰糖画25元一个；都是现熬麦芽糖现画；小朋友可以自己点图案；买两个减3元。",
+    "每周六周日在黎黄陂路市集C区5号摊位，上午10点到下午6点，微信号 zhou_tanghua，可以提前微信留一个。"
+  ],
+  "elapsedSec": 1,
+  "createdAt": 1797570109308
+}
