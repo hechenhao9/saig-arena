@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="平安街区 · 统一预警看板（演示数据）：把视觉识别提示汇到一处，人工复核、处置记录可追溯、值班日报自动生成；本地离线运行，不做人脸识别与身份比对。">
+<title>平安街区 · 统一预警看板（演示数据）</title>
+<style>
+:root{
+  --bg:#071120; --panel:#0f2038; --panel2:#12263f; --line:#1e3a5c;
+  --text:#e6eefc; --muted:#8fa6c4; --accent:#4cc9f0;
+  --pending:#f5a524; --confirmed:#4cc9f0; --fp:#8b9bb4; --handled:#35c88a; --hi:#ff8666;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#0e2440 0%,#071120 60%);color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+button{cursor:pointer;font:inherit}
+.muted{color:var(--muted)}
+select,input,textarea{font:inherit;color:var(--text);background:#0b1c31;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-height:34px}
+select:focus,input:focus,textarea:focus{outline:2px solid #2b7fb8;outline-offset:1px}
+input::placeholder,textarea::placeholder{color:#5d7a98}
+
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+
+/* ---------- header ---------- */
+.topbar{display:flex;align-items:center;gap:16px;padding:9px 18px;background:linear-gradient(180deg,#0c1c33,#0a1729);border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#1e6fa8,#4cc9f0);display:grid;place-items:center;color:#04121f;font-weight:800;font-size:16px;flex:none}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:.6px;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:4px;background:#0a1a2e;padding:4px;border-radius:12px;border:1px solid var(--line);flex:none}
+.tab{appearance:none;border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;min-height:34px;white-space:nowrap}
+.tab:hover{color:#cfe4f8}
+.tab.active{background:linear-gradient(180deg,#1b4d7a,#153b5f);color:#fff;box-shadow:inset 0 0 0 1px #2b6f9e}
+.tab-badge{display:inline-block;min-width:20px;padding:0 5px;border-radius:9px;background:#123a5c;color:#9fd8f5;font-size:11px;margin-left:3px;line-height:18px;text-align:center;font-weight:600}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clock{font-variant-numeric:tabular-nums;color:#bfe3ff;font-weight:600;font-size:13px;white-space:nowrap}
+.opsel{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+.opsel select{min-height:32px;padding:4px 6px;font-size:12.5px}
+.ghost{font:inherit;border-radius:8px;border:1px solid var(--line);background:#10263f;color:var(--text);padding:7px 12px;min-height:34px;font-size:13px}
+.ghost:hover{background:#16324f}
+.ghost.small{font-size:12px;min-height:30px;padding:4px 9px}
+.ghost.danger{background:#5a1f1f;border-color:#8c3333;color:#ffd7d7}
+.ghost.danger:hover{background:#712626}
+
+.policy-bar{display:flex;align-items:center;gap:8px;padding:6px 18px;background:#1a1206;border-bottom:1px solid #3a2a10;color:#f3c98b;font-size:12px;flex:none;flex-wrap:wrap}
+.policy-bar .dot{width:8px;height:8px;border-radius:50%;background:var(--pending);flex:none;box-shadow:0 0 8px var(--pending)}
+.policy-bar b{color:#ffd48a}
+.tag-mock{margin-left:auto;padding:2px 8px;border-radius:6px;background:#2a1e0a;border:1px solid #4a3514;color:#ffd48a;font-weight:600;white-space:nowrap}
+
+main{flex:1;min-height:0;position:relative}
+.view{display:none;height:100%;overflow:auto;padding:14px 18px 18px}
+.view.active{display:block}
+#view-board{padding:12px 14px;overflow:hidden}
+
+/* ---------- board ---------- */
+.board{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1fr);gap:12px;height:100%;min-height:0}
+.card{background:linear-gradient(180deg,#0f2138,#0c1b2e);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none}
+.card-head h2{margin:0;font-size:14px;letter-spacing:.5px;white-space:nowrap}
+.card-head h2 .muted{font-weight:400;font-size:11.5px;margin-left:6px}
+
+/* map */
+.map-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px}
+#mapSvg{width:100%;height:100%;display:block}
+.map-foot{flex:none;padding:6px 12px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+.legend{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
+
+#mapSvg .road-label{fill:#6f95b6;font-size:11px;letter-spacing:2px}
+#mapSvg .loc-label{fill:#5f87aa;font-size:10.5px;pointer-events:none}
+#mapSvg .marker{cursor:pointer;outline:none}
+#mapSvg .marker .dot{stroke:#04121f;stroke-width:2}
+#mapSvg .marker.st-pending .dot{fill:#f5a524}
+#mapSvg .marker.st-confirmed .dot{fill:#4cc9f0}
+#mapSvg .marker.st-false_positive .dot{fill:#8b9bb4}
+#mapSvg .marker.st-handled .dot{fill:#35c88a}
+#mapSvg .marker .ic{fill:#06131f;font-size:12px;font-weight:800;pointer-events:none}
+#mapSvg .marker .ring{fill:none;stroke:#ffffff;stroke-width:2.5}
+#mapSvg .marker .halo{fill:none;stroke:#f5a524;stroke-width:2;opacity:.75;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+#mapSvg .marker .sel-label{fill:#ffffff;font-size:11px;font-weight:700;paint-order:stroke;stroke:#071120;stroke-width:3px}
+#mapSvg .marker.dim{opacity:.18}
+#mapSvg .marker:focus-visible .dot{stroke:#ffffff;stroke-width:3}
+@keyframes pulse{0%{transform:scale(.72);opacity:.85}100%{transform:scale(1.45);opacity:0}}
+
+/* list */
+.filters{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex:none}
+.filters input[type=search]{width:100%}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#0c1d32;color:var(--muted);border-radius:999px;padding:3px 9px;font-size:12px;min-height:28px}
+.chip.active{background:#1a466b;color:#fff;border-color:#2f6f9d}
+.chip b{font-weight:600;margin-left:1px}
+.alert-list{flex:1;min-height:0;overflow:auto;padding:6px}
+.alert-item{display:block;width:100%;text-align:left;border:1px solid transparent;background:#0d1f35;border-radius:10px;padding:7px 10px 7px 12px;margin-bottom:6px;color:inherit;position:relative}
+.alert-item:hover{background:#12283f}
+.alert-item.selected{border-color:#3d8fc4;background:#133250;box-shadow:0 0 0 2px rgba(76,201,240,.18)}
+.alert-item::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--c,#4cc9f0)}
+.ai-top{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ai-id{font-weight:700;color:#cfe9ff;font-variant-numeric:tabular-nums}
+.ai-time{margin-left:auto;font-variant-numeric:tabular-nums}
+.ai-desc{font-size:12.5px;margin:3px 0 2px;color:#dbe8f8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ai-bot{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.pill{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid transparent;white-space:nowrap}
+.pill.st-pending{color:#ffcd7a;background:#3a2a0a;border-color:#5a3f10}
+.pill.st-confirmed{color:#a6e6ff;background:#0f3550;border-color:#1f587e}
+.pill.st-false_positive{color:#c3cad6;background:#232c3a;border-color:#3a4658}
+.pill.st-handled{color:#9ef0cb;background:#0d3a2a;border-color:#1b5e44}
+.lvl{font-size:11px;color:var(--muted);white-space:nowrap}
+.lvl.high{color:#ff9b7f}
+.lvl.mid{color:#ffd08a}
+.empty{padding:26px 12px;text-align:center;color:var(--muted);font-size:13px}
+
+/* detail */
+.detail-card{position:relative}
+.detail-topbar{display:none;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);flex:none;background:#10233a}
+#detailBody{flex:1;min-height:0;overflow:auto;padding:10px 12px 18px}
+.shot{position:relative;border-radius:10px;overflow:hidden;border:1px solid #24486b;background:#050b14;aspect-ratio:16/9}
+.shot svg{display:block;width:100%;height:100%}
+.d-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.d-id{font-size:19px;font-weight:800;letter-spacing:.5px}
+.d-sub{font-size:12px;color:var(--muted);width:100%}
+.d-desc{margin:6px 0 8px;font-size:13px;color:#e4eefc;background:#0c1c31;border-left:3px solid var(--accent);padding:6px 9px;border-radius:0 6px 6px 0}
+.d-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12px;color:var(--muted);margin-bottom:9px}
+.d-meta b{color:#cfe4f8;font-weight:600}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 4px}
+.act{min-height:42px;border-radius:10px;border:1px solid #2a4a6b;background:#102a44;color:#e6f2ff;font-weight:700;font-size:13.5px}
+.act[data-action=confirmed]{border-color:#1f6a8f;background:#0f3550}
+.act[data-action=false_positive]{border-color:#44526a;background:#1d2634}
+.act[data-action=handled]{border-color:#1d6b4e;background:#0d3a2a}
+.act:hover:not(:disabled){filter:brightness(1.15)}
+.act.current{opacity:.5;cursor:default}
+.act.current::after{content:" · 当前";font-weight:500;font-size:11px;opacity:.9}
+.act:disabled{cursor:default}
+.action-hint{font-size:11px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.note-row{display:flex;gap:6px;align-items:stretch}
+.note-row textarea{flex:1;min-height:38px;max-height:90px;resize:vertical;padding:8px;font-size:13px}
+#appendNoteBtn{flex:none;padding:8px 12px}
+.note-count{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.quick-notes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.quick-note{font-size:11.5px;border:1px dashed #2c4f72;background:#0c2036;color:#a9cbe6;border-radius:999px;padding:4px 9px;min-height:28px}
+.quick-note:hover{background:#12314d}
+.tl-title{font-size:12px;color:var(--muted);margin:8px 0 6px;letter-spacing:.5px}
+.timeline{list-style:none;margin:0;padding:0}
+.tl-item{position:relative;padding:0 0 10px 16px;border-left:2px solid #1f3c5b;margin-left:5px}
+.tl-item:last-child{border-left-color:transparent;padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #0c1b2e}
+.tl-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.tl-op{color:#cfe4f8;font-weight:600}
+.tl-badge{font-size:11px;color:#9fd8f5;background:#123a5c;border-radius:5px;padding:0 5px}
+.tl-time{color:var(--muted);font-variant-numeric:tabular-nums}
+.tl-note{font-size:12.5px;color:#dce9f8;margin-top:2px;word-break:break-word}
+.tl-hash{font-size:10.5px;color:#5f7fa0;font-family:ui-monospace,Consolas,monospace}
+.tl-change{font-size:11px;color:var(--muted)}
+.tl-empty{font-size:12px;color:var(--muted);padding:6px 0;list-style:none}
+
+/* ---------- report / ledger ---------- */
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.view-head h2{margin:0;font-size:18px;letter-spacing:.5px}
+.view-actions{display:flex;gap:6px;flex-wrap:wrap}
+.report-body{display:flex;flex-direction:column;gap:12px;max-width:1180px;min-width:0}
+.report-body>*{min-width:0;max-width:100%}
+.panel{background:linear-gradient(180deg,#0f2138,#0c1b2e);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.panel h3{margin:0 0 8px;font-size:13px;color:#bfe3ff;letter-spacing:.5px}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.kpi{background:#0c1e34;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi .k-num{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .k-lab{font-size:11.5px;color:var(--muted);margin-top:2px}
+.auto-tag{display:inline-block;font-size:11px;background:#123a5c;color:#9fd8f5;border-radius:6px;padding:1px 6px;vertical-align:middle;font-weight:600;letter-spacing:0}
+.narrative{font-size:13px;line-height:1.75;color:#dbe8f8}
+.narrative p{margin:0 0 4px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;margin:4px 0;font-size:12px}
+.bar-name{color:#cfe4f8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:10px;background:#0a1a2c;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#2b8fc4,#4cc9f0);min-width:3px}
+.bar-num{text-align:right;color:#cfe4f8;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#0a1a2c}
+.stack span{display:block;height:100%}
+.stack-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.stack-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#0c1b2e}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+#ledgerTable{min-width:920px}
+.thin{min-width:0}
+.report-body table{min-width:620px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #17304a;vertical-align:top}
+th{color:#9fc3e0;font-weight:600;background:#0f2339;font-size:12px;white-space:nowrap}
+tbody tr:hover{background:#10263e}
+tbody tr:last-child td{border-bottom:0}
+td.mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#7fa6c8;white-space:nowrap}
+.note-cell{max-width:340px;word-break:break-word}
+.chain-banner{display:flex;align-items:center;gap:8px;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:10px;border:1px solid;word-break:break-word}
+.chain-banner.ok{background:#0c2e22;border-color:#1d664b;color:#9ef0cb}
+.chain-banner.bad{background:#341317;border-color:#7a2730;color:#ffb4b4}
+.ledger-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.stat-chip{background:#0c1e34;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--muted)}
+.stat-chip b{color:#e6f2ff;font-size:14px;margin-right:4px}
+.filters-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.filters-row input{flex:1;min-width:180px}
+.report-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.report-panel-head h3{margin:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+.two-col>*{min-width:0}
+.ring-wrap{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.ring{width:132px;height:132px;border-radius:50%;position:relative;flex:none}
+.ring-hole{position:absolute;inset:20px;border-radius:50%;background:#0b1b2f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring-hole b{font-size:21px;font-weight:800;color:#e6f2ff;line-height:1.15}
+.ring-hole span{font-size:10.5px;color:var(--muted)}
+.ring-side{font-size:12.5px;line-height:1.9;color:#cfe4f8;flex:1;min-width:150px}
+.ring-side b{color:#e6f2ff}
+
+/* ---------- toast / modal ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#12324f;border:1px solid #2e6d98;color:#e6f4ff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 28px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:#1f7a58}
+.toast.warn{border-color:#8a6a1f}
+.modal{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:rgba(2,8,16,.72);padding:16px}
+.modal.hidden{display:none}
+.modal-box{background:#0f2138;border:1px solid #2a4d70;border-radius:14px;max-width:440px;width:100%;padding:18px}
+.modal-box h3{margin:0 0 8px;font-size:16px}
+.modal-box p{margin:0 0 14px;font-size:13px;color:#c9dcef;line-height:1.75}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+
+/* ---------- tablet / mobile: detail becomes a drawer ---------- */
+@media (max-width:1099px){
+  .app{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+  main{flex:none}
+  .view{height:auto;overflow:visible}
+  #view-board{overflow:visible;padding:10px}
+  .board{display:block;height:auto}
+  .map-card{height:34vh;min-height:250px;max-height:420px;margin-bottom:10px}
+  .list-card{max-height:none}
+  .alert-list{overflow:visible;max-height:none}
+  .detail-card{position:fixed;left:0;right:0;top:0;bottom:0;z-index:70;border-radius:0;transform:translateX(102%);transition:transform .22s ease;visibility:hidden}
+  body.detail-open .detail-card{transform:none;visibility:visible}
+  .detail-topbar{display:flex}
+  .detail-mask{display:none;position:fixed;inset:0;background:rgba(2,8,16,.6);z-index:65}
+  body.detail-open .detail-mask{display:block}
+  body.detail-open{overflow:hidden}
+  .kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card-head h2{white-space:normal}
+}
+
+@media (max-width:760px){
+  .topbar{padding:8px 10px;gap:8px}
+  .brand-sub{display:none}
+  .brand-name{font-size:15px}
+  .tabs{order:3;width:100%;justify-content:space-between}
+  .tab{flex:1;padding:8px 6px;font-size:12.5px;min-height:40px}
+  .tools{gap:6px}
+  .clock{font-size:12px}
+  .opsel span,.opsel{font-size:11.5px}
+  .policy-bar{padding:6px 10px;font-size:11px;gap:5px}
+  .tag-mock{margin-left:0}
+  .map-card{height:36vh;min-height:270px}
+  .act{min-height:46px;font-size:14px}
+  #appendNoteBtn{min-height:42px}
+  .d-meta{grid-template-columns:1fr 1fr;font-size:11.5px}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col{grid-template-columns:1fr}
+  .view{padding:10px}
+  .view-head{align-items:flex-start}
+  .view-head h2{font-size:16px}
+  .bar-row{grid-template-columns:88px 1fr 40px}
+  .ghost{min-height:38px}
+  .ghost.small{min-height:36px;padding:6px 10px}
+  .chip{min-height:34px;padding:5px 11px;font-size:12.5px}
+}
+
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.policy-bar,.view-actions,.toast,.detail-card,.detail-mask,#view-board,#view-ledger,#resetModal,#helpModal{display:none !important}
+  .app{height:auto;overflow:visible;display:block}
+  main{display:block}
+  #view-report{display:block !important;height:auto;overflow:visible;padding:0}
+  .panel,.kpi,.stat-chip,.table-wrap{background:#fff !important;border-color:#bbb !important;color:#111 !important}
+  .panel h3,.kpi .k-num,.kpi .k-lab,.bar-name,.bar-num,.narrative,td,th{color:#111 !important}
+  th{background:#eee !important}
+  .bar-track{background:#eee !important}
+  .pill{border-color:#999 !important;color:#111 !important;background:#fff !important}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">◆</div>
+      <div class="brand-text">
+        <div class="brand-name">平安街区 · 统一预警看板</div>
+        <div class="brand-sub">公共安全视觉 AI 提示 → 人工复核闭环 · 演示版</div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="tab active" data-view="board" role="tab" aria-selected="true">预警看板 <span class="tab-badge" id="badgeBoard">-</span></button>
+      <button type="button" class="tab" data-view="report" role="tab" aria-selected="false">值班日报</button>
+      <button type="button" class="tab" data-view="ledger" role="tab" aria-selected="false">处置记录 <span class="tab-badge" id="badgeLedger">-</span></button>
+    </nav>
+    <div class="tools">
+      <span class="clock" id="clock">--:--:--</span>
+      <label class="opsel">值班员
+        <select id="operatorSel" aria-label="切换值班员">
+          <option value="值班员 A">值班员 A</option>
+          <option value="值班员 B">值班员 B</option>
+          <option value="值班员 C">值班员 C</option>
+        </select>
+      </label>
+      <button type="button" class="ghost" id="helpBtn" title="使用说明">使用说明</button>
+      <button type="button" class="ghost" id="resetBtn" title="恢复初始演示数据">重置演示</button>
+    </div>
+  </header>
+
+  <div class="policy-bar" role="note">
+    <span class="dot" aria-hidden="true"></span>
+    <span><b>红线声明：</b>本看板只把视觉识别结果当作「提示」交给人工复核，系统不自动定性、不自动处置；不做人脸识别与身份比对，不输出任何人的身份信息。</span>
+    <span class="tag-mock">演示数据 · 模拟提示 · 非真实监控画面</span>
+  </div>
+
+  <main>
+    <!-- ============ 预警看板 ============ -->
+    <section id="view-board" class="view active" aria-label="预警看板">
+      <div class="board">
+        <section class="card map-card" aria-label="街区点位">
+          <div class="card-head">
+            <h2>街区点位</h2>
+            <div class="legend">
+              <span><i style="background:#f5a524"></i>待复核</span>
+              <span><i style="background:#4cc9f0"></i>已确认</span>
+              <span><i style="background:#8b9bb4"></i>误报</span>
+              <span><i style="background:#35c88a"></i>已处置</span>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <svg id="mapSvg" viewBox="0 0 760 560" role="img" aria-label="平安街区示意地图（模拟点位）">
+              <defs>
+                <linearGradient id="mg-bg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#0c2036"/><stop offset="1" stop-color="#091626"/>
+                </linearGradient>
+                <pattern id="mg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M40 0H0V40" fill="none" stroke="#12304a" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect x="0" y="0" width="760" height="560" rx="14" fill="url(#mg-bg)"/>
+              <rect x="0" y="0" width="760" height="560" rx="14" fill="url(#mg-grid)" opacity=".8"/>
+              <!-- 滨江 -->
+              <path d="M690 0 C 668 140, 716 300, 672 560 L 760 560 L 760 0 Z" fill="#0a2a44" opacity=".95"/>
+              <path d="M690 0 C 668 140, 716 300, 672 560" fill="none" stroke="#1c4e6e" stroke-width="2"/>
+              <text x="712" y="520" fill="#3f7fa8" font-size="12" letter-spacing="3">滨 江</text>
+              <!-- 街区 -->
+              <g fill="#142c46" stroke="#1f4166" stroke-width="1">
+                <rect x="40" y="40" width="222" height="130" rx="6"/>
+                <rect x="322" y="40" width="170" height="130" rx="6"/>
+                <rect x="548" y="40" width="104" height="130" rx="6"/>
+                <rect x="40" y="215" width="222" height="150" rx="6"/>
+                <rect x="322" y="215" width="170" height="150" rx="6"/>
+                <rect x="548" y="215" width="104" height="150" rx="6"/>
+                <rect x="40" y="405" width="222" height="125" rx="6"/>
+                <rect x="322" y="405" width="170" height="125" rx="6"/>
+                <rect x="548" y="405" width="104" height="125" rx="6"/>
+              </g>
+              <g fill="#1a3856" opacity=".7">
+                <rect x="70" y="66" width="46" height="30" rx="2"/><rect x="150" y="60" width="34" height="44" rx="2"/><rect x="200" y="80" width="40" height="26" rx="2"/>
+                <rect x="350" y="58" width="54" height="34" rx="2"/><rect x="420" y="70" width="44" height="50" rx="2"/>
+                <rect x="566" y="62" width="30" height="40" rx="2"/><rect x="606" y="70" width="28" height="32" rx="2"/>
+                <rect x="70" y="240" width="50" height="36" rx="2"/><rect x="150" y="250" width="60" height="30" rx="2"/><rect x="180" y="300" width="50" height="40" rx="2"/>
+                <rect x="350" y="240" width="40" height="56" rx="2"/><rect x="420" y="240" width="50" height="40" rx="2"/><rect x="360" y="318" width="100" height="30" rx="2"/>
+                <rect x="566" y="240" width="60" height="44" rx="2"/><rect x="580" y="310" width="50" height="34" rx="2"/>
+                <rect x="70" y="430" width="56" height="40" rx="2"/><rect x="160" y="440" width="60" height="36" rx="2"/>
+                <rect x="350" y="430" width="52" height="40" rx="2"/><rect x="420" y="438" width="52" height="44" rx="2"/>
+                <rect x="566" y="432" width="58" height="40" rx="2"/>
+              </g>
+              <!-- 绿地 -->
+              <g fill="#14483a" opacity=".9">
+                <circle cx="606" cy="92" r="13"/><circle cx="632" cy="112" r="8"/>
+                <circle cx="86" cy="492" r="11"/><circle cx="612" cy="492" r="10"/>
+              </g>
+              <!-- 道路 -->
+              <g fill="none" stroke="#1c3a55" stroke-width="16" stroke-linecap="round">
+                <path d="M22 190 H690"/><path d="M22 382 H690"/><path d="M292 22 V540"/><path d="M520 22 V540"/>
+              </g>
+              <g fill="none" stroke="#2f5578" stroke-width="1.2" stroke-dasharray="10 10">
+                <path d="M22 190 H690"/><path d="M22 382 H690"/><path d="M292 22 V540"/><path d="M520 22 V540"/>
+              </g>
+              <text x="60" y="182" class="road-label">平安大道</text>
+              <text x="60" y="374" class="road-label">学府路</text>
+              <text x="266" y="480" class="road-label" transform="rotate(-90 266 480)">望江路</text>
+              <text x="494" y="480" class="road-label" transform="rotate(-90 494 480)">老街</text>
+              <!-- 点位名（模拟） -->
+              <g class="loc-label" text-anchor="middle">
+                <text x="150" y="166">望江路口</text>
+                <text x="400" y="74">老街广场</text>
+                <text x="598" y="112">桥下通道</text>
+                <text x="586" y="276">滨江步道</text>
+                <text x="468" y="354">地铁口·东</text>
+                <text x="150" y="318">小学门前</text>
+                <text x="468" y="478">夜市街口</text>
+                <text x="140" y="438">社区中心</text>
+                <text x="236" y="412">菜市场口</text>
+                <text x="610" y="466">公交枢纽</text>
+              </g>
+              <g id="markers"></g>
+            </svg>
+          </div>
+          <div class="map-foot">示意地图 · 非真实地理信息　|　点击点位或列表项，地图 · 列表 · 截图三处同步</div>
+        </section>
+
+        <section class="card list-card" aria-label="提示列表">
+          <div class="card-head">
+            <h2>提示列表 <span class="muted" id="listCount">共 0 条</span></h2>
+            <button type="button" class="ghost small" id="newAlertBtn" title="模拟收到一条新的待复核提示">＋ 模拟新提示</button>
+          </div>
+          <div class="filters">
+            <input type="search" id="searchInput" placeholder="搜索 编号 / 点位 / 类型 / 描述（如：夜市）" aria-label="搜索提示">
+            <div class="chips" id="statusChips">
+              <button type="button" class="chip active" data-status="all">全部 <b>0</b></button>
+              <button type="button" class="chip" data-status="pending">待复核 <b>0</b></button>
+              <button type="button" class="chip" data-status="confirmed">已确认 <b>0</b></button>
+              <button type="button" class="chip" data-status="false_positive">误报 <b>0</b></button>
+              <button type="button" class="chip" data-status="handled">已处置 <b>0</b></button>
+            </div>
+            <select id="typeSel" aria-label="按类型筛选"><option value="all">全部类型</option></select>
+          </div>
+          <div id="alertList" class="alert-list" role="list"></div>
+          <div id="listEmpty" class="empty" hidden>没有匹配的提示 — 试试清空搜索或切换为「全部」</div>
+        </section>
+
+        <section class="card detail-card" id="detailCard" aria-label="提示详情">
+          <div class="detail-topbar">
+            <button type="button" class="ghost small" id="detailClose">← 返回列表</button>
+            <span class="muted">提示详情 · 人工复核</span>
+          </div>
+          <div id="detailBody" data-alert-id=""></div>
+        </section>
+      </div>
+      <div id="detailMask" class="detail-mask" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 值班日报 ============ -->
+    <section id="view-report" class="view" aria-label="值班日报">
+      <div class="view-head">
+        <div>
+          <h2>值班日报 <span class="auto-tag">自动生成</span></h2>
+          <div id="reportMeta" class="muted"></div>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="ghost" id="reportRefreshBtn">↻ 刷新</button>
+          <button type="button" class="ghost" id="reportCopyBtn">复制全文</button>
+          <button type="button" class="ghost" id="reportMdBtn">下载 .md</button>
+          <button type="button" class="ghost" id="reportPrintBtn">打印 / 存 PDF</button>
+        </div>
+      </div>
+      <div id="reportBody" class="report-body"></div>
+    </section>
+
+    <!-- ============ 处置记录 ============ -->
+    <section id="view-ledger" class="view" aria-label="处置记录">
+      <div class="view-head">
+        <div>
+          <h2>处置记录 · 全量追溯</h2>
+          <div class="muted">每条复核操作自动落一条记录，并按 SHA-256 哈希链串联；改动任意一条，校验即会失败。</div>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="ghost" id="chainVerifyBtn">重新校验哈希链</button>
+          <button type="button" class="ghost" id="exportCsvBtn">导出 CSV</button>
+          <button type="button" class="ghost" id="exportJsonBtn">导出 JSON</button>
+        </div>
+      </div>
+      <div id="ledgerBanner" class="chain-banner ok"></div>
+      <div id="ledgerStats" class="ledger-stats"></div>
+      <div class="filters-row">
+        <input type="search" id="ledgerSearch" placeholder="搜索：提示编号 / 备注 / 操作人 / 哈希" aria-label="搜索记录">
+        <select id="ledgerAction" aria-label="按动作筛选">
+          <option value="all">全部动作</option>
+          <option value="confirmed">确认提示</option>
+          <option value="false_positive">判定误报</option>
+          <option value="handled">标记已处置</option>
+          <option value="note">补充备注</option>
+        </select>
+        <span class="muted" id="ledgerCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="ledgerTable">
+          <thead><tr><th>#</th><th>时间</th><th>操作人</th><th>提示</th><th>状态变更</th><th>动作</th><th>备注</th><th>记录哈希（SHA-256）</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="resetModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+  <div class="modal-box">
+    <h3 id="resetTitle">重置演示数据？</h3>
+    <p>将丢弃本机浏览器里已保存的全部复核操作与备注，恢复到初始的 24 条模拟提示、22 条记录。此操作只影响本地浏览器存储。</p>
+    <div class="modal-actions">
+      <button type="button" class="ghost" id="resetCancel">取消</button>
+      <button type="button" class="ghost danger" id="resetConfirm">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="modal-box">
+    <h3 id="helpTitle">怎么用（3 步）</h3>
+    <p>1. 点地图点位或提示列表 → 右侧（手机端滑出）显示该条提示的模拟截图与信息；<br>
+       2. 点「确认 / 误报 / 已处置」，或填写备注后点「追加备注」→ 自动写入处置记录与哈希链；<br>
+       3. 顶部切到「值班日报」看自动汇总，切到「处置记录」看全量追溯并导出 CSV / JSON。<br>
+       <span class="muted">所有数据仅存于本机浏览器（localStorage），页面不联网；「重置演示」可恢复初始状态。</span></p>
+    <div class="modal-actions"><button type="button" class="ghost" id="helpClose">知道了</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+ * 平安街区 · 统一预警看板（SAIG10 演示）
+ * 纯本地单文件：无外链、无依赖、无网络请求；数据存 localStorage。
+ * ============================================================ */
+'use strict';
+
+var STATE_KEY = 'saig10-state-v2';
+var GENESIS = 'SAIG10-GENESIS';
+
+/* ---------- SHA-256（纯 JS，已与 Node crypto 对拍） ---------- */
+var K256 = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+function sha256Hex(str){
+  var data = new TextEncoder().encode(str);
+  var len = data.length;
+  var total = ((len + 9 + 63) >> 6) << 6;
+  var buf = new Uint8Array(total);
+  buf.set(data); buf[len] = 0x80;
+  var dv = new DataView(buf.buffer);
+  var bits = len * 8;
+  dv.setUint32(total - 8, Math.floor(bits / 4294967296));
+  dv.setUint32(total - 4, bits >>> 0);
+  var H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  var W = new Uint32Array(64);
+  function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+  for (var off = 0; off < total; off += 64) {
+    for (var i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4);
+    for (var j = 16; j < 64; j++) {
+      var s0 = (rotr(W[j-15],7) ^ rotr(W[j-15],18) ^ (W[j-15] >>> 3)) >>> 0;
+      var s1 = (rotr(W[j-2],17) ^ rotr(W[j-2],19) ^ (W[j-2] >>> 10)) >>> 0;
+      W[j] = (W[j-16] + s0 + W[j-7] + s1) >>> 0;
+    }
+    var a=H[0], b=H[1], c=H[2], d=H[3], e=H[4], f=H[5], g=H[6], h=H[7];
+    for (var k = 0; k < 64; k++) {
+      var S1 = (rotr(e,6) ^ rotr(e,11) ^ rotr(e,25)) >>> 0;
+      var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+      var t1 = (h + S1 + ch + K256[k] + W[k]) >>> 0;
+      var S0 = (rotr(a,2) ^ rotr(a,13) ^ rotr(a,22)) >>> 0;
+      var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      var t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d + t1) >>> 0; d=c; c=b; b=a; a=(t1 + t2) >>> 0;
+    }
+    H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+  }
+  var out = '';
+  for (var q = 0; q < 8; q++) out += H[q].toString(16).padStart(8, '0');
+  return out;
+}
+
+/* ---------- 小工具 ---------- */
+function pad2(n){ return String(n).padStart(2, '0'); }
+function dayKey(ts){ var d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+function dayStart(ts){ var d = new Date(ts); d.setHours(0,0,0,0); return d.getTime(); }
+function fmtTime(ts){ var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function fmtTimeSec(ts){ var d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+function fmtDateTime(ts){ var d = new Date(ts); return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function normId(s){
+  var t = String(s || '').trim().toUpperCase();
+  var m = /^T-?(\d+)$/.exec(t);
+  if (m) return 'T-' + String(parseInt(m[1], 10)).padStart(3, '0');
+  return t;
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+</script>
+<script>
+/* ---------- 基础词表 ---------- */
+var OP_NAMES = { A: '值班员 A', B: '值班员 B', C: '值班员 C' };
+var STATUS_LABEL = { pending: '待复核', confirmed: '已确认', false_positive: '误报', handled: '已处置' };
+var ACTION_LABEL = { confirmed: '确认提示', false_positive: '判定误报', handled: '标记已处置', note: '补充备注' };
+var LEVEL_LABEL = { high: '高优先', mid: '中优先', low: '一般' };
+var STATUS_ICON = { pending: '!', confirmed: '✓', false_positive: '✕', handled: '✓' };
+var DEFAULT_NOTES = {
+  confirmed: '人工复核确认：提示属实，转后续关注',
+  false_positive: '人工复核判定：误报',
+  handled: '人工复核：已处置完毕'
+};
+var QUICK_NOTES = [
+  '已通知巡逻力量到场',
+  '已转属地社区跟进',
+  '画面不清晰，需现场核实',
+  '重复提示，已合并',
+  '现场已恢复正常'
+];
+
+/* ---------- 10 个模拟点位（坐标为 760×560 示意地图） ---------- */
+var LOCS = {
+  wj: { name: '望江路口', x: 150, y: 186, cam: 'CAM-03' },
+  lj: { name: '老街广场', x: 400, y: 100, cam: 'CAM-07' },
+  qx: { name: '桥下通道', x: 598, y: 132, cam: 'CAM-12' },
+  bj: { name: '滨江步道', x: 582, y: 300, cam: 'CAM-15' },
+  dt: { name: '地铁口·东', x: 468, y: 330, cam: 'CAM-09' },
+  xx: { name: '小学门前', x: 150, y: 340, cam: 'CAM-05' },
+  ys: { name: '夜市街口', x: 468, y: 452, cam: 'CAM-18' },
+  sq: { name: '社区中心', x: 140, y: 456, cam: 'CAM-02' },
+  cs: { name: '菜市场口', x: 250, y: 384, cam: 'CAM-11' },
+  gj: { name: '公交枢纽', x: 610, y: 440, cam: 'CAM-21' }
+};
+
+/* ---------- 9 类视觉提示（#01–#09 能力汇总示意） ---------- */
+var TYPES = [
+  { id: 'crowd',   name: '大客流',     color: '#4cc9f0' },
+  { id: 'vehicle', name: '车流穿行',   color: '#7dd3fc' },
+  { id: 'fall',    name: '人员跌倒',   color: '#f5a524' },
+  { id: 'conflict',name: '肢体冲突',   color: '#ff8666' },
+  { id: 'gather',  name: '异常聚集',   color: '#c084fc' },
+  { id: 'weapon',  name: '疑似刀具',   color: '#f43f5e' },
+  { id: 'track',   name: '轨迹关联',   color: '#34d399' },
+  { id: 'covered', name: '遮面特征',   color: '#94a3b8' },
+  { id: 'search',  name: '检索命中',   color: '#fbbf24' }
+];
+var TYPE_MAP = {};
+TYPES.forEach(function(t){ TYPE_MAP[t.id] = t; });
+
+/* ---------- 24 条模拟提示（ago = 距现在多少分钟） ---------- */
+var SEED_ALERTS = [
+  { id: 'T-001', type: 'crowd',    loc: 'wj', level: 'high', ago: 14,  status: 'pending',         desc: '望江路口东侧步行区客流密度短时上升，建议现场核查（提示）' },
+  { id: 'T-002', type: 'vehicle',  loc: 'wj', level: 'mid',  ago: 26,  status: 'confirmed',       desc: '平安大道—望江路口斑马线附近非机动车穿行增多，提示引导' },
+  { id: 'T-003', type: 'gather',   loc: 'lj', level: 'mid',  ago: 38,  status: 'handled',         desc: '老街广场北侧出现较多人员停留，建议核实是否影响通行' },
+  { id: 'T-004', type: 'weapon',   loc: 'cs', level: 'high', ago: 47,  status: 'pending',         desc: '菜市场东侧摊位台面可见疑似刀具，需现场核实（提示）' },
+  { id: 'T-005', type: 'fall',     loc: 'xx', level: 'high', ago: 58,  status: 'handled',         desc: '小学门前人行道有人疑似跌倒，建议优先核查' },
+  { id: 'T-006', type: 'crowd',    loc: 'lj', level: 'mid',  ago: 67,  status: 'pending',         desc: '老街广场入口人流密度上升，建议关注通行秩序' },
+  { id: 'T-007', type: 'covered',  loc: 'qx', level: 'mid',  ago: 75,  status: 'false_positive',  desc: '桥下通道可见遮面特征（仅提示，不识别身份）' },
+  { id: 'T-008', type: 'conflict', loc: 'ys', level: 'high', ago: 84,  status: 'confirmed',       desc: '夜市街口两处身影呈对抗姿态，建议巡防关注' },
+  { id: 'T-009', type: 'crowd',    loc: 'dt', level: 'mid',  ago: 93,  status: 'pending',         desc: '地铁口·东进站通道客流密度上升，建议关注' },
+  { id: 'T-010', type: 'track',    loc: 'bj', level: 'mid',  ago: 101, status: 'handled',         desc: '滨江步道同一时段多点位出现相似衣着特征，转入轨迹关联提示' },
+  { id: 'T-011', type: 'vehicle',  loc: 'lj', level: 'low',  ago: 110, status: 'false_positive',  desc: '老街广场西侧短时停靠车辆，疑似卸货' },
+  { id: 'T-012', type: 'gather',   loc: 'cs', level: 'mid',  ago: 118, status: 'handled',         desc: '菜市场口出现排队聚集，建议核实摊位秩序' },
+  { id: 'T-013', type: 'search',   loc: 'qx', level: 'mid',  ago: 127, status: 'pending',         desc: '检索命中：桥下通道同点位多次出现相似特征（仅作提示）' },
+  { id: 'T-014', type: 'crowd',    loc: 'dt', level: 'high', ago: 135, status: 'confirmed',       desc: '地铁口·东排队区域密度上升，建议站务关注' },
+  { id: 'T-015', type: 'fall',     loc: 'sq', level: 'low',  ago: 143, status: 'pending',         desc: '社区中心台阶附近有人疑似跌倒，建议核实' },
+  { id: 'T-016', type: 'covered',  loc: 'bj', level: 'low',  ago: 151, status: 'confirmed',       desc: '滨江步道可见遮面特征，仅记录提示并转现场观察' },
+  { id: 'T-017', type: 'conflict', loc: 'ys', level: 'high', ago: 159, status: 'handled',         desc: '夜市街口出现肢体冲突迹象，建议巡逻力量到场' },
+  { id: 'T-018', type: 'vehicle',  loc: 'gj', level: 'mid',  ago: 166, status: 'pending',         desc: '公交枢纽进站口非机动车逆行增多，建议关注' },
+  { id: 'T-019', type: 'gather',   loc: 'lj', level: 'mid',  ago: 174, status: 'confirmed',       desc: '老街广场南侧人员停留时间较长，建议核实' },
+  { id: 'T-020', type: 'crowd',    loc: 'wj', level: 'mid',  ago: 181, status: 'handled',         desc: '望江路口东北角客流密度上升，建议现场分流' },
+  { id: 'T-021', type: 'search',   loc: 'gj', level: 'mid',  ago: 188, status: 'pending',         desc: '检索命中：公交枢纽相似特征两次出现，转入人工复核' },
+  { id: 'T-022', type: 'vehicle',  loc: 'dt', level: 'low',  ago: 195, status: 'confirmed',       desc: '地铁口·东侧车行道有车辆短暂停靠，建议关注' },
+  { id: 'T-023', type: 'weapon',   loc: 'cs', level: 'high', ago: 202, status: 'false_positive',  desc: '菜市场口摊位可见疑似刀具，需现场核实（提示）' },
+  { id: 'T-024', type: 'crowd',    loc: 'lj', level: 'mid',  ago: 208, status: 'confirmed',       desc: '老街广场东侧人流密度上升，建议广场管理员关注' }
+];
+
+/* ---------- 22 条种子复核记录：每条 = [延迟分钟, 操作员A/B/C, 动作, 备注] ---------- */
+var SEED_STEPS = {
+  'T-002': [[4, 'A', 'confirmed', '已通知路口执勤人员关注']],
+  'T-003': [[5, 'B', 'confirmed', '已通知巡逻力量关注'], [12, 'B', 'handled', '已通知巡逻力量到场疏导（模拟）']],
+  'T-005': [[2, 'A', 'confirmed', '已提示校方核查'], [6, 'A', 'handled', '已通知校方及急救到场（模拟）']],
+  'T-007': [[8, 'C', 'false_positive', '画面光线较暗，经现场核实为普通围巾（模拟）']],
+  'T-008': [[6, 'B', 'confirmed', '已通知夜市巡防人员关注']],
+  'T-010': [[7, 'A', 'confirmed', '已转研判岗核对'], [19, 'A', 'handled', '已转交研判岗进一步核对（模拟）']],
+  'T-011': [[5, 'C', 'false_positive', '经核实为商户补货车辆，短时停靠（模拟）']],
+  'T-012': [[4, 'B', 'confirmed', '已通知市场管理方关注'], [15, 'B', 'handled', '已通知市场管理方分流（模拟）']],
+  'T-014': [[8, 'A', 'confirmed', '已通知站务人员关注']],
+  'T-016': [[10, 'C', 'confirmed', '仅记录提示并转现场观察']],
+  'T-017': [[3, 'B', 'confirmed', '已通知附近巡逻力量'], [9, 'B', 'handled', '已通知附近巡逻力量到场（模拟）']],
+  'T-019': [[12, 'A', 'confirmed', '已通知广场管理员关注']],
+  'T-020': [[2, 'C', 'confirmed', '已通知现场工作人员'], [11, 'C', 'handled', '已协调现场分流（模拟）']],
+  'T-022': [[6, 'B', 'confirmed', '已通知交通协管员关注']],
+  'T-023': [[9, 'A', 'false_positive', '经现场核实为施工工具，非管制刀具（模拟）']],
+  'T-024': [[5, 'A', 'confirmed', '已通知广场管理人员关注']]
+};
+
+/* 同点位多条提示时的点位错开偏移 */
+var MARKER_OFFSETS = [[0,0],[17,-13],[-17,13],[17,13],[-17,-13],[0,-21],[0,21]];
+
+/* 「＋ 模拟新提示」轮换池（全部为演示数据） */
+var LIVE_POOL = [
+  { type: 'crowd',   loc: 'dt', level: 'mid',  desc: '地铁口·东进站通道客流密度短时上升，建议现场核查（提示）' },
+  { type: 'vehicle', loc: 'gj', level: 'mid',  desc: '公交枢纽出口非机动车穿行增多，提示引导' },
+  { type: 'gather',  loc: 'lj', level: 'mid',  desc: '老街广场东侧出现较多人员停留，建议核实（提示）' },
+  { type: 'covered', loc: 'bj', level: 'low',  desc: '滨江步道可见遮面特征（仅提示，不识别身份）' },
+  { type: 'fall',    loc: 'sq', level: 'mid',  desc: '社区中心台阶附近有人疑似跌倒，建议核实（提示）' },
+  { type: 'crowd',   loc: 'wj', level: 'high', desc: '望江路口西侧步行区客流密度上升，建议现场核查（提示）' },
+  { type: 'search',  loc: 'ys', level: 'mid',  desc: '检索命中：夜市街口相似特征再次出现，转入人工复核（提示）' },
+  { type: 'vehicle', loc: 'dt', level: 'low',  desc: '地铁口·东侧车行道有车辆短时停靠，建议关注' }
+];
+
+</script>
+<script>
+/* ============================================================
+ * 模拟抓拍画面生成器
+ * 全部由程序绘制 SVG：不含真实照片、不含任何真实人员影像、不输出身份信息。
+ * ============================================================ */
+var SHOT_CAPTION = {
+  crowd: '提示：客流密度上升',
+  vehicle: '提示：车流穿行',
+  fall: '提示：疑似人员跌倒',
+  conflict: '提示：疑似肢体冲突',
+  gather: '提示：异常聚集',
+  weapon: '提示：疑似刀具 · 需现场核实',
+  track: '提示：轨迹关联',
+  covered: '提示：遮面特征 · 不识别身份',
+  search: '提示：检索命中'
+};
+
+function hashStr(s){
+  var h = 2166136261 >>> 0;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(seed){
+  var t = seed >>> 0;
+  return function(){
+    t += 0x6D2B79F5;
+    var r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* 无五官人物剪影：头 + 躯干 + 双腿 */
+function person(x, y, h, color, op){
+  var headR = h * 0.125, headY = y - h + headR;
+  var ty = headY + headR, th = h * 0.34, w = h * 0.30, ly = ty + th, lh = Math.max(2, y - ly);
+  var f = function(n){ return n.toFixed(1); };
+  return '<g fill="' + color + '" opacity="' + (op == null ? 1 : op) + '">' +
+    '<circle cx="' + f(x) + '" cy="' + f(headY) + '" r="' + f(headR) + '"/>' +
+    '<rect x="' + f(x - w / 2) + '" y="' + f(ty) + '" width="' + f(w) + '" height="' + f(th) + '" rx="' + f(w * 0.32) + '"/>' +
+    '<rect x="' + f(x - w * 0.44) + '" y="' + f(ly) + '" width="' + f(w * 0.36) + '" height="' + f(lh) + '" rx="2"/>' +
+    '<rect x="' + f(x + w * 0.08) + '" y="' + f(ly) + '" width="' + f(w * 0.36) + '" height="' + f(lh) + '" rx="2"/>' +
+    '</g>';
+}
+
+function shotBackdrop(rnd){
+  var b = '', x = -6;
+  while (x < 640) {
+    var w = 34 + rnd() * 60, h = 46 + rnd() * 92;
+    b += '<rect x="' + x.toFixed(0) + '" y="' + (184 - h).toFixed(0) + '" width="' + w.toFixed(0) + '" height="' + h.toFixed(0) + '" fill="#0e2033"/>';
+    var rows = Math.max(1, Math.floor(h / 24));
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < 3; c++) {
+        if (rnd() > 0.45) {
+          b += '<rect x="' + (x + 6 + c * ((w - 12) / 3)).toFixed(0) + '" y="' + (184 - h + 8 + r * 24).toFixed(0) +
+               '" width="' + Math.max(4, (w - 16) / 3).toFixed(0) + '" height="8" fill="#1a3855" opacity=".6"/>';
+        }
+      }
+    }
+    x += w + 5;
+  }
+  return '<rect width="640" height="360" fill="#071322"/>' +
+    '<rect x="0" y="0" width="640" height="186" fill="#0a1a2c"/>' + b +
+    '<rect x="0" y="184" width="640" height="176" fill="#0b1d30"/>' +
+    '<path d="M0 184 H640" stroke="#173451" stroke-width="1"/>' +
+    '<path d="M320 184 L40 360 M320 184 L200 360 M320 184 L440 360 M320 184 L600 360" stroke="#122a42" stroke-width="1" fill="none"/>';
+}
+
+function bboxSvg(box, label){
+  var lw = Math.min(340, 14 + label.length * 10.8);
+  return '<g>' +
+    '<rect x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" rx="4" fill="none" stroke="#ffb020" stroke-width="1.6" stroke-dasharray="7 4"/>' +
+    '<rect x="' + box.x + '" y="' + (box.y - 17) + '" width="' + lw.toFixed(0) + '" height="17" rx="3" fill="#ffb020" opacity=".95"/>' +
+    '<text x="' + (box.x + 7) + '" y="' + (box.y - 4.5) + '" font-size="10.5" font-weight="700" fill="#1a1200">' + esc(label) + '</text>' +
+    '</g>';
+}
+
+function buildShot(a){
+  var rnd = mulberry32(hashStr(a.id + '|' + a.type + '|' + a.loc));
+  var loc = LOCS[a.loc];
+  var hms = fmtTimeSec(a.ts);
+  var cap = SHOT_CAPTION[a.type] || '提示';
+  var scene = '', box = null, i;
+
+  if (a.type === 'crowd') {
+    var figs = [];
+    for (i = 0; i < 15; i++) figs.push({ x: 70 + rnd() * 500, y: 248 + rnd() * 76, h: 56 + rnd() * 48, i: i });
+    figs.sort(function(p, q){ return p.y - q.y; });
+    scene = '<ellipse cx="320" cy="296" rx="176" ry="54" fill="#f5a524" opacity=".09"/>';
+    figs.forEach(function(p){ scene += person(p.x, p.y, p.h, ['#3f5f82', '#4a6c90', '#365575'][p.i % 3], 0.95); });
+    box = { x: 236, y: 208, w: 176, h: 116 };
+
+  } else if (a.type === 'vehicle') {
+    scene = '<rect x="0" y="238" width="640" height="100" fill="#0c1f33"/>' +
+      '<path d="M0 292 H640" stroke="#2b4c6b" stroke-width="2" stroke-dasharray="26 18"/>' +
+      '<g transform="translate(170 300)"><rect x="-78" y="-28" width="156" height="32" rx="8" fill="#2c4764"/>' +
+      '<rect x="-48" y="-52" width="84" height="26" rx="8" fill="#3b5a7c"/>' +
+      '<rect x="-40" y="-46" width="30" height="16" rx="3" fill="#16293e"/><rect x="-4" y="-46" width="30" height="16" rx="3" fill="#16293e"/>' +
+      '<circle cx="-50" cy="6" r="12" fill="#0a1522" stroke="#3b5a7c" stroke-width="3"/>' +
+      '<circle cx="50" cy="6" r="12" fill="#0a1522" stroke="#3b5a7c" stroke-width="3"/>' +
+      '<rect x="-78" y="-6" width="10" height="6" rx="2" fill="#ffd27a"/></g>' +
+      person(486, 336, 86, '#55789c', 0.95) +
+      '<g stroke="#5a7ea3" stroke-width="3" fill="none"><circle cx="464" cy="330" r="16"/><circle cx="512" cy="330" r="16"/>' +
+      '<path d="M464 330 L488 302 L512 330 M488 302 L486 336"/></g>';
+    box = { x: 438, y: 246, w: 100, h: 102 };
+
+  } else if (a.type === 'fall') {
+    scene = '<rect x="0" y="240" width="640" height="98" fill="#0c1f33"/>' +
+      '<ellipse cx="336" cy="306" rx="86" ry="26" fill="#f5a524" opacity=".10"/>' +
+      '<g transform="rotate(84 320 306)">' + person(320, 306, 96, '#5b7ea8', 0.95) + '</g>' +
+      person(178, 340, 104, '#47688c', 0.9) +
+      person(486, 336, 100, '#47688c', 0.9);
+    box = { x: 286, y: 264, w: 140, h: 78 };
+
+  } else if (a.type === 'conflict') {
+    scene = '<rect x="0" y="240" width="640" height="98" fill="#0c1f33"/>' +
+      '<g transform="rotate(16 292 336)">' + person(292, 336, 108, '#5b7ea8', 0.95) + '</g>' +
+      '<g transform="rotate(-16 372 336)">' + person(372, 336, 108, '#7a6a92', 0.95) + '</g>' +
+      '<path d="M252 244 q-14 -20 -2 -36 M240 262 q-16 -6 -22 -18 M400 244 q14 -20 2 -36" stroke="#ff8666" stroke-width="2.5" fill="none" opacity=".75"/>';
+    box = { x: 238, y: 206, w: 190, h: 134 };
+
+  } else if (a.type === 'gather') {
+    var ring = [];
+    for (i = 0; i < 11; i++) {
+      var ang = i / 11 * Math.PI * 2;
+      var gx = 320 + Math.cos(ang) * 118, gy = 296 + Math.sin(ang) * 44;
+      ring.push({ x: gx, y: gy, h: 62 + (gy - 252) * 0.42, i: i });
+    }
+    ring.sort(function(p, q){ return p.y - q.y; });
+    scene = '<ellipse cx="320" cy="300" rx="152" ry="62" fill="#c084fc" opacity=".08"/>';
+    ring.forEach(function(p){ scene += person(p.x, p.y, p.h, ['#4a5a86', '#5a4a7e', '#3f4f78'][p.i % 3], 0.95); });
+    box = { x: 196, y: 222, w: 250, h: 120 };
+
+  } else if (a.type === 'weapon') {
+    scene = '<rect x="0" y="252" width="640" height="88" fill="#0c1f33"/>' +
+      '<rect x="196" y="288" width="250" height="12" rx="3" fill="#3a5878"/>' +
+      '<rect x="214" y="300" width="10" height="46" fill="#2a4260"/><rect x="418" y="300" width="10" height="46" fill="#2a4260"/>' +
+      '<ellipse cx="320" cy="276" rx="70" ry="24" fill="#f43f5e" opacity=".12"/>' +
+      '<g transform="rotate(-16 320 282)"><path d="M268 276 L372 276 L394 272 L394 290 L372 288 L268 288 Z" fill="#c9d6e6"/>' +
+      '<rect x="238" y="276" width="32" height="12" rx="4" fill="#7a8ea6"/></g>' +
+      person(486, 336, 96, '#4a688a', 0.9);
+    box = { x: 232, y: 252, w: 150, h: 60 };
+
+  } else if (a.type === 'track') {
+    var fr = [{ x: 56, y: 104 }, { x: 245, y: 132 }, { x: 434, y: 104 }];
+    var tm = ['08:12', '08:19', '08:27'];
+    scene = '<text x="320" y="86" text-anchor="middle" font-size="12" fill="#9fd8f5">跨画面轨迹关联（仅提示，不确认身份）</text>';
+    fr.forEach(function(f, k){
+      scene += '<rect x="' + f.x + '" y="' + f.y + '" width="150" height="110" rx="6" fill="#0c1c2e" stroke="#2f587c" stroke-width="1.5"/>' +
+        person(f.x + 75, f.y + 100, 74, ['#4a688a', '#5b7ea8', '#3f5f82'][k], 0.95) +
+        '<rect x="' + (f.x + 6) + '" y="' + (f.y + 6) + '" width="70" height="14" rx="3" fill="#0b1a2c" opacity=".9"/>' +
+        '<text x="' + (f.x + 10) + '" y="' + (f.y + 16) + '" font-size="9" fill="#9fd8f5">' + tm[k] + ' · 模拟</text>';
+    });
+    scene += '<path d="M206 156 C 222 148, 232 152, 245 164" stroke="#4cc9f0" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>' +
+      '<path d="M395 164 C 410 156, 420 150, 434 144" stroke="#4cc9f0" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>';
+    box = { x: 245, y: 132, w: 150, h: 110 };
+
+  } else if (a.type === 'covered') {
+    var cx = 320, feet = 344, bh = 196;
+    var headY = feet - bh + bh * 0.125;
+    scene = '<rect x="0" y="250" width="640" height="86" fill="#0c1f33"/>' +
+      '<ellipse cx="320" cy="230" rx="90" ry="120" fill="#94a3b8" opacity=".06"/>' +
+      person(cx, feet, bh, '#33495f', 0.98) +
+      '<path d="M' + (cx - 36) + ' ' + (headY + 4) + ' a36 40 0 0 1 72 0 l-4 26 h-64 z" fill="#26394e" opacity=".9"/>' +
+      '<rect x="' + (cx - 16) + '" y="' + (headY + 5) + '" width="32" height="15" rx="4" fill="#4d6580"/>' +
+      '<text x="320" y="72" text-anchor="middle" font-size="13" fill="#9fd8f5">仅作遮面特征提示 · 不识别身份</text>';
+    box = { x: 270, y: 134, w: 100, h: 214 };
+
+  } else if (a.type === 'search') {
+    var fr2 = [62, 246, 430];
+    var hit = ['82%', '88%', '76%'];
+    scene = '<rect x="60" y="34" width="520" height="34" rx="17" fill="#0c1c2e" stroke="#2f587c"/>' +
+      '<circle cx="84" cy="50" r="6" fill="none" stroke="#7fb4d6" stroke-width="2"/><path d="M89 55 L96 62" stroke="#7fb4d6" stroke-width="2"/>' +
+      '<text x="106" y="55" font-size="12" fill="#9fd8f5">特征检索：遮面特征 · 近 2 小时 · 仅作提示</text>';
+    fr2.forEach(function(x, k){
+      scene += '<rect x="' + x + '" y="100" width="146" height="146" rx="6" fill="#0c1c2e" stroke="#2f587c" stroke-width="1.5"/>' +
+        person(x + 73, 232, 96, ['#4a688a', '#5b7ea8', '#3f5f82'][k], 0.95) +
+        '<rect x="' + (x + 6) + '" y="106" width="86" height="14" rx="3" fill="#0b1a2c"/>' +
+        '<text x="' + (x + 10) + '" y="116" font-size="9" fill="#ffd48a">命中 ' + hit[k] + '（模拟）</text>';
+    });
+    scene += '<text x="320" y="296" text-anchor="middle" font-size="11" fill="#8fa6c4">检索命中仅生成提示，由值班员人工复核，不确认身份</text>';
+    box = { x: 246, y: 100, w: 146, h: 146 };
+
+  } else {
+    scene = person(300, 336, 110, '#4a688a', 0.95);
+    box = { x: 250, y: 214, w: 110, h: 124 };
+  }
+
+  var svg = '<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="模拟抓拍画面（程序生成，非真实监控）" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs>' +
+      '<radialGradient id="sk-vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.62"/></radialGradient>' +
+      '<pattern id="sk-scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2 H4" stroke="#8fd3ff" stroke-width="1"/></pattern>' +
+    '</defs>' +
+    shotBackdrop(rnd) + scene +
+    '<rect width="640" height="360" fill="url(#sk-vig)"/>' +
+    '<rect width="640" height="360" fill="url(#sk-scan)" opacity=".07"/>' +
+    (box ? bboxSvg(box, cap) : '') +
+    '<rect x="0" y="0" width="640" height="24" fill="#050b14" opacity=".84"/>' +
+    '<text x="12" y="16" font-size="10.5" fill="#ffd7d7">● 模拟抓拍 · 非真实监控画面</text>' +
+    '<text x="628" y="16" font-size="10.5" fill="#9fb4d0" text-anchor="end">' + loc.cam + ' · ' + hms + '</text>' +
+    '<rect x="0" y="338" width="640" height="22" fill="#050b14" opacity=".84"/>' +
+    '<text x="12" y="353" font-size="10.5" fill="#8fa6c4">画面为程序模拟生成，不含真实人员影像</text>' +
+    '<text x="628" y="353" font-size="10.5" fill="#6f93b3" text-anchor="end">演示数据 · SYNTHETIC FRAME</text>' +
+    '</svg>';
+  return svg;
+}
+
+</script>
+<script>
+/* ============================================================
+ * 状态：种子数据生成 / localStorage / 哈希链 / 复核动作
+ * ============================================================ */
+var state = null;
+var ui = { view: 'board', selectedId: null, status: 'all', type: 'all', q: '', detailOpen: false, ledgerQ: '', ledgerAction: 'all' };
+
+function logHash(l){
+  return sha256Hex(l.prevHash + '|' + [l.seq, l.alertId, l.action, l.from, l.to, l.operator, l.note, l.atISO].join('|'));
+}
+
+/* 由种子生成初始状态：24 条提示 + 22 条复核记录（按时间排序后串成哈希链） */
+function buildSeed(now, operator){
+  now = now || Date.now();
+  var alerts = SEED_ALERTS.map(function(a){
+    return {
+      id: a.id, type: a.type, loc: a.loc, level: a.level, desc: a.desc, status: a.status,
+      ts: Math.max(dayStart(now) + 60000, now - a.ago * 60000), cam: LOCS[a.loc].cam
+    };
+  });
+  var raw = [];
+  alerts.forEach(function(a, ai){
+    var steps = SEED_STEPS[a.id] || [];
+    steps.forEach(function(st, si){
+      raw.push({ ai: ai, si: si, alertId: a.id, at: Math.min(a.ts + st[0] * 60000, now - 5000), operator: OP_NAMES[st[1]], action: st[2], note: st[3] });
+    });
+  });
+  raw.sort(function(x, y){ return x.at - y.at || x.ai - y.ai || x.si - y.si; });
+  var cur = {};
+  alerts.forEach(function(a){ cur[a.id] = 'pending'; });
+  var logs = [], prev = GENESIS;
+  raw.forEach(function(r, i){
+    var from = cur[r.alertId];
+    var to = r.action === 'note' ? from : r.action;
+    cur[r.alertId] = to;
+    var l = { seq: i + 1, alertId: r.alertId, action: r.action, from: from, to: to, operator: r.operator, note: r.note, atISO: new Date(Math.round(r.at)).toISOString(), prevHash: prev };
+    l.hash = logHash(l);
+    prev = l.hash;
+    logs.push(l);
+  });
+  alerts.forEach(function(a){ a.status = cur[a.id]; });
+  var maxSeq = 0;
+  alerts.forEach(function(a){ var n = parseInt(a.id.slice(2), 10); if (n > maxSeq) maxSeq = n; });
+  var s = { version: 2, seedDate: dayKey(now), operator: operator || '值班员 A', alerts: alerts, logs: logs, nextSeq: maxSeq + 1 };
+  s.chainTip = prev === GENESIS ? '' : prev;
+  return s;
+}
+
+function verifyChain(logs, tip){
+  logs = logs || state.logs;
+  var prev = GENESIS;
+  for (var i = 0; i < logs.length; i++) {
+    var l = logs[i];
+    if (!l || l.seq !== i + 1) return { ok: false, index: i + 1, at: l && l.seq, reason: '序号不连续' };
+    if (l.prevHash !== prev) return { ok: false, index: i + 1, at: l.seq, reason: '前序哈希不匹配' };
+    if (logHash(l) !== l.hash) return { ok: false, index: i + 1, at: l.seq, reason: '记录内容与哈希不一致' };
+    prev = l.hash;
+  }
+  var t = (tip === undefined) ? (state && state.chainTip) : tip;
+  if (t && prev !== t) return { ok: false, index: Math.max(1, logs.length), at: logs.length ? logs[logs.length - 1].seq : 0, reason: '链尾哈希与归档不一致（可能有记录被删除）' };
+  return { ok: true, count: logs.length, head: prev === GENESIS ? '' : prev };
+}
+
+function loadState(){
+  try {
+    var raw = localStorage.getItem(STATE_KEY);
+    if (!raw) return null;
+    var s = JSON.parse(raw);
+    if (!s || s.version !== 2 || !Array.isArray(s.alerts) || !Array.isArray(s.logs)) return null;
+    if (s.seedDate !== dayKey(Date.now())) return null;
+    if (typeof s.nextSeq !== 'number') return null;
+    var has = s.alerts.some(function(a){ return a && a.id === 'T-001'; });
+    if (!has) return null;
+    return s;
+  } catch (e) { return null; }
+}
+
+function saveState(){
+  try {
+    state.chainTip = state.logs.length ? state.logs[state.logs.length - 1].hash : '';
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (e) { /* 隐私模式等场景：内存里照常可用 */ }
+}
+
+function getAlert(id){ for (var i = 0; i < state.alerts.length; i++) if (state.alerts[i].id === id) return state.alerts[i]; return null; }
+function getSelected(){ return ui.selectedId ? getAlert(ui.selectedId) : null; }
+
+function pushLog(alertId, action, from, to, note, operator){
+  var prev = state.logs.length ? state.logs[state.logs.length - 1].hash : GENESIS;
+  var l = { seq: state.logs.length + 1, alertId: alertId, action: action, from: from, to: to, operator: operator, note: note, atISO: new Date().toISOString(), prevHash: prev };
+  l.hash = logHash(l);
+  state.logs.push(l);
+  return l;
+}
+
+/* 人工复核：确认 / 误报 / 已处置。系统只记录人做出的判断，不自动定性。 */
+function applyAction(alertId, action, note, operator){
+  var a = getAlert(alertId);
+  if (!a) return { ok: false, error: '未找到该提示' };
+  if (action !== 'confirmed' && action !== 'false_positive' && action !== 'handled') return { ok: false, error: '不支持的动作' };
+  if (a.status === action) return { ok: false, error: '该提示已处于「' + STATUS_LABEL[action] + '」状态' };
+  var n = String(note == null ? '' : note).trim();
+  if (n.length > 200) return { ok: false, error: '备注最多 200 字，请精简后再提交' };
+  if (!n) n = DEFAULT_NOTES[action];
+  var from = a.status;
+  var l = pushLog(a.id, action, from, action, n, operator || state.operator);
+  a.status = action;
+  saveState();
+  return { ok: true, log: clone(l) };
+}
+
+function appendNote(alertId, note, operator){
+  var a = getAlert(alertId);
+  if (!a) return { ok: false, error: '未找到该提示' };
+  var n = String(note == null ? '' : note).trim();
+  if (!n) return { ok: false, error: '备注内容为空' };
+  if (n.length > 200) return { ok: false, error: '备注最多 200 字，请精简后再提交' };
+  var l = pushLog(a.id, 'note', a.status, a.status, n, operator || state.operator);
+  saveState();
+  return { ok: true, log: clone(l) };
+}
+
+/* 模拟收到一条新的待复核提示（演示用，全部为合成数据） */
+function simulateNewAlert(){
+  var now = Date.now();
+  var k = Math.max(0, state.alerts.length - 24) % LIVE_POOL.length;
+  var tpl = LIVE_POOL[k];
+  var id = 'T-' + String(state.nextSeq).padStart(3, '0');
+  state.nextSeq += 1;
+  var a = { id: id, type: tpl.type, loc: tpl.loc, level: tpl.level, desc: tpl.desc, status: 'pending', ts: now, cam: LOCS[tpl.loc].cam };
+  state.alerts.push(a);
+  saveState();
+  return clone(a);
+}
+
+function resetDemo(){
+  state = buildSeed(Date.now(), state ? state.operator : '值班员 A');
+  saveState();
+  ui.status = 'all'; ui.type = 'all'; ui.q = ''; ui.ledgerQ = ''; ui.ledgerAction = 'all'; ui.detailOpen = false;
+  var first = null;
+  for (var i = 0; i < state.alerts.length; i++) if (state.alerts[i].status === 'pending') { first = state.alerts[i]; break; }
+  ui.selectedId = first ? first.id : (state.alerts[0] ? state.alerts[0].id : null);
+  setView('board');
+  syncFilterControls();
+  renderAll();
+  return true;
+}
+
+/* ============================================================
+ * 渲染：头部计数 / 地图点位 / 列表 / 详情
+ * ============================================================ */
+function matchesFilter(a){
+  if (ui.status !== 'all' && a.status !== ui.status) return false;
+  if (ui.type !== 'all' && a.type !== ui.type) return false;
+  var q = String(ui.q || '').trim().toLowerCase();
+  if (q) {
+    var t = TYPE_MAP[a.type], loc = LOCS[a.loc];
+    var hay = (a.id + ' ' + (t ? t.name : a.type) + ' ' + (loc ? loc.name : a.loc) + ' ' + a.cam + ' ' + a.desc + ' ' + STATUS_LABEL[a.status]).toLowerCase();
+    if (hay.indexOf(q) === -1) return false;
+  }
+  return true;
+}
+
+function statusCounts(){
+  var c = { all: state.alerts.length, pending: 0, confirmed: 0, false_positive: 0, handled: 0 };
+  state.alerts.forEach(function(a){ if (c[a.status] != null) c[a.status] += 1; });
+  return c;
+}
+
+function renderBadges(){
+  var c = statusCounts();
+  var bb = document.getElementById('badgeBoard'); if (bb) bb.textContent = state.alerts.length;
+  var bl = document.getElementById('badgeLedger'); if (bl) bl.textContent = state.logs.length;
+  var chips = document.querySelectorAll('#statusChips .chip');
+  for (var i = 0; i < chips.length; i++) {
+    var s = chips[i].dataset.status;
+    chips[i].classList.toggle('active', ui.status === s);
+    var b = chips[i].querySelector('b');
+    if (b) b.textContent = c[s];
+  }
+}
+
+function renderMarkers(){
+  var g = document.getElementById('markers');
+  if (!g) return;
+  var counts = {};
+  var list = state.alerts.slice().sort(function(a, b){ return a.ts - b.ts; });
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var a = list[i];
+    var loc = LOCS[a.loc]; if (!loc) continue;
+    var idx = counts[a.loc] || 0; counts[a.loc] = idx + 1;
+    var off = MARKER_OFFSETS[idx % MARKER_OFFSETS.length];
+    var x = loc.x + off[0], y = loc.y + off[1];
+    var sel = a.id === ui.selectedId;
+    var dim = !sel && !matchesFilter(a);
+    var icon = STATUS_ICON[a.status] || '?';
+    var t = TYPE_MAP[a.type] ? TYPE_MAP[a.type].name : a.type;
+    html += '<g class="marker st-' + a.status + (sel ? ' selected' : '') + (dim ? ' dim' : '') + '" data-id="' + a.id + '" transform="translate(' + x + ' ' + y + ')" tabindex="0" role="button" aria-label="' + a.id + ' ' + esc(t) + ' ' + esc(loc.name) + ' ' + STATUS_LABEL[a.status] + '">' +
+      '<title>' + a.id + ' · ' + esc(t) + ' · ' + esc(loc.name) + ' · ' + STATUS_LABEL[a.status] + '</title>' +
+      (a.status === 'pending' ? '<circle class="halo" r="18"/>' : '') +
+      (sel ? '<circle class="ring" r="16"/>' : '') +
+      '<circle class="dot" r="11"/>' +
+      '<text class="ic" text-anchor="middle" dy="4">' + icon + '</text>' +
+      (sel ? '<text class="sel-label" text-anchor="middle" y="-21">' + a.id + '</text>' : '') +
+      '</g>';
+  }
+  g.innerHTML = html;
+}
+
+function alertItemHTML(a){
+  var t = TYPE_MAP[a.type] || { name: a.type, color: '#4cc9f0' };
+  var loc = LOCS[a.loc] || { name: a.loc, cam: '' };
+  return '<button type="button" class="alert-item' + (a.id === ui.selectedId ? ' selected' : '') + '" data-id="' + a.id + '" role="listitem" style="--c:' + t.color + '">' +
+    '<div class="ai-top"><span class="ai-id">' + a.id + '</span>' +
+      '<span class="pill st-' + a.status + '">' + STATUS_LABEL[a.status] + '</span>' +
+      '<span class="lvl ' + a.level + '">' + LEVEL_LABEL[a.level] + '</span>' +
+      '<span class="ai-time">' + fmtTime(a.ts) + '</span></div>' +
+    '<div class="ai-desc">' + esc(a.desc) + '</div>' +
+    '<div class="ai-bot"><span>' + esc(t.name) + '</span><span>·</span><span>' + esc(loc.name) + '</span><span>·</span><span>' + esc(loc.cam) + '</span></div>' +
+    '</button>';
+}
+
+function renderList(){
+  var el = document.getElementById('alertList');
+  if (!el) return;
+  var all = state.alerts.slice().sort(function(a, b){ return b.ts - a.ts; });
+  var filtered = all.filter(matchesFilter);
+  el.innerHTML = filtered.map(alertItemHTML).join('');
+  var empty = document.getElementById('listEmpty');
+  if (empty) empty.hidden = filtered.length > 0;
+  var lc = document.getElementById('listCount');
+  if (lc) lc.textContent = filtered.length === all.length ? ('共 ' + all.length + ' 条') : ('筛选 ' + filtered.length + ' / ' + all.length + ' 条');
+}
+
+function tlHTML(l){
+  var chg = l.action === 'note' ? ('保持 ' + STATUS_LABEL[l.to]) : (STATUS_LABEL[l.from] + ' → ' + STATUS_LABEL[l.to]);
+  return '<li class="tl-item" data-seq="' + l.seq + '">' +
+    '<div class="tl-head"><span class="tl-op">' + esc(l.operator) + '</span>' +
+      '<span class="tl-badge">' + ACTION_LABEL[l.action] + '</span>' +
+      '<span class="tl-change">' + chg + '</span>' +
+      '<span class="tl-time">' + fmtTime(new Date(l.atISO).getTime()) + '</span></div>' +
+    '<div class="tl-note">' + esc(l.note) + '</div>' +
+    '<div class="tl-hash" title="' + l.hash + '">#' + l.seq + ' · ' + l.hash.slice(0, 10) + '…</div>' +
+    '</li>';
+}
+
+function renderDetail(){
+  var body = document.getElementById('detailBody');
+  var card = document.getElementById('detailCard');
+  if (!body) return;
+  var a = getSelected();
+  if (!a) {
+    body.dataset.alertId = '';
+    if (card) card.dataset.alertId = '';
+    body.innerHTML = '<div class="empty">从地图点位或左侧列表中选择一条提示，这里会显示<b>模拟截图、提示信息与处置记录</b>。<div class="muted" style="margin-top:6px">地图 · 列表 · 截图 三处联动</div></div>';
+    return;
+  }
+  var t = TYPE_MAP[a.type] || { name: a.type };
+  var loc = LOCS[a.loc] || { name: a.loc, cam: a.cam };
+  var logs = state.logs.filter(function(l){ return l.alertId === a.id; }).slice().reverse();
+  var acts = [['confirmed', '确认'], ['false_positive', '误报'], ['handled', '已处置']];
+  body.dataset.alertId = a.id;
+  if (card) card.dataset.alertId = a.id;
+  body.innerHTML =
+    '<div class="shot" id="shotFrame" data-alert="' + a.id + '">' + buildShot(a) + '</div>' +
+    '<div class="d-head"><span class="d-id">' + a.id + '</span>' +
+      '<span class="pill st-' + a.status + '" id="detailStatus">' + STATUS_LABEL[a.status] + '</span>' +
+      '<span class="lvl ' + a.level + '">' + LEVEL_LABEL[a.level] + '</span>' +
+      '<div class="d-sub">' + esc(t.name) + ' · ' + esc(loc.name) + ' · ' + esc(loc.cam) + ' · 模拟提示</div></div>' +
+    '<p class="d-desc">' + esc(a.desc) + '</p>' +
+    '<div class="d-meta">' +
+      '<div>出现时间：<b>' + fmtDateTime(a.ts) + '</b></div>' +
+      '<div>提示来源：<b>模拟视觉提示（演示数据）</b></div>' +
+      '<div>点位：<b>' + esc(loc.name) + '</b></div>' +
+      '<div>画面编号：<b>' + esc(loc.cam) + ' · ' + a.id + '</b></div>' +
+    '</div>' +
+    '<div class="actions">' + acts.map(function(p){
+      var k = p[0], label = p[1], cur = a.status === k;
+      return '<button type="button" class="act' + (cur ? ' current' : '') + '" data-action="' + k + '"' + (cur ? ' disabled aria-pressed="true"' : '') + '>' + label + '</button>';
+    }).join('') + '</div>' +
+    '<div class="action-hint">人工复核：确认 = 提示属实需关注；误报 = 排除；已处置 = 已办结。可改判，每次操作都会写入处置记录并计入哈希链。</div>' +
+    '<div class="note-row"><textarea id="noteInput" maxlength="200" rows="1" placeholder="补充备注（最多 200 字）；留空时按所选动作写入默认备注"></textarea>' +
+      '<button type="button" class="ghost" id="appendNoteBtn">追加备注</button></div>' +
+    '<div class="note-count"><span id="noteCount">0</span>/200</div>' +
+    '<div class="quick-notes">' + QUICK_NOTES.map(function(q){ return '<button type="button" class="quick-note">' + esc(q) + '</button>'; }).join('') + '</div>' +
+    '<div class="tl-title">处置记录 · 共 ' + logs.length + ' 条（最新在上，哈希链见「处置记录」）</div>' +
+    '<ul class="timeline" id="dTimeline">' +
+      (logs.length ? logs.map(tlHTML).join('') : '<li class="tl-empty">暂无复核记录 · 点击上方按钮开始人工复核</li>') +
+    '</ul>';
+}
+
+function renderAll(){
+  syncFilterControls();
+  var os = document.getElementById('operatorSel');
+  if (os && state && state.operator) os.value = state.operator;
+  renderBadges();
+  if (ui.view === 'board') { renderMarkers(); renderList(); renderDetail(); applyDetailOpen(); }
+  else if (ui.view === 'report') { renderReport(); }
+  else if (ui.view === 'ledger') { renderLedger(); }
+}
+
+function syncFilterControls(){
+  var s = document.getElementById('searchInput'); if (s) s.value = ui.q;
+  var t = document.getElementById('typeSel'); if (t) t.value = ui.type;
+  var ls = document.getElementById('ledgerSearch'); if (ls) ls.value = ui.ledgerQ;
+  var la = document.getElementById('ledgerAction'); if (la) la.value = ui.ledgerAction;
+}
+
+function applyDetailOpen(){ document.body.classList.toggle('detail-open', !!ui.detailOpen); }
+function closeDetail(){ ui.detailOpen = false; applyDetailOpen(); }
+
+function setView(v){
+  if (v !== 'board' && v !== 'report' && v !== 'ledger') return false;
+  ui.view = v;
+  var tabs = document.querySelectorAll('.tab[data-view]');
+  for (var i = 0; i < tabs.length; i++) {
+    var on = tabs[i].dataset.view === v;
+    tabs[i].classList.toggle('active', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var views = document.querySelectorAll('.view');
+  for (var j = 0; j < views.length; j++) views[j].classList.toggle('active', views[j].id === 'view-' + v);
+  if (v === 'report') renderReport();
+  if (v === 'ledger') renderLedger();
+  if (v === 'board') { renderBadges(); renderMarkers(); renderList(); renderDetail(); applyDetailOpen(); }
+  window.scrollTo(0, 0);
+  return true;
+}
+
+function selectAlert(id, opts){
+  opts = opts || {};
+  var a = getAlert(id);
+  if (!a) return false;
+  if (opts.clearFilter && !matchesFilter(a)) { ui.status = 'all'; ui.type = 'all'; ui.q = ''; syncFilterControls(); }
+  ui.selectedId = a.id;
+  if (opts.open) ui.detailOpen = true;
+  renderBadges(); renderMarkers(); renderList(); renderDetail(); applyDetailOpen();
+  return true;
+}
+
+var toastTimer = null;
+function showToast(msg, kind){
+  var el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'toast show' + (kind ? ' ' + kind : '');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.className = 'toast' + (kind ? ' ' + kind : ''); }, 2600);
+}
+
+function openModal(id){ var m = document.getElementById(id); if (m) m.classList.remove('hidden'); }
+function closeModal(id){ var m = document.getElementById(id); if (m) m.classList.add('hidden'); }
+
+function doAction(action){
+  var a = getSelected();
+  if (!a) return;
+  var noteEl = document.getElementById('noteInput');
+  var res = applyAction(a.id, action, noteEl ? noteEl.value : '');
+  if (!res.ok) { showToast(res.error || '操作未生效', 'warn'); return; }
+  renderAll();
+  showToast(a.id + ' 已标记为「' + STATUS_LABEL[action] + '」，记录 #' + res.log.seq + ' 已写入哈希链', 'ok');
+}
+
+function doAppendNote(){
+  var a = getSelected();
+  if (!a) return;
+  var noteEl = document.getElementById('noteInput');
+  var note = noteEl ? noteEl.value.trim() : '';
+  if (!note) {
+    showToast('请先填写备注内容，再点「追加备注」', 'warn');
+    if (noteEl) noteEl.focus();
+    return;
+  }
+  var res = appendNote(a.id, note);
+  if (!res.ok) { showToast(res.error || '备注未写入', 'warn'); return; }
+  renderAll();
+  showToast(a.id + ' 已追加备注，记录 #' + res.log.seq + ' 已写入哈希链', 'ok');
+}
+
+</script>
+<script>
+/* ============================================================
+ * 处置记录：全量追溯 + SHA-256 哈希链校验 + CSV / JSON 导出
+ * ============================================================ */
+function ledgerMatches(l){
+  if (ui.ledgerAction && ui.ledgerAction !== 'all' && l.action !== ui.ledgerAction) return false;
+  var q = String(ui.ledgerQ || '').trim().toLowerCase();
+  if (!q) return true;
+  var hay = [l.alertId, l.operator, l.note, l.action, ACTION_LABEL[l.action] || '', l.hash].join(' ').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
+function renderLedger(){
+  var body = document.getElementById('ledgerBody');
+  if (!body) return;
+  var all = state.logs;
+  var v = verifyChain(all, state.chainTip);
+  var banner = document.getElementById('ledgerBanner');
+  if (banner) {
+    if (v.ok) {
+      banner.className = 'chain-banner ok';
+      banner.innerHTML = '<b>✓ 哈希链完整 · 校验通过</b><span>共 ' + v.count + ' 条记录，逐条重算 SHA-256 与原记录一致' + (v.head ? '；链头 ' + esc(v.head.slice(0, 16)) + '…' : '') + '</span>';
+    } else {
+      banner.className = 'chain-banner bad';
+      banner.innerHTML = '<b>✕ 哈希链校验失败：第 ' + v.index + ' 条</b><span>' + esc(v.reason || '记录不一致') + '（记录可能被改动、删除或插入）；请核对本地存储或重置演示数据。</span>';
+    }
+  }
+
+  var changes = 0, notes = 0, opSet = {};
+  all.forEach(function(l){ if (l.action === 'note') notes += 1; else changes += 1; opSet[l.operator] = 1; });
+  var stats = document.getElementById('ledgerStats');
+  if (stats) {
+    stats.innerHTML =
+      '<div class="stat-chip"><b>' + all.length + '</b>记录总数</div>' +
+      '<div class="stat-chip"><b>' + changes + '</b>状态变更</div>' +
+      '<div class="stat-chip"><b>' + notes + '</b>补充备注</div>' +
+      '<div class="stat-chip"><b>' + Object.keys(opSet).length + '</b>参与值班员</div>';
+  }
+
+  var shown = [];
+  for (var i = all.length - 1; i >= 0; i--) if (ledgerMatches(all[i])) shown.push(all[i]);
+  var cnt = document.getElementById('ledgerCount');
+  if (cnt) cnt.textContent = '显示 ' + shown.length + ' / 共 ' + all.length + ' 条（最新在前）';
+
+  body.innerHTML = shown.map(function(l){
+    var chg = l.action === 'note'
+      ? '<span class="pill keep">保持 ' + STATUS_LABEL[l.to] + '</span>'
+      : '<span class="pill ' + l.from + '">' + STATUS_LABEL[l.from] + '</span><span class="arrow">→</span><span class="pill ' + l.to + '">' + STATUS_LABEL[l.to] + '</span>';
+    return '<tr data-seq="' + l.seq + '">' +
+      '<td>' + l.seq + '</td>' +
+      '<td class="nowrap">' + fmtDateTime(new Date(l.atISO).getTime()) + '</td>' +
+      '<td class="nowrap">' + esc(l.operator) + '</td>' +
+      '<td><button type="button" class="linkbtn" data-goto-alert="' + esc(l.alertId) + '" title="在看板中查看这条提示">' + esc(l.alertId) + '</button></td>' +
+      '<td class="nowrap">' + chg + '</td>' +
+      '<td class="nowrap"><span class="act-tag a-' + l.action + '">' + ACTION_LABEL[l.action] + '</span></td>' +
+      '<td class="note-cell">' + esc(l.note) + '</td>' +
+      '<td><code class="hash" title="' + esc(l.hash) + '">' + l.hash.slice(0, 12) + '…</code></td>' +
+      '</tr>';
+  }).join('') || '<tr><td colspan="8" class="muted" style="padding:18px">没有符合条件的记录</td></tr>';
+}
+
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function buildLedgerCsv(){
+  var head = ['序号', '时间', '操作人', '提示编号', '原状态', '新状态', '动作', '备注', '前序哈希', '记录哈希'];
+  var rows = [head.join(',')];
+  state.logs.forEach(function(l){
+    rows.push([
+      l.seq,
+      new Date(l.atISO).toLocaleString('zh-CN', { hour12: false }),
+      l.operator, l.alertId,
+      STATUS_LABEL[l.from] || l.from, STATUS_LABEL[l.to] || l.to,
+      ACTION_LABEL[l.action] || l.action, l.note,
+      l.prevHash, l.hash
+    ].map(csvCell).join(','));
+  });
+  return '\ufeff' + rows.join('\r\n') + '\r\n';
+}
+
+function buildLedgerJson(){
+  var v = verifyChain(state.logs, state.chainTip);
+  return JSON.stringify({
+    app: '平安街区 · 统一预警看板（演示数据）',
+    exportedAt: new Date().toISOString(),
+    note: '演示数据 · 模拟提示 · 非真实监控画面；系统仅记录人工复核结论，不做人脸识别与身份比对。',
+    chain: { algorithm: 'SHA-256', genesis: GENESIS, tip: state.chainTip || '', verified: v.ok, count: state.logs.length },
+    alerts: state.alerts,
+    logs: state.logs
+  }, null, 2);
+}
+
+function stamp(){
+  var d = new Date();
+  return String(d.getFullYear()) + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+
+function download(filename, text, mime){
+  try {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
+    return true;
+  } catch (e) { return false; }
+}
+
+function copyText(text){
+  function fallback(){
+    return new Promise(function(resolve){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        resolve(ok);
+      } catch (e) { resolve(false); }
+    });
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, fallback);
+    }
+  } catch (e) { /* 回退 */ }
+  return fallback();
+}
+
+</script>
+<script>
+/* ============================================================
+ * 值班日报：由当前提示与处置记录自动汇总（规则生成，非人工撰写）
+ * ============================================================ */
+function pct(x){ return (x * 100).toFixed(1) + '%'; }
+
+function computeReport(){
+  var alerts = state.alerts, logs = state.logs;
+  var byStatus = { pending: 0, confirmed: 0, false_positive: 0, handled: 0 };
+  alerts.forEach(function(a){ if (byStatus[a.status] != null) byStatus[a.status] += 1; });
+  var total = alerts.length;
+  var reviewed = total - byStatus.pending;
+  var changes = 0, notes = 0;
+  logs.forEach(function(l){ if (l.action === 'note') notes += 1; else changes += 1; });
+
+  var typeAgg = {};
+  alerts.forEach(function(a){
+    if (!typeAgg[a.type]) {
+      var tm = TYPE_MAP[a.type] || {};
+      typeAgg[a.type] = { id: a.type, name: tm.name || a.type, color: tm.color || '#4cc9f0', count: 0, pending: 0 };
+    }
+    typeAgg[a.type].count += 1;
+    if (a.status === 'pending') typeAgg[a.type].pending += 1;
+  });
+  var byType = Object.keys(typeAgg).map(function(k){ return typeAgg[k]; }).sort(function(x, y){ return y.count - x.count; });
+
+  var locAgg = {};
+  alerts.forEach(function(a){ locAgg[a.loc] = (locAgg[a.loc] || 0) + 1; });
+  var byLoc = Object.keys(locAgg).map(function(k){ return { id: k, name: (LOCS[k] || {}).name || k, count: locAgg[k] }; }).sort(function(x, y){ return y.count - x.count; });
+
+  var opAgg = {};
+  logs.forEach(function(l){
+    if (!opAgg[l.operator]) opAgg[l.operator] = { name: l.operator, changes: 0, notes: 0, total: 0 };
+    opAgg[l.operator].total += 1;
+    if (l.action === 'note') opAgg[l.operator].notes += 1; else opAgg[l.operator].changes += 1;
+  });
+  var opList = Object.keys(opAgg).map(function(k){ return opAgg[k]; }).sort(function(x, y){ return y.total - x.total; });
+
+  var durs = [], handledCount = 0;
+  alerts.forEach(function(a){
+    if (a.status !== 'handled') return;
+    handledCount += 1;
+    var lg = null;
+    logs.forEach(function(l){ if (l.alertId === a.id && l.action === 'handled') lg = l; });
+    if (lg) durs.push((new Date(lg.atISO).getTime() - a.ts) / 60000);
+  });
+  var avgHandle = durs.length ? durs.reduce(function(s, x){ return s + x; }, 0) / durs.length : null;
+
+  var lw = { high: 0, mid: 1, low: 2 };
+  var pendingAlerts = alerts.filter(function(a){ return a.status === 'pending'; }).sort(function(a, b){
+    return (lw[a.level] - lw[b.level]) || (b.ts - a.ts);
+  });
+  var pendingHigh = pendingAlerts.filter(function(a){ return a.level === 'high'; }).length;
+
+  return {
+    total: total, byStatus: byStatus, reviewed: reviewed,
+    reviewRate: total ? reviewed / total : 0,
+    falseRate: reviewed ? byStatus.false_positive / reviewed : 0,
+    validRate: reviewed ? (byStatus.confirmed + byStatus.handled) / reviewed : 0,
+    logCount: logs.length, changes: changes, notes: notes,
+    byType: byType, byLoc: byLoc, opList: opList,
+    avgHandle: avgHandle, handledCount: handledCount,
+    pendingAlerts: pendingAlerts, pendingHigh: pendingHigh,
+    recentLogs: logs.slice(-8).reverse(),
+    topType: byType[0] || null, topLoc: byLoc[0] || null
+  };
+}
+
+var STATUS_COLOR = { pending: '#f5a524', confirmed: '#4cc9f0', false_positive: '#8b9bb4', handled: '#35c88a' };
+
+function renderReport(){
+  var r = computeReport();
+  var now = Date.now();
+  var meta = document.getElementById('reportMeta');
+  if (meta) meta.textContent = '自动生成于 ' + fmtDateTime(now) + ' · 值班员 ' + state.operator + ' · 数据源：本地模拟提示 ' + r.total + ' 条、处置记录 ' + r.logCount + ' 条';
+  var body = document.getElementById('reportBody');
+  if (!body) return;
+  var total = Math.max(1, r.total);
+
+  /* KPI */
+  var kpi = [
+    ['total', '提示总数', r.total, '#e6f2ff'],
+    ['pending', '待复核', r.byStatus.pending, '#f5a524'],
+    ['confirmed', '已确认', r.byStatus.confirmed, '#4cc9f0'],
+    ['false_positive', '误报', r.byStatus.false_positive, '#c3cad6'],
+    ['handled', '已处置', r.byStatus.handled, '#35c88a'],
+    ['reviewRate', '复核覆盖率', pct(r.reviewRate), '#9fd8f5']
+  ].map(function(k){
+    return '<div class="kpi" data-kpi="' + k[0] + '"><div class="k-num" style="color:' + k[3] + '">' + k[2] + '</div><div class="k-lab">' + k[1] + '</div></div>';
+  }).join('');
+
+  /* 自动汇总（规则生成） */
+  var n = [];
+  n.push('今日共汇聚模拟提示 ' + r.total + ' 条，已完成人工复核 ' + r.reviewed + ' 条，复核覆盖率 ' + pct(r.reviewRate) + '。');
+  if (r.byStatus.pending > 0) n.push('尚有 ' + r.byStatus.pending + ' 条待复核，其中高优先 ' + r.pendingHigh + ' 条，建议优先查看下方「待复核清单」。');
+  else n.push('当前没有待复核提示，全部提示均已有人员复核结论。');
+  n.push('已复核提示中：确认 ' + r.byStatus.confirmed + ' 条、误报 ' + r.byStatus.false_positive + ' 条、已处置 ' + r.byStatus.handled + ' 条；误报占已复核的 ' + pct(r.falseRate) + '，确认或已处置占 ' + pct(r.validRate) + '。');
+  if (r.topType) n.push('提示类型以「' + r.topType.name + '」最多（' + r.topType.count + ' 条）；点位以「' + r.topLoc.name + '」最多（' + r.topLoc.count + ' 条）。');
+  if (r.avgHandle != null) n.push('已处置提示从出现到标记已处置平均用时约 ' + r.avgHandle.toFixed(0) + ' 分钟（基于 ' + r.handledCount + ' 条当前处于已处置的提示）。');
+  n.push('处置记录共 ' + r.logCount + ' 条（状态变更 ' + r.changes + ' 条、补充备注 ' + r.notes + ' 条），由 ' + r.opList.length + ' 名值班员产生。');
+  n.push('以上由系统按当前记录自动汇总，仅作值班参考，不构成对任何人员或事件的定性；全部为演示数据。');
+
+  /* 状态堆叠条 */
+  var stack = ['pending', 'confirmed', 'false_positive', 'handled'].map(function(k){
+    if (!r.byStatus[k]) return '';
+    return '<span style="width:' + (r.byStatus[k] / total * 100).toFixed(2) + '%;background:' + STATUS_COLOR[k] + '" title="' + STATUS_LABEL[k] + ' ' + r.byStatus[k] + '"></span>';
+  }).join('');
+  var stackLegend = ['pending', 'confirmed', 'false_positive', 'handled'].map(function(k){
+    return '<span><i style="background:' + STATUS_COLOR[k] + '"></i>' + STATUS_LABEL[k] + ' ' + r.byStatus[k] + '（' + (r.byStatus[k] / total * 100).toFixed(1) + '%）</span>';
+  }).join('');
+
+  /* 复核覆盖率环形图（conic-gradient，纯 CSS 绘制） */
+  var sw = function(k){ return r.byStatus[k] / total * 100; };
+  var c1 = sw('pending'), c2 = c1 + sw('confirmed'), c3 = c2 + sw('false_positive');
+  var ringGrad = 'conic-gradient(' + STATUS_COLOR.pending + ' 0 ' + c1.toFixed(2) + '%,' +
+    STATUS_COLOR.confirmed + ' ' + c1.toFixed(2) + '% ' + c2.toFixed(2) + '%,' +
+    STATUS_COLOR.false_positive + ' ' + c2.toFixed(2) + '% ' + c3.toFixed(2) + '%,' +
+    STATUS_COLOR.handled + ' ' + c3.toFixed(2) + '% 100%)';
+  var ringHtml = '<div class="ring-wrap"><div class="ring" role="img" aria-label="复核覆盖率 ' + pct(r.reviewRate) + '" style="background:' + ringGrad + '">' +
+    '<div class="ring-hole"><b>' + pct(r.reviewRate) + '</b><span>复核覆盖率</span></div></div>' +
+    '<div class="ring-side"><div><b>' + r.reviewed + '</b> / ' + r.total + ' 条已由人工复核</div>' +
+    '<div class="muted">有效提示（确认 + 处置）<b>' + (r.byStatus.confirmed + r.byStatus.handled) + '</b> 条 · 误报 <b>' + r.byStatus.false_positive + '</b> 条</div>' +
+    '<div class="muted">未复核 <b>' + r.byStatus.pending + '</b> 条（其中高优先 ' + r.pendingHigh + ' 条）</div></div></div>';
+
+  /* 类型 / 点位 条形 */
+  var typeBars = r.byType.map(function(t){
+    var w = Math.max(3, Math.round(t.count / total * 100));
+    return '<div class="bar-row" data-type-row="' + t.id + '"><span class="bar-name">' + esc(t.name) + '</span>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;background:linear-gradient(90deg,' + t.color + '66,' + t.color + ')"></div></div>' +
+      '<span class="bar-num">' + t.count + '</span></div>';
+  }).join('') || '<div class="muted">暂无数据</div>';
+
+  var maxLoc = r.byLoc.length ? r.byLoc[0].count : 1;
+  var locBars = r.byLoc.slice(0, 6).map(function(l){
+    var w = Math.max(3, Math.round(l.count / maxLoc * 100));
+    return '<div class="bar-row" data-loc-row="' + l.id + '"><span class="bar-name">' + esc(l.name) + '</span>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%"></div></div>' +
+      '<span class="bar-num">' + l.count + '</span></div>';
+  }).join('') || '<div class="muted">暂无数据</div>';
+
+  /* 值班员工作量 */
+  var opRows = r.opList.map(function(o){
+    return '<tr><td>' + esc(o.name) + '</td><td>' + o.changes + '</td><td>' + o.notes + '</td><td><b>' + o.total + '</b></td></tr>';
+  }).join('') || '<tr><td colspan="4" class="muted">暂无处置记录</td></tr>';
+
+  /* 待复核清单 */
+  var pendingRows = r.pendingAlerts.map(function(a){
+    var t = TYPE_MAP[a.type] || { name: a.type }, loc = LOCS[a.loc] || { name: a.loc };
+    return '<tr data-pending="' + a.id + '"><td><b>' + a.id + '</b></td><td>' + esc(t.name) + '</td><td>' + esc(loc.name) + '</td>' +
+      '<td><span class="lvl ' + a.level + '">' + LEVEL_LABEL[a.level] + '</span></td><td>' + fmtTime(a.ts) + '</td><td>' + esc(a.desc) + '</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="muted">全部提示已复核，无待复核项</td></tr>';
+
+  /* 最近记录 */
+  var recent = r.recentLogs.map(tlHTML).join('') || '<li class="tl-empty">暂无处置记录</li>';
+
+  body.innerHTML =
+    '<div class="panel" data-sec="summary"><h3>一、自动汇总 <span class="auto-tag">规则生成 · 随记录实时更新</span></h3>' +
+      '<div class="narrative">' + n.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') + '</div></div>' +
+    '<div class="kpi-grid" data-sec="kpi">' + kpi + '</div>' +
+    '<div class="two-col">' +
+      '<div class="panel" data-sec="status"><h3>二、复核状态分布</h3>' +
+        '<div class="stack">' + stack + '</div><div class="stack-legend">' + stackLegend + '</div>' + ringHtml + '</div>' +
+      '<div class="panel" data-sec="ops"><h3>三、值班员工作量</h3>' +
+        '<div class="table-wrap"><table class="thin"><thead><tr><th>值班员</th><th>状态变更</th><th>补充备注</th><th>合计</th></tr></thead>' +
+        '<tbody>' + opRows + '</tbody></table></div></div>' +
+    '</div>' +
+    '<div class="two-col">' +
+      '<div class="panel" data-sec="type"><h3>四、提示类型分布</h3>' + typeBars + '</div>' +
+      '<div class="panel" data-sec="loc"><h3>五、点位分布（前 6）</h3>' + locBars + '</div>' +
+    '</div>' +
+    '<div class="panel" data-sec="pending"><h3>六、待复核清单（高优先在前，按时间倒序）</h3>' +
+      '<div class="table-wrap"><table class="thin"><thead><tr><th>编号</th><th>类型</th><th>点位</th><th>等级</th><th>时间</th><th>提示描述</th></tr></thead>' +
+      '<tbody>' + pendingRows + '</tbody></table></div></div>' +
+    '<div class="panel" data-sec="recent"><h3>七、最近处置记录（最新 8 条）</h3><ul class="timeline">' + recent + '</ul></div>' +
+    '<div class="panel" data-sec="foot"><div class="muted" style="font-size:12px">声明：本日报由「平安街区 · 统一预警看板」按当前本地记录自动生成，仅作值班参考，不构成对任何人员或事件的定性；数据为演示数据（模拟提示、程序生成画面），不含真实人员影像与身份信息。</div></div>';
+}
+
+function buildReportMarkdown(){
+  var r = computeReport();
+  var L = [];
+  L.push('# 平安街区 · 值班日报（演示数据）');
+  L.push('');
+  L.push('- 生成时间：' + fmtDateTime(Date.now()));
+  L.push('- 值班员：' + state.operator);
+  L.push('- 数据口径：本地演示数据 · 模拟提示 ' + r.total + ' 条 · 处置记录 ' + r.logCount + ' 条');
+  L.push('- 声明：本报告由规则自动汇总，仅作值班参考，不构成对任何人员或事件的定性；系统不做人脸识别与身份比对。');
+  L.push('');
+  L.push('## 一、总体情况');
+  L.push('');
+  L.push('| 指标 | 数值 |');
+  L.push('| --- | --- |');
+  L.push('| 提示总数 | ' + r.total + ' |');
+  L.push('| 待复核 | ' + r.byStatus.pending + ' |');
+  L.push('| 已确认 | ' + r.byStatus.confirmed + ' |');
+  L.push('| 误报 | ' + r.byStatus.false_positive + ' |');
+  L.push('| 已处置 | ' + r.byStatus.handled + ' |');
+  L.push('| 已复核 | ' + r.reviewed + '（复核覆盖率 ' + pct(r.reviewRate) + '） |');
+  L.push('| 误报率（已复核中） | ' + pct(r.falseRate) + ' |');
+  if (r.avgHandle != null) L.push('| 已处置平均用时 | 约 ' + r.avgHandle.toFixed(0) + ' 分钟（' + r.handledCount + ' 条） |');
+  L.push('');
+  L.push('## 二、提示类型分布');
+  L.push('');
+  L.push('| 类型 | 数量 | 其中待复核 |');
+  L.push('| --- | --- | --- |');
+  r.byType.forEach(function(t){ L.push('| ' + t.name + ' | ' + t.count + ' | ' + t.pending + ' |'); });
+  L.push('');
+  L.push('## 三、点位分布');
+  L.push('');
+  L.push('| 点位 | 数量 |');
+  L.push('| --- | --- |');
+  r.byLoc.forEach(function(l){ L.push('| ' + l.name + ' | ' + l.count + ' |'); });
+  L.push('');
+  L.push('## 四、值班员工作量');
+  L.push('');
+  L.push('| 值班员 | 状态变更 | 补充备注 | 合计 |');
+  L.push('| --- | --- | --- | --- |');
+  r.opList.forEach(function(o){ L.push('| ' + o.name + ' | ' + o.changes + ' | ' + o.notes + ' | ' + o.total + ' |'); });
+  L.push('');
+  L.push('## 五、待复核清单（高优先在前）');
+  L.push('');
+  if (r.pendingAlerts.length) {
+    L.push('| 编号 | 类型 | 点位 | 等级 | 时间 | 提示描述 |');
+    L.push('| --- | --- | --- | --- | --- | --- |');
+    r.pendingAlerts.forEach(function(a){
+      var t = TYPE_MAP[a.type] || { name: a.type }, loc = LOCS[a.loc] || { name: a.loc };
+      L.push('| ' + a.id + ' | ' + t.name + ' | ' + loc.name + ' | ' + LEVEL_LABEL[a.level] + ' | ' + fmtTime(a.ts) + ' | ' + a.desc + ' |');
+    });
+  } else {
+    L.push('全部提示已复核，无待复核项。');
+  }
+  L.push('');
+  L.push('## 六、最近处置记录（最新 8 条）');
+  L.push('');
+  r.recentLogs.forEach(function(l){
+    L.push('- #' + l.seq + ' ' + fmtDateTime(new Date(l.atISO).getTime()) + ' · ' + l.operator + ' · ' + l.alertId + ' · ' + ACTION_LABEL[l.action] + '（' + STATUS_LABEL[l.from] + ' → ' + STATUS_LABEL[l.to] + '）：' + l.note + ' · hash ' + l.hash.slice(0, 12) + '…');
+  });
+  L.push('');
+  L.push('---');
+  L.push('');
+  L.push('说明：本日报由页面按当前本地记录自动生成，可复制、下载 .md 或打印；数据为演示数据，仅作值班参考。');
+  return L.join('\n');
+}
+
+</script>
+<script>
+/* ============================================================
+ * 启动：参数解析、事件绑定、时钟、对外测试 API
+ * ============================================================ */
+(function(){
+  function qs(name){
+    try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
+  }
+  function normOperator(v){
+    if (!v) return null;
+    var s = String(v).trim();
+    if (s === 'A' || s === 'B' || s === 'C' || s === 'a' || s === 'b' || s === 'c') return '值班员 ' + s.toUpperCase();
+    if (s === '值班员 A' || s === '值班员 B' || s === '值班员 C') return s;
+    return null;
+  }
+
+  function fillTypeSel(){
+    var sel = document.getElementById('typeSel');
+    if (!sel) return;
+    var html = '<option value="all">全部类型</option>';
+    TYPES.forEach(function(t){ html += '<option value="' + t.id + '">' + esc(t.name) + '</option>'; });
+    sel.innerHTML = html;
+  }
+
+  function tickClock(){
+    var el = document.getElementById('clock');
+    if (el) el.textContent = fmtTimeSec(Date.now());
+  }
+
+  function selectById(id, open){
+    if (!getAlert(id)) return false;
+    return selectAlert(id, { open: !!open, clearFilter: true });
+  }
+
+  function gotoAlert(id){
+    if (!getAlert(id)) return false;
+    setView('board');
+    return selectAlert(id, { open: true, clearFilter: true });
+  }
+
+  function bind(){
+    /* --- 静态按钮 --- */
+    var on = function(id, fn){ var el = document.getElementById(id); if (el) el.addEventListener('click', fn); };
+    on('newAlertBtn', function(){
+      var a = simulateNewAlert();
+      ui.status = 'all'; ui.type = 'all'; ui.q = '';
+      syncFilterControls();
+      selectAlert(a.id, { open: false });
+      renderBadges(); renderList(); renderMarkers(); renderDetail();
+      showToast('已生成 1 条模拟新提示 ' + a.id + '（待复核）', 'ok');
+    });
+    on('resetBtn', function(){ openModal('resetModal'); });
+    on('resetCancel', function(){ closeModal('resetModal'); });
+    on('resetConfirm', function(){
+      closeModal('resetModal');
+      resetDemo();
+      showToast('已恢复初始演示数据：24 条模拟提示、22 条记录', 'ok');
+    });
+    on('helpBtn', function(){ openModal('helpModal'); });
+    on('helpClose', function(){ closeModal('helpModal'); });
+    on('detailClose', function(){ closeDetail(); });
+    on('detailMask', function(){ closeDetail(); });
+
+    on('chainVerifyBtn', function(){
+      var v = verifyChain(state.logs, state.chainTip);
+      renderLedger();
+      if (v.ok) showToast('哈希链校验通过：' + v.count + ' 条记录逐条重算一致', 'ok');
+      else showToast('哈希链校验失败：第 ' + v.index + ' 条，' + (v.reason || ''), 'warn');
+    });
+    on('exportCsvBtn', function(){
+      var ok = download('SAIG10-处置记录-' + stamp() + '.csv', buildLedgerCsv(), 'text/csv;charset=utf-8');
+      showToast(ok ? '已导出 CSV：' + state.logs.length + ' 条记录' : '导出未成功，请改用「复制全文」', ok ? 'ok' : 'warn');
+    });
+    on('exportJsonBtn', function(){
+      var ok = download('SAIG10-处置记录-' + stamp() + '.json', buildLedgerJson(), 'application/json;charset=utf-8');
+      showToast(ok ? '已导出 JSON：' + state.logs.length + ' 条记录 + 提示数据 + 链校验信息' : '导出未成功', ok ? 'ok' : 'warn');
+    });
+
+    on('reportRefreshBtn', function(){ renderReport(); showToast('日报已按当前记录重新汇总', 'ok'); });
+    on('reportCopyBtn', function(){
+      copyText(buildReportMarkdown()).then(function(ok){
+        showToast(ok ? '日报全文（Markdown）已复制到剪贴板' : '复制未成功，可改用「下载 .md」', ok ? 'ok' : 'warn');
+      });
+    });
+    on('reportMdBtn', function(){
+      var ok = download('SAIG10-值班日报-' + stamp() + '.md', buildReportMarkdown(), 'text/markdown;charset=utf-8');
+      showToast(ok ? '已下载日报 .md' : '下载未成功', ok ? 'ok' : 'warn');
+    });
+    on('reportPrintBtn', function(){ window.print(); });
+
+    /* --- 文档级点击委托 --- */
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      var el;
+      if ((el = t.closest('.tab[data-view]'))) { setView(el.dataset.view); return; }
+      if ((el = t.closest('#statusChips .chip[data-status]'))) {
+        ui.status = el.dataset.status; renderBadges(); renderList(); renderMarkers(); return;
+      }
+      if ((el = t.closest('.alert-item[data-id]'))) { selectAlert(el.dataset.id, { open: true }); return; }
+      if ((el = t.closest('.marker[data-id]'))) { selectAlert(el.dataset.id, { open: true, clearFilter: true }); return; }
+      if ((el = t.closest('.act[data-action]'))) { doAction(el.dataset.action); return; }
+      if ((el = t.closest('.quick-note'))) {
+        var ni = document.getElementById('noteInput');
+        if (ni) {
+          ni.value = el.dataset.note || el.textContent.trim();
+          ni.dispatchEvent(new Event('input', { bubbles: true }));
+          ni.focus();
+        }
+        return;
+      }
+      if (t.closest('#appendNoteBtn')) { doAppendNote(); return; }
+      if ((el = t.closest('[data-goto-alert]'))) { gotoAlert(el.dataset.gotoAlert); return; }
+      if (t.classList && t.classList.contains('modal')) { t.classList.add('hidden'); return; }
+    });
+
+    /* --- 输入 --- */
+    document.addEventListener('input', function(e){
+      var id = e.target && e.target.id;
+      if (id === 'noteInput') {
+        var nc = document.getElementById('noteCount');
+        if (nc) nc.textContent = String((e.target.value || '').length) + ' / 200';
+      } else if (id === 'searchInput') {
+        ui.q = e.target.value || '';
+        renderList(); renderMarkers();
+      } else if (id === 'ledgerSearch') {
+        ui.ledgerQ = e.target.value || '';
+        renderLedger();
+      }
+    });
+
+    document.addEventListener('change', function(e){
+      var id = e.target && e.target.id;
+      if (id === 'typeSel') { ui.type = e.target.value || 'all'; renderList(); renderMarkers(); }
+      else if (id === 'ledgerAction') { ui.ledgerAction = e.target.value || 'all'; renderLedger(); }
+      else if (id === 'operatorSel') {
+        state.operator = e.target.value;
+        saveState();
+        showToast('当前值班员已切换为「' + state.operator + '」，后续记录将署此名', 'ok');
+      }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        var m1 = document.getElementById('resetModal'), m2 = document.getElementById('helpModal');
+        if (m1 && !m1.classList.contains('hidden')) { m1.classList.add('hidden'); return; }
+        if (m2 && !m2.classList.contains('hidden')) { m2.classList.add('hidden'); return; }
+        if (ui.detailOpen) closeDetail();
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+        var mk = e.target.closest('.marker[data-id]');
+        if (mk) { e.preventDefault(); selectAlert(mk.dataset.id, { open: true, clearFilter: true }); }
+      }
+    });
+  }
+
+  function boot(){
+    fillTypeSel();
+
+    var opQ = normOperator(qs('operator'));
+    if (qs('reset') === '1') { try { localStorage.removeItem(STATE_KEY); } catch (e) {} }
+    state = loadState();
+    if (!state) state = buildSeed(Date.now(), opQ || '值班员 A');
+    if (opQ) state.operator = opQ;
+    saveState();
+
+    /* 默认选中：最新一条待复核；没有则选最新一条 */
+    var latestPending = null, latest = null;
+    state.alerts.forEach(function(a){
+      if (!latest || a.ts > latest.ts) latest = a;
+      if (a.status === 'pending' && (!latestPending || a.ts > latestPending.ts)) latestPending = a;
+    });
+    ui.selectedId = latestPending ? latestPending.id : (latest ? latest.id : null);
+    ui.detailOpen = false;
+
+    /* URL 演示参数 */
+    var demo = qs('demo');
+    var viewQ = qs('view');
+    var alertQ = normId(qs('alert'));
+    if (demo === '2') {
+      var pick = null;
+      for (var i = 0; i < state.alerts.length; i++) {
+        var a = state.alerts[i];
+        var n = 0;
+        for (var j = 0; j < state.logs.length; j++) if (state.logs[j].alertId === a.id) n++;
+        if (a.status === 'handled' && n >= 2) { pick = a; break; }
+      }
+      if (pick) ui.selectedId = pick.id;
+    } else if (demo === '3') {
+      viewQ = 'ledger';
+    } else if (demo === '4') {
+      viewQ = 'report';
+    } else if (demo === '5') {
+      ui.status = 'pending';
+      ui.selectedId = latestPending ? latestPending.id : ui.selectedId;
+    }
+    if (alertQ && getAlert(alertQ)) { ui.selectedId = alertQ; ui.detailOpen = true; }
+
+    bind();
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    var v = viewQ || 'board';
+    var tabs = document.querySelectorAll('.tab[data-view]');
+    for (var k = 0; k < tabs.length; k++) tabs[k].setAttribute('aria-selected', tabs[k].dataset.view === v ? 'true' : 'false');
+    setView(v);
+    renderAll();
+
+    /* 测试与集成 API（只读状态 + 受控操作，全部走同一套函数） */
+    window.__SAIG10__ = {
+      getState: function(){ return state; },
+      getUI: function(){ return ui; },
+      selectAlert: function(id, opts){ return selectAlert(id, opts || {}); },
+      applyAction: function(alertId, action, note, operator){
+        var r = applyAction(alertId, action, note, operator);
+        if (r.ok) renderAll();
+        return r;
+      },
+      appendNote: function(alertId, note, operator){
+        var r = appendNote(alertId, note, operator);
+        if (r.ok) renderAll();
+        return r;
+      },
+      simulateNewAlert: function(){
+        var a = simulateNewAlert();
+        selectAlert(a.id, { open: false });
+        renderBadges(); renderList(); renderMarkers(); renderDetail();
+        return a;
+      },
+      setView: setView,
+      verifyChain: function(){ return verifyChain(state.logs, state.chainTip); },
+      computeReport: computeReport,
+      sha256Hex: sha256Hex,
+      resetDemo: resetDemo,
+      buildShot: buildShot,
+      buildReportMarkdown: buildReportMarkdown,
+      buildLedgerCsv: buildLedgerCsv,
+      buildLedgerJson: buildLedgerJson,
+      renderAll: renderAll
+    };
+    window.__SAIG10_READY__ = true;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>

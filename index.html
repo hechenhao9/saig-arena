@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG 参赛作品站</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111b2e; --line:#1f2d45; --text:#e6edf7; --muted:#8fa3bf;
+    --accent:#4da3ff; --accent2:#3ddc97;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, #16325a 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #0f3b33 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    min-height:100vh;padding:48px 20px 60px}
+  .wrap{max-width:1040px;margin:0 auto}
+  header h1{font-size:clamp(28px,5vw,44px);margin:0 0 10px;letter-spacing:.5px}
+  header p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+  .rule{margin-top:10px;color:var(--muted);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:32px}
+  .card{background:linear-gradient(180deg,#121d31,#0f1829);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .15s ease,border-color .15s ease}
+  .card:hover{transform:translateY(-2px);border-color:#2f4a70}
+  .thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;background:#0a1322;border-bottom:1px solid var(--line)}
+  .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{color:#0b1220;background:var(--accent2);border-color:transparent;font-weight:600}
+  .card h2{margin:0;font-size:20px}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  .empty{margin-top:18px;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;line-height:1.7}
+  footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SAIG 参赛作品站</h1>
+    <p>可在线运行的作品合集 · 每一单一个独立目录 · 下面这张卡片打开即可演示。</p>
+    <div class="rule">地址规则：https://hechenhao9.github.io/saig-arena/&lt;订单目录&gt;/</div>
+  </header>
+
+  <div class="grid">
+    <article class="card">
+      <a href="SAIG10-dashboard/?reset=1&demo=1" target="_blank" rel="noopener">
+        <img class="thumb" src="SAIG10-dashboard/screenshots/01-overview-1440.png" alt="SAIG10 统一预警看板截图">
+      </a>
+      <div class="body">
+        <div class="tagrow">
+          <span class="tag ok">QA 100/100</span>
+          <span class="tag">A 离线网页 · 纯静态</span>
+          <span class="tag">办公桌面 / 手机</span>
+        </div>
+        <h2>#10 统一预警看板</h2>
+        <p>平安街区 · 24 条预警 / 10 个点位 / 9 类事件：地图联动、待复核处置、处置台账哈希链、日报导出、篡改检测。演示数据，不含人脸与身份识别。</p>
+        <div class="links">
+          <a class="btn primary" href="SAIG10-dashboard/?reset=1&demo=1" target="_blank" rel="noopener">打开演示</a>
+          <a class="btn" href="SAIG10-dashboard/" target="_blank" rel="noopener">正常入口</a>
+          <a class="btn" href="SAIG10-dashboard/%E4%B8%80%E9%A1%B5%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener">一页使用说明</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty">
+    其余订单正在逐单上线：每完成一单，就把它加进同一个仓库的独立目录。<br>
+    需要本地 Python 后端的订单（#01 / #07 / #09 / #17 / #21 等）另给运行方式，不靠这个静态站。
+  </div>
+
+  <footer>
+    本站为纯静态托管，所有演示数据为赛题合成数据；不带任何真实个人信息。<br>
+    GitHub Pages · 仓库 hechenhao9/saig-arena
+  </footer>
+</div>
+</body>
+</html>
