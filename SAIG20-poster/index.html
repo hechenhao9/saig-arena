@@ -73,6 +73,7 @@ footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
 @media (max-width: 1000px) { .grid3, .grid6 { grid-template-columns: repeat(2, 1fr); } .cols { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .grid3, .grid6 { grid-template-columns: 1fr; } .wrap, nav.jump .wrap { padding-left: 18px; padding-right: 18px; } }
 </style>
+<link rel="stylesheet" href="assets/diy.css">
 </head>
 <body>
 <header class="top">
@@ -92,6 +93,54 @@ footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
     <span class="ai">演示物料 · 价格与营业时间为示例</span>
   </div>
 </nav>
+
+
+<div class="acg-wrap">
+<section class="acg-bar" id="acg-bar" aria-label="二次元小助手籽仔">
+  <div class="acg-mascot" id="acg-mascot" role="button" tabindex="0" title="点我换一句台词"><svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true">
+      <circle cx="50" cy="24" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="31" cy="34" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="69" cy="34" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="35" cy="72" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="65" cy="72" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="50" cy="86" r="9" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="50" cy="54" r="25" fill="#f7c04a" stroke="#a9691a" stroke-width="3"/>
+      <ellipse cx="41" cy="51" rx="3.6" ry="4.6" fill="#2b1a10"/>
+      <ellipse cx="59" cy="51" rx="3.6" ry="4.6" fill="#2b1a10"/>
+      <circle cx="35.5" cy="61" r="4.2" fill="#ff9db0" opacity=".7"/>
+      <circle cx="64.5" cy="61" r="4.2" fill="#ff9db0" opacity=".7"/>
+      <path d="M44 62 Q50 68 56 62" fill="none" stroke="#2b1a10" stroke-width="3" stroke-linecap="round"/>
+    </svg></div>
+  <div class="acg-say">
+    <span class="acg-tag">籽仔 · 原创点单小助手</span>
+    <span class="acg-line" id="acg-line">改改店名、换换主色，右边立刻变成你家的海报～</span>
+  </div>
+  <span class="acg-pill" id="acg-energy">✦ 元气值 0 · Lv.1</span>
+  <span class="acg-pill sticker" id="acg-sticker">✨ 出锅啦！</span>
+  <button class="acg-toggle" id="acg-toggle" type="button" aria-pressed="false">简洁模式</button>
+</section>
+
+<section class="discover-strip" id="discover-strip" aria-label="今天的新发现">
+  <span class="dv-badge"><span class="dv-face"><svg viewBox="0 0 100 100" width="56" height="56" aria-hidden="true">
+      <circle cx="50" cy="24" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="31" cy="34" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="69" cy="34" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="35" cy="72" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="65" cy="72" r="11" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="50" cy="86" r="9" fill="#ffd76a" stroke="#a9691a" stroke-width="3"/>
+      <circle cx="50" cy="54" r="25" fill="#f7c04a" stroke="#a9691a" stroke-width="3"/>
+      <ellipse cx="41" cy="51" rx="3.6" ry="4.6" fill="#2b1a10"/>
+      <ellipse cx="59" cy="51" rx="3.6" ry="4.6" fill="#2b1a10"/>
+      <circle cx="35.5" cy="61" r="4.2" fill="#ff9db0" opacity=".7"/>
+      <circle cx="64.5" cy="61" r="4.2" fill="#ff9db0" opacity=".7"/>
+      <path d="M44 62 Q50 68 56 62" fill="none" stroke="#2b1a10" stroke-width="3" stroke-linecap="round"/>
+    </svg></span>今天的新发现</span>
+  <span class="dv-text" id="discover-text">正在翻小本本…</span>
+  <button id="discover-next" type="button">换一条</button>
+  <button id="discover-try" type="button">试试看</button>
+  <button id="discover-map" type="button">全部功能 · 快捷键 ?</button>
+</section>
+</div>
 
 <div class="wrap">
 
@@ -204,11 +253,80 @@ footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
     </div>
   </section>
 
+
+  <section id="diy">
+    <h2 class="sec"><span class="n">05</span>三分钟改成你自己的（DIY）<span class="cnt">不改代码 · 数据只存本机 · 可一键回滚</span></h2>
+    <p class="sub">下面 <b>9 格</b> 改完点「应用并保存」：右边海报预览当场变；刷新、重开还在。<b>恢复默认 / 恢复默认菜单 / 一键清空</b> 都要先填对「管理员口令」（默认 <b>8888</b>，可在面板里改）。</p>
+    <div class="diy-grid">
+      <form class="diy-panel" id="diy-form" autocomplete="off" onsubmit="return false">
+        <label class="col-full">① 店名（≤20 字）<input id="diy-brand" type="text" maxlength="20"></label>
+        <label>② 招牌菜名（≤10 字）<input id="diy-dish" type="text" maxlength="10"></label>
+        <label>③ 主标语（≤16 字）<input id="diy-tagline" type="text" maxlength="16"></label>
+        <label>④ 主色（色盘选）<span style="display:flex;gap:8px;align-items:center"><input id="diy-color" type="color"><span class="diy-hint" id="diy-color-hex">#c2452a</span></span></label>
+        <label>⑤ 招牌价 ¥<input id="diy-p1" type="number" min="1" max="200" step="1"></label>
+        <label>⑥ 卤蛋价 ¥<input id="diy-p2" type="number" min="0" max="200" step="1"></label>
+        <label>⑦ 豆浆价 ¥<input id="diy-p3" type="number" min="0" max="200" step="1"></label>
+        <label>⑧ 管理员口令（4–8 位数字）<input id="diy-pin" type="text" inputmode="numeric" maxlength="8"></label>
+        <div class="diy-actions">
+          <button id="diy-save" type="button" class="btn primary">应用并保存</button>
+          <button id="diy-reset" type="button" class="btn">恢复默认</button>
+          <button id="diy-gen" type="button" class="btn accent">一键生成我的海报 PNG</button>
+        </div>
+        <p class="diy-msg" id="diy-msg" role="status"></p>
+      </form>
+      <div class="diy-preview" id="diy-preview">
+        <div class="pv-card" id="pv-card">
+          <div class="pv-brand" id="pv-brand">陶仙居鱼籽炸酱面</div>
+          <div class="pv-dish" id="pv-dish">鱼籽炸酱面</div>
+          <div class="pv-tagline" id="pv-tagline">鱼籽 拌进炸酱里</div>
+          <div class="pv-price" id="pv-price">¥18 / 碗</div>
+          <div class="pv-eq" id="pv-eq">午饭搭配：鱼籽炸酱面 ¥18 + 卤蛋 ¥2 + 豆浆 ¥3 = ¥23</div>
+          <div class="pv-foot" id="pv-foot">AI 生成 · 示例数据</div>
+        </div>
+        <div class="sticker pv-sticker" id="pv-sticker">出锅啦！</div>
+      </div>
+    </div>
+    <div class="diy-grid2">
+      <div class="diy-box">
+        <h3>换菜单数据（CSV）</h3>
+        <p>表头三列：<code>分类,菜品,价格</code>。<button id="diy-sample" type="button" class="btn small">下载样表</button> <label class="btn small file">选择 CSV<input id="diy-csv" type="file" accept=".csv,text/csv"></label> <button id="diy-menureset" type="button" class="btn small">恢复默认菜单</button></p>
+        <p class="diy-msg" id="csv-msg" role="status" style="grid-column:auto"></p>
+        <div id="csv-table-wrap"></div>
+      </div>
+      <div class="diy-box">
+        <h3>合规体检 · 使用记录 · 一键清空</h3>
+        <div class="diy-tools">
+          <button id="diy-check" type="button" class="btn">一键合规自检</button>
+          <button id="diy-exportlog" type="button" class="btn">导出使用记录 CSV</button>
+          <button id="diy-clear" type="button" class="btn danger">一键清空我的数据</button>
+        </div>
+        <ul class="check-list" id="check-list" hidden></ul>
+        <div id="log-box"></div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     陶仙居鱼籽炸酱面 · #20 鱼籽炸酱面门店海报和图文 · 交付目录 <code>订单/SAIG20-poster/</code>　|　
     演示物料：菜品、价格、营业时间均为示例，AI 辅助生成（每张图带「AI 生成」标识）　|　
     源文件：<code>posters/*.html</code>、<code>xiaohongshu/*.html</code>、<code>assets/</code>
   </footer>
 </div>
+
+<div id="help-modal" role="dialog" aria-modal="true" aria-label="功能地图">
+  <div class="hm-card">
+    <h3>功能地图 · 五个别人没有的点</h3>
+    <table>
+      <tr><td><b>1. 明码算式</b></td><td>改 ⑤⑥⑦ 三个价，算式「面 + 卤蛋 + 豆浆 = 合计」当场重算；<kbd>d</kbd> 直达面板</td></tr>
+      <tr><td><b>2. 换店即出图</b></td><td>改店名/菜名/标语/主色 → 一键生成 1080×1350 海报 PNG（带 AI 标识）；<kbd>g</kbd></td></tr>
+      <tr><td><b>3. 换菜单不过夜</b></td><td>下载 CSV 样表 → 填三列 → 导入；写错行号/字段会指名点姓；<kbd>i</kbd></td></tr>
+      <tr><td><b>4. 一键合规体检</b></td><td>14 词广告法极限词 + 价格区间 + 算式一致性一次扫；<kbd>c</kbd></td></tr>
+      <tr><td><b>5. 今日新发现 + 籽仔</b></td><td>每次打开轮换 8 条真用法；点籽仔换台词；<kbd>n</kbd> 换一条；<kbd>?</kbd> 打开本表</td></tr>
+    </table>
+    <p class="diy-hint">快捷键在输入框里不生效（防止打字误触）；<kbd>Esc</kbd> 关本表。二次元元素可一键收起：右上「简洁模式」。</p>
+    <button id="hm-close" type="button" class="btn hm-close">知道了，关掉</button>
+  </div>
+</div>
+<script src="assets/diy.js"></script>
 </body>
 </html>

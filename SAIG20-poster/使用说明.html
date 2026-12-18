@@ -58,7 +58,7 @@
 </ol>
 <h2>四、可核对数字</h2>
 <ul>
-<li>自检：<code>python tests/check_outputs.py</code> → <strong>42/42 PASSED</strong>；<code>node tests/shots.mjs</code> → <strong>SHOTS OK</strong>（11 张 1440×900，0 页面异常、0 溢出、0 坏图）。</li>
+<li>自检：<code>python tests/check_outputs.py</code> → <strong>42/42 PASSED</strong>；<code>node tests/shots.mjs</code> → <strong>SHOTS OK</strong>（11 张 1440×900，0 页面异常、0 溢出、0 坏图）；<code>node tests/diy-e2e.mjs</code> → <strong>16/16 PASSED</strong>（DIY/R7/二次元）。</li>
 <li>印刷件：3 份 PDF 均 1 页、页框 426.1×600.0 mm；3 张 PNG 1610×2268。</li>
 <li>小红书：6 张 PNG 1242×1656；正文 3 组分点 + 7 个话题标签（要求 5–8）。</li>
 <li>同价核对：菜单 13 项与 #17 点单页逐项一致（13/13）；午饭等式 18+2+3=23。</li>
@@ -92,11 +92,49 @@
 <li>源文件：<code>posters/*.html</code>（3）、<code>xiaohongshu/*.html</code>（6）、<code>assets/</code></li>
 <li>成品：<code>export/*.pdf</code>（3）、<code>export/*.png</code>（3）、<code>xiaohongshu/xhs-01..06.png</code>（6）</li>
 <li>文案：<code>小红书文案.md</code></li>
-<li>截图：<code>screenshots/</code>（11 张，含关键 5 张）</li>
+<li>截图：<code>screenshots/</code>（16 张：11 张原交付图 + 5 张 DIY/R7/二次元图 20–24，关键 5 张见下）</li>
 <li>文档：<code>README.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>交付说明.md</code>、<code>demo-script.md</code>、<code>来源与许可.md</code>、<code>AI标识清单.md</code></li>
-<li>测试：<code>tests/check_outputs.py</code>、<code>tests/shots.mjs</code> 与 2 份报告</li>
+<li>测试：<code>tests/check_outputs.py</code>、<code>tests/shots.mjs</code>、<code>tests/diy-e2e.mjs</code> 与 3 份报告（outputs / shots / diy）</li>
 <li>本页的 HTML 版：<code>使用说明.html</code>（可打印 / 转发）</li>
 </ul>
+<h2>八、三分钟改成你自己的（DIY）</h2>
+<blockquote>入口：打开 <code>index.html</code> 滚到「05 三分钟改成你自己的（DIY）」。不改一行代码，改完点「应用并保存」；数据只存这台电脑（localStorage <code>txj20.diy.v1</code>），刷新/重开都在。</blockquote>
+<table>
+<tr><th>常改的 5 项</th><th>在哪儿改</th><th>默认值</th><th>改成什么</th></tr>
+<tr><td>① 店名</td><td>DIY 面板「店名」框 <code>#diy-brand</code></td><td>陶仙居鱼籽炸酱面</td><td>你家店名（≤20 字），预览卡、海报 PNG、合规体检全用它</td></tr>
+<tr><td>② 招牌菜名</td><td><code>#diy-dish</code></td><td>鱼籽炸酱面</td><td>≤10 字（如「红烧牛肉面」）</td></tr>
+<tr><td>③ 主标语</td><td><code>#diy-tagline</code></td><td>鱼籽 拌进炸酱里</td><td>≤16 字，海报上那行副标题</td></tr>
+<tr><td>④ 主色</td><td><code>#diy-color</code> 色盘</td><td><code>#c2452a</code></td><td>任选，预览卡与生成的 PNG 顶部色带立刻换色</td></tr>
+<tr><td>⑤ 三个价格</td><td><code>#diy-p1</code> / <code>#diy-p2</code> / <code>#diy-p3</code></td><td>18 / 2 / 3</td><td>改完午饭算式自动重算（18+2+3=23 → 例如 20+2+4=26）</td></tr>
+</table>
+<ul>
+<li>管理员口令：默认 <strong>8888</strong>（<code>#diy-pin</code> 框里填，不预填、不显示）——「恢复默认」「恢复默认菜单」「一键清空我的数据」都要先填对；在面板里输入新口令后点「应用并保存」即可改口令（4–8 位数字）。</li>
+<li><strong>换数据</strong>：点「下载样表」得到 <code>菜单样表.csv</code>（表头 <code>分类,菜品,价格</code>，13 行），改成本店菜单后点「选择 CSV」导入；写错会指名点姓（<code>第 2 行：字段「价格」是「abc」，不是数字</code>），<strong>没导入时原数据不动</strong>；导入后可点「恢复默认菜单」回滚。原 <code>#price</code> 价格核对表始终不动，导入只改 DIY 预览与生成的海报。</li>
+<li><strong>一键按钮</strong>（都在 DIY 区）：<code>一键生成我的海报 PNG</code>（1080×1350，自动下载，底部带「AI 生成」）、<code>一键合规自检</code>、<code>导出使用记录 CSV</code>、<code>一键清空我的数据</code>、<code>下载样表</code>。</li>
+<li><strong>使用记录</strong>：每次保存/导入/生成/自检/清空都会记一条（最多 200 条），DIY 区右下直接看，可导出 CSV。数据不出本机，清空即删（<code>txj20.*</code> 四个键）。</li>
+</ul>
+<h2>九、五个别人没有的点（R7）</h2>
+<table>
+<tr><th>亮点</th><th>谁、什么痛点</th><th>怎么触发（≤2 步）</th><th>实现在哪</th><th>实测证据</th><th>为什么别人没有</th></tr>
+<tr><td>1. 明码算式当场重算</td><td>店主改价后要手算套餐、手改三处文案，容易算错</td><td>打开 DIY → 改 ⑤⑥⑦ 任一价格</td><td><code>assets/diy.js</code> 的 <code>readForm()</code> / <code>paint()</code>（<code>#pv-eq</code>）</td><td>D03：18/2/3 → 20/2/4，预览式立刻变 <code>¥20 + ¥2 + ¥4 = ¥26</code></td><td>同题交的是「静态海报 + 一张价格表」；这里把订单核心卖点「18+2+3=23」做成可改的活算式</td></tr>
+<tr><td>2. 一键生成我的海报 PNG</td><td>换店名/换主色得找设计师重排</td><td>改完店名/颜色 → 点 <code>#diy-gen</code>（或按 <code>g</code>）</td><td><code>assets/diy.js</code> <code>genPoster()</code>（canvas 1080×1350）</td><td>D08：48–99 ms 生成 230,335 字节 PNG 并自动下载 <code>我的海报-&lt;店名&gt;.png</code>，按钮禁用防连点、可重试</td><td>静态交付要回源码改字重导；这里在浏览器里当场出图</td></tr>
+<tr><td>3. 换菜单 CSV + 行号级报错</td><td>菜单一年换几轮，改 13 个 <code>&lt;span&gt;</code> 怕漏</td><td>点「下载样表」→ 改三列 → 选文件导入</td><td><code>assets/diy.js</code> <code>parseCSV()</code> / <code>onCSV()</code></td><td>D06：坏文件报 <code>第 2 行：字段「价格」是「abc」，不是数字</code>、<code>第 3 行：菜品（字段「菜品」）为空</code>，原数据不动；D07：好文件 3 条→预览表 4 行，刷新还在</td><td>别人给的是写死的价格表；这里是带校验的换数据通道</td></tr>
+<tr><td>4. 一键合规自检</td><td>印前怕写极限词、怕算错价、怕漏 AI 标识</td><td>点 <code>#diy-check</code>（或按 <code>c</code>）</td><td><code>assets/diy.js</code> <code>runCheck()</code>，词表 <code>BAD</code> 与 <code>tests/check_outputs.py</code> 同一张 14 词表</td><td>D09：5 项全 ✓（表单校验 / 14 词极限词 0 命中 / 算式 / AI 标识 / 数据来源）</td><td>同题只交图；这里把「印前担心」做成 1 秒可复跑的自检</td></tr>
+<tr><td>5. 今天的新发现 + ? 功能地图 + 籽仔</td><td>新功能藏在下面没人知道；新人不知从哪下手</td><td><code>#discover-next</code> 换一条（或按 <code>n</code>）；按 <code>?</code> 看全部快捷键</td><td><code>assets/diy.js</code> <code>DISCOVER</code> / <code>renderDiscover()</code> / <code>openHelp()</code> / <code>nextAcgLine()</code></td><td>D12：8 条轮换并记住第几条（<code>txj20.dg.idx</code>）；D13：<code>?</code> 打开、<code>Esc</code> 关；快捷键 <code>g/d/i/c/n</code></td><td>别人不做「可发现性」；这里每次打开都轮换一条真用法</td></tr>
+</table>
+<blockquote>快捷键在输入框里自动失效（防打字误触）。「二次元元素」可一键收起（见下节）。</blockquote>
+<h2>十、二次元元素（原创吉祥物「籽仔」）</h2>
+<ul>
+<li><strong>原创形象「籽仔」</strong>：一颗由 7 粒鱼籽围成的小团子（原创 SVG，<code>index.html</code> 里 <code>#acg-mascot</code>，无任何现有 IP、无网络图片）。对应门店主角「鱼籽」。</li>
+<li><strong>在哪看得见（≥3 处）</strong>：① 首屏 <code>.acg-bar</code> 籽仔 + 对话气泡（5 句台词，点一下轮换）+ 徽章 <code>✦ 元气值 N · Lv.1–5</code> + 贴纸 <code>✨ 鱼籽多多…</code>；② 「今天的新发现」条的小头像 <code>.dv-face</code>；③ DIY 预览卡右上角的旋转贴纸 <code>#pv-sticker</code>（出锅啦！/鱼籽多多/午饭 ¥23 安排…）；④ 「一键生成我的海报 PNG」出的图里也画了籽仔小头像。</li>
+<li><strong>一键简洁模式</strong>：<code>#acg-toggle</code> 点击 → <code>body.acg-off</code> 藏起籽仔条/小头像/贴纸，按钮变「二次元模式」；写 <code>localStorage txj20.acg.off=1</code>，刷新保留（D11）。<code>prefers-reduced-motion</code> 下动效自动停。</li>
+<li><strong>不挡正经活</strong>：籽仔条只占首屏一条，不动原有四块交付内容；所有二次元元素只管提示与气氛，不做任何数据操作。</li>
+</ul>
+<h2>十一、复跑命令（新增）</h2>
+<p>在 <code>订单/SAIG20-poster/</code> 目录：</p>
+<pre>node     tests\diy-e2e.mjs        → DIY E2E 16/16 PASSED，pageErrors 0（自动起 http.server 8165 + Chrome 9465；截图 20–24）
+python   tests\check_outputs.py   → 42/42 PASSED（含截图均为 1440×900）
+node     tests\shots.mjs          → SHOTS OK（11 张原截图）</pre>
   <footer>SAIG #20 · 陶仙居鱼籽炸酱面 · 门店海报和图文 · 演示数据：价格与营业时间为示例，地址电话【待店主填写】</footer>
 </div>
 </body>

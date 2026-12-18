@@ -41,33 +41,67 @@
 
 <p class="lead"><strong>一句话</strong>：输入一个江岸本地活动主题（或点一个预设），一次生成策划案、3 段宣传文案、1080×1440 海报；再用同一份本机数据完成报名、3 次提醒、现场签到和一页小结——<strong>一场活动一条数据线</strong>，数字从报名一路对到小结。</p>
 <h2>一、怎么打开</h2>
-<ol><li>双击 <code>index.html</code>（Edge / Chrome 均可；<code>file://</code> 下全部功能可用）。</li><li>或在本目录起本地静态服务器：<code>python -m http.server 8000</code> → 打开 <code>http://localhost:8000/index.html</code>。</li><li>演示直达：<code>?demo=1</code> 策划案、<code>?demo=2</code> 文案与海报、<code>?demo=3</code> 报名、<code>?demo=4</code> 提醒与签到、<code>?demo=5</code> 小结、<code>?demo=6</code> 说明与数据、<code>?demo=7</code> 口述史工作坊样例、<code>?pal=night</code> 暮蓝配色。</li></ol>
+<ol><li>双击 <code>index.html</code>（Edge / Chrome 均可；<code>file://</code> 下全部功能可用）。</li><li>或在本目录起本地静态服务器：<code>python -m http.server 8000</code> → 打开 <code>http://localhost:8000/index.html</code>。</li><li>演示直达：<code>?demo=1</code> 策划案、<code>?demo=2</code> 文案与海报、<code>?demo=3</code> 报名、<code>?demo=4</code> 提醒与签到、<code>?demo=5</code> 小结、<code>?demo=6</code> 说明与数据、<code>?demo=7</code> 口述史工作坊样例、<code>?pal=night</code> 暮蓝配色。</li><li>任何时候按 **<code>?</code>**（或点页眉「⌨ 功能地图 · ?」）打开快捷键与功能地图；<code>1–6</code> 切页签、<code>G</code> 生成、<code>P</code> 下载海报、<code>Z</code> 一键整包、<code>Esc</code> 关闭。</li></ol>
 <h2>二、怎么用（3 步）</h2>
-<ol><li><strong>填活动</strong>：左栏 ①主题（2–14 字，或点预设）②类型（城市漫步 / 口述史工作坊 / 分享会）③日期、开始时间、时长、名额、地点、费用、报名方式 → 点「生成策划·文案·海报」。</li><li><strong>出材料</strong>：① 策划案（概览 / 分钟级流程表 / 倒排 / 分工 / 物料 / 预算 / 风险 / 指标）→ 复制 Markdown 或下载 <code>.md</code>；② 文案与海报（3 套配色，下载 1080×1440 或 2× 2160×2880 PNG）；③ 报名表（登记、候补转正、导出 CSV）。</li><li><strong>跑现场</strong>：④ 提醒与签到（每人 3 个时点，复制文案 / 下载 <code>.ics</code> 三闹钟 / 标记已发；勾签到、现场加录）→ ⑤ 活动小结（应到/实到/到场率/预算/结余自动算，填满意度与 3 句话 → 打印 A4 / 下载 <code>.md</code>）→ ⑥ 说明与数据（使用记录、清空本机数据）。</li></ol>
-<h2>三、5 分钟演示直达</h2>
-<ul><li><code>?demo=1</code>：展示分钟级流程表、预算表（单价×数量实时合计）、6 条风险预案、6 条效果指标。</li><li><code>?demo=2</code>：3 套配色海报预览；小红书 / 朋友圈 / 社群接龙 3 段文案；下载 PNG（1× / 2×）。</li><li><code>?demo=3</code>：登记报名（必勾「仅用于本活动」同意）；手机号校验、重复拒绝、满额进候补、候补转正；手机默认脱敏。</li><li><code>?demo=4</code>：每位已报名者 ×3 条提醒队列；<code>.ics</code> 1 个日程 + 3 个 VALARM；签到勾选、现场加录。</li><li><code>?demo=5</code>：小结自动汇总应到/实到/到场率/预算/结余；打印 A4 / 下载 <code>.md</code>。</li><li>样例「黎黄陂路·老街慢读会」2026-12-27（周日）14:00–16:30，黎黄陂路历史风貌区街口，20 人，免费（演示数据）。</li></ul>
-<h2>四、可核对数字</h2>
-<ul><li>内置自测 <code>selftest()</code> <strong>56/56</strong>：<code>node scripts\cdp_run.mjs selftest</code></li><li>真实交互 <code>ui_test.mjs</code> <strong>48/48</strong>：<code>node scripts\ui_test.mjs</code></li><li>导出物校验 <code>verify_outputs.py</code> <strong>7/7 组</strong>（PNG×4、ICS、CSV×4、MD×2）：<code>python scripts\verify_outputs.py</code></li><li>打印 PDF <strong>3/3</strong>（A4，2+1+1 页）：<code>node scripts\cdp_run.mjs pdf</code>；断网导出通过；外部请求 0 / 控制台报错 0</li><li>截图 15 张（9×1440×900 + 6×390×844）；<code>output/</code> 14 个预渲染文件</li><li>独立 QA：待 QA（提交清单排队中）</li></ul>
-<h2>五、可改位置</h2>
+<ol><li><strong>填活动</strong>：左栏 ①主题（2–14 字，或点预设）②类型（城市漫步 / 口述史工作坊 / 分享会）③日期、开始时间、时长、名额、地点、费用、报名方式 → 点「生成策划·文案·海报」。</li><li><strong>出材料</strong>：① 策划案（概览 / 分钟级流程表 / 倒排 / 分工 / 物料 / 预算 / 风险 / 指标）→ 复制 Markdown 或下载 <code>.md</code>；② 文案与海报（3 套配色，下载 1080×1440 或 2× 2160×2880 PNG）；③ 报名表（登记、候补转正、导出 CSV）。</li><li><strong>跑现场</strong>：④ 提醒与签到（每人 3 个时点，复制文案 / 下载 <code>.ics</code> 三闹钟 / 标记已发；勾签到、现场加录）→ ⑤ 活动小结（应到/实到/到场率/预算/结余自动算，填满意度与 3 句话 → 打印 A4 / 下载 <code>.md</code>）→ ⑥ 说明与数据（DIY、使用记录、清空本机数据）。</li></ol>
+<h2>三、三分钟改成你自己的（DIY）——不改一行代码</h2>
+<p>全部在 ⑥「说明与数据」→ <strong>DIY 卡</strong>里改，点「应用并保存」即时生效，<strong>刷新后仍在</strong>（本机 <code>saig24:diy:v1</code>）；随时可点「恢复默认」。</p>
+<table>
+<tr><th>你最常改的</th><th>默认值</th><th>改了立刻同步到</th></tr>
+<tr><td>单位名</td><td>江岸区墨以文化</td><td>页眉、浏览器标题、策划案/小结落款、海报主办行、提醒文案、<code>.ics</code> 主办方</td></tr>
+<tr><td>Logo 印章文字（2 字）</td><td>墨以</td><td>页眉图标中央印章、海报角标</td></tr>
+<tr><td>主色</td><td><code>#a83a2c</code> 纸墨红</td><td>按钮、编号圆点、页眉图标、海报主色与标题（自动派生深色）</td></tr>
+<tr><td>默认名额 / 默认时长</td><td>20 人 / 150 分钟</td><td>活动表单与海报限额、提醒与小结</td></tr>
+<tr><td>同意声明文案</td><td>我同意以上信息仅用于本活动报名与通知，不用于其他用途</td><td>报名登记勾选框、导出 CSV 的「同意声明」列</td></tr>
+<tr><td>清空口令（可选）</td><td>空（不设）</td><td>设了以后「清空本机数据」先验口令、再 4 秒内二次确认</td></tr>
+</table>
+<p><strong>换数据（③ 报名表）</strong>：点「下载样表」拿同格式 CSV（列：<code>姓名,手机号,人数,备注</code>）→ 点「导入名单 CSV」选自己的文件（UTF-8，≤2 MB）。整表先校验：任一行出错就<strong>整表不导入</strong>并报「第 N 行（姓名）：错在哪；原名单未改动」；全部通过才追加到现有名单，不覆盖、不丢原数据。</p>
+<p><strong>一键（侧栏）</strong>：点「一键导出整包 ZIP（8 个文件）」→ 实测 519 ms 出包（<code>SAIG24_整包_&lt;主题&gt;_&lt;日期&gt;.zip</code>），含 <code>01_策划案.md</code>、<code>02_报名表.csv</code>、<code>03_提醒清单.csv</code>、<code>04_签到表.csv</code>、<code>05_活动小结.md</code>、<code>06_活动日历.ics</code>、<code>07_活动海报.png</code>、<code>08_使用记录.csv</code>。导出中按钮锁定并显示「正在打包 8 个文件…」，连点只出一个包，失败自动恢复可重试。</p>
+<h2>四、五个别人没有的点</h2>
+<table>
+<tr><th>#</th><th>名字</th><th>谁、什么痛点</th><th>怎么触发（≤2 步）</th><th>实测证据</th><th>为什么别人没有</th></tr>
+<tr><td>1</td><td>一场活动一条数据线（改一个输入，六处同源跟着变）</td><td>活动干事最怕：海报写 20 人、报名表写 30 人、小结又对不上</td><td>改左栏主题/地点/时长 → 点「生成策划·文案·海报」</td><td><code>selftest</code> 71/71；新主题「汉阳造·旧厂房摄影漫步」下策划案/文案/看点不含「黎黄陂路/山墙」</td><td>常规生成器一次只出一张海报或一份文案；这里报名/候补/提醒/签到/小结/预算共用 <code>state</code>，连 <code>.ics</code> 三闹钟也按队列同一时刻算</td></tr>
+<tr><td>2</td><td>一键整包 ZIP（8 个文件一次打包）</td><td>做完还要一个个下载 md/csv/ics/png，再找文件夹对齐</td><td>点侧栏「一键导出整包 ZIP」</td><td>CDP 实测 519 ms（≤3 s），8 个条目，连点只 1 个包</td><td>同题交付多数只给单张下载；纯前端零依赖 stored-ZIP（复用内置 <code>crc32</code>），离线可用</td></tr>
+<tr><td>3</td><td>名单 CSV 导入 + 同格式样表（整表校验）</td><td>主办方手里已有报名表（微信接龙、Excel），不想一条条手敲</td><td>③ 报名表 →「下载样表」/「导入名单 CSV」</td><td>导入 2 条后统计 10→12 人；坏手机/重复/缺表头整表拒绝、报第 N 行，原名单 12 条不动</td><td>多数小工具只导出不导入；这里逐行 <code>validateReg</code> 全过才追加，出错可回退</td></tr>
+<tr><td>4</td><td>三分钟 DIY 换品牌（含同意声明、清空口令）</td><td>文化机构换一场活动就要换主办名、主色、限额；外包改一次要等一天</td><td>⑥ 说明与数据 → 改 DIY 卡 →「应用并保存」</td><td>改 汉阳造文创园/汉阳/#1f6f5c/18 人/120 分/口令 2468，刷新后保留；恢复默认 1 次点击；<code>apply</code> 258 ms</td><td>多数交付把单位名写死在源码里；这里 7 项配置 localStorage 持久化并贯穿全部导出物</td></tr>
+<tr><td>5</td><td>「今天的新发现」+ 连续使用计数 + <code>?</code> 功能地图</td><td>新来的志愿者不知道有这些功能；重复用的人想更快</td><td>打开首屏看「今天的新发现」→「换一条 ↻ / 去看看」；按 <code>?</code> 看地图</td><td>8 条发现轮换、localStorage 记住第几条；<code>?</code>/<code>Esc</code>/<code>1–6</code>/<code>G</code>/<code>P</code>/<code>Z</code> 实测 32/32 通过</td><td>同题交付基本没有引导层；这里 8 条小发现带「去看看」直接定位+高亮，记住读到第几条，连续天数/累计次数本机计数</td></tr>
+</table>
+<h2>五、5 分钟演示直达</h2>
+<ul><li><code>?demo=1</code>：展示分钟级流程表、预算表（单价×数量实时合计）、6 条风险预案、6 条效果指标。</li><li><code>?demo=2</code>：3 套配色海报预览；小红书 / 朋友圈 / 社群接龙 3 段文案；下载 PNG（1× / 2×）。</li><li><code>?demo=3</code>：登记报名（必勾「仅用于本活动」同意）；手机号校验、重复拒绝、满额进候补、候补转正；手机默认脱敏。</li><li><code>?demo=4</code>：每位已报名者 ×3 条提醒队列；<code>.ics</code> 1 个日程 + 3 个 VALARM（D-3 10:00 / D-1 10:00 / 开始前 2 小时，绝对时间，与队列一致）；签到勾选、现场加录。</li><li><code>?demo=5</code>：小结自动汇总应到/实到/到场率/预算/结余；打印 A4 / 下载 <code>.md</code>。</li><li>样例「黎黄陂路·老街慢读会」2026-12-27（周日）14:00–16:30，黎黄陂路历史风貌区街口，20 人，免费（演示数据）。</li></ul>
+<h2>六、可核对数字</h2>
+<ul><li>内置自测 <code>selftest()</code> <strong>71/71</strong>：<code>node scripts\cdp_run.mjs selftest</code></li><li>真实交互 <code>ui_test.mjs</code> <strong>48/48</strong>：<code>node scripts\ui_test.mjs</code></li><li>DIY + 五亮点 CDP 实测 <strong>32/32</strong>：<code>node 团队/test24_diy_r7.mjs</code>（结果 <code>团队/qa-evidence/SAIG24/r7/r7-diy-result.json</code>；DIY 应用 258 ms、整包 519 ms）</li><li>二次元 ACG 层 CDP 实测 <strong>13/13</strong>：<code>node 团队/_site24_acg_test.mjs</code>（结果 <code>团队/_site24_acg_result.json</code>；首屏 ACG 条 / 台词轮换 / 元气值跟使用记录联动 / 简洁模式刷新仍记 / 手机 390 不溢出）</li><li>导出物校验 <code>verify_outputs.py</code> <strong>7/7 组</strong>（PNG×4、ICS、CSV×4、MD×2）：<code>python scripts/verify_outputs.py</code></li><li>打印 PDF <strong>3/3</strong>（A4，2+1+1 页）：<code>node scripts/cdp_run.mjs pdf</code>；断网导出通过；外部请求 0 / 控制台报错 0</li><li>截图 18 张（11×1440×900 + 7×390×844；新增 16–18 三张：ACG 首屏、简洁模式、手机 ACG）；<code>output/</code> 14 个预渲染文件</li><li>独立 QA：130 项用例 + DIY 24 项全过（<code>团队/验收/SAIG24-验收报告.md</code>）</li></ul>
+<h2>七、可改位置（开发者）</h2>
 <table>
 <tr><th>想改什么</th><th>位置</th></tr>
 <tr><td>三类活动的默认主题、日期、时长、名额、地点、流程、倒排、物料、备选文案</td><td><code>scripts/src/app.js</code> 的 <code>TYPES</code> / <code>FLOWS</code> / <code>TASKS</code> / <code>BUDGET_DEF</code>（改完 <code>node scripts/build.mjs</code>）</td></tr>
-<tr><td>配色</td><td><code>PALETTES</code>（<code>paper / celadon / night</code>）</td></tr>
+<tr><td>配色</td><td><code>PALETTES</code>（<code>paper / celadon / night</code>）；默认主色 <code>DIY_DEFAULT.accent</code></td></tr>
+<tr><td>DIY 默认值</td><td><code>DIY_DEFAULT</code>（<code>org / seal / accent / consent / cap / dur / pin</code>）</td></tr>
 <tr><td>字体</td><td>替换 <code>fonts/title.ttf</code>、<code>fonts/body.ttf</code>（OFL 1.1）</td></tr>
 <tr><td>界面文案</td><td><code>scripts/src/shell.html</code></td></tr>
 </table>
-<h2>六、边界与红线</h2>
-<ul><li><strong>不接短信 / 微信 / 邮件</strong>：提醒是「队列 + 可复制文案 + <code>.ics</code> 日历闹钟」；<code>.ics</code> 依赖日历 App 对 VALARM 的支持。</li><li><strong>只存本机</strong>：报名与签到数据只在本浏览器 <code>localStorage</code>（键 <code>saig24:event:v1</code>，使用记录 <code>saig24:log:v1</code>），换电脑/换浏览器不同步；建议活动结束 30 天内清空。</li><li>样例活动是自拟演示数据（主题、日期、地点、人名、手机号 138000000xx、预算单价等）；不代表真实活动或报价。</li><li>海报是 Canvas 程序化排版（不是 AI 绘画、不是实景照片）；字体为 OFL 1.1 的 Noto Sans SC / Noto Serif SC。</li><li>只测了 Edge（Chromium）1440×900 与 390×844；<strong>微信内置浏览器、Safari、真实手机日历导入未实测</strong>。</li><li>手机号默认脱敏 <code>138****0001</code>；导出 CSV 含完整号（供工作人员通知用），请只在工作人员之间传递。</li></ul>
-<h2>七、文件清单</h2>
-<ul><li>入口：<code>index.html</code>；<code>fonts/</code>；<code>output/</code>（4 张海报 PNG、策划案/小结 .md、4 个 CSV、1 个 .ics、3 份 PDF）；<code>screenshots/</code>（15 张）；<code>scripts/</code>。</li><li>文档：<code>README.md</code>、<code>demo-script.md</code>（5 分钟演示）、<code>检查标准.md</code>、<code>规格.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>、<code>工具自测报告.md</code>。</li></ul>
+<h2>八、边界与红线</h2>
+<ul><li><strong>不接短信 / 微信 / 邮件</strong>：提醒是「队列 + 可复制文案 + <code>.ics</code> 日历闹钟」；<code>.ics</code> 依赖日历 App 对 VALARM 的支持。</li><li><strong>只存本机</strong>：报名与签到数据只在本浏览器 <code>localStorage</code>（键 <code>saig24:event:v1</code>；使用记录 <code>saig24:log:v1</code>；DIY <code>saig24:diy:v1</code>；新发现轮换 <code>saig24:discover:v1</code>；连续使用 <code>saig24:stats:v1</code>），换电脑/换浏览器不同步；建议活动结束 30 天内清空。</li><li>样例活动是自拟演示数据（主题、日期、地点、人名、手机号 138000000xx、预算单价等）；不代表真实活动或报价。</li><li>海报是 Canvas 程序化排版（不是 AI 绘画、不是实景照片）；字体为 OFL 1.1 的 Noto Sans SC / Noto Serif SC。</li><li>只测了 Edge（Chromium）1440×900 与 390×844；<strong>微信内置浏览器、Safari、真实手机日历导入未实测</strong>。</li><li>手机号默认脱敏 <code>138****0001</code>；导出 CSV 含完整号（供工作人员通知用），请只在工作人员之间传递。</li></ul>
+<h2>九、二次元元素（原创吉祥物「灯灯」，12-18 返修 v2）</h2>
+<table>
+<tr><th>在哪看</th><th>是什么</th><th>怎么玩</th></tr>
+<tr><td>首屏 ACG 条 <code>#acg-bar</code></td><td>原创 SVG 红灯笼小精灵「灯灯」+ 名牌「灯灯 · 原创活动小助手」+ 台词气泡</td><td>点灯灯换一句台词（5 句轮换），旁边贴纸也跟着换（🏮/✨/📋/🎨/🎉）</td></tr>
+<tr><td>元气值徽章 <code>#acg-energy</code> + 贴纸 <code>#acg-sticker</code></td><td>「✦ 元气值 N · Lv.N」随使用记录增长（每 3 次升 1 级，封顶 Lv.5）</td><td>任何操作（生成 / 导出 / 导入 / DIY 保存）都会让元气值 +1</td></tr>
+<tr><td>今天的新发现 <code>#discoverBar</code></td><td>新发现小脸（原创 SVG）贴在「今天的新发现」标签里</td><td>8 条发现轮换，<code>换一条 ↻</code> 切换，<code>去看看</code> 直达</td></tr>
+<tr><td>一键「简洁模式」<code>#acg-toggle</code></td><td>不想看时一键收起全部二次元元素，按钮变成「二次元模式」可再点回来；刷新后仍记得（<code>localStorage: saig24:acg:v1</code>）</td><td>主流程（生成 / 导出 / 报名 / 提醒 / 小结）完全不受影响</td></tr>
+</table>
+<p>截图：<code>screenshots/16-acg-home.png</code>、<code>17-acg-simple.png</code>、<code>18-acg-mobile-390.png</code>。风格为原创 SVG/CSS/emoji，不引用任何已有动漫 IP，首屏图文均有 aria-label / <code>aria-pressed</code>。</p>
+<h2>十、文件清单</h2>
+<ul><li>入口：<code>index.html</code>；<code>fonts/</code>；<code>output/</code>（4 张海报 PNG、策划案/小结 .md、4 个 CSV、1 个 .ics、3 份 PDF）；<code>screenshots/</code>（18 张）；<code>scripts/</code>（<code>src/shell.html</code> + <code>src/app.js</code> 两份源码与 <code>build.mjs</code>）。</li><li>文档：<code>README.md</code>、<code>demo-script.md</code>（5 分钟演示）、<code>检查标准.md</code>、<code>规格.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>、<code>工具自测报告.md</code>。</li><li>自测命令见 <code>验收自查.md</code> §14 复跑命令。</li></ul>
 
-  <h2>附件 · 5 张关键截图</h2>
+  <h2>附件 · 7 张关键截图</h2>
   <div class="shots">
     <figure class="shot"><a href="screenshots/01-plan.png"><img src="screenshots/01-plan.png" alt="01 · 策划案：分钟级流程表首尾相接，合计 150 分 = 活动时长（黎黄陂路·老街慢读会 · 12-27 · 20 人）"></a><figcaption>01 · 策划案：分钟级流程表首尾相接，合计 150 分 = 活动时长（黎黄陂路·老街慢读会 · 12-27 · 20 人）</figcaption></figure>
     <figure class="shot"><a href="screenshots/03-promo-paper.png"><img src="screenshots/03-promo-paper.png" alt="03 · 文案与海报：3 套配色（纸墨红 / 青瓷绿 / 暮蓝），1080×1440 PNG + 3 段文案"></a><figcaption>03 · 文案与海报：3 套配色（纸墨红 / 青瓷绿 / 暮蓝），1080×1440 PNG + 3 段文案</figcaption></figure>
     <figure class="shot"><a href="screenshots/05-signup.png"><img src="screenshots/05-signup.png" alt="05 · 报名表：必勾「仅用于本活动」同意；手机脱敏、满额进候补、导出 CSV"></a><figcaption>05 · 报名表：必勾「仅用于本活动」同意；手机脱敏、满额进候补、导出 CSV</figcaption></figure>
     <figure class="shot"><a href="screenshots/06-remind.png"><img src="screenshots/06-remind.png" alt="06 · 提醒与签到：每人 3 个时点 × 应发 30 条；.ics 三闹钟；签到与应到对照"></a><figcaption>06 · 提醒与签到：每人 3 个时点 × 应发 30 条；.ics 三闹钟；签到与应到对照</figcaption></figure>
     <figure class="shot"><a href="screenshots/07-summary.png"><img src="screenshots/07-summary.png" alt="07 · 活动小结：应到 12 / 实到 11 / 到场率 91.7% / 预算 ¥279 / 结余自动算"></a><figcaption>07 · 活动小结：应到 12 / 实到 11 / 到场率 91.7% / 预算 ¥279 / 结余自动算</figcaption></figure>
+    <figure class="shot"><a href="screenshots/16-acg-home.png"><img src="screenshots/16-acg-home.png" alt="08 · 二次元元素：原创吉祥物「灯灯」ACG 条（台词气泡 / 元气值徽章 / 贴纸 / 一键简洁模式）"></a><figcaption>08 · 二次元元素：原创吉祥物「灯灯」ACG 条（台词气泡 / 元气值徽章 / 贴纸 / 一键简洁模式）</figcaption></figure>
+    <figure class="shot"><a href="screenshots/17-acg-simple.png"><img src="screenshots/17-acg-simple.png" alt="09 · 一键「简洁模式」：ACG 条收起、按钮变「二次元模式」，主流程照常"></a><figcaption>09 · 一键「简洁模式」：ACG 条收起、按钮变「二次元模式」，主流程照常</figcaption></figure>
   </div>
 
   <footer>SAIG #24 · 文化活动策划和报名助手 · 江岸区墨以文化 · B60 · 样例为演示数据，报名信息只存本机、只用于本活动。</footer>

@@ -71,6 +71,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</pre>
 <li>默认规则：入会 100 积分、1 元=1 分、200 分兑 ¥5 券、券 30 天有效、生日券 ¥8、沉睡 30 天</li>
 <li>示例数据：9 位会员 / 12 张订单 / 5 张券 / 3 条消息；后台令牌 <code>localStorage</code> 12 小时</li>
 <li>独立 QA：已通过 100/100（独立探针 23/23、补充探针 6/6；报告 <code>团队/验收/SAIG21-验收报告.md</code>）</li>
+<li>返修 v2（12-18）：<code>python 团队\_qa21_diy.py</code> → DIY 独立探针 <strong>16/16</strong>；<code>node tests\acg-e2e.mjs</code> → 二次元 <strong>13/13</strong>（pageErrors=0，出 5 张新截图）；<code>tests\diy-ui-e2e.mjs</code> → 界面级三测 <strong>6/6</strong>（一键剧本界面计时 132 ms）</li>
 </ul>
 <h2>五、可改位置</h2>
 <table>
@@ -90,9 +91,51 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</pre>
 </ul>
 <h2>七、文件清单</h2>
 <ul>
-<li>入口：<code>index.html</code>（顾客）、<code>admin.html</code>（后台）、<code>app.py</code>、<code>run.ps1</code>；<code>assets/</code>、<code>data.json</code>、<code>screenshots/</code>（14 张）、<code>tests/</code>。</li>
+<li>入口：<code>index.html</code>（顾客）、<code>admin.html</code>（后台）、<code>app.py</code>、<code>run.ps1</code>；<code>assets/</code>、<code>data.json</code>、<code>screenshots/</code>（19 张：原 14 张 + 二次元/DIY 5 张）、<code>tests/</code>。</li>
 <li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>交付说明.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
 </ul>
+<h2>八、三分钟改成你自己的（DIY）——全程不改代码, 都在后台「店铺设置」</h2>
+<table>
+<tr><th>最常改的 5 项</th><th>在哪改（界面）</th><th>默认值</th><th>改成什么 / 说明</th></tr>
+<tr><td>① 店名</td><td>后台「店铺设置」#f-name →「保存设置」#shop-save</td><td>陶仙居鱼籽炸酱面</td><td>顾客页顶栏、首页大标题旁立刻换；保存后刷新/重启还在</td></tr>
+<tr><td>② Logo 文字</td><td>同上 #f-logo</td><td>陶</td><td>最多 2 个字（写 4 个字会提示「Logo 文字 最多 2 字（现在 4 字）」并 400，不保存）</td></tr>
+<tr><td>③ 主色</td><td>同上 #f-color</td><td>#c2452a</td><td># 加 6 位十六进制（如 #1d4ed8）；格式不对 400「主色要像 #c2452a…」；顾客页按钮/强调色立刻换</td></tr>
+<tr><td>④ 规则参数</td><td>「店铺设置」→「积分与规则」#cfg-welcome / #cfg-rate / #cfg-redeem-points / #cfg-redeem-value / #cfg-redeem-days / #cfg-birthday-value / #cfg-dormant → 保存规则参数 #cfg-save</td><td>入会 100 积分、1 元=1 分、200 分兑 ¥5 券、券 30 天、生日券 ¥8、沉睡 30 天</td><td>每格带范围（0–100000 / 1–10 / 0.5–1000 元 / 1–365 天…），非整数或越界逐字段报错、不保存</td></tr>
+<tr><td>⑤ 管理员口令</td><td>同上「新后台密码」#f-pin（4–8 位数字，不改留空）</td><td>8888</td><td>改完要用新口令重新登录</td></tr>
+</table>
+<ul>
+<li><strong>恢复默认</strong>：「恢复默认外观与文案」#btn-shop-default、「恢复默认规则」#cfg-default（都还要再点保存）。</li>
+<li><strong>换自己的数据</strong>：后台「店铺设置」→「换数据」：选「导入什么」（会员 / 订单）→「怎么导」（合并：更新已有的、新加没有的 / 替换：清掉旧的只用这一份）→「下载样表（当前类型）」#btn-imp-template 照着填 → 选 .csv 或 .json → 「导入数据」#btn-import。导入前逐行校验：哪一行哪个字段不对逐条列（如「第 2 行「称呼」：不能为空」），<strong>校验没过一个都不改</strong>；替换会员会同时清空订单/券/提醒。</li>
+<li><strong>一键功能在哪</strong>：后台「店铺设置」→「一键跑完整剧本」#btn-demo-run（在副本上走完入会→同意→消费→兑券→核销→提醒→退订 10 步，<strong>不动真实数据</strong>，实测 0.01 秒）、「一键导出整包（JSON）」#btn-export-all（含 audit / shop / config，<strong>不含 PIN</strong>）；「使用记录」页 →「导出记录 CSV」#btn-audit-export。</li>
+<li><strong>数据只留本机</strong>：全部在 <code>data.json</code>（原子写入），不联网；「店铺设置」→「重置为演示数据」#btn-reset 一键回到 9 位示例会员 + 12 笔示例订单；「使用记录」页可看/导出每次关键操作（登录、改设置、改规则、导入、一键、导出）。</li>
+</ul>
+<h2>九、五个别人没有的点（R7）</h2>
+<table>
+<tr><th>#</th><th>名字</th><th>谁、什么痛点</th><th>怎么触发（≤2 步）</th><th>实现在哪</th><th>实测证据</th><th>为什么别人没有</th></tr>
+<tr><td>1</td><td>复购率当场代入算式</td><td>店主怕口径被糊弄：「28.6% 到底怎么来的？」</td><td>后台总览一眼（或按数字键 <code>1</code>）</td><td><code>assets/admin.js</code> 总览渲染 + <code>/api/admin/overview</code></td><td>U08 近 30 天 2 ÷ 7 = 28.6%、U09 切「全部」3 ÷ 7 = 42.9%，算式与复购会员明细同屏</td><td>同题默认只给一个百分比；这里把分子分母、窗口规则（按会员去重、未来过不算分母）和逐人明细摆在一起</td></tr>
+<tr><td>2</td><td>一键跑完整剧本（副本上跑，不动真实数据）</td><td>现场给评委/新店员演示要手点 10 步，5 分钟不够；又怕演示把真数据弄乱</td><td>后台「店铺设置」→ 点「一键跑完整剧本」</td><td><code>assets/admin.js</code> <code>runDemo()</code> → <code>POST /api/admin/demo-run</code></td><td><code>_qa21_diy.py</code> D9：steps=10、bad=[]、<strong>time=0.01s</strong>，真实数据前后不变</td><td>默认答案要么没有一键、要么直接在真数据上「重置」，演示完老板的会员/订单没了</td></tr>
+<tr><td>3</td><td>同意闸 + 逐人拦截留痕</td><td>群发怕骚扰、怕退订后还收到；出了事却查不到是谁被拦、为什么</td><td>「发提醒」→ 选人群/方式 →「按同意发提醒」</td><td><code>assets/admin.js</code> 发提醒 + <code>app.py</code> remind 逐人校验 consent</td><td>U12：全部 10 位只发 5 位、拦 5 位，逐人写原因；U07/U12b 退订后拦截、消息列表 0 条</td><td>默认做法是「过滤一下列表」；这里是发送时逐人重新校验 + 拦截也写批次记录可审计</td></tr>
+<tr><td>4</td><td>换数据：样表 + 行号级报错 + 数据不动 + 合并/替换</td><td>老板手里已有会员表/订单表，导错一行不敢用；技术员不在就换不了数据</td><td>后台「换数据」→「下载样表」→ 填好选文件 →「导入数据」</td><td><code>assets/admin.js</code> <code>doImport()/runImport()</code> + <code>app.py</code> <code>/api/admin/import</code></td><td>D5 会员表 5 处错逐行报（第 2 行「称呼」…第 6 行「编号」）数据不变；D6 订单 3 处错；D7 合并导入 会员+2 订单+3 → 复购率 50%；D8 替换清场</td><td>默认是「上传个 CSV 就完事」：错一行整表不说明；这里报错到「第几行哪个字段」，还分「合并/替换」两种导法</td></tr>
+<tr><td>5</td><td>今天的新发现 + ? 功能地图 + 数字键 1–7 + 大字模式</td><td>店员/顾客不知道还有这些功能，也不会用键盘；老人看不清</td><td>按 <code>?</code> 打开功能地图；后台按 <code>1–7</code> 切菜单</td><td><code>assets/common.js</code> <code>startDiscovery()/installFeatureMap()</code>；<code>admin.js</code> keydown 1–7；<code>member.js</code> <code>#btn-big</code></td><td>U01/U02 顾客端 6 条轮换；U04 大字根字号 20px 且不溢出；A12 <code>?</code> 弹出 <code>#help-map</code>；A01–A13 二次元 13/13</td><td>同题通常只做一张静态说明；这里每次打开轮换一条、按 <code>?</code> 随时可查、键盘可用</td></tr>
+</table>
+<h2>十、二次元元素（原创吉祥物「券券」，共 4 处可见）</h2>
+<table>
+<tr><th>#</th><th>在哪</th><th>是什么（原创 / 无外部素材）</th><th>截图</th></tr>
+<tr><td>1</td><td>顾客端首屏 + 后台顶部 ACG 条</td><td>原创 SVG 吉祥物「券券」（粉色小券票带笑脸、头顶小星星）+ 对话气泡（5 条台词轮换，点它会换）+ 徽章「元气值 N · Lv.x」（每点 3 次升 1 级）+ 贴纸（✨ 复购 +1 / 🍜 再来一碗 / 🎂 生日月快乐 / 💚 常客回家 / 🌸 券券在线 轮换）</td><td><code>screenshots/15-acg-member-landing.png</code>、<code>19-acg-admin.png</code></td></tr>
+<tr><td>2</td><td>「今天的新发现」条带</td><td>券券小头像（内联 SVG）加在「今天的新发现」前</td><td><code>16-acg-member-petted.png</code></td></tr>
+<tr><td>3</td><td>「简洁模式」按钮</td><td>一键收起二次元（<code>body.acg-off</code>：ACG 条、头像全部隐藏；按钮变「二次元模式」），记在 <code>localStorage</code> <code>saig21.acg.off</code>；刷新/重开保持</td><td><code>17-acg-simple-mode.png</code></td></tr>
+<tr><td>4</td><td>入会后会员页</td><td>ACG 条仍在会员页顶部，元气值一路累积（点 3 次 → Lv.2）</td><td><code>18-acg-member-view.png</code></td></tr>
+</table>
+<ul>
+<li>二次元只在「装饰层」，不挡主流程（入会大按钮、核销、提醒、退订都不变）；<code>prefers-reduced-motion</code> 下动画停；手机 ≤640px 自动换行、无横向溢出（A08 量到 scrollWidth=390）。</li>
+<li>文案里不出现任何已有 IP 角色名；全为手写 SVG，无网络图片。</li>
+</ul>
+<h2>十一、复跑命令</h2>
+<pre>cd 订单\SAIG21-repurchase
+python tests\verify.py          # 80/80
+node tests\cdp-e2e.mjs          # 20/20
+python tests\acg-e2e.mjs         # 13/13（二次元）
+cd ..\..\   ; python 团队\_qa21_diy.py   # DIY 独立探针 16/16</pre>
   <footer>SAIG #21 · 陶仙居鱼籽炸酱面 · 老顾客复购助手（演示版）· 本机演示数据 · 短信与微信为演示通道，不真发</footer>
 </div>
 </body>

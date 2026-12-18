@@ -17,10 +17,10 @@
 | `xiaohongshu/xhs-01..06.png` | 6 张图文成品（直接上传） |
 | `export/*.pdf` / `export/*.png` | 3 份印刷 PDF（矢量、426×600 mm、1 页）+ 3 张 PNG 预览（1610×2268） |
 | `小红书文案.md` | 3 个标题、正文、7 个标签、评论区首条、发布检查清单 |
-| `assets/` | `base.css`、`xhs.css`、`art/bowl.svg`（自绘矢量碗）、`fonts/`（OFL 字体） |
+| `assets/` | `base.css`、`xhs.css`、`diy.css`+`diy.js`（DIY/五亮点/籽仔）、`art/bowl.svg`（自绘矢量碗）、`fonts/`（OFL 字体） |
 | `index.html` | 交付预览页（作品集 + 规格核对 + 价格表） |
-| `screenshots/` | 11 张真实运行截图（1440×900） |
-| `tests/` | `check_outputs.py`、`shots.mjs` 与两份实测报告 |
+| `screenshots/` | 16 张真实运行截图（1440×900；20–24 为 DIY/R7/二次元） |
+| `tests/` | `check_outputs.py`、`shots.mjs`、`diy-e2e.mjs` 与三份实测报告 |
 | `规格.md` `检查标准.md` `验收自查.md` `demo-script.md` `来源与许可.md` `AI标识清单.md` `交付说明.md` | 过程与交付文档 |
 
 ## 改字 / 改价（30 秒）
@@ -40,6 +40,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\export.ps1 -Html 订�
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\export.ps1 -Html 订单\SAIG20-poster\posters\menu-01.html          -Out 订单\SAIG20-poster\export\menu-01.png -Width 1610 -Height 2268
 # 小红书 6 张（1242×1656；把 NAME 换成 xhs-01-cover / xhs-02-ingredients / xhs-03-lunch-combo / xhs-04-noodles / xhs-05-snacks-drinks / xhs-06-visit）
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\export.ps1 -Html 订单\SAIG20-poster\xiaohongshu\NAME.html -Out 订单\SAIG20-poster\xiaohongshu\NAME.png -Width 1242 -Height 1656
+```
+
+
+## DIY · 一键 · 五亮点 · 二次元（12-18 返修新增）
+
+- **DIY 面板**：`index.html` 的「05 三分钟改成你自己的（DIY）」——店名/菜名/标语/主色/招牌价/卤蛋价/豆浆价/口令 共 9 格；「应用并保存」写 localStorage `txj20.diy.v1`，刷新还在；「恢复默认」「恢复默认菜单」「一键清空」要口令（默认 **8888**，不预填，可改）。
+- **换数据**：`下载样表` → CSV 三列 `分类,菜品,价格` → `选择 CSV`；坏表报 `第 N 行：字段「价格」是「abc」，不是数字` 且不覆盖；好表进 DIY 预览表与生成海报，`#price` 原表不动。
+- **一键**：`#diy-gen` 生成 1080×1350 PNG（canvas，字体 ready 后画，含「AI 生成」与籽仔头像）；`#diy-check` 合规自检（14 词表与 `check_outputs.py` 同源）；`#diy-exportlog` 导出使用记录；`#diy-clear` 清空。
+- **五亮点**：活算式 / 一键出图 / CSV 换菜单 / 一键合规自检 / 今天的新发现 + `?` 功能地图（8 条轮换、键 `g d i c n`）。
+- **二次元**：原创吉祥物「籽仔」（7 粒鱼籽团子 SVG）在首屏 ACG 条、新发现小头像、预览贴纸、生成的海报里；5 句台词点击轮换；`#acg-toggle` 一键「简洁模式」（`txj20.acg.off`，刷新保留）；`prefers-reduced-motion` 停动效。
+- **自测**：见下。
+
+```
+python tests\check_outputs.py   → 42/42 PASSED
+node   tests\shots.mjs          → SHOTS OK（11 张 1440×900，0 error）
+node   tests\diy-e2e.mjs        → DIY E2E 16/16 PASSED，pageErrors 0（自动起 http.server 8165 + Chrome 9465，截图 20–24）
 ```
 
 ## 自测（在 `订单/SAIG20-poster/` 执行）

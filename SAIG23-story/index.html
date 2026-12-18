@@ -19,7 +19,7 @@ body{background:var(--bg);color:var(--ink);font-family:"T",system-ui,-apple-syst
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit;font-size:13px;color:var(--ink)}
 a{color:var(--brick)}
-.top{background:linear-gradient(135deg,#22414E 0%,#18333E 100%);color:#F7F0E1;border-bottom:3px solid var(--gold)}
+.top{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-d) 100%);color:#F7F0E1;border-bottom:3px solid var(--gold)}
 .top-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand svg{width:38px;height:38px;flex:0 0 auto}
@@ -59,11 +59,22 @@ h1 .q{color:var(--brick)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .05s,box-shadow .15s}
 .btn:hover{border-color:var(--brick);color:var(--brick)}
 .btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(180deg,#B34233,#9C3325);border-color:var(--brick-d);color:#FFF6E8;box-shadow:0 2px 0 rgba(90,30,22,.35)}
+.btn.primary{background:linear-gradient(180deg,var(--brick),var(--brick-d));border-color:var(--brick-d);color:#FFF6E8;box-shadow:0 2px 0 rgba(90,30,22,.35)}
 .btn.primary:hover{color:#fff;filter:brightness(1.04)}
-.btn.teal{background:linear-gradient(180deg,#2C5363,#22414E);border-color:#18333E;color:#F6EFDE}
+.btn.teal{background:linear-gradient(180deg,var(--teal),var(--teal-d));border-color:var(--teal-d);color:#F6EFDE}
 .btn.teal:hover{color:#fff;filter:brightness(1.06)}
 .btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.nw{display:inline-block;font-size:9.5px;line-height:1;font-weight:800;color:#fff;background:var(--brick);border-radius:4px;padding:3px 4px;margin-left:4px;vertical-align:middle}
+.discovery{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#FFFDF8;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.dv-tag{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;background:var(--brick);border-radius:6px;padding:2px 6px;flex:0 0 auto}
+.dv-k{font-size:12px;font-weight:800;color:var(--brick);white-space:nowrap}
+.dv-text{font-size:12.5px;color:#333;flex:1;min-width:160px;line-height:1.55}
+.dv-streak{font-size:11.5px;color:var(--muted);white-space:nowrap;margin-left:auto}
+kbd{display:inline-block;font-family:Consolas,monospace;font-size:12px;background:#F3EEE2;border:1px solid #D8D0BE;border-bottom-width:2px;border-radius:5px;padding:1px 6px;margin-right:4px;color:#333}
+ul.keys{list-style:none;margin:10px 0 4px;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.keys li{display:flex;align-items:baseline;gap:6px;font-size:13px;line-height:1.6}
+ul.keys li span{color:#444}
+@media(max-width:820px){.discovery{gap:6px}.dv-streak{margin-left:0}}
 .btn.ghost{background:transparent}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn:disabled:hover{border-color:var(--line);color:var(--ink)}
@@ -181,6 +192,54 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
   #srcTable{min-width:940px}
   #tTable{min-width:820px}
 }
+
+/* ===== DIY ===== */
+.diy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.fld label{font-size:12px;color:var(--muted);font-weight:600}
+.fld input[type=text],.fld input[type=password],.fld input[type=number],.fld select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;font-size:13px;width:100%}
+.fld .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fld input[type=color]{width:46px;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.diy-prev{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:#FAF7EF;margin-bottom:10px}
+.diy-prev .pv-k{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.diy-prev .pv-n{font-family:"B",serif;font-size:21px;font-weight:800;line-height:1.3}
+.diy-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0}
+.diy-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brick),var(--gold));transition:width .25s}
+.errbox{border:1px solid #E3B8A8;background:#FBEFE9;color:#8A2D22;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:8px;text-align:left}
+.errbox ul{margin:4px 0 0 18px;padding:0}
+.errbox b{font-weight:700}
+.okbox{border:1px solid #B9D3BF;background:#EEF5EF;color:#2F5D4A;border-radius:10px;padding:9px 12px;font-size:12.5px;margin-top:8px;text-align:left}
+.sample{background:#F7F3E8;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.55;overflow:auto;max-height:300px;white-space:pre;margin:0}
+.modal{position:fixed;inset:0;background:rgba(20,24,28,.45);display:flex;align-items:center;justify-content:center;z-index:120;padding:16px}
+.modal[hidden]{display:none}
+.modal .box{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:360px;width:100%;padding:18px 18px 14px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.modal h3{margin:0 0 6px;font-size:16px}
+.modal p{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.modal input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10px}
+@media(max-width:820px){.diy-grid{grid-template-columns:1fr}}
+
+/* ===== 二次元小助手（原创吉祥物「砖砖」） ===== */
+.acg-face{width:22px;height:22px;display:inline-block;vertical-align:-5px;margin-right:2px;flex:0 0 auto}
+.acg-face svg{width:22px;height:22px;display:block}
+.acg-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(100deg,#ffe9f2 0%,#eaf3ff 55%,#fff6dd 100%);border:1px solid #f3c3d9;border-radius:14px;padding:8px 12px;margin:0 0 12px}
+.acg-mascot{width:56px;height:56px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;flex:0 0 auto;transition:transform .15s}
+.acg-mascot:hover{transform:translateY(-2px) rotate(-3deg)}
+.acg-mascot svg{width:56px;height:56px;display:block}
+.acg-say{flex:1 1 240px;min-width:0;line-height:1.45}
+.acg-tag{display:inline-block;font-size:11px;font-weight:700;color:#b23f73;background:#fff;border:1px solid #f3c3d9;border-radius:999px;padding:1px 8px;margin-right:6px}
+.acg-line{display:block;font-size:13.5px;color:#28324a;margin-top:3px}
+.acg-line.swap{animation:acgFade .3s ease}
+.acg-energy{font-size:12px;font-weight:700;color:#7a4b00;background:#fff4c8;border:1px solid #ecd79a;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.acg-sticker{font-size:12px;color:#1c6a43;background:#e7f7ec;border:1px solid #b8e2c6;border-radius:999px;padding:2px 10px;white-space:nowrap;display:inline-block}
+.acg-sticker.pop,.acg-energy.pop{animation:acgPop .3s ease}
+.acg-toggle{font-size:12px;border:1px solid #d8c3a0;background:#fffdf7;color:#3a2a14;border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.acg-toggle[aria-pressed="true"]{background:#3a2a14;color:#fffdf7;border-color:#3a2a14}
+@keyframes acgFade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes acgPop{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+body.acg-off .acg-bar{display:none}
+body.acg-off .acg-face{display:none}
+@media(max-width:600px){.acg-mascot,.acg-mascot svg{width:46px;height:46px}.acg-bar{padding:7px 9px;gap:6px}.acg-say{flex-basis:180px}}
+@media (prefers-reduced-motion: reduce){.acg-mascot,.acg-line.swap,.acg-sticker.pop,.acg-energy.pop{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -195,25 +254,38 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
         <path d="M8 36h32" stroke="#22414E" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
       <div>
-        <div class="kicker">江岸区墨以文化 · SAIG23 · 订单 #23 · B60</div>
-        <div class="name">江岸老街故事讲解</div>
+        <div class="kicker" id="brandKicker">江岸区墨以文化 · SAIG23 · 订单 #23 · B60</div>
+        <div class="name" id="brandName">江岸老街故事讲解</div>
       </div>
     </div>
     <div class="chips">
-      <span class="chip">10 栋老建筑 + 1 条街区 · 每句有出处</span>
+      <span class="chip" id="chipTagline">10 栋老建筑 + 1 条街区 · 每句有出处</span>
       <span class="chip">中文 / English · 语音问答</span>
       <span class="chip chip-offline">● 离线 · 资料来自公开政府页面</span>
+      <button type="button" class="chip" id="helpBtn" style="cursor:pointer;background:transparent" title="快捷键与功能地图">按 ? 打开功能地图</button>
       <button class="langbtn" id="langBtn" type="button" title="切换界面语言 / Switch language">EN</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
+  <section class="acg-bar" id="acg-bar" aria-label="二次元小助手">
+    <button type="button" class="acg-mascot" id="acg-mascot" title="点我换一句" aria-label="砖砖，点一下换一句"></button>
+    <div class="acg-say">
+      <span class="acg-tag">砖砖 · 原创讲解小助手</span>
+      <span class="acg-line" id="acg-line">每句都有出处，我陪你一间一间看～</span>
+    </div>
+    <span class="acg-energy" id="acg-energy">✦ 元气值 0 · Lv.1</span>
+    <span class="acg-sticker" id="acg-sticker">🧱 今天也开讲</span>
+    <button type="button" class="acg-toggle" id="acg-toggle" aria-pressed="false">简洁模式</button>
+  </section>
+
   <div class="tabs" id="tabs">
     <button type="button" data-tab="ask" class="on"><span class="tn">1</span><span class="tl">问一句</span><span class="ts">问答</span></button>
     <button type="button" data-tab="src"><span class="tn">2</span><span class="tl">出处清单</span><span class="ts">出处</span></button>
-    <button type="button" data-tab="test"><span class="tn">3</span><span class="tl">20 条测试题</span><span class="ts">测试</span></button>
+    <button type="button" data-tab="test"><span class="tn">3</span><span class="tl" id="tabTestLbl">20 条测试题</span><span class="ts">测试</span></button>
     <button type="button" data-tab="about"><span class="tn">4</span><span class="tl">说明与记录</span><span class="ts">说明</span></button>
+    <button type="button" data-tab="diy"><span class="tn">5</span><span class="tl">DIY 改造</span><span class="ts">DIY</span><span class="nw">新</span></button>
   </div>
 
   <!-- ① 问答 -->
@@ -224,6 +296,15 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
         <h1 id="askH1">先选一栋老房子，<span class="q">再问一句</span></h1>
         <p class="sub" id="askSub">答案只来自公开政府页面，每条都标出处；资料里没有的，会直接说「暂无确切资料」。</p>
       </div>
+    </div>
+    <div class="discovery" id="discoveryBar">
+      <span class="acg-face" id="acg-face" aria-hidden="true"></span>
+      <span class="dv-tag">新</span>
+      <span class="dv-k">今天的新发现</span>
+      <span class="dv-text" id="discoveryText">—</span>
+      <button type="button" class="btn sm" id="discoveryAsk">问这条</button>
+      <button type="button" class="btn sm ghost" id="discoveryNext">换一条</button>
+      <span class="dv-streak" id="streakText">今日已查 0 条 · 连续 0 天</span>
     </div>
     <div class="ask-grid">
       <div>
@@ -238,6 +319,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
           <div class="flex" style="margin-top:9px">
             <button class="btn primary" id="askBtn" type="button">查资料</button>
             <button class="btn" id="micBtn" type="button" title="语音输入">🎤 语音输入</button>
+            <button class="btn" id="randomBtn" type="button" title="从当前资料里随机抽一个真实问题考考它">🎲 随机抽一题</button>
             <label class="small" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="speakChk"> 自动朗读</label>
           </div>
           <p class="hint" id="askHint">支持中文 / English。也可点下面任一句示例。</p>
@@ -311,7 +393,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
       </div>
     </div>
     <div class="scorebox">
-      <div class="big" id="tScore">—<small> / 20</small></div>
+      <div class="big" id="tScore">—<small> / <span id="tTotal">20</span></small></div>
       <div class="txt" id="tScoreTxt">还没运行。点右上角「运行 20 条测试」。</div>
     </div>
     <div class="card">
@@ -391,15 +473,118 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
       </div>
     </div>
   </section>
+
+  <!-- ⑤ DIY -->
+  <section class="panel" id="panel-diy">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">⑤ DIY · 不改代码，三分钟改成你自己的</div>
+        <h1>改单位名、主色、数据，<span class="q">在这里就能改</span></h1>
+        <p class="sub">左边改品牌与阈值（即时预览、刷新保留）；右边换成你自己的问答数据（JSON，带校验与样表）。所有数据只存在这台设备的浏览器里。</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="diyRun" type="button">▶ 一键演示完整流程</button>
+        <button class="btn" id="diyExport" type="button">一键导出整包 JSON</button>
+      </div>
+    </div>
+    <div class="diy-grid">
+      <div class="card">
+        <h3>1 · 改品牌与参数 <span class="tag">即时生效 · 刷新保留</span></h3>
+        <div class="diy-prev">
+          <div class="pv-k">预览 Preview</div>
+          <div class="pv-n" id="diyPvName">江岸老街故事讲解</div>
+          <div class="small" id="diyPvOrg">江岸区墨以文化 · SAIG23 · 订单 #23 · B60</div>
+        </div>
+        <div class="fld"><label for="diyOrg">单位 / 品牌名（页头左上）</label><input type="text" id="diyOrg" maxlength="40" value="江岸区墨以文化"></div>
+        <div class="fld"><label for="diyName">系统名称（页头大字）</label><input type="text" id="diyName" maxlength="24" value="江岸老街故事讲解"></div>
+        <div class="fld"><label for="diyTagline">顶部一句话</label><input type="text" id="diyTagline" maxlength="44" value="10 栋老建筑 + 1 条街区 · 每句有出处"></div>
+        <div class="fld"><label>主色（按钮 / 强调）与辅助色（顶栏）</label>
+          <div class="row2"><input type="color" id="diyBrick" value="#a83a2c" aria-label="主色"><input type="color" id="diyTeal" value="#22414e" aria-label="辅助色"><span class="small">点色块选择，全站同步换色</span></div>
+        </div>
+        <div class="fld"><label for="diyThresh">命中阈值（1–12，默认 4；越高越保守）</label><input type="number" id="diyThresh" min="1" max="12" step="1" value="4"></div>
+        <div class="fld"><label for="diyPin">管理员 PIN（默认 2323；恢复默认 / 清除导入数据时输入）</label><input type="password" id="diyPin" maxlength="12" value="2323" autocomplete="off"></div>
+        <div class="flex">
+          <button class="btn primary" id="diySaveBtn" type="button">保存并应用</button>
+          <button class="btn ghost" id="diyResetBtn" type="button">恢复默认</button>
+        </div>
+        <p class="hint">改任意一项会立即预览并写入本机；刷新后仍在。恢复默认只重置品牌与参数，需输入 PIN。</p>
+      </div>
+      <div class="card">
+        <h3>2 · 换成你的数据 <span class="tag" id="diyDataTag">内置 9 来源</span></h3>
+        <p class="hint" style="margin-top:0">支持 JSON（主格式）：sources 来源、buildings 地点、qa 问答、tests 测试题（可选，不填会自动生成）。导入前逐项校验，出错不改动现有数据。</p>
+        <div class="flex" style="margin-bottom:8px">
+          <button class="btn" id="diySampleBtn" type="button">下载样表 JSON</button>
+          <label class="btn" for="diyFile" style="cursor:pointer">选择 JSON 文件</label>
+          <input type="file" id="diyFile" accept=".json,application/json" class="hidden">
+          <button class="btn primary" id="diyImportBtn" type="button">导入并替换数据</button>
+          <button class="btn ghost" id="diyClearDataBtn" type="button">清除导入数据</button>
+        </div>
+        <div class="small" id="diyFileInfo">还没选文件。可以先点「下载样表 JSON」，照着改成自己的。</div>
+        <div class="errbox" id="diyErr" hidden></div>
+        <div class="okbox" id="diyOk" hidden></div>
+        <h3 style="margin-top:14px">当前数据 <span class="tag" id="diyModeTag">内置</span></h3>
+        <div class="stat-row" id="diyStats"></div>
+        <div class="diy-bar"><i id="diyBar"></i></div>
+        <div class="small" id="diyRunOut">点右上角「▶ 一键演示完整流程」：用当前品牌与数据答一问 → 跑完所有测试题 → 给出结果摘要（通常 1 秒内）。</div>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>3 · 数据文件长这样（可复制保存为 my-data.json）</h3>
+        <pre class="sample" id="diySamplePreview"></pre>
+        <p class="hint">最少需要 1 个来源、1 个地点、1 条问答。每条问答的 src 必须指向已有来源编号；tests 里 exp 取 hit / none / human。</p>
+      </div>
+      <div class="card">
+        <h3>4 · 企业使用要点</h3>
+        <ul class="check">
+          <li><b>谁可以改：</b>任何人打开「⑤ DIY 改造」即可改品牌、阈值、PIN 和数据；破坏性操作（恢复默认 / 清除导入数据）要输入 PIN。</li>
+          <li><b>数据在哪：</b>只存在本机浏览器 localStorage（配置 saig23:cfg:v1、数据 saig23:data:v1、使用记录 saig23:log:v1），不上传。</li>
+          <li><b>留下记录：</b>每次问答、跑测试、导入数据都会进使用记录，可在「④ 说明与记录」导出 CSV。</li>
+          <li><b>离线可用：</b>不调用外部接口，断网、内网照常运行；导出的整包 JSON 可交给同事或换机器再导入。</li>
+          <li><b>可回退：</b>导入失败不改动原数据；改坏了点「恢复默认」或「清除导入数据」即可回到内置内容。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
+<div class="modal" id="helpModal" hidden>
+  <div class="box">
+    <h3>键盘快捷键 · 功能地图</h3>
+    <ul class="keys">
+      <li><kbd>?</kbd><span>打开这张功能地图</span></li>
+      <li><kbd>1</kbd>–<kbd>5</kbd><span>切换 问一句 / 出处清单 / 测试题 / 说明 / DIY</span></li>
+      <li><kbd>/</kbd><span>跳到提问框</span></li>
+      <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>立刻查资料</span></li>
+      <li><kbd>R</kbd><span>随机抽一题（用真实数据考它）</span></li>
+      <li><kbd>Esc</kbd><span>关闭弹层</span></li>
+    </ul>
+    <p class="hint">手机端：五个页签直接点；首屏「今天的新发现」可点「换一条」。</p>
+    <div class="flex" style="justify-content:flex-end"><button class="btn primary" id="helpClose" type="button">知道了</button></div>
+  </div>
+</div>
+<div class="modal" id="pinModal" hidden>
+  <div class="box">
+    <h3>需要管理员 PIN</h3>
+    <p id="pinReason">请输入管理员 PIN 确认操作。</p>
+    <input type="password" id="pinInput" maxlength="12" placeholder="管理员 PIN（默认 2323）" autocomplete="off">
+    <div class="hint bad" id="pinErr" hidden>PIN 不正确，请再试一次。</div>
+    <div class="flex" style="justify-content:flex-end">
+      <button class="btn ghost" id="pinCancel" type="button">取消</button>
+      <button class="btn primary" id="pinOk" type="button">确认</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script>/* SAIG23 · 江岸老街故事讲解 — 全部代码自建（未复制任何模板） */
 (function () {
   'use strict';
 
-  var CFG = { id: 'SAIG23', order: '#23', org: '江岸区墨以文化', version: '1.0.0', accessed: '2026-12-18' };
+  var DEFAULT_CFG = { id: 'SAIG23', order: '#23', org: '江岸区墨以文化', name: '江岸老街故事讲解', tagline: '10 栋老建筑 + 1 条街区 · 每句有出处', version: '1.0.0', accessed: '2026-12-18', threshold: 4, brick: '#A83A2C', teal: '#22414E', pin: '2323' };
+  var CFG = JSON.parse(JSON.stringify(DEFAULT_CFG));
   var STORE_LOG = 'saig23:log:v1';
+  var STORE_CFG = 'saig23:cfg:v1';
+  var STORE_DATA = 'saig23:data:v1';
   var MAX_LOG = 200;
 
   /* ================= 1. 来源（9 个政府公开页面，逐字摘录） ================= */
@@ -810,8 +995,9 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 
     var fg0 = detectForeign(nq);
     if (fg0 && !det) return { kind: 'none', b: mentioned, raw: raw, foreign: fg0 };
-    if (best && bestToken > 0 && bestScore >= 4) {
-      var out = { kind: 'hit', item: best, b: best.b, score: bestScore, raw: raw, second: (second && secondScore >= 4 && second.id !== best.id) ? second : null, mentioned: mentioned };
+    var THR = Math.max(1, Math.min(20, parseInt(CFG.threshold, 10) || 4));
+    if (best && bestToken > 0 && bestScore >= THR) {
+      var out = { kind: 'hit', item: best, b: best.b, score: bestScore, raw: raw, second: (second && secondScore >= THR && second.id !== best.id) ? second : null, mentioned: mentioned };
       return out;
     }
     var rtZh = RT.some(function (t) { return nq.indexOf(t) >= 0; });
@@ -823,6 +1009,9 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
   }
 
   function phonesOf(bId) {
+    var B = bldById(bId);
+    if (B && B.phone) return { p: B.phone, s: B.phoneSrc || '' };
+    if (S.custom) return null;
     var map = {
       b02: { p: '027-82835088', s: 'S03' },
       b03: { p: '027-82735576', s: 'S04' },
@@ -856,6 +1045,8 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     { id: 'T20', q: '宋庆龄旧居现在门票多少钱？', type: '转人工', exp: 'human' }
   ];
 
+  var ORIG = { src: SRC, buildings: BUILDINGS, qa: QA, tests: TESTS };
+
   /* ================= 6. 工具 ================= */
   function $(id) { return document.getElementById(id); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -873,7 +1064,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
   }
 
   /* ================= 7. 状态 ================= */
-  var S = { lang: 'zh', tab: 'ask', bld: null, cur: null, logs: [], fontsReady: false, busy: false, testRun: [], speak: false };
+  var S = { lang: 'zh', tab: 'ask', bld: null, cur: null, logs: [], fontsReady: false, busy: false, testRun: [], speak: false, custom: false };
 
   var LOG_KEY = STORE_LOG;
   function loadLogs() { try { var a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); S.logs = Array.isArray(a) ? a : []; } catch (e) { S.logs = []; } }
@@ -882,6 +1073,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     S.logs.unshift({ t: nowStr(), b: bId ? (bldById(bId) ? bldById(bId).name : bId) : '—', q: String(q || '').slice(0, 60), k: kind });
     if (S.logs.length > MAX_LOG) S.logs.length = MAX_LOG;
     saveLogs(); renderLogs();
+    try { renderAcg(true); } catch (e) { /* 忽略 */ }
   }
 
   /* ================= 8. 语言 ================= */
@@ -941,6 +1133,27 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
   };
   function T(key) { return I18N[S.lang][key] || I18N.zh[key] || key; }
 
+  function applyDataLabels() {
+    var tab = $('tabTestLbl'); if (tab) tab.textContent = TESTS.length + (S.lang === 'en' ? ' test questions' : ' 条测试题');
+    var tot = $('tTotal'); if (tot) tot.textContent = TESTS.length;
+    if (!S.custom) return;
+    $('srcH1').innerHTML = SRC.length + (S.lang === 'en' ? ' sources, <span class="q">quoted line by line</span>' : ' 个来源，<span class="q">一条一条抄给你</span>');
+    $('srcSub').textContent = S.lang === 'en'
+      ? 'Custom dataset: ' + SRC.length + ' sources, ' + QA.length + ' Q&A pairs. Check each source and its permission yourself.'
+      : '自定义数据集：共 ' + SRC.length + ' 个来源、' + QA.length + ' 条问答。请自行核对每条来源与使用授权。';
+    $('testH1').innerHTML = TESTS.length + (S.lang === 'en' ? ' test questions — <span class="q">how many right?</span>' : ' 道测试题，<span class="q">对几道？</span>');
+    $('testSub').textContent = S.lang === 'en'
+      ? 'Tests come from the imported dataset. A hit counts only when it lands on the expected entry.'
+      : '测试题来自导入的数据集：命中预期条目，或按预期正确拒答 / 转人工，才算对。';
+    $('askSub').textContent = S.lang === 'en'
+      ? 'Answers come only from the imported dataset, each with a source. If the material has nothing, the page says “No confirmed information”.'
+      : '答案只来自导入的数据集，每条都标出处；资料里没有的，会直接说「暂无确切资料」。';
+    $('aboutSub').textContent = S.lang === 'en'
+      ? 'Custom dataset: three steps, decision rules, places, voice notes, limits and usage log.'
+      : '自定义数据集：三步用法、判定规则、收录地点、语音说明、边界、红线与使用记录。';
+    $('bldTag').textContent = BUILDINGS.length + (S.lang === 'en' ? ' places' : ' 处');
+  }
+
   function applyLang() {
     var L = I18N[S.lang];
     document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-CN';
@@ -955,8 +1168,9 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     $('ansEmpty').innerHTML = L.empty;
     $('ansAltSummary').textContent = L.ansAltSummary;
     $('ansMoreH').textContent = L.moreH;
-    var sc = document.querySelector('#speakChk'); // checkbox 文本在 label 内
-    renderBuildings(); renderSources(); renderTest(); renderAbout(); renderLogs(); renderQuick();
+    applyDataLabels();
+    renderBuildings(); renderSources(); renderTest(); renderAbout(); renderLogs(); renderQuick(); renderDiyStats();
+    renderDiscovery(false); renderStreak();
     if (S.cur) showResult(S.cur);
   }
 
@@ -980,7 +1194,10 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
   function renderQuick() {
     var box = $('quickQ'); if (!box) return;
     var list = S.bld ? QA.filter(function (q) { return q.b === S.bld; }) : QA.slice(0, 1);
-    if (!S.bld) list = ['Q001', 'Q010', 'Q040', 'Q060', 'Q090'].map(function (id) { return byId(QA, id); }).filter(Boolean);
+    if (!S.bld) {
+      var seeds = ['Q001', 'Q010', 'Q040', 'Q060', 'Q090'].map(function (id) { return byId(QA, id); }).filter(Boolean);
+      list = seeds.length ? seeds : QA.slice(0, 6);
+    }
     var html = '';
     list.slice(0, 6).forEach(function (q) {
       var t = S.lang === 'en' ? q.qe : q.q;
@@ -1132,6 +1349,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     var res = search(text, S.bld);
     showResult(res);
     log(text, res.b || S.bld, res.kind);
+    if (res.kind !== 'empty') touchStreak();
     if (res.kind === 'empty') { $('ansBody').classList.add('hidden'); $('ansEmpty').classList.remove('hidden'); }
     if (!silent) { /* 保持页面 */ }
     return res;
@@ -1206,8 +1424,8 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     S.busy = false;
     renderTest();
     var pass = out.filter(function (o) { return o.pass; }).length;
-    log('20 条测试', null, 'test');
-    toast((S.lang === 'en' ? 'Tests: ' : '20 条测试：') + pass + '/20');
+    log(TESTS.length + ' 条测试', null, 'test');
+    toast((S.lang === 'en' ? 'Tests: ' : TESTS.length + ' 条测试：') + pass + '/' + TESTS.length);
     return { pass: pass, total: out.length, rows: out };
   }
 
@@ -1225,17 +1443,18 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 
   function renderTest() {
     var tb = $('tBody'); if (!tb) return;
+    var N = TESTS.length, line = Math.ceil(N * 0.9);
     if (!S.testRun.length) {
-      tb.innerHTML = '<tr><td colspan="8" class="empty">点上方「运行 20 条测试」。</td></tr>';
-      $('tScore').innerHTML = '—<small> / 20</small>';
-      $('tScoreTxt').textContent = S.lang === 'en' ? 'Not run yet.' : '还没运行。点右上角「运行 20 条测试」。';
+      tb.innerHTML = '<tr><td colspan="8" class="empty">' + (S.lang === 'en' ? 'Tap “Run the ' + N + ' tests” above.' : '点上方「运行 ' + N + ' 条测试」。') + '</td></tr>';
+      $('tScore').innerHTML = '—<small> / <span id="tTotal">' + N + '</span></small>';
+      $('tScoreTxt').textContent = S.lang === 'en' ? 'Not run yet.' : '还没运行。点右上角「运行 ' + N + ' 条测试」。';
       return;
     }
     var pass = S.testRun.filter(function (o) { return o.pass; }).length;
-    $('tScore').innerHTML = pass + '<small> / 20</small>';
-    $('tScore').className = 'big' + (pass < 18 ? ' fail' : '');
-    $('tScoreTxt').innerHTML = '<b>' + pass + ' / 20 ' + (S.lang === 'en' ? (pass === 20 ? 'all correct' : 'correct') : (pass === 20 ? '全部判对' : '判对')) + '</b> · ' +
-      (S.lang === 'en' ? 'acceptance line ≥ 18/20: ' : '验收线 ≥ 18/20：') + (pass >= 18 ? '✔' : '✘');
+    $('tScore').innerHTML = pass + '<small> / <span id="tTotal">' + N + '</span></small>';
+    $('tScore').className = 'big' + (pass < line ? ' fail' : '');
+    $('tScoreTxt').innerHTML = '<b>' + pass + ' / ' + N + ' ' + (S.lang === 'en' ? (pass === N ? 'all correct' : 'correct') : (pass === N ? '全部判对' : '判对')) + '</b> · ' +
+      (S.lang === 'en' ? 'acceptance line ≥ ' + line + '/' + N + ': ' : '验收线 ≥ ' + line + '/' + N + '：') + (pass >= line ? '✔' : '✘');
     tb.innerHTML = S.testRun.map(function (o, i) {
       return '<tr class="' + (o.pass ? '' : 'hl') + '"><td class="strong">' + o.t.id + '</td><td>' + esc(o.t.q) + '</td><td>' + esc(o.t.type) + '</td><td>' + esc(expText(o.t)) + '</td><td>' + kindBadge(o.r.kind) + '</td>' +
         '<td>' + (o.pass ? '<span class="okrow">✓ 正确</span>' : '<span class="badrow">✗ 错误</span>') + '</td><td>' + esc(o.note) + '</td>' +
@@ -1265,7 +1484,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
   }
 
   /* ================= 14. 页签 / 事件 ================= */
-  var TAB_KEYS = ['ask', 'src', 'test', 'about'];
+  var TAB_KEYS = ['ask', 'src', 'test', 'about', 'diy'];
   function switchTab(name) {
     if (TAB_KEYS.indexOf(name) < 0) return;
     S.tab = name;
@@ -1349,10 +1568,97 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     }
   }
 
+  /* ================= 15b. 二次元元素：原创吉祥物「砖砖」 ================= */
+  var ACG_KEY = 'saig23:acg:v1';
+  var ACG_LINES = [
+    '每句都有出处，我陪你一间一间看～',
+    '答案里都标了来源编号，点开「出处清单」就能逐条核对。',
+    '资料里没有的，我会直说「暂无确切资料」——不编，是底线。',
+    '想看全省略的界面？点右边「简洁模式」，刷新也记得。',
+    '按 ? 能打开功能地图，数字键 1–5 直接切页。'
+  ];
+  var ACG_STICKERS = ['🧱 今天也开讲', '📖 问了就有据', '🏛 老街我熟', '✨ 好问题', '🧭 再探一间'];
+  var acgS = { line: 0, stk: 0, off: 0 };
+
+  function acgFaceSvg() {
+    return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M3 10 L12 3 L21 10 Z" fill="#a83a2c"/>' +
+      '<rect x="5" y="10" width="14" height="11" rx="3" fill="#fff3df" stroke="#a83a2c" stroke-width="1.4"/>' +
+      '<circle cx="9.5" cy="14.5" r="1.3" fill="#22414e"/><circle cx="14.5" cy="14.5" r="1.3" fill="#22414e"/>' +
+      '<path d="M10 17.5 q2 1.6 4 0" fill="none" stroke="#a83a2c" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  }
+  function acgMascotSvg() {
+    return '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<path d="M9 26 L32 7 L55 26 Z" fill="#a83a2c"/>' +
+      '<path d="M13 26 h38 v27 a4 4 0 0 1 -4 4 h-30 a4 4 0 0 1 -4 -4 Z" fill="#fff3df" stroke="#a83a2c" stroke-width="2.4"/>' +
+      '<rect x="19" y="33" width="6.5" height="6.5" rx="1.5" fill="#22414e"/><rect x="38.5" y="33" width="6.5" height="6.5" rx="1.5" fill="#22414e"/>' +
+      '<path d="M26 45 q6 5 12 0" fill="none" stroke="#a83a2c" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="17.5" cy="44.5" r="2.5" fill="#ffb7c4"/><circle cx="46.5" cy="44.5" r="2.5" fill="#ffb7c4"/>' +
+      '<path d="M32 7 v-3" stroke="#22414e" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="3.4" r="1.8" fill="#e0a020"/></svg>';
+  }
+  function loadAcg() {
+    try {
+      var o = JSON.parse(localStorage.getItem(ACG_KEY) || 'null');
+      if (o && typeof o === 'object') { acgS.line = (+o.line || 0); acgS.stk = (+o.stk || 0); acgS.off = o.off ? 1 : 0; }
+    } catch (e) { /* 忽略 */ }
+  }
+  function saveAcg() { try { localStorage.setItem(ACG_KEY, JSON.stringify({ line: acgS.line, stk: acgS.stk, off: acgS.off })); } catch (e) { /* 忽略 */ } }
+  function acgEnergy() { return S.logs.length; }
+  function acgLevel(n) { return Math.min(5, 1 + Math.floor(n / 3)); }
+  function renderAcg(pop) {
+    var m = $('acg-mascot'), f = $('acg-face'), l = $('acg-line'), e = $('acg-energy'), st = $('acg-sticker');
+    if (!l) return;
+    if (m && !m.querySelector('svg')) m.innerHTML = acgMascotSvg();
+    if (f && !f.querySelector('svg')) f.innerHTML = acgFaceSvg();
+    var n = acgEnergy();
+    l.textContent = ACG_LINES[((acgS.line % ACG_LINES.length) + ACG_LINES.length) % ACG_LINES.length];
+    if (e) {
+      e.textContent = '✦ 元气值 ' + n + ' · Lv.' + acgLevel(n);
+      if (pop) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+    }
+    if (st) {
+      st.textContent = ACG_STICKERS[((acgS.stk % ACG_STICKERS.length) + ACG_STICKERS.length) % ACG_STICKERS.length];
+      if (pop) { st.classList.remove('pop'); void st.offsetWidth; st.classList.add('pop'); }
+    }
+  }
+  function applyAcgMode(off, persist) {
+    var o = !!off;
+    acgS.off = o ? 1 : 0;
+    document.body.classList.toggle('acg-off', o);
+    var t = $('acg-toggle');
+    if (t) { t.setAttribute('aria-pressed', o ? 'true' : 'false'); t.textContent = o ? '二次元模式' : '简洁模式'; }
+    if (persist) saveAcg();
+  }
+  function nextAcgLine() {
+    acgS.line = (acgS.line + 1) % ACG_LINES.length;
+    acgS.stk = (acgS.stk + 1) % ACG_STICKERS.length;
+    renderAcg(true);
+    var l = $('acg-line'); if (l) { l.classList.remove('swap'); void l.offsetWidth; l.classList.add('swap'); }
+    saveAcg();
+  }
+  function initAcg() {
+    if (!$('acg-bar')) return;
+    loadAcg();
+    renderAcg(false);
+    applyAcgMode(!!acgS.off, false);
+    $('acg-mascot').addEventListener('click', nextAcgLine);
+    $('acg-toggle').addEventListener('click', function () { applyAcgMode(!acgS.off, true); });
+  }
+
   function init() {
     loadLogs();
+    loadCfg();
+    loadStoredDataset();
     bindEvents();
+    bindDiy();
+    applyCfg();
+    syncDiyInputs();
+    var hadDisc = false; try { hadDisc = !!localStorage.getItem(DISC_KEY); } catch (e) { }
+    bindHighlights();
     applyLang();
+    renderDiscovery(hadDisc);
+    renderStreak();
+    initAcg();
     var q = readParams();
     if (q.demo) applyDemo(q.demo);
     if (q.tab) switchTab(q.tab);
@@ -1401,12 +1707,420 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     return { checks: checks, pass: checks.filter(function (c) { return c.ok; }).length, fail: checks.filter(function (c) { return !c.ok; }).length, total: checks.length };
   }
 
+  /* ================= 17b. 五亮点：新发现 / 连击 / 快捷键 / 随机抽题 ================= */
+  var DISC_KEY = 'saig23:discovery:v1';
+  var STREAK_KEY = 'saig23:streak:v1';
+
+  function discPool() {
+    var out = [];
+    if (!S.custom) {
+      ['Q011', 'Q024', 'Q042', 'Q071', 'Q080'].forEach(function (id) { var q = byId(QA, id); if (q) out.push(q); });
+    }
+    if (out.length < 5) out = QA.slice(0, Math.min(5, QA.length));
+    return out;
+  }
+  function renderDiscovery(advance) {
+    var pool = discPool(), el = $('discoveryText'); if (!el || !pool.length) return;
+    var idx = 0; try { idx = parseInt(localStorage.getItem(DISC_KEY) || '0', 10) || 0; } catch (e) { }
+    if (advance) idx = (idx + 1) % pool.length;
+    idx = ((idx % pool.length) + pool.length) % pool.length;
+    try { localStorage.setItem(DISC_KEY, String(idx)); } catch (e) { }
+    var q = pool[idx];
+    el.textContent = (S.lang === 'en' ? (q.en || q.zh) : q.zh) + ' · 来源 ' + q.src.join(' / ');
+    el.setAttribute('data-qid', q.id);
+  }
+  function streakObj() {
+    var o = { date: '', count: 0, days: 0, last: '' };
+    try { var v = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null'); if (v && typeof v === 'object') o = v; } catch (e) { }
+    return o;
+  }
+  function renderStreak() {
+    var el = $('streakText'); if (!el) return;
+    var o = streakObj(), today = todayStr(), cnt = o.date === today ? (o.count || 0) : 0;
+    el.textContent = S.lang === 'en' ? ('Checked today ' + cnt + ' · streak ' + (o.days || 0) + ' d') : ('今日已查 ' + cnt + ' 条 · 连续 ' + (o.days || 0) + ' 天');
+  }
+  function touchStreak() {
+    var o = streakObj(), today = todayStr();
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    var ys = y.getFullYear() + '-' + pad2(y.getMonth() + 1) + '-' + pad2(y.getDate());
+    if (o.date === today) o.count = (o.count || 0) + 1;
+    else { o.days = (o.last === ys) ? ((o.days || 0) + 1) : 1; o.count = 1; o.date = today; o.last = today; }
+    try { localStorage.setItem(STREAK_KEY, JSON.stringify(o)); } catch (e) { }
+    renderStreak();
+  }
+  function openHelp() { var m = $('helpModal'); if (m && m.hidden) m.hidden = false; }
+  function closeHelp() { var m = $('helpModal'); if (m) m.hidden = true; }
+  function randomAsk() {
+    if (!QA.length) return;
+    var q = QA[Math.floor(Math.random() * QA.length)];
+    S.bld = q.b || null; renderBuildings(); switchTab('ask'); $('qInput').value = q.q; ask(q.q);
+  }
+  function bindHighlights() {
+    if (!$('discoveryNext')) return;
+    $('discoveryNext').addEventListener('click', function () { renderDiscovery(true); });
+    $('discoveryAsk').addEventListener('click', function () {
+      var q = byId(QA, $('discoveryText').getAttribute('data-qid')); if (!q) return;
+      S.bld = q.b; renderBuildings(); switchTab('ask'); $('qInput').value = q.q; ask(q.q);
+    });
+    $('randomBtn').addEventListener('click', randomAsk);
+    $('helpBtn').addEventListener('click', openHelp);
+    $('helpClose').addEventListener('click', closeHelp);
+    $('helpModal').addEventListener('click', function (ev) { if (ev.target === this) closeHelp(); });
+    document.addEventListener('keydown', function (ev) {
+      var t = (ev.target && ev.target.tagName || '').toLowerCase();
+      var typing = (t === 'input' || t === 'textarea' || t === 'select');
+      if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); switchTab('ask'); ask(); return; }
+      if (ev.key === 'Escape') { if ($('helpModal') && !$('helpModal').hidden) closeHelp(); return; }
+      if (typing) return;
+      if (ev.key === '?') { ev.preventDefault(); openHelp(); return; }
+      if (ev.key >= '1' && ev.key <= '5') { switchTab(TAB_KEYS[+ev.key - 1]); return; }
+      if (ev.key === '/') { ev.preventDefault(); switchTab('ask'); $('qInput').focus(); return; }
+      if (ev.key === 'r' || ev.key === 'R') { randomAsk(); return; }
+    });
+  }
+
+  /* ================= 18. DIY · 一键化 · 企业可用 ================= */
+  var pendingData = null;
+
+  var SAMPLE = {
+    schema: 'saig23-data-v1',
+    sources: [
+      { id: 'S01', org: '示例单位（请替换为你的来源）', date: '2026-01-01', kind: '公开资料', title: '示例来源一：甲楼简介', url: 'https://example.org/source-1', quotes: ['示例老建筑甲位于示例路 1 号，1910 年建成。'] },
+      { id: 'S02', org: '示例单位（请替换为你的来源）', date: '2026-01-02', kind: '公开资料', title: '示例来源二：乙楼简介', url: 'https://example.org/source-2', quotes: ['示例老建筑乙位于示例路 2 号，1925 年建成。'] }
+    ],
+    buildings: [
+      { id: 'b01', name: '示例老建筑甲', en: 'Sample House A', names: ['示例老建筑甲', '甲楼'], tag: '示例路 1 号', phone: '000-00000000', phoneSrc: 'S01' },
+      { id: 'b02', name: '示例老建筑乙', en: 'Sample House B', names: ['示例老建筑乙', '乙楼'], tag: '示例路 2 号' }
+    ],
+    qa: [
+      { id: 'Q001', b: 'b01', k: ['什么时候', '建的', '年代', 'when', 'built'], q: '示例老建筑甲是什么时候建的？', qe: 'When was Sample House A built?', zh: '1910 年建成。', en: 'Built in 1910.', src: ['S01'] },
+      { id: 'Q002', b: 'b01', k: ['在哪儿', '哪里', '什么地方', '地址', 'where'], q: '示例老建筑甲在哪儿？', qe: 'Where is Sample House A?', zh: '位于示例路 1 号。', en: 'At 1 Sample Road.', src: ['S01'] },
+      { id: 'Q003', b: 'b02', k: ['什么时候', '建的', '年代', 'when', 'built'], q: '示例老建筑乙是什么时候建的？', qe: 'When was Sample House B built?', zh: '1925 年建成。', en: 'Built in 1925.', src: ['S02'] },
+      { id: 'Q004', b: 'b02', k: ['在哪儿', '哪里', '什么地方', '地址', 'where'], q: '示例老建筑乙在哪儿？', qe: 'Where is Sample House B?', zh: '位于示例路 2 号。', en: 'At 2 Sample Road.', src: ['S02'] }
+    ],
+    tests: [
+      { id: 'T01', q: '示例老建筑甲是什么时候建的？', type: '高频', exp: 'hit', qa: 'Q001' },
+      { id: 'T02', q: '示例老建筑乙在什么地方？', type: '同义', exp: 'hit', qa: 'Q004' },
+      { id: 'T03', q: '示例老建筑甲的设计师是谁？', type: '表外', exp: 'none' }
+    ]
+  };
+
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function setVal(id, v) { var el = $(id); if (el) el.value = v; }
+  function rgbClamp(n) { return Math.max(0, Math.min(255, Math.round(n))); }
+  function shade(hex, pct) {
+    var m = /^#?([0-9a-fA-F]{6})$/.exec(hex || ''); if (!m) return hex;
+    var n = parseInt(m[1], 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255, f = 1 + pct;
+    return '#' + ((1 << 24) + (rgbClamp(r * f) << 16) + (rgbClamp(g * f) << 8) + rgbClamp(b * f)).toString(16).slice(1);
+  }
+
+  function loadCfg() {
+    try {
+      var o = JSON.parse(localStorage.getItem(STORE_CFG) || 'null');
+      if (o && typeof o === 'object') Object.keys(DEFAULT_CFG).forEach(function (k) { if (o[k] != null && o[k] !== '') CFG[k] = o[k]; });
+    } catch (e) { /* 损坏的本地配置忽略 */ }
+    CFG.threshold = Math.max(1, Math.min(12, parseInt(CFG.threshold, 10) || 4));
+    if (!/^#[0-9a-fA-F]{6}$/.test(CFG.brick)) CFG.brick = DEFAULT_CFG.brick;
+    if (!/^#[0-9a-fA-F]{6}$/.test(CFG.teal)) CFG.teal = DEFAULT_CFG.teal;
+    CFG.pin = String(CFG.pin || DEFAULT_CFG.pin);
+  }
+  function saveCfg() { try { localStorage.setItem(STORE_CFG, JSON.stringify(CFG)); } catch (e) { /* 忽略 */ } }
+
+  function applyCfg() {
+    var root = document.documentElement;
+    root.style.setProperty('--brick', CFG.brick);
+    root.style.setProperty('--brick-d', shade(CFG.brick, -0.20));
+    root.style.setProperty('--teal', CFG.teal);
+    root.style.setProperty('--teal-d', shade(CFG.teal, -0.25));
+    var k = $('brandKicker'); if (k) k.textContent = CFG.org + ' · SAIG23 · 订单 #23 · B60';
+    var n = $('brandName'); if (n) n.textContent = CFG.name;
+    var t = $('chipTagline'); if (t) t.textContent = CFG.tagline;
+    document.title = CFG.name + ' · 江岸老街故事讲解智能体';
+    var pn = $('diyPvName'); if (pn) pn.textContent = CFG.name;
+    var po = $('diyPvOrg'); if (po) po.textContent = CFG.org + ' · SAIG23 · 订单 #23 · B60';
+  }
+  function syncDiyInputs() {
+    setVal('diyOrg', CFG.org); setVal('diyName', CFG.name); setVal('diyTagline', CFG.tagline);
+    setVal('diyBrick', CFG.brick); setVal('diyTeal', CFG.teal); setVal('diyThresh', CFG.threshold); setVal('diyPin', CFG.pin);
+  }
+  function resetCfg() {
+    Object.keys(DEFAULT_CFG).forEach(function (k) { CFG[k] = DEFAULT_CFG[k]; });
+    try { localStorage.removeItem(STORE_CFG); } catch (e) { /* 忽略 */ }
+    syncDiyInputs(); applyCfg();
+    if (S.cur && S.cur.raw) showResult(search(S.cur.raw, S.bld));
+    toast(S.lang === 'en' ? 'Brand and settings restored to defaults.' : '已恢复默认：品牌名、主色、阈值与 PIN。');
+  }
+
+  function autoTests(qa, buildings) {
+    var out = [], n = 0;
+    buildings.forEach(function (b) {
+      var q = qa.filter(function (x) { return x.b === b.id; })[0];
+      if (q) { n++; out.push({ id: 'T' + (n < 10 ? '0' : '') + n, q: q.q, type: '高频', exp: 'hit', qa: q.id }); }
+    });
+    return out;
+  }
+
+  function validateDataset(o) {
+    var errs = [];
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return { ok: false, errors: ['顶层必须是 JSON 对象（{ ... }）'], data: null };
+    var srcs = o.sources, blds = o.buildings, qas = o.qa, tests = o.tests;
+    if (!Array.isArray(srcs) || !srcs.length) errs.push('sources：必须是非空数组（至少 1 条来源）');
+    if (!Array.isArray(blds) || !blds.length) errs.push('buildings：必须是非空数组（至少 1 个地点）');
+    if (!Array.isArray(qas) || !qas.length) errs.push('qa：必须是非空数组（至少 1 条问答）');
+    if (errs.length) return { ok: false, errors: errs, data: null };
+    var seenS = {}, seenB = {}, seenQ = {}, ns = [], nb = [], nq = [];
+    srcs.forEach(function (s, i) {
+      var p = 'sources[' + i + ']（第 ' + (i + 1) + ' 条来源）';
+      if (!s || typeof s !== 'object' || Array.isArray(s)) { errs.push(p + '：应为对象'); return; }
+      var id = String(s.id == null ? '' : s.id).trim();
+      if (!id) errs.push(p + '.id：缺少来源编号（如 S01）');
+      else if (seenS[id]) errs.push(p + '.id：来源编号 ' + id + ' 重复');
+      else seenS[id] = 1;
+      if (typeof s.title !== 'string' || !s.title.trim()) errs.push(p + '.title：缺少标题');
+      if (!Array.isArray(s.quotes) || !s.quotes.length) errs.push(p + '.quotes：必须是非空数组（至少 1 条原文摘录）');
+      else s.quotes.forEach(function (q, qi) { if (typeof q !== 'string' || !q.trim()) errs.push(p + '.quotes[' + qi + ']：必须是非空文本'); });
+      if (s.url != null && s.url !== '' && !/^https?:\/\//.test(String(s.url))) errs.push(p + '.url：需以 http:// 或 https:// 开头');
+      ns.push({ id: id, org: String(s.org == null ? '' : s.org) || '自定义来源', date: String(s.date == null ? '' : s.date), kind: String(s.kind == null ? '' : s.kind) || '公开资料', title: String(s.title == null ? '' : s.title), url: String(s.url == null ? '' : s.url), quotes: (Array.isArray(s.quotes) ? s.quotes : []).map(String) });
+    });
+    blds.forEach(function (b, i) {
+      var p = 'buildings[' + i + ']（第 ' + (i + 1) + ' 个地点）';
+      if (!b || typeof b !== 'object' || Array.isArray(b)) { errs.push(p + '：应为对象'); return; }
+      var id = String(b.id == null ? '' : b.id).trim();
+      if (!id) errs.push(p + '.id：缺少地点编号（如 b01）');
+      else if (seenB[id]) errs.push(p + '.id：地点编号 ' + id + ' 重复');
+      else seenB[id] = 1;
+      if (typeof b.name !== 'string' || !b.name.trim()) errs.push(p + '.name：缺少地点名称');
+      var names = Array.isArray(b.names) && b.names.length ? b.names.map(String) : [String(b.name || '')];
+      nb.push({ id: id, name: String(b.name == null ? '' : b.name), en: String(b.en == null ? b.name || '' : b.en), names: names, tag: String(b.tag == null ? '' : b.tag), phone: b.phone ? String(b.phone) : '', phoneSrc: b.phoneSrc ? String(b.phoneSrc) : '' });
+    });
+    qas.forEach(function (q, i) {
+      var p = 'qa[' + i + ']（第 ' + (i + 1) + ' 条问答）';
+      if (!q || typeof q !== 'object' || Array.isArray(q)) { errs.push(p + '：应为对象'); return; }
+      var id = String(q.id == null ? '' : q.id).trim();
+      if (!id) errs.push(p + '.id：缺少问答编号（如 Q001）');
+      else if (seenQ[id]) errs.push(p + '.id：问答编号 ' + id + ' 重复');
+      else seenQ[id] = 1;
+      if (!seenB[String(q.b)]) errs.push(p + '.b：地点 "' + q.b + '" 不在 buildings 里');
+      if (!Array.isArray(q.k) || !q.k.length) errs.push(p + '.k：关键词必须是非空数组（如 ["年代","built"]）');
+      if (typeof q.q !== 'string' || !q.q.trim()) errs.push(p + '.q：缺少问题');
+      if (typeof q.zh !== 'string' || !q.zh.trim()) errs.push(p + '.zh：缺少中文答案');
+      if (!Array.isArray(q.src) || !q.src.length) errs.push(p + '.src：必须是非空数组（指向 sources 的编号）');
+      else q.src.forEach(function (sid) { if (!seenS[String(sid)]) errs.push(p + '.src：来源 "' + sid + '" 不在 sources 里'); });
+      nq.push({ id: id, b: String(q.b == null ? '' : q.b), k: (Array.isArray(q.k) ? q.k : []).map(String), q: String(q.q == null ? '' : q.q), qe: String(q.qe == null ? q.q || '' : q.qe), zh: String(q.zh == null ? '' : q.zh), en: String(q.en == null ? q.zh || '' : q.en), src: (Array.isArray(q.src) ? q.src : []).map(String) });
+    });
+    var nt = [], seenT = {};
+    if (tests != null && !Array.isArray(tests)) errs.push('tests：如提供，必须是数组');
+    if (Array.isArray(tests) && tests.length) {
+      tests.forEach(function (t, i) {
+        var p = 'tests[' + i + ']（第 ' + (i + 1) + ' 道测试题）';
+        if (!t || typeof t !== 'object' || Array.isArray(t)) { errs.push(p + '：应为对象'); return; }
+        var id = String(t.id == null ? '' : t.id).trim();
+        if (!id) errs.push(p + '.id：缺少测试题编号（如 T01）');
+        else if (seenT[id]) errs.push(p + '.id：测试题编号 ' + id + ' 重复');
+        else seenT[id] = 1;
+        if (typeof t.q !== 'string' || !t.q.trim()) errs.push(p + '.q：缺少问题');
+        var exp = String(t.exp == null ? '' : t.exp);
+        if (['hit', 'none', 'human'].indexOf(exp) < 0) errs.push(p + '.exp：只能是 hit / none / human');
+        if (exp === 'hit' && !seenQ[String(t.qa)]) errs.push(p + '.qa：命中题必须指向存在的问答编号，当前为 "' + t.qa + '"');
+        nt.push({ id: id, q: String(t.q == null ? '' : t.q), type: String(t.type == null ? '高频' : t.type), exp: exp, qa: t.qa ? String(t.qa) : '' });
+      });
+    } else {
+      nt = autoTests(nq, nb);
+    }
+    if (errs.length) return { ok: false, errors: errs, data: null };
+    return { ok: true, errors: [], data: { sources: ns, buildings: nb, qa: nq, tests: nt } };
+  }
+
+  function renderDiyStats() {
+    var st = $('diyStats'); if (!st) return;
+    st.innerHTML =
+      '<div class="stat"><div class="v">' + SRC.length + '<small>个</small></div><div class="l">来源</div></div>' +
+      '<div class="stat"><div class="v">' + BUILDINGS.length + '<small>处</small></div><div class="l">地点</div></div>' +
+      '<div class="stat"><div class="v">' + QA.length + '<small>条</small></div><div class="l">问答</div></div>' +
+      '<div class="stat"><div class="v">' + TESTS.length + '<small>道</small></div><div class="l">测试题</div></div>';
+    var tag = $('diyDataTag'); if (tag) tag.textContent = S.custom ? '自定义数据 · ' + SRC.length + ' 来源' : '内置 9 来源';
+    var mode = $('diyModeTag'); if (mode) mode.textContent = S.custom ? '自定义' : '内置';
+    var sp = $('diySamplePreview'); if (sp && !sp.textContent) sp.textContent = JSON.stringify(SAMPLE, null, 2);
+  }
+
+  function showDiyErr(errs) {
+    var box = $('diyErr'), ok = $('diyOk'); if (!box) return;
+    box.hidden = false;
+    box.innerHTML = '<b>没有导入，原有数据保持不变。</b><ul>' + errs.slice(0, 8).map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>' + (errs.length > 8 ? '<div class="small">…还有 ' + (errs.length - 8) + ' 条错误</div>' : '');
+    if (ok) ok.hidden = true;
+  }
+  function showDiyOk(msg) {
+    var box = $('diyErr'), ok = $('diyOk'); if (!ok) return;
+    if (box) box.hidden = true;
+    ok.hidden = false; ok.textContent = msg;
+  }
+
+  var pinCb = null;
+  function askPin(reason, cb) {
+    pinCb = cb; $('pinReason').textContent = reason;
+    $('pinInput').value = ''; $('pinErr').hidden = true; $('pinModal').hidden = false;
+    setTimeout(function () { try { $('pinInput').focus(); } catch (e) { } }, 30);
+  }
+  function closePin() { $('pinModal').hidden = true; pinCb = null; }
+  function pinOk() {
+    if ($('pinInput').value === String(CFG.pin)) { var cb = pinCb; closePin(); if (cb) cb(); }
+    else { $('pinErr').hidden = false; try { $('pinInput').select(); } catch (e) { } }
+  }
+
+  function loadStoredDataset() {
+    try {
+      var raw = localStorage.getItem(STORE_DATA); if (!raw) return;
+      var v = validateDataset(JSON.parse(raw));
+      if (v.ok) { SRC = v.data.sources; BUILDINGS = v.data.buildings; QA = v.data.qa; TESTS = v.data.tests; S.custom = true; }
+      else { try { localStorage.removeItem(STORE_DATA); } catch (e) { } }
+    } catch (e) { /* 忽略损坏的本地数据 */ }
+  }
+
+  function applyDataset(d) {
+    SRC = d.sources; BUILDINGS = d.buildings; QA = d.qa; TESTS = d.tests;
+    S.custom = true; S.bld = null; S.cur = null; S.testRun = [];
+    try { localStorage.setItem(DISC_KEY, '0'); } catch (e) { }
+    $('ansBody').classList.add('hidden'); $('ansEmpty').classList.remove('hidden');
+    applyLang();
+  }
+
+  function clearImportedData() {
+    SRC = ORIG.src; BUILDINGS = ORIG.buildings; QA = ORIG.qa; TESTS = ORIG.tests;
+    S.custom = false; S.bld = null; S.cur = null; S.testRun = [];
+    try { localStorage.removeItem(STORE_DATA); } catch (e) { /* 忽略 */ }
+    $('ansBody').classList.add('hidden'); $('ansEmpty').classList.remove('hidden');
+    applyLang();
+    toast(S.lang === 'en' ? 'Custom data removed — built-in dataset restored.' : '已清除导入数据，恢复内置 9 个来源 / 11 处 / 61 条问答 / 20 条测试。');
+  }
+
+  function exportBundle() {
+    var pack = {
+      schema: 'saig23-bundle-v1', app: CFG.name, exportedAt: new Date().toISOString(),
+      config: clone(CFG), data: { sources: SRC, buildings: BUILDINGS, qa: QA, tests: TESTS },
+      sourcesCsv: srcCsv(), usageLog: clone(S.logs)
+    };
+    saveText('SAIG23_整包_' + todayStr() + '.json', JSON.stringify(pack, null, 2), 'application/json');
+    log('一键导出整包 JSON', null, 'diy');
+    toast(S.lang === 'en' ? 'Bundle exported: config + data + sources CSV + usage log.' : '已导出整包 JSON：配置 + 数据 + 出处 CSV + 使用记录。');
+  }
+
+  function oneClickDemo() {
+    var btn = $('diyRun'); if (!btn || btn.disabled) return;
+    btn.disabled = true; btn.textContent = '⏳ 正在跑完整流程…';
+    var bar = $('diyBar'), out = $('diyRunOut');
+    function progress(p, msg) { if (bar) bar.style.width = p + '%'; if (out) out.textContent = msg; }
+    var pick = null;
+    for (var i = 0; i < QA.length; i++) { if (search(QA[i].q, null).kind === 'hit') { pick = QA[i]; break; } }
+    if (!pick) pick = QA[0];
+    progress(15, '① 准备：读取当前品牌与数据…');
+    setTimeout(function () {
+      progress(45, '② 正在用当前数据回答：「' + pick.q + '」');
+      S.bld = pick.b; renderBuildings(); $('qInput').value = pick.q; switchTab('ask'); ask(pick.q);
+    }, 60);
+    setTimeout(function () {
+      progress(75, '③ 正在跑全部 ' + TESTS.length + ' 道测试题…');
+      var r = runTests();
+      progress(100, '✅ 完成：测试 ' + (r ? r.pass + '/' + r.total : '0/0') + ' · 来源 ' + SRC.length + ' 个 · 地点 ' + BUILDINGS.length + ' 处 · 问答 ' + QA.length + ' 条。结果已显示在「问一句」，测试明细在「' + TESTS.length + ' 条测试题」。');
+      btn.disabled = false; btn.textContent = '▶ 一键演示完整流程';
+      toast('一键演示完成：测试 ' + (r ? r.pass : 0) + '/' + (r ? r.total : 0));
+    }, 180);
+  }
+
+  function bindDiy() {
+    if (!$('diyOrg')) return;
+    function readCfgFromInputs() {
+      var org = $('diyOrg').value.trim(); if (!org) { org = DEFAULT_CFG.org; $('diyOrg').value = org; } CFG.org = org;
+      var nm = $('diyName').value.trim(); if (!nm) { nm = DEFAULT_CFG.name; $('diyName').value = nm; } CFG.name = nm;
+      var tg = $('diyTagline').value.trim(); if (!tg) { tg = DEFAULT_CFG.tagline; $('diyTagline').value = tg; } CFG.tagline = tg;
+      CFG.brick = /^#[0-9a-fA-F]{6}$/.test($('diyBrick').value) ? $('diyBrick').value.toLowerCase() : DEFAULT_CFG.brick;
+      CFG.teal = /^#[0-9a-fA-F]{6}$/.test($('diyTeal').value) ? $('diyTeal').value.toLowerCase() : DEFAULT_CFG.teal;
+      var th = parseInt($('diyThresh').value, 10); if (isNaN(th)) th = DEFAULT_CFG.threshold;
+      CFG.threshold = Math.max(1, Math.min(12, th));
+      CFG.pin = $('diyPin').value.trim() || DEFAULT_CFG.pin;
+      saveCfg(); applyCfg();
+    }
+    ['diyOrg', 'diyName', 'diyTagline', 'diyBrick', 'diyTeal', 'diyPin'].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('input', readCfgFromInputs);
+      el.addEventListener('change', readCfgFromInputs);
+    });
+    $('diyThresh').addEventListener('input', readCfgFromInputs);
+    $('diyThresh').addEventListener('change', function () {
+      readCfgFromInputs(); $('diyThresh').value = CFG.threshold;
+      if (S.cur && S.cur.raw) showResult(search(S.cur.raw, S.bld));
+      toast('命中阈值已设为 ' + CFG.threshold + '（1–12）；当前问题的命中结果已刷新。');
+    });
+    $('diySaveBtn').addEventListener('click', function () {
+      readCfgFromInputs(); $('diyThresh').value = CFG.threshold; applyCfg();
+      if (S.cur && S.cur.raw) showResult(search(S.cur.raw, S.bld));
+      log('保存 DIY 配置', null, 'diy');
+      toast(S.lang === 'en' ? 'Saved to this browser — survives a refresh.' : '已保存到本机，刷新后仍然生效。');
+    });
+    $('diyResetBtn').addEventListener('click', function () {
+      askPin('恢复默认会重置单位名、系统名、顶部一句话、主色、辅助色、阈值与 PIN。已导入的数据和使用记录保留。', resetCfg);
+    });
+    $('diyClearDataBtn').addEventListener('click', function () {
+      askPin('清除导入数据会恢复内置的 9 个来源 / 11 处 / 61 条问答 / 20 条测试。使用记录保留。', clearImportedData);
+    });
+    $('diySampleBtn').addEventListener('click', function () {
+      saveText('SAIG23_数据样表.json', JSON.stringify(SAMPLE, null, 2), 'application/json');
+      toast('样表已下载：SAIG23_数据样表.json；改完用「选择 JSON 文件」导入。');
+    });
+    $('diyFile').addEventListener('change', function () {
+      var input = this, f = input.files && input.files[0]; pendingData = null;
+      $('diyErr').hidden = true; $('diyOk').hidden = true;
+      if (!f) { $('diyFileInfo').textContent = '还没选文件。'; return; }
+      if (f.size > 2 * 1024 * 1024) { $('diyFileInfo').textContent = f.name + ' · ' + Math.ceil(f.size / 1024) + ' KB'; showDiyErr(['文件太大（' + Math.ceil(f.size / 1024) + ' KB），请控制在 2 MB 内。']); return; }
+      $('diyFileInfo').textContent = '已选：' + f.name + ' · ' + Math.max(1, Math.ceil(f.size / 1024)) + ' KB，正在读取校验…';
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var v = validateDataset(JSON.parse(String(rd.result)));
+          if (v.ok) {
+            pendingData = v.data;
+            $('diyFileInfo').textContent = '已选：' + f.name + ' · 校验通过：' + v.data.sources.length + ' 个来源 / ' + v.data.buildings.length + ' 个地点 / ' + v.data.qa.length + ' 条问答 / ' + v.data.tests.length + ' 道测试题。点「导入并替换数据」生效。';
+            showDiyOk('校验通过，可以导入。点击「导入并替换数据」后，整个页面与导出都会换成这份数据。');
+          } else {
+            $('diyFileInfo').textContent = '已选：' + f.name + ' · 校验没通过（' + v.errors.length + ' 处），见下方。';
+            showDiyErr(v.errors);
+          }
+        } catch (e) {
+          $('diyFileInfo').textContent = '已选：' + f.name + ' · 不是合法的 JSON';
+          showDiyErr(['JSON 解析失败：' + (e && e.message ? e.message : e)]);
+        }
+        try { input.value = ''; } catch (e2) { }
+      };
+      rd.onerror = function () { showDiyErr(['文件读取失败，请重试。']); try { input.value = ''; } catch (e3) { } };
+      rd.readAsText(f, 'utf-8');
+    });
+    $('diyImportBtn').addEventListener('click', function () {
+      if (!pendingData) { showDiyErr(['请先点「选择 JSON 文件」，选好一个 .json 数据文件。']); return; }
+      var v = validateDataset(pendingData);
+      if (!v.ok) { showDiyErr(v.errors); return; }
+      try { localStorage.setItem(STORE_DATA, JSON.stringify(v.data)); } catch (e) { showDiyErr(['浏览器本地存储不可用或已满，这次没有导入；原数据保持不变。']); return; }
+      applyDataset(v.data);
+      pendingData = null;
+      showDiyOk('已导入并生效：' + SRC.length + ' 个来源 / ' + BUILDINGS.length + ' 个地点 / ' + QA.length + ' 条问答 / ' + TESTS.length + ' 道测试题；刷新后仍保留。可使用「清除导入数据」回到内置内容。');
+      log('导入自定义数据（' + QA.length + ' 条问答）', null, 'diy');
+      toast('导入成功：页面、问一句、测试题与导出都已换成你的数据。');
+    });
+    $('diyRun').addEventListener('click', oneClickDemo);
+    $('diyExport').addEventListener('click', exportBundle);
+    $('pinOk').addEventListener('click', pinOk);
+    $('pinCancel').addEventListener('click', closePin);
+    $('pinInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); pinOk(); } });
+    $('pinModal').addEventListener('click', function (ev) { if (ev.target === this) closePin(); });
+  }
+
   /* ================= 17. 对外 ================= */
   window.SAIG23 = {
-    version: CFG.version, CFG: CFG, SRC: SRC, BUILDINGS: BUILDINGS, QA: QA, TESTS: TESTS,
+    version: CFG.version, get CFG() { return CFG; }, get SRC() { return SRC; }, get BUILDINGS() { return BUILDINGS; }, get QA() { return QA; }, get TESTS() { return TESTS; },
     get state() { return S; }, search: search, norm: norm, ask: ask, switchTab: switchTab,
     runTests: runTests, applyDemo: applyDemo, selftest: selftest, srcCsv: srcCsv, logCsv: logCsv, srcMd: srcMd,
-    speak: speak, phonesOf: phonesOf, bldById: bldById, srcById: srcById
+    speak: speak, phonesOf: phonesOf, bldById: bldById, srcById: srcById,
+    validateDataset: validateDataset, applyDataset: applyDataset, sampleDataset: function () { return clone(SAMPLE); },
+    oneClickDemo: oneClickDemo, exportBundle: exportBundle, resetCfg: resetCfg, clearImportedData: clearImportedData,
+    acgState: acgS, nextAcgLine: nextAcgLine, applyAcgMode: applyAcgMode
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

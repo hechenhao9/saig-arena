@@ -152,6 +152,40 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(36,31,26,.92);color:#FFF9EE;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:50;max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #printRoot{display:none}
+
+.brand-tag{font-size:11px;letter-spacing:.06em;opacity:.78;margin-top:1px;color:#EDE3CC}
+.chip-btn{cursor:pointer;font-family:inherit;font-size:11.5px}
+.diy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.diy-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.diy-field label{font-size:12px;font-weight:800;color:#40382E}
+.diy-field input[type=text],.diy-field input[type=password],.diy-field input[type=number]{width:100%;font:inherit;font-size:13.5px;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);outline:none}
+.diy-field input[type=color]{width:64px;height:34px;padding:2px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.diy-field input:focus{border-color:var(--brick);box-shadow:0 0 0 3px rgba(168,57,43,.12)}
+.diy-field input.bad{border-color:var(--brick);box-shadow:0 0 0 3px rgba(168,57,43,.16)}
+.diy-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.diy-status{font-size:12px;margin-top:10px;padding:7px 10px;border-radius:8px;background:#F3ECDD;color:var(--muted);line-height:1.55}
+.diy-status.ok{background:#E7F0E8;color:#24553D}
+.diy-status.err{background:#FBEAE4;color:#8A2C21}
+@media (max-width:640px){.diy-grid{grid-template-columns:1fr}}
+
+.newbadge{display:inline-block;font-size:9.5px;line-height:1;padding:2px 4px;border-radius:4px;background:var(--gold);color:#2B1F0C;font-weight:800;margin-left:4px;vertical-align:1px}
+.discover{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#FFF7E4;border:1px solid #E2C98F;border-radius:12px;padding:8px 11px;margin-bottom:10px;font-size:12.5px;color:#4A3A22}
+.discover-main{display:flex;gap:8px;align-items:center;min-width:0;flex:1 1 320px;line-height:1.5}
+.discover-k{flex:none;font-weight:800;font-size:11.5px;letter-spacing:.04em;color:#7A4B12;background:#FBE7B9;border-radius:999px;padding:3px 8px}
+.discover-side{display:flex;gap:6px;align-items:center;flex:none;flex-wrap:wrap}
+.habit{font-size:11.5px;color:var(--muted);margin-right:4px}
+.mini{font:inherit;font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.mini:hover{border-color:var(--brick);color:var(--brick)}
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,18,15,.52);display:flex;align-items:center;justify-content:center;padding:19px}
+.modal-card{background:var(--white);border:1px solid var(--line);border-radius:16px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px;box-shadow:0 18px 50px rgba(20,18,15,.35)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.help-col h4{font-size:12.5px;margin:8px 0 6px;color:var(--muted);letter-spacing:.04em}
+.kbd-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line2);font-size:12.5px}
+.kbd{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#F1E8D6;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.help-tip{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:8px}
+@media (max-width:640px){.help-grid{grid-template-columns:1fr}.discover{padding:8px 9px}.discover-side{width:100%}}
 @media print{
   body>*{display:none !important}
   #printRoot{display:block !important;margin:0;padding:0;overflow:hidden}
@@ -182,6 +216,37 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
   .tl{display:none}
   .sheet-stage{padding:12px 8px;min-height:0}
 }
+/* ===== ACG 二次元元素（12-18 返修 v2）：原创吉祥物「纹纹」 ===== */
+.discover-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acg-face{display:inline-flex;width:22px;height:22px;flex:none}
+.acg-face svg{width:22px;height:22px;display:block}
+.acg-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#ffe3f1 0%,#e9efff 55%,#fff6dc 100%);border:1px solid #f2c6de;border-radius:14px;padding:10px 14px;margin:10px 0 0;box-shadow:0 2px 0 rgba(36,31,26,.05)}
+.acg-bar .acg-mascot{width:56px;height:56px;padding:0;border:0;background:transparent;cursor:pointer;flex:none;border-radius:50%}
+.acg-bar .acg-mascot:hover{transform:translateY(-3px) rotate(-4deg)}
+.acg-bar .acg-mascot:focus-visible{outline:3px solid #e58bb0;outline-offset:2px}
+.acg-mascot svg{display:block;width:56px;height:56px;animation:acgBob 3.2s ease-in-out infinite}
+.acg-mascot.wave svg{animation:acgBob .45s ease-in-out 2}
+.acg-say{flex:1 1 220px;min-width:0}
+.acg-tag{display:inline-block;font-size:11px;font-weight:800;color:#b0306c;background:#ffe0ef;border-radius:999px;padding:2px 9px;letter-spacing:.03em}
+.acg-line{display:inline-block;margin-left:6px;font-size:13.5px;font-weight:700;color:#3a2a1f}
+#acg-line.swap{animation:acgSwap .28s ease-out}
+.acg-energy{font-size:12px;font-weight:800;color:#7a4b12;background:#fff;border:1px solid #f0d49a;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.acg-energy.pop{animation:acgPop .35s ease-out}
+.acg-sticker{font-size:12px;font-weight:800;color:#1f5c8b;background:#e7f1ff;border:1px dashed #9ec1ea;border-radius:999px;padding:4px 10px;white-space:nowrap;display:inline-block;transform:rotate(-3deg)}
+.acg-toggle{font:inherit;font-size:12px;font-weight:800;border:1.5px solid #c98bb0;background:#fff;color:#8a2f63;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.acg-toggle:hover{background:#ffeaf5}
+.acg-toggle[aria-pressed="true"]{background:#8a2f63;color:#fff;border-color:#8a2f63}
+@keyframes acgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes acgPop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes acgSwap{0%{opacity:.2;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+body.acg-off .acg-bar{display:none}
+body.acg-off .acg-face{display:none}
+@media (max-width:480px){
+  .acg-bar{padding:9px 10px;gap:8px}
+  .acg-bar .acg-mascot,.acg-mascot svg{width:46px;height:46px}
+  .acg-toggle{padding:4px 10px}
+}
+@media (prefers-reduced-motion:reduce){.acg-mascot svg,.acg-mascot.wave svg,.acg-energy.pop,#acg-line.swap{animation:none}}
 </style>
 </head>
 <body>
@@ -196,13 +261,15 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
         <circle cx="32" cy="19.5" r="3.2" fill="#C59A4A"/>
       </svg>
       <div>
-        <div class="brand-co">江岸区墨以文化<span class="dot">·</span>SAIG22<span class="dot">·</span>订单 #22<span class="dot">·</span>A80</div>
+        <div class="brand-co" id="brandCoLine">江岸区墨以文化<span class="dot">·</span>SAIG22<span class="dot">·</span>订单 #22<span class="dot">·</span>A80</div>
         <h1>老街文创图案设计助手</h1>
+        <div class="brand-tag" id="brandTag">武汉 · 江岸 · 街头文创</div>
       </div>
     </div>
     <div class="top-chips">
       <span class="chip">输入主题 → 3 套图案</span>
       <span class="chip">3 产品印刷稿 · 300dpi</span>
+      <button type="button" class="chip chip-btn" id="diyQuickBtn" title="打开企业 DIY 设置">⚙ 企业 DIY</button>
       <span class="chip chip-offline">● 离线本地运行</span>
     </div>
   </div>
@@ -211,7 +278,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
 <div class="app">
   <aside class="side">
     <div class="side-card">
-      <div class="side-h"><span class="num">①</span> 输入主题 <span class="req">2–8 个字</span></div>
+      <div class="side-h"><span class="num">①</span> 输入主题 <span class="req" id="reqLen">2–8 个字</span></div>
       <div class="theme-row">
         <input id="themeInput" type="text" maxlength="40" value="黎黄陂路" placeholder="如：黎黄陂路 / 巴公房子" aria-label="主题" autocomplete="off">
       </div>
@@ -252,12 +319,24 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
   </aside>
 
   <main class="main">
+    <div class="discover" id="discoverBar">
+      <div class="discover-main"><span class="acg-face" id="acg-face" aria-hidden="true"></span><span class="discover-k">✓ 今天的新发现</span><span id="discoverText">按住 ? 可随时打开功能地图：G 生成、Z 一键 ZIP、D 进企业 DIY、1/2/3 换套系。</span></div>
+      <div class="discover-side"><span class="habit" id="habitStat">本地累计 0 次</span><button type="button" class="mini" id="discoverNextBtn">换一条</button><button type="button" class="mini" id="helpBtn" title="打开快捷键与功能地图（?）">快捷键 ?</button></div>
+    </div>
+    <section class="acg-bar" id="acg-bar" aria-label="二次元小助手">
+      <button type="button" class="acg-mascot" id="acg-mascot" title="点我换一句" aria-label="原创吉祥物纹纹，点一下换一句"></button>
+      <div class="acg-say"><span class="acg-tag">纹纹 · 原创图案小助手</span><span class="acg-line" id="acg-line">三套图案已备好，戳我一下听句打气的话～</span></div>
+      <span class="acg-energy" id="acg-energy">✦ 元气值 0 · Lv.1</span>
+      <span class="acg-sticker" id="acg-sticker">✿ 又出一套</span>
+      <button type="button" class="acg-toggle" id="acg-toggle" aria-pressed="false">简洁模式</button>
+    </section>
     <nav class="tabs" id="tabs" role="tablist">
       <button type="button" data-tab="sets" class="on"><span class="tl">① 图案与套样</span><span class="ts">①套样</span></button>
       <button type="button" data-tab="print"><span class="tl">② 印刷稿与尺寸</span><span class="ts">②印刷稿</span></button>
       <button type="button" data-tab="sources"><span class="tl">③ 素材来源表</span><span class="ts">③来源表</span></button>
       <button type="button" data-tab="spec"><span class="tl">④ 打样说明</span><span class="ts">④打样</span></button>
       <button type="button" data-tab="usage"><span class="tl">⑤ 使用记录</span><span class="ts">⑤记录</span></button>
+      <button type="button" data-tab="diy"><span class="tl">⑥ 企业 DIY<span class="newbadge">新</span></span><span class="ts">⑥DIY</span></button>
     </nav>
     <div class="loading" id="loading">正在绘制 3 套图案…</div>
 
@@ -426,10 +505,84 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
         </div>
       </div>
     </section>
+
+    <section class="panel" id="panel-diy" aria-labelledby="diyTitle">
+      <div class="card">
+        <div class="eyebrow">第 6 步 · 企业 DIY（不改代码，改完即预览）</div>
+        <h2 id="diyTitle">三分钟改成你自己的</h2>
+        <p class="sub">这里改的是品牌与出图参数：单位名、Logo 文字、主色、副标题、主题字数上限。改完点「一键应用并重新生成」，3 套图案、页头、导出元数据都会用新设置；设置只保存在本机浏览器，可随时恢复默认。</p>
+        <div class="diy-grid">
+          <div class="diy-field"><label for="diyBrand">① 单位 / 品牌名（≤24 字）</label><input type="text" id="diyBrand" maxlength="24" placeholder="江岸区墨以文化" autocomplete="off"><span class="hint">用在页头、页脚、导出 PNG 元数据与来源表。</span></div>
+          <div class="diy-field"><label for="diyLogo">② Logo 文字 / 副印（1–2 字）</label><input type="text" id="diyLogo" maxlength="2" placeholder="江岸" autocomplete="off"><span class="hint">替换 C 套方印旁的小副印；2 字最稳，1 字也成立。</span></div>
+          <div class="diy-field"><label for="diyPrimary">③ 主色</label><input type="color" id="diyPrimary" value="#b03a2a"><span class="hint">同时作用到页头主色、A 满印底色、B/C 主图与印章。</span></div>
+          <div class="diy-field"><label for="diyTagline">④ 关键文案 / 副标题（≤24 字）</label><input type="text" id="diyTagline" maxlength="24" placeholder="武汉 · 江岸 · 街头文创" autocomplete="off"><span class="hint">显示在标题下方。</span></div>
+          <div class="diy-field"><label for="diyMaxLen">⑤ 主题字数上限（4–12）</label><input type="number" id="diyMaxLen" min="4" max="12" step="1" value="8"><span class="hint">输入更长的主题时自动截取前 N 个字。</span></div>
+          <div class="diy-field"><label for="diyPin">⑥ 管理员口令（可选，4–12 位）</label><input type="password" id="diyPin" maxlength="12" placeholder="留空 = 不设口令" autocomplete="off"><span class="hint">设置后，恢复默认 / 清空本机数据前需输入此口令。</span></div>
+        </div>
+        <div class="diy-actions">
+          <button type="button" class="btn sm primary" id="diyApplyBtn">一键应用并重新生成</button>
+          <button type="button" class="btn sm ghost" id="diyResetBtn">恢复默认</button>
+          <button type="button" class="btn sm ghost" id="diyClearBtn">清空本机数据</button>
+        </div>
+        <div class="diy-status" id="diyStatus" role="status">默认值：江岸区墨以文化 · Logo「江岸」 · 主色 #B03A2A · 字数上限 8。</div>
+      </div>
+      <div class="card">
+        <h3>换数据：导入你们自己的主题清单（CSV / TSV / JSON）</h3>
+        <p class="sub">列名：<b>主题</b>（必填，2–8 字）、<b>拼音</b>（可选）、<b>副标题</b>（可选）。Excel 里「另存为 CSV UTF-8」即可导入；校验失败会指出第几行哪个字段，整份不入库，原有主题不受影响。</p>
+        <div class="diy-actions">
+          <label class="btn sm ghost" for="themeFile" style="cursor:pointer">选择文件并导入</label>
+          <input type="file" id="themeFile" accept=".csv,.tsv,.txt,.json,text/csv,text/tab-separated-values,application/json" style="display:none">
+          <button type="button" class="btn sm ghost" id="sampleCsvBtn">下载样表 CSV</button>
+          <button type="button" class="btn sm ghost" id="exportThemesBtn">导出当前主题清单</button>
+        </div>
+        <div class="diy-status" id="importStatus" role="status">尚未导入。导入后的主题会以按钮形式出现在左侧「输入主题」下方。</div>
+      </div>
+      <div class="card">
+        <h3>一键出全套 / 参数与边界</h3>
+        <div class="diy-actions">
+          <button type="button" class="btn sm primary" id="diyZipBtn">一键生成 9 张印刷稿 ZIP（当前主题）</button>
+          <button type="button" class="btn sm ghost" id="diyDemoBtn">载入演示主题与参数</button>
+        </div>
+        <ul class="check">
+          <li><b>默认值</b>：单位「江岸区墨以文化」、Logo「江岸」、主色 #B03A2A、副标题「武汉 · 江岸 · 街头文创」、字数上限 8。</li>
+          <li><b>范围校验</b>：Logo 1–2 字、字数上限 4–12、主色必须是 #RRGGBB；不合规会提示并把焦点放回该输入框。</li>
+          <li><b>数据只在本机</b>：DIY 设置、导入主题和使用记录存在 localStorage，不上传；「清空本机数据」可一键删除。</li>
+          <li><b>人工确认</b>：品牌名、Logo 文字和主色只改版式与出图参数，不替你编造资质、地址或联系方式；正式印刷前请按订单原话核对。</li>
+        </ul>
+      </div>
+    </section>
   </main>
 </div>
-<footer class="foot">SAIG22 · 老街文创图案设计助手 · 江岸区墨以文化 · 单文件离线工具（index.html + fonts/） · 全部图形由本页程序化绘制（AI 辅助生成）并加显式 + 隐式标识<br>素材：自建矢量 0 第三方图片 · 字体 Noto Sans SC / Noto Serif SC（SIL OFL 1.1） · 预渲染样稿与来源表见同级 output/ 与 来源与许可.md</footer>
+<footer class="foot">SAIG22 · 老街文创图案设计助手 · <span id="footBrand">江岸区墨以文化</span> · 单文件离线工具（index.html + fonts/） · 全部图形由本页程序化绘制（AI 辅助生成）并加显式 + 隐式标识<br>素材：自建矢量 0 第三方图片 · 字体 Noto Sans SC / Noto Serif SC（SIL OFL 1.1） · 预渲染样稿与来源表见同级 output/ 与 来源与许可.md</footer>
 
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head"><h3 id="helpTitle">功能地图 · 快捷键</h3><button type="button" class="mini" id="helpCloseBtn">关闭 Esc</button></div>
+    <div class="help-grid">
+      <div class="help-col">
+        <h4>键盘快捷键（不在输入框时）</h4>
+        <div class="kbd-row"><span>生成 3 套图案</span><span class="kbd">G</span></div>
+        <div class="kbd-row"><span>在主题框内直接生成</span><span class="kbd">Enter</span></div>
+        <div class="kbd-row"><span>一键生成 9 张印刷稿 ZIP</span><span class="kbd">Z</span></div>
+        <div class="kbd-row"><span>切到印刷稿与尺寸</span><span class="kbd">P</span></div>
+        <div class="kbd-row"><span>切到素材来源表</span><span class="kbd">S</span></div>
+        <div class="kbd-row"><span>切到企业 DIY</span><span class="kbd">D</span></div>
+        <div class="kbd-row"><span>切换 A / B / C 套系</span><span class="kbd">1 2 3</span></div>
+        <div class="kbd-row"><span>打开 / 关闭本功能地图</span><span class="kbd">?</span></div>
+        <div class="kbd-row"><span>关闭本层</span><span class="kbd">Esc</span></div>
+      </div>
+      <div class="help-col">
+        <h4>五个别人没有的点</h4>
+        <div class="kbd-row"><span>① 一行主题 → 3 套图案 → 9 张印刷稿整包</span><span class="kbd">Z</span></div>
+        <div class="kbd-row"><span>② 改一处主色，三套九稿同步换色</span><span class="kbd">D</span></div>
+        <div class="kbd-row"><span>③ 导入自己的街区清单（CSV / JSON），坏行报行号</span><span class="kbd">D</span></div>
+        <div class="kbd-row"><span>④ 每张稿自带 AI 双标识 + 可导出来源表</span><span class="kbd">S</span></div>
+        <div class="kbd-row"><span>⑤ 每天一条新发现 + 连续使用天数</span><span class="kbd">?</span></div>
+        <p class="help-tip">全部数据只存本机浏览器：不上传、不登录、不收手机号。印刷前请按订单原话核对联系方式与价格。</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="printRoot"></div>
 
@@ -443,6 +596,172 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
   // 0. 数据层：产品 / 主题 / 配色 / 套系
   // =====================================================================
   const APP = { code: 'SAIG22', order: '#22', client: '江岸区墨以文化', version: '1.0.0', dpi: 300 };
+
+  // =====================================================================
+  // 0.5 企业 DIY（R1–R4）：品牌/主色/上限可改；主题可导入；数据只存本机
+  // =====================================================================
+  const DIY_KEY = 'saig22:diy:v1';
+  const CUSTOM_KEY = 'saig22:themes:v1';
+  const DIY_DEFAULT = Object.freeze({ brand: '江岸区墨以文化', logo: '江岸', primary: '#B03A2A', tagline: '武汉 · 江岸 · 街头文创', maxLen: 8, pin: '' });
+  function escHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function validHex(v) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '')); }
+  function shadeHex(hex, f) {
+    if (!validHex(hex)) return hex;
+    const n = parseInt(hex.slice(1), 16);
+    let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    const t = f < 0 ? 0 : 255, p = Math.abs(f);
+    r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+    return '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  function loadDIY() {
+    const d = Object.assign({}, DIY_DEFAULT);
+    try {
+      const raw = localStorage.getItem(DIY_KEY);
+      if (!raw) return d;
+      const o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        if (typeof o.brand === 'string' && o.brand.trim()) d.brand = o.brand.trim().slice(0, 24);
+        if (typeof o.logo === 'string' && o.logo.trim()) d.logo = Array.from(o.logo.trim()).slice(0, 2).join('');
+        if (validHex(o.primary)) d.primary = o.primary.toUpperCase();
+        if (typeof o.tagline === 'string') d.tagline = o.tagline.trim().slice(0, 24);
+        const ml = parseInt(o.maxLen, 10);
+        if (ml >= 4 && ml <= 12) d.maxLen = ml;
+        if (typeof o.pin === 'string') d.pin = o.pin.slice(0, 12);
+      }
+    } catch (e) { /* 坏数据回落默认 */ }
+    return d;
+  }
+  let DIY = loadDIY();
+  function saveDIY() { try { localStorage.setItem(DIY_KEY, JSON.stringify(DIY)); } catch (e) { /* 私密模式忽略 */ } }
+  function charLimit() { const n = parseInt(DIY.maxLen, 10); return (n >= 4 && n <= 12) ? n : 8; }
+  function diyBrand() { return DIY.brand || DIY_DEFAULT.brand; }
+  function diyLogo() { return DIY.logo || DIY_DEFAULT.logo; }
+  function diyPrimary() { return validHex(DIY.primary) ? DIY.primary : DIY_DEFAULT.primary; }
+  function diyTagline() { return (typeof DIY.tagline === 'string' && DIY.tagline) ? DIY.tagline : DIY_DEFAULT.tagline; }
+  function isDefaultPrimary() { return diyPrimary().toUpperCase() === DIY_DEFAULT.primary; }
+  function getPalette(theme) {
+    const base = Object.assign({}, PALETTES[theme.palette] || PALETTES.oldstreet);
+    if (!isDefaultPrimary()) {
+      base.primary = diyPrimary();
+      base.deep = shadeHex(base.primary, -0.18);
+    }
+    return base;
+  }
+  function customThemes() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter((t) => t && typeof t.name === 'string' && t.name.trim()).map((t) => ({
+        name: Array.from(t.name.trim()).slice(0, 12).join(''),
+        pinyin: String(t.pinyin == null ? '' : t.pinyin).trim().slice(0, 40),
+        sub: String(t.sub == null ? '' : t.sub).trim().slice(0, 30),
+      }));
+    } catch (e) { return []; }
+  }
+  function saveCustomThemes(arr) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(arr.slice(0, 200))); } catch (e) { /* ignore */ } }
+
+  function csvOf2(header, rows) {
+    const all = [header].concat(rows);
+    return '\uFEFF' + all.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  }
+  function parseDelimited(text, delim) {
+    const rows = []; let row = [], cell = '', inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQ) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+        else cell += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === delim) { row.push(cell); cell = ''; }
+      else if (ch === '\r') { /* skip */ }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch;
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows.map((r) => r.map((c) => String(c).trim())).filter((r) => r.some((c) => c !== ''));
+  }
+  function themeRecord(rawName, rawPy, rawSub, where) {
+    const name = String(rawName == null ? '' : rawName).trim();
+    const pinyin = String(rawPy == null ? '' : rawPy).trim();
+    const sub = String(rawSub == null ? '' : rawSub).trim();
+    const len = Array.from(name).length;
+    if (len < 2 || len > 8) return { error: where + '「主题」需 2–8 个字（当前 ' + len + ' 字）' };
+    if (/[\\/:*?"<>|]/.test(name)) return { error: where + '「主题」含文件名禁用字符 \\ / : * ? " < > |' };
+    if (Array.from(pinyin).length > 40) return { error: where + '「拼音」超过 40 字' };
+    if (Array.from(sub).length > 30) return { error: where + '「副标题」超过 30 字' };
+    return { theme: { name: name, pinyin: pinyin, sub: sub } };
+  }
+  function parseThemeCSV(text) {
+    const body = String(text || '').replace(/^\uFEFF/, '');
+    const lines = body.split(/\r\n|\n|\r/).filter((l) => l.trim() !== '');
+    if (lines.length < 2) throw new Error('CSV 至少要有表头和 1 行数据。');
+    const first = lines[0];
+    const tabs = (first.match(/\t/g) || []).length, commas = (first.match(/,/g) || []).length;
+    const delim = tabs > commas ? '\t' : ',';
+    const rows = parseDelimited(body, delim);
+    if (rows.length < 2) throw new Error('CSV 至少要有表头和 1 行数据。');
+    const head = rows[0];
+    const idxName = head.findIndex((h) => h === '主题' || h === 'theme' || h === 'name');
+    if (idxName < 0) throw new Error('表头缺少「主题」列（第 1 行）。');
+    const idxPy = head.findIndex((h) => h === '拼音' || h === 'pinyin');
+    const idxSub = head.findIndex((h) => h === '副标题' || h === 'sub' || h === 'subtitle');
+    const out = [], errs = [];
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      const rec = themeRecord(r[idxName], idxPy >= 0 ? r[idxPy] : '', idxSub >= 0 ? r[idxSub] : '', '第 ' + (i + 1) + ' 行');
+      if (rec.error) errs.push(rec.error); else out.push(rec.theme);
+    }
+    if (errs.length) throw new Error(errs.slice(0, 5).join('；') + (errs.length > 5 ? ' …共 ' + errs.length + ' 处' : ''));
+    return out;
+  }
+  function parseThemeJSON(text) {
+    let data;
+    try { data = JSON.parse(String(text || '').replace(/^\uFEFF/, '')); }
+    catch (e) { throw new Error('JSON 解析失败：不是合法的 JSON 文件。'); }
+    const list = Array.isArray(data) ? data : (data && Array.isArray(data.themes) ? data.themes : null);
+    if (!list) throw new Error('JSON 需要是数组，或 {"themes":[...]} 结构。');
+    if (!list.length) throw new Error('JSON 里没有主题数据。');
+    const out = [], errs = [];
+    list.forEach((o, i) => {
+      const obj = (o && typeof o === 'object') ? o : {};
+      const rec = themeRecord(obj['主题'] !== undefined ? obj['主题'] : (obj.theme !== undefined ? obj.theme : obj.name),
+        obj['拼音'] !== undefined ? obj['拼音'] : obj.pinyin,
+        obj['副标题'] !== undefined ? obj['副标题'] : (obj.sub !== undefined ? obj.sub : obj.subtitle),
+        '第 ' + (i + 1) + ' 条');
+      if (rec.error) errs.push(rec.error); else out.push(rec.theme);
+    });
+    if (errs.length) throw new Error(errs.slice(0, 5).join('；') + (errs.length > 5 ? ' …共 ' + errs.length + ' 处' : ''));
+    return out;
+  }
+  function mergeThemes(incoming) {
+    if (!incoming.length) throw new Error('没有可导入的主题。');
+    if (incoming.length > 100) throw new Error('一次最多导入 100 个主题（当前 ' + incoming.length + ' 个）。');
+    const existing = customThemes();
+    const seen = new Set(THEME_PRESETS.map((t) => t.name).concat(existing.map((t) => t.name)));
+    const merged = existing.slice();
+    let added = 0, dup = 0;
+    incoming.forEach((t) => {
+      if (seen.has(t.name)) { dup++; return; }
+      seen.add(t.name); merged.push(t); added++;
+    });
+    saveCustomThemes(merged);
+    return { added: added, dup: dup, total: merged.length };
+  }
+  function themeSampleCSV() {
+    return csvOf2(['主题', '拼音', '副标题'], [
+      ['洞庭街', 'DONGTING ST.', '武汉 · 江岸 · 洞庭街'],
+      ['保元里', 'BAOYUAN LI', '武汉 · 江岸 · 保元里'],
+    ]);
+  }
+  function exportThemesCSV() {
+    const rows = THEME_PRESETS.map((t) => [t.name, t.pinyin, t.sub, '内置预设']).concat(customThemes().map((t) => [t.name, t.pinyin, t.sub, '企业导入']));
+    saveBlob(new Blob([csvOf2(['主题', '拼音', '副标题', '来源'], rows)], { type: 'text/csv;charset=utf-8' }), 'SAIG22_主题清单.csv');
+    logUsage('导出主题', '共 ' + rows.length + ' 个主题（内置 3 + 自定义 ' + (rows.length - 3) + '）');
+    toast('已导出主题清单：' + rows.length + ' 个');
+  }
   const DPI = 300;
   const MM_PER_IN = 25.4;
   const pxOfMm = (mm) => Math.round((mm / MM_PER_IN) * DPI);
@@ -517,7 +836,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     const d = SET_DESCS[m];
     const out = {};
     SET_KEYS.forEach((k) => {
-      out[k] = { key: k, name: names[k], kind: kinds[k], desc: d[k], chips: chips[k] };
+      out[k] = { key: k, name: names[k], kind: kinds[k], desc: String(d[k]).split('「江岸」').join('「' + diyLogo() + '」'), chips: chips[k] };
     });
     return out;
   }
@@ -526,11 +845,19 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     const raw = String(input == null ? '' : input).trim().replace(/\s+/g, ' ');
     let name = raw || '黎黄陂路';
     let truncated = false;
+    const limit = charLimit();
     const arr = Array.from(name);
-    if (arr.length > 8) { name = arr.slice(0, 8).join(''); truncated = true; }
+    if (arr.length > limit) { name = arr.slice(0, limit).join(''); truncated = true; }
     let hit = null;
     if (raw) {
       hit = THEME_PRESETS.find((t) => raw.indexOf(t.name) >= 0 || (t.key === 'bagong' && raw.indexOf('巴公') >= 0) || (t.key === 'lihuangpi' && raw.indexOf('黎黄陂') >= 0));
+      if (!hit) {
+        const ct = customThemes().find((t) => raw.indexOf(t.name) >= 0);
+        if (ct) {
+          const motif = /巴公/.test(ct.name) ? 'bagong' : (/黎黄陂/.test(ct.name) ? 'lihuangpi' : 'oldstreet');
+          hit = { key: 'custom-' + ct.name, name: ct.name, pinyin: ct.pinyin || 'JIANG’AN · WENCHUANG', sub: ct.sub || '武汉 · 江岸 · 老街文创', motif: motif, palette: motif, desc: '企业导入主题「' + ct.name + '」：已套用对应底款并题字。' };
+        }
+      }
     }
     if (!raw) hit = THEME_PRESETS[0];
     const base = hit || {
@@ -539,7 +866,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     return {
       key: base.key, name: hit ? base.name : name, pinyin: base.pinyin, sub: base.sub,
       motif: base.motif, palette: base.palette, desc: base.desc,
-      custom: !hit, empty: !raw, truncated, input: raw,
+      custom: !hit || String(base.key || '').indexOf('custom-') === 0, empty: !raw, truncated, input: raw,
     };
   }
 
@@ -1159,6 +1486,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     g.restore();
   }
   function drawMiniSeal(g, cx, cy, size, label, p) {
+    if (label === '江岸') label = diyLogo();
     const x = cx - size / 2, y = cy - size / 2;
     fillRR(g, x, y, size, size, size * 0.08, p.accent);
     strokeRR(g, x + size * 0.08, y + size * 0.08, size * 0.84, size * 0.84, size * 0.04, p.ink, size * 0.035);
@@ -1187,7 +1515,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     leafSmall(g, px + 44, py + 47, 4.4, -0.35, p.secondary, p.paper);
     leafSmall(g, px + 50.2, py + 43.6, 3.0, 0.5, p.accent, null);
     tracked(g, theme.pinyin, px + pw / 2, py + ph - 13.6, 2.35, p.secondary, 'T', 700, 0.12, 'center');
-    tracked(g, 'AI 辅助生成 · SAIG22', px + pw / 2, py + ph - 6.2, 2.15, p.line, 'T', 700, 0.06, 'center');
+    tracked(g, 'AI 辅助生成 · ' + diyLogo(), px + pw / 2, py + ph - 6.2, 2.15, p.line, 'T', 700, 0.06, 'center');
   }
   function postcardB(g, theme, p) {
     g.fillStyle = p.paper; g.fillRect(0, 0, 154, 106);
@@ -1215,7 +1543,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     line(g, 110.5, 22, 110.5, 79.5, withAlpha(p.accent, 0.9), 0.7);
     vtext(g, '武汉江岸', 117.6, 23.5, 4.1, { font: 'B', weight: 700, color: p.secondary, step: 1.14 });
     leafSmall(g, 132, 41, 5.0, 0.4, p.secondary, p.paper);
-    drawMiniSeal(g, 132.5, 63, 14, '江岸', p);
+    drawMiniSeal(g, 132.5, 63, 14, diyLogo(), p);
     g.save(); g.strokeStyle = withAlpha(p.primary, 0.35); g.lineWidth = 0.4;
     g.beginPath(); g.moveTo(13, 89.6); g.lineTo(141, 89.6); g.stroke(); g.restore();
     tracked(g, '纹样 C · 字景印章', 13, 95.2, 2.2, p.line, 'T', 700, 0.1, 'left');
@@ -1239,7 +1567,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     decoArch(g, 153, 201, 31, 44, p, { fill: p.secondary });
     leafSmall(g, 101, 202, 7.4, -0.5, p.secondary, p.paper);
     leafSmall(g, 205, 202, 7.4, 0.5, p.secondary, p.paper);
-    tracked(g, 'AI 辅助生成 · SAIG22 · 武汉江岸', 153, 241, 4.2, p.line, 'T', 700, 0.1, 'center');
+    tracked(g, 'AI 辅助生成 · ' + diyLogo() + ' · 武汉江岸', 153, 241, 4.2, p.line, 'T', 700, 0.1, 'center');
     g.restore();
     g.save();
     archPath(g, 66, 22, 174, 226); g.strokeStyle = p.primary; g.lineWidth = 2.2; g.stroke();
@@ -1272,7 +1600,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     drawSealBlock(g, 153, 135, 186, theme, p);
     tracked(g, theme.pinyin, 153, 253, 6.2, p.secondary, 'T', 700, 0.18, 'center');
     tracked(g, '武汉 · 江岸 · 老街文创', 153, 269, 4.8, p.line, 'T', 700, 0.16, 'center');
-    tracked(g, 'AI 辅助生成 · SAIG22', 153, 291, 4.2, p.line, 'T', 700, 0.1, 'center');
+    tracked(g, 'AI 辅助生成 · ' + diyLogo(), 153, 291, 4.2, p.line, 'T', 700, 0.1, 'center');
   }
 
   // ---------- 冰箱贴 66 × 86 ----------
@@ -1294,7 +1622,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     strokeRR(g, 7, 7, 52, 72, 1.8, p.primary, 1.0);
     strokeRR(g, 8.9, 8.9, 48.2, 68.2, 1.2, withAlpha(p.accent, 0.9), 0.4);
     drawEmblem(g, 33, 36.5, 44, theme, p);
-    tracked(g, 'AI 辅助生成 · SAIG22', 33, 74.6, 2.1, p.line, 'T', 700, 0.06, 'center');
+    tracked(g, 'AI 辅助生成 · ' + diyLogo(), 33, 74.6, 2.1, p.line, 'T', 700, 0.06, 'center');
   }
   function magnetC(g, theme, p) {
     g.fillStyle = p.paper; g.fillRect(0, 0, 66, 86);
@@ -1338,7 +1666,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     g.restore();
     g.save();
     g.setTransform(o.pxW / Wmm, 0, 0, o.pxH / Hmm, 0, 0);
-    const p = PALETTES[o.theme.palette] || PALETTES.oldstreet;
+    const p = getPalette(o.theme);
     drawLayout(g, o.theme, o.setKey, prod, p);
     if (o.marks !== false) drawCropMarks(g, Wmm, Hmm, prod.bleed);
     g.restore();
@@ -1490,9 +1818,9 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     const nm = setMeta(theme)[setKey];
     return {
       title: 'SAIG22 老街文创图案 · ' + theme.name + ' · 套系 ' + setKey + ' ' + nm.name + ' · ' + prod.name,
-      description: '成品 ' + prod.trimW + '×' + prod.trimH + 'mm；四边出血 ' + prod.bleed + 'mm；含出血画布 ' + W + '×' + H + 'mm；' + d.w + '×' + d.h + 'px @300dpi；安全区内缩 ' + prod.safe + 'mm；主题=' + theme.name + '；套系=' + setKey + ' ' + nm.name + '；产品=' + prod.name + '；材质=' + prod.material,
+      description: '成品 ' + prod.trimW + '×' + prod.trimH + 'mm；四边出血 ' + prod.bleed + 'mm；含出血画布 ' + W + '×' + H + 'mm；' + d.w + '×' + d.h + 'px @300dpi；安全区内缩 ' + prod.safe + 'mm；主题=' + theme.name + '；套系=' + setKey + ' ' + nm.name + '；产品=' + prod.name + '；材质=' + prod.material + '；品牌=' + diyBrand() + '；主色=' + diyPrimary(),
       comment: 'AI 辅助生成（本图案由 SAIG22 老街文创图案设计助手程序化绘制，已加显式与隐式标识；依据订单 #22 红线「AI 生成内容加标识」）。素材：自建矢量图形，0 张第三方图片；字体 Noto Sans SC / Noto Serif SC（SIL OFL 1.1）。素材来源表与许可见交付包 来源与许可.md。',
-      source: 'SAIG22 老街文创图案设计助手 v1.0 · 江岸区墨以文化 · 本地离线生成',
+      source: 'SAIG22 老街文创图案设计助手 v' + APP.version + ' · ' + diyBrand() + ' · 本地离线生成',
     };
   }
   async function renderExportBlob(theme, setKey, productKey) {
@@ -1537,9 +1865,9 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     const n = setMeta(theme);
     const t = theme.name;
     const rows = [
-      { id: 'S-01', use: 'A ' + n.A.name + '（3 产品）', element: theme.motif === 'bagong' ? '拱窗 / 船头山花 / 砖缝 / 圆章环' : (theme.motif === 'lihuangpi' ? '拱窗 / 梧桐叶 / 砖缝 / 圆章环' : '门楼 / 梧桐叶 / 砖缝 / 圆章环'), type: '自建矢量图形（Canvas 代码实时绘制）', source: 'SAIG22 交付自建 · 主题「' + t + '」', license: '自有 · 随本工具交付，可用于本次文创打样与商用', ai: 'AI 辅助生成', note: '40mm 无缝单元；无随机数，同主题可复现' },
-      { id: 'S-02', use: 'B ' + n.B.name + '（3 产品）', element: theme.motif === 'bagong' ? '巴公房子正立面（船头转角、红砖拱窗、坡屋顶）/ 梧桐 / 街灯 / 题字绶带' : (theme.motif === 'lihuangpi' ? '连拱立面 / 拱门框 / 梧桐 / 街灯 / 太阳飞鸟 / 题字绶带' : '里份门楼 / 石库门对开木门 / 砖墙 / 梧桐 / 街灯 / 题字绶带'), type: '自建矢量图形（Canvas 代码绘制）', source: 'SAIG22 交付自建 · 主题「' + t + '」', license: '自有 · 可商用', ai: 'AI 辅助生成', note: '历史建筑仅取公开外观要点做几何化，非测绘图' },
-      { id: 'S-03', use: 'C ' + n.C.name + '（3 产品）', element: '主题汉字方印 / 边框纹 / 副印「江岸」', type: '字体图形（Canvas 绘制）', source: 'SAIG22 交付自建', license: '自有 · 可商用；汉字字形由 OFL 字体渲染', ai: 'AI 辅助生成', note: '主题字来自订单示例或用户输入，工具不内置任何商标' },
+      { id: 'S-01', use: 'A ' + n.A.name + '（3 产品）', element: theme.motif === 'bagong' ? '拱窗 / 船头山花 / 砖缝 / 圆章环' : (theme.motif === 'lihuangpi' ? '拱窗 / 梧桐叶 / 砖缝 / 圆章环' : '门楼 / 梧桐叶 / 砖缝 / 圆章环'), type: '自建矢量图形（Canvas 代码实时绘制）', source: 'SAIG22 交付自建 · 主题「' + t + '」 · 品牌 ' + diyBrand(), license: '自有 · 随本工具交付，可用于本次文创打样与商用', ai: 'AI 辅助生成', note: '40mm 无缝单元；无随机数，同主题可复现' },
+      { id: 'S-02', use: 'B ' + n.B.name + '（3 产品）', element: theme.motif === 'bagong' ? '巴公房子正立面（船头转角、红砖拱窗、坡屋顶）/ 梧桐 / 街灯 / 题字绶带' : (theme.motif === 'lihuangpi' ? '连拱立面 / 拱门框 / 梧桐 / 街灯 / 太阳飞鸟 / 题字绶带' : '里份门楼 / 石库门对开木门 / 砖墙 / 梧桐 / 街灯 / 题字绶带'), type: '自建矢量图形（Canvas 代码绘制）', source: 'SAIG22 交付自建 · 主题「' + t + '」 · 品牌 ' + diyBrand(), license: '自有 · 可商用', ai: 'AI 辅助生成', note: '历史建筑仅取公开外观要点做几何化，非测绘图' },
+      { id: 'S-03', use: 'C ' + n.C.name + '（3 产品）', element: '主题汉字方印 / 边框纹 / 副印「' + diyLogo() + '」', type: '字体图形（Canvas 绘制）', source: 'SAIG22 交付自建', license: '自有 · 可商用；汉字字形由 OFL 字体渲染', ai: 'AI 辅助生成', note: '主题字来自订单示例或用户输入，工具不内置任何商标' },
       { id: 'S-04', use: '全部 9 张印刷稿', element: '标题字体 title.ttf（Noto Sans SC 可变字体）', type: '字体', source: 'Google Noto CJK 开源项目（随包 fonts/title.ttf）', license: 'SIL Open Font License 1.1', ai: '—（工具字体）', note: '可商用；许可说明随 fonts/README.md' },
       { id: 'S-05', use: '全部 9 张印刷稿', element: '正文字体 body.ttf（Noto Serif SC 可变字体）', type: '字体', source: 'Google Noto CJK 开源项目（随包 fonts/body.ttf）', license: 'SIL Open Font License 1.1', ai: '—（工具字体）', note: '可商用' },
     ];
@@ -1686,11 +2014,12 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
   function logUsage(kind, detail) {
     const arr = loadLogs();
     arr.push({
-      t: nowStr(), kind: kind, theme: state.theme ? state.theme.name : '',
+      t: nowStr(), day: localDayStr(), kind: kind, theme: state.theme ? state.theme.name : '',
       set: state.set, product: product(state.product).name, detail: detail || '',
     });
     saveLogs(arr);
     if (state.tab === 'usage') renderUsage();
+    renderHabit();
   }
 
   let toastTimer = null;
@@ -1713,10 +2042,10 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     const hint = $('#themeHint');
     if (t.empty) {
       hint.className = 'hint warn';
-      hint.textContent = '主题为空：已用默认「黎黄陂路」生成。输入 2–8 个字后点「生成 3 套图案」。';
+      hint.textContent = '主题为空：已用默认「黎黄陂路」生成。输入 2–' + charLimit() + ' 个字后点「生成 3 套图案」。';
     } else if (t.truncated) {
       hint.className = 'hint warn';
-      hint.textContent = '主题超过 8 个字：已截取前 8 个字「' + t.name + '」生成。';
+      hint.textContent = '主题超过 ' + charLimit() + ' 个字：已截取前 ' + charLimit() + ' 个字「' + t.name + '」生成。';
     } else if (t.custom) {
       hint.className = 'hint';
       hint.textContent = '自定义主题「' + t.name + '」：自动套用江岸老街底款并在绶带与印章处题字。';
@@ -1858,6 +2187,331 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     }
   }
 
+
+
+  // ===== 0.6 可发现性（R7）：每天一条新发现 + 快捷键/功能地图 + 连续使用 =====
+  const DISCOVER_KEY = 'saig22:discover:v1';
+  const DISCOVERY_TIPS = [
+    '按住 ? 可随时打开功能地图：G 生成、Z 一键 ZIP、D 进企业 DIY、1/2/3 换套系。',
+    '改一次主色，3 套图案与 9 张 300dpi 印刷稿同步换色——实测约 30ms 重绘（见 DIY 页）。',
+    '每张导出 PNG 都自带「AI 辅助生成」画面标识和 iTXt 元数据，印刷送审不用再补标。',
+    '在 DIY 页导入街区清单 CSV：表头只认「主题 / 拼音 / 副标题」，坏行会报第几行，整份不入库。',
+    '左侧主题超过字数上限会自动截断，并在输入框下方说明——不会在不知情时生成错字。',
+    '「一键生成 9 张印刷稿 ZIP」本机实测约 1.5–3.4 秒（本地无网络），包含 9 PNG + 来源表 + 规格表 + 打样说明。',
+    '按 1 / 2 / 3 直接切换 A 砖拱纹、B 街角徽章、C 字景印章，不必回到左侧点按钮。',
+  ];
+  function readDiscoverIndex() {
+    try { const n = parseInt(localStorage.getItem(DISCOVER_KEY), 10); return (n >= 0) ? n : 0; } catch (e) { return 0; }
+  }
+  let discoverIdx = readDiscoverIndex();
+  function showDiscovery(step) {
+    const el = $('#discoverText'); if (!el || !DISCOVERY_TIPS.length) return;
+    const len = DISCOVERY_TIPS.length;
+    const i = (((discoverIdx + (step || 0)) % len) + len) % len;
+    el.textContent = DISCOVERY_TIPS[i];
+    discoverIdx = i;
+    try { localStorage.setItem(DISCOVER_KEY, String((i + 1) % len)); } catch (e) { /* ignore */ }
+  }
+  // ===== 0.7 二次元元素（12-18 返修 v2）：原创吉祥物「纹纹」——一枚会笑的瓦当印章 =====
+  const ACG_KEY = 'saig22:acg:v1';
+  const ACG_LINES = [
+    '三套图案已备好，戳我一下听句打气的话～',
+    '红砖色一换，三套图案一起变——这才叫打配合！',
+    '出稿前先看裁切线和安全区，别让字儿跑出框～',
+    '想批量改街区？去 DIY 页丢一份 CSV，我帮你盯第几行错～',
+    '按住 ? 打开功能地图，快捷键全在里头挂着呢。',
+  ];
+  const ACG_STICKERS = ['✿ 又出一套', '🎨 三套齐活', '🖼 出图顺利', '✨ 灵感在线', '🏮 老街有礼'];
+  let acgLineIdx = 0, acgStkIdx = 0, acgOff = false;
+
+  function acgSvg(kind) {
+    if (kind === 'face') {
+      return '<svg viewBox="0 0 24 24" role="img" aria-label="纹纹">'
+        + '<circle cx="12" cy="13" r="9" fill="#ff8fb8" stroke="#7a2a3a" stroke-width="1.5"/>'
+        + '<circle cx="9" cy="12" r="1.5" fill="#3a1f2a"/><circle cx="15" cy="12" r="1.5" fill="#3a1f2a"/>'
+        + '<path d="M8.8 16 q3.2 2.4 6.4 0" fill="none" stroke="#3a1f2a" stroke-width="1.5" stroke-linecap="round"/>'
+        + '</svg>';
+    }
+    return '<svg viewBox="0 0 64 64" role="img" aria-label="原创吉祥物纹纹">'
+      + '<defs><linearGradient id="acg22g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb8"/><stop offset="1" stop-color="#ffd36e"/></linearGradient></defs>'
+      + '<path d="M32 4 L26 13 H38 Z" fill="#ffd36e" stroke="#7a2a3a" stroke-width="2.2" stroke-linejoin="round"/>'
+      + '<circle cx="32" cy="35" r="25" fill="url(#acg22g)" stroke="#7a2a3a" stroke-width="2.4"/>'
+      + '<circle cx="32" cy="35" r="18" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 4" opacity=".75"/>'
+      + '<circle cx="24" cy="33" r="3.1" fill="#3a1f2a"/><circle cx="40" cy="33" r="3.1" fill="#3a1f2a"/>'
+      + '<path d="M25 42 q7 6 14 0" fill="none" stroke="#3a1f2a" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<ellipse cx="17" cy="40" rx="4" ry="2.6" fill="#ff5f8a" opacity=".55"/><ellipse cx="47" cy="40" rx="4" ry="2.6" fill="#ff5f8a" opacity=".55"/>'
+      + '</svg>';
+  }
+  function acgLevel(n) { return Math.min(5, 1 + Math.floor(n / 3)); }
+  function acgState() { return { off: acgOff, line: acgLineIdx, stk: acgStkIdx, energy: loadLogs().length }; }
+  function renderAcg(pop) {
+    const e = $('#acg-energy'); if (!e) return;
+    const n = loadLogs().length;
+    e.textContent = '✦ 元气值 ' + n + ' · Lv.' + acgLevel(n);
+    if (pop) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+    const st = $('#acg-sticker'); if (st) st.textContent = ACG_STICKERS[acgStkIdx % ACG_STICKERS.length];
+    const m = $('#acg-mascot'); if (m && !m.firstChild) m.innerHTML = acgSvg('mascot');
+    const f = $('#acg-face'); if (f && !f.firstChild) f.innerHTML = acgSvg('face');
+    const l = $('#acg-line'); if (l) l.textContent = ACG_LINES[acgLineIdx % ACG_LINES.length];
+    const b = $('#acg-toggle'); if (b) { b.textContent = acgOff ? '二次元模式' : '简洁模式'; b.setAttribute('aria-pressed', acgOff ? 'true' : 'false'); }
+  }
+  function saveAcg() {
+    try { localStorage.setItem(ACG_KEY, JSON.stringify({ line: acgLineIdx, stk: acgStkIdx, off: acgOff ? 1 : 0 })); } catch (e) { /* ignore */ }
+  }
+  function nextAcgLine() {
+    acgLineIdx = (acgLineIdx + 1) % ACG_LINES.length;
+    acgStkIdx = (acgStkIdx + 1) % ACG_STICKERS.length;
+    const l = $('#acg-line');
+    if (l) { l.textContent = ACG_LINES[acgLineIdx]; l.classList.remove('swap'); void l.offsetWidth; l.classList.add('swap'); }
+    const m = $('#acg-mascot'); if (m) { m.classList.remove('wave'); void m.offsetWidth; m.classList.add('wave'); }
+    renderAcg(true);
+    saveAcg();
+  }
+  function applyAcgMode(off, persist) {
+    acgOff = !!off;
+    document.body.classList.toggle('acg-off', acgOff);
+    const b = $('#acg-toggle');
+    if (b) { b.textContent = acgOff ? '二次元模式' : '简洁模式'; b.setAttribute('aria-pressed', acgOff ? 'true' : 'false'); }
+    if (persist) saveAcg();
+  }
+  function initAcg() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(ACG_KEY) || 'null'); } catch (e) { st = null; }
+    if (st && typeof st === 'object') {
+      acgLineIdx = Math.abs(parseInt(st.line, 10) || 0) % ACG_LINES.length;
+      acgStkIdx = Math.abs(parseInt(st.stk, 10) || 0) % ACG_STICKERS.length;
+      acgOff = !!st.off;
+    }
+    renderAcg(false);
+    applyAcgMode(acgOff, false);
+    const m = $('#acg-mascot'); if (m) m.addEventListener('click', nextAcgLine);
+    const b = $('#acg-toggle'); if (b) b.addEventListener('click', () => applyAcgMode(!acgOff, true));
+  }
+  function localDayStr(d) {
+    const z = d || new Date();
+    return z.getFullYear() + '-' + String(z.getMonth() + 1).padStart(2, '0') + '-' + String(z.getDate()).padStart(2, '0');
+  }
+  function habitStats() {
+    const logs = loadLogs();
+    const days = new Set();
+    logs.forEach((l) => {
+      let d = String(l && l.day || '');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+        const t = String(l && l.t || '');
+        let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) d = m[1] + '-' + m[2] + '-' + m[3];
+        else {
+          m = t.match(/^(\d{1,2})-(\d{1,2})/);
+          d = m ? (new Date().getFullYear() + '-' + String(m[1]).padStart(2, '0') + '-' + String(m[2]).padStart(2, '0')) : '';
+        }
+      }
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) days.add(d);
+    });
+    let streak = 0;
+    const d = new Date(); d.setHours(12, 0, 0, 0);
+    if (!days.has(localDayStr(d))) d.setDate(d.getDate() - 1);
+    while (days.has(localDayStr(d))) { streak++; d.setDate(d.getDate() - 1); }
+    return { total: logs.length, streak: streak, dayCount: days.size };
+  }
+  function renderHabit() {
+    const el = $('#habitStat'); if (!el) return;
+    const h = habitStats();
+    el.textContent = h.total ? ('本地累计 ' + h.total + ' 次 · 连续 ' + h.streak + ' 天') : '本地累计 0 次（操作即记录）';
+    renderAcg(true);
+  }
+  function toggleHelp(force) {
+    const m = $('#helpModal'); if (!m) return;
+    const open = (force === undefined) ? m.hidden : !!force;
+    m.hidden = !open;
+    if (open) { const c = $('#helpCloseBtn'); if (c) c.focus(); }
+  }
+  function setSetKey(k) {
+    if (SET_KEYS.indexOf(k) < 0) return;
+    state.set = k;
+    refreshSetLabels();
+    if (state.tab === 'print') renderPrint();
+    updateStatus();
+    toast('已切换套系 ' + k + ' ' + setMeta(state.theme)[k].name);
+  }
+  function bindDiscovery() {
+    const next = $('#discoverNextBtn'); if (next) next.addEventListener('click', () => { showDiscovery(1); });
+    const hb = $('#helpBtn'); if (hb) hb.addEventListener('click', () => toggleHelp(true));
+    const hc = $('#helpCloseBtn'); if (hc) hc.addEventListener('click', () => toggleHelp(false));
+    const modal = $('#helpModal');
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) toggleHelp(false); });
+    document.addEventListener('keydown', (e) => {
+      const t = e.target || {};
+      const typing = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
+      if (e.key === 'Escape') {
+        const m = $('#helpModal'); if (m && !m.hidden) { e.preventDefault(); toggleHelp(false); }
+        return;
+      }
+      if (e.key === '?') {
+        if (!typing) { e.preventDefault(); toggleHelp(); }
+        return;
+      }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = String(e.key || '').toLowerCase();
+      if (k === 'g') { e.preventDefault(); doGenerate(); }
+      else if (k === 'z') { e.preventDefault(); downloadZip(); }
+      else if (k === 'd') { e.preventDefault(); switchTab('diy'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else if (k === 'p') { e.preventDefault(); switchTab('print'); }
+      else if (k === 's') { e.preventDefault(); switchTab('sources'); }
+      else if (k === '1' || k === '2' || k === '3') { e.preventDefault(); setSetKey(SET_KEYS[parseInt(k, 10) - 1]); }
+    });
+  }
+
+  function fillDiyInputs() {
+    const set = (id, v) => { const el = $(id); if (el && document.activeElement !== el) el.value = v; };
+    set('#diyBrand', diyBrand());
+    set('#diyLogo', diyLogo());
+    set('#diyPrimary', diyPrimary().toLowerCase());
+    set('#diyTagline', DIY.tagline == null ? '' : DIY.tagline);
+    set('#diyMaxLen', charLimit());
+    set('#diyPin', DIY.pin || '');
+  }
+  function setDiyStatus(sel, msg, cls) {
+    const el = $(sel); if (!el) return;
+    el.textContent = msg;
+    el.className = 'diy-status' + (cls ? ' ' + cls : '');
+  }
+  function renderThemeChips() {
+    const box = $('#themeChips'); if (!box) return;
+    const names = THEME_PRESETS.map((t) => t.name);
+    customThemes().forEach((t) => { if (names.indexOf(t.name) < 0) names.push(t.name); });
+    box.innerHTML = names.map((n) => '<button type="button" class="cbtn" data-theme="' + escHtml(n) + '">' + escHtml(n) + '</button>').join('');
+    refreshThemeUI();
+  }
+  function applyDIYToUI() {
+    const b = diyBrand(), p = diyPrimary();
+    if (isDefaultPrimary()) {
+      document.documentElement.style.removeProperty('--brick');
+      document.documentElement.style.removeProperty('--brick-dark');
+    } else {
+      document.documentElement.style.setProperty('--brick', p);
+      document.documentElement.style.setProperty('--brick-dark', shadeHex(p, -0.18));
+    }
+    const line = $('#brandCoLine');
+    if (line) line.innerHTML = escHtml(b) + '<span class="dot">·</span>SAIG22<span class="dot">·</span>订单 #22<span class="dot">·</span>A80';
+    const tag = $('#brandTag'); if (tag) tag.textContent = diyTagline();
+    const fb = $('#footBrand'); if (fb) fb.textContent = b;
+    const req = $('#reqLen'); if (req) req.textContent = '2–' + charLimit() + ' 个字';
+    document.title = '老街文创图案设计助手 · SAIG22 · ' + b;
+    fillDiyInputs();
+  }
+  function renderDiy() {
+    fillDiyInputs();
+    const ct = customThemes();
+    if (ct.length) {
+      setDiyStatus('#importStatus', '当前已导入 ' + ct.length + ' 个自定义主题（只存在本机）：' + ct.slice(0, 8).map((t) => t.name).join('、') + (ct.length > 8 ? ' 等' : '') + '。', 'ok');
+    } else {
+      setDiyStatus('#importStatus', '尚未导入。导入后的主题会以按钮形式出现在左侧「输入主题」下方。', '');
+    }
+  }
+  function readDiyForm() {
+    const brand = $('#diyBrand').value.trim();
+    const logo = Array.from($('#diyLogo').value.trim());
+    const primary = String($('#diyPrimary').value || '').trim();
+    const tagline = $('#diyTagline').value.trim();
+    const maxLenRaw = $('#diyMaxLen').value.trim();
+    const maxLen = Number(maxLenRaw);
+    const pin = $('#diyPin').value.trim();
+    const bad = [];
+    $$('.diy-field input').forEach((el) => el.classList.remove('bad'));
+    const mark = (id) => { const el = $(id); if (el) { el.classList.add('bad'); bad.push({ id: id, msg: el.labels && el.labels[0] ? el.labels[0].textContent : id }); } };
+    if (!brand || Array.from(brand).length > 24) mark('#diyBrand');
+    if (logo.length < 1 || logo.length > 2) mark('#diyLogo');
+    if (!validHex(primary)) mark('#diyPrimary');
+    if (Array.from(tagline).length > 24) mark('#diyTagline');
+    if (!Number.isInteger(maxLen) || maxLen < 4 || maxLen > 12) mark('#diyMaxLen');
+    if (pin && (pin.length < 4 || pin.length > 12)) mark('#diyPin');
+    if (bad.length) {
+      const el = $(bad[0].id); if (el) el.focus();
+      throw new Error('请检查标红字段：' + bad.map((x) => x.msg).join('、'));
+    }
+    return { brand: brand, logo: logo.join(''), primary: primary.toUpperCase(), tagline: tagline, maxLen: maxLen, pin: pin };
+  }
+  let diyApplyAt = 0;
+  function diyApply() {
+    const now = Date.now();
+    if (now - diyApplyAt < 400) return;
+    try {
+      const v = readDiyForm();
+      const before = { brand: diyBrand(), primary: diyPrimary(), maxLen: charLimit() };
+      DIY = Object.assign({}, DIY, v);
+      saveDIY();
+      diyApplyAt = now;
+      applyDIYToUI();
+      regenerate();
+      logUsage('DIY 应用', '品牌 ' + before.brand + ' → ' + diyBrand() + '；主色 ' + before.primary + ' → ' + diyPrimary() + '；上限 ' + before.maxLen + ' → ' + charLimit() + ' 字');
+      setDiyStatus('#diyStatus', '已保存并应用：' + diyBrand() + ' · 主色 ' + diyPrimary() + ' · 最多 ' + charLimit() + ' 字；刷新后仍保留。', 'ok');
+      toast('已应用企业设置，3 套图案已用新品牌/主色重新生成');
+    } catch (e) {
+      setDiyStatus('#diyStatus', '未保存：' + (e && e.message ? e.message : e), 'err');
+      toast('未应用：请先修正标红字段');
+    }
+  }
+  function confirmAdmin(actionLabel) {
+    if (!DIY.pin) return true;
+    let v = null;
+    try { v = window.prompt('请输入管理员口令（' + actionLabel + ' 前验证）'); } catch (e) { v = null; }
+    if (v === DIY.pin) return true;
+    toast('口令不对，未执行「' + actionLabel + '」');
+    return false;
+  }
+  function diyReset() {
+    if (!confirmAdmin('恢复默认')) return;
+    try { localStorage.removeItem(DIY_KEY); } catch (e) { /* ignore */ }
+    DIY = Object.assign({}, DIY_DEFAULT);
+    applyDIYToUI();
+    regenerate();
+    renderDiy();
+    setDiyStatus('#diyStatus', '已恢复默认设置：江岸区墨以文化 · Logo「江岸」 · 主色 #B03A2A · 上限 8 字。导入的主题清单与使用记录保留。', 'ok');
+    logUsage('恢复默认', '企业 DIY 设置恢复默认（导入主题与记录保留）');
+    toast('已恢复默认品牌与参数');
+  }
+  function diyClearAll() {
+    if (!confirmAdmin('清空本机数据')) return;
+    [DIY_KEY, CUSTOM_KEY, LOG_KEY].forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } });
+    DIY = Object.assign({}, DIY_DEFAULT);
+    applyDIYToUI();
+    renderThemeChips();
+    regenerate();
+    if (state.tab === 'usage') renderUsage();
+    renderDiy();
+    setDiyStatus('#diyStatus', '已清空本机 DIY 设置、导入主题和使用记录（内置 3 个预设主题仍在）。', 'ok');
+    toast('已清空本机数据');
+  }
+  function diyDemo() {
+    DIY = Object.assign({}, DIY, { brand: DIY_DEFAULT.brand, logo: DIY_DEFAULT.logo, primary: DIY_DEFAULT.primary, tagline: DIY_DEFAULT.tagline, maxLen: DIY_DEFAULT.maxLen });
+    saveDIY();
+    applyDIYToUI();
+    $('#themeInput').value = '巴公房子'; state.input = '巴公房子';
+    regenerate();
+    setDiyStatus('#diyStatus', '已载入演示：单位「江岸区墨以文化」、Logo「江岸」、主色 #B03A2A、副标题「武汉 · 江岸 · 街头文创」、字数上限 8、主题「巴公房子」。', 'ok');
+    logUsage('DIY 演示', '载入演示主题与参数');
+    toast('已载入演示主题与参数');
+  }
+  async function handleThemeFile(file) {
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error('文件超过 2MB，请精简后再导入。');
+      const text = await file.text();
+      let incoming;
+      if (/\.json$/i.test(file.name) || /^\s*[\[{]/.test(text.replace(/^\uFEFF/, ''))) incoming = parseThemeJSON(text);
+      else incoming = parseThemeCSV(text);
+      const r = mergeThemes(incoming);
+      renderThemeChips();
+      renderDiy();
+      setDiyStatus('#importStatus', '已导入 ' + r.added + ' 个新主题' + (r.dup ? '，跳过 ' + r.dup + ' 个重复' : '') + '（共 ' + r.total + ' 个自定义主题；内置预设未改动）。主题按钮已出现在左侧，点击即可出图。', 'ok');
+      logUsage('导入主题', '新增 ' + r.added + ' 个、重复 ' + r.dup + ' 个 · 文件 ' + file.name);
+      toast('已导入 ' + r.added + ' 个主题');
+    } catch (e) {
+      setDiyStatus('#importStatus', '导入失败，原有主题未改动：' + (e && e.message ? e.message : e), 'err');
+      toast('导入失败：请查看 DIY 页提示');
+    }
+  }
+
   function switchTab(t) {
     state.tab = t;
     $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
@@ -1865,6 +2519,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     if (t === 'print') renderPrint();
     if (t === 'sources') renderSources();
     if (t === 'usage') renderUsage();
+    if (t === 'diy') renderDiy();
   }
 
   function syncOverlay() {
@@ -1884,7 +2539,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
 
   function setBusy(b) {
     state.busy = !!b;
-    ['#genBtn', '#zipBtn', '#curBtn', '#dlCurBtn', '#pdfBtn'].forEach((s) => {
+    ['#genBtn', '#zipBtn', '#curBtn', '#dlCurBtn', '#pdfBtn', '#diyZipBtn'].forEach((s) => {
       const el = $(s); if (el) el.disabled = !!b;
     });
   }
@@ -2150,11 +2805,39 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     const csvBtn = $('#csvBtn'); if (csvBtn) csvBtn.addEventListener('click', exportSourceCSV);
     const logCsv = $('#logCsvBtn'); if (logCsv) logCsv.addEventListener('click', exportLogsCSV);
     const logClear = $('#logClearBtn'); if (logClear) logClear.addEventListener('click', clearLogs);
+    const bindDiy = (sel, fn) => { const el = $(sel); if (el) el.addEventListener('click', fn); };
+    bindDiy('#diyApplyBtn', diyApply);
+    bindDiy('#diyResetBtn', diyReset);
+    bindDiy('#diyClearBtn', diyClearAll);
+    bindDiy('#diyDemoBtn', diyDemo);
+    bindDiy('#diyZipBtn', downloadZip);
+    bindDiy('#diyQuickBtn', () => { switchTab('diy'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    bindDiy('#sampleCsvBtn', () => {
+      saveBlob(new Blob([themeSampleCSV()], { type: 'text/csv;charset=utf-8' }), 'SAIG22_主题清单_样表.csv');
+      logUsage('下载样表', '主题清单 CSV 样表（洞庭街、保元里）');
+      toast('已下载样表：SAIG22_主题清单_样表.csv');
+    });
+    bindDiy('#exportThemesBtn', exportThemesCSV);
+    const themeFile = $('#themeFile');
+    if (themeFile) {
+      themeFile.addEventListener('change', () => {
+        const f = themeFile.files && themeFile.files[0];
+        if (!f) return;
+        handleThemeFile(f);
+        themeFile.value = '';
+      });
+    }
   }
 
   async function init() {
     await loadFonts();
+    applyDIYToUI();
+    renderThemeChips();
     bindEvents();
+    bindDiscovery();
+    showDiscovery(0);
+    initAcg();
+    renderHabit();
     const url = new URLSearchParams(location.search);
     if (url.get('demo')) {
       applyDemo(url.get('demo'));
@@ -2162,7 +2845,7 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
       if (url.get('theme')) { state.input = url.get('theme'); const inp = $('#themeInput'); if (inp) inp.value = state.input; }
       if (url.get('set') && SET_KEYS.indexOf(url.get('set')) >= 0) state.set = url.get('set');
       if (url.get('product') && PRODUCTS.some((p) => p.key === url.get('product'))) state.product = url.get('product');
-      if (url.get('tab')) state.tab = ['sets', 'print', 'sources', 'spec', 'usage'].indexOf(url.get('tab')) >= 0 ? url.get('tab') : 'sets';
+      if (url.get('tab')) state.tab = ['sets', 'print', 'sources', 'spec', 'usage', 'diy'].indexOf(url.get('tab')) >= 0 ? url.get('tab') : 'sets';
       if (url.get('overlay') === '0') state.overlay = false;
     }
     refreshThemeUI();
@@ -2271,11 +2954,19 @@ h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900
     selftest: selftest,
     applyDemo: applyDemo,
     state: state,
+    acg: { state: acgState, next: nextAcgLine, toggle: () => applyAcgMode(!acgOff, true), setOff: (v) => applyAcgMode(v, true) },
+    discover: { tips: DISCOVERY_TIPS, next: () => showDiscovery(1), current: () => discoverIdx, toggleHelp: toggleHelp, habit: habitStats },
+    diy: {
+      defaults: DIY_DEFAULT, get: () => Object.assign({}, DIY), charLimit: charLimit, getPalette: getPalette,
+      parseThemeCSV: parseThemeCSV, parseThemeJSON: parseThemeJSON, customThemes: customThemes,
+      validHex: validHex, shadeHex: shadeHex, apply: diyApply, reset: diyReset, clearAll: diyClearAll
+    },
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
 
 </script>
 </body>

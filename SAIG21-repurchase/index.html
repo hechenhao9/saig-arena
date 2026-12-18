@@ -57,13 +57,16 @@
     <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压 <code>SAIG21-repurchase.zip</code> → 在该目录执行 <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code> → 打开 <code>http://127.0.0.1:8021/</code>，店主后台 <code>http://127.0.0.1:8021/admin.html</code>（演示 PIN <code>8888</code>）。需要 Python 3.10+（实测 3.12），零 pip 依赖；<code>run.ps1 -Reset</code> 重置演示数据；手机与电脑同一 Wi-Fi 时用启动窗口打印的局域网地址；<code>?demo=1</code>…<code>?demo=5</code> 直达演示状态。
   </div>
 
-  <h2>关键截图（5 张，点击看大图）</h2>
+  <h2>关键截图（8 张，点击看大图）</h2>
   <div class="shotgrid">
 <a class="shot" href="screenshots/01-customer-landing.png" target="_blank" rel="noopener"><img src="screenshots/01-customer-landing.png" alt="01 · 顾客端入会" loading="lazy"><span>01 · 顾客端入会：称呼可不填，点一下加入会员（得 100 积分）；下方「我是老会员」可切换演示身份</span></a>
 <a class="shot" href="screenshots/02-customer-member.png" target="_blank" rel="noopener"><img src="screenshots/02-customer-member.png" alt="02 · 会员卡" loading="lazy"><span>02 · 会员卡：171 积分、再攒 29 分可兑 ¥5 券；我的券（生日券可用 + 积分券已使用）与到店记录</span></a>
 <a class="shot" href="screenshots/03-customer-redeem.png" target="_blank" rel="noopener"><img src="screenshots/03-customer-redeem.png" alt="03 · 兑券后" loading="lazy"><span>03 · 兑券后：我的券里出现刚兑的 ¥5 券（有效期 30 天，已过期券也标出）；下方到店提醒由顾客自己勾选</span></a>
 <a class="shot" href="screenshots/12-admin-remind.png" target="_blank" rel="noopener"><img src="screenshots/12-admin-remind.png" alt="12 · 后台「发到店提醒」" loading="lazy"><span>12 · 后台「发到店提醒」：全部 10 位会员试一次，发出 5、拦截 5，逐人写结果与原因</span></a>
 <a class="shot" href="screenshots/13-admin-messages.png" target="_blank" rel="noopener"><img src="screenshots/13-admin-messages.png" alt="13 · 发送记录" loading="lazy"><span>13 · 发送记录：发出与拦截都留痕——谁、什么时候、哪种方式、为什么没发</span></a>
+<a class="shot" href="screenshots/15-acg-member-landing.png" target="_blank" rel="noopener"><img src="screenshots/15-acg-member-landing.png" alt="06 · 二次元元素" loading="lazy"><span>06 · 二次元元素：原创吉祥物「券券」ACG 条 + 元气值徽章 + 简洁模式（顾客端）</span></a>
+<a class="shot" href="screenshots/19-acg-admin.png" target="_blank" rel="noopener"><img src="screenshots/19-acg-admin.png" alt="07 · 后台顶部同款 ACG 条" loading="lazy"><span>07 · 后台顶部同款 ACG 条：后台专属台词 + 元气值 Lv.2</span></a>
+<a class="shot" href="screenshots/21-diy-import-ok.png" target="_blank" rel="noopener"><img src="screenshots/21-diy-import-ok.png" alt="08 · DIY 换数据" loading="lazy"><span>08 · DIY 换数据：导入自己的会员 CSV 成功（新增 2 行，统计跟着变）</span></a>
   </div>
 
   <div class="two">
@@ -76,6 +79,9 @@
         <li><strong>发到店提醒</strong>：选人群（30 天没到店 / 全部会员 / 本月生日会员 / 指定会员）→ 选方式 → 文案 ≤120 字 → 显示尝试 N · 发出 D · 拦截 B，逐人写原因</li>
         <li><strong>发送记录</strong>：发出和被拦都留痕（谁、何时、哪种方式、为什么没发、批次号）</li>
         <li><strong>总览 · 复购率</strong>：近 7 天 / 近 30 天 / 全部 三窗口，附代入数字的完整算式与复购会员明细</li>
+        <li><strong>DIY 三分钟改成你自己的</strong>：后台「店铺设置」改店名 / Logo 字 / 主色 / 营业时间 / 文案 / 口令 / 积分与券规则 → 保存即时生效；换会员或订单数据用 CSV/JSON，提供样表下载 + 行号级报错 + 合并/替换两种模式；「一键跑完整剧本」在副本上跑 10 步（约 0.1 秒，不动真实数据）、「一键导出整包（JSON）」、「导出记录 CSV」</li>
+        <li><strong>五个别人没有的点</strong>：复购率口径公开并自动代入数字 / 一键跑完整剧本 / 提醒先过同意闸逐人拦截留痕 / 样表+行号级报错+数据不动 / 今天的新发现 6 条 + <code>?</code> 功能地图 + 后台数字键 1–7 + 大字模式</li>
+        <li><strong>二次元元素</strong>：原创吉祥物「券券」（不撞任何已有 IP），顾客端与后台各一条 ACG 条 + 台词轮换 + 元气值 Lv. 徽章 + 贴纸轮换 + 一键「简洁模式」（localStorage 记住）</li>
       </ul>
     </div>
     <div class="cardbox">
@@ -107,6 +113,8 @@
       <tr><td>红线：未经同意不发</td><td>全部 10 位会员发站内消息：尝试 10 · 发出 5 · 拦截 5，被拦者我的消息不新增；截图 12/13</td><td>后台「发提醒」→「发送记录」</td></tr>
       <tr><td>积分与券</td><td>¥20 用 ¥8 券 → 实收 ¥12、+12 分；¥100.99 → +100 分；200 分兑 ¥5 券（30 天）；生日券每年 1 张</td><td><code>python tests\verify.py</code></td></tr>
       <tr><td>复购率口径</td><td>窗口内到店 ≥2 次会员 ÷ ≥1 次会员；近 30 天 2/7 = <strong>28.6%</strong>，与手算一致</td><td>后台总览切窗口，对照 <code>/api/admin/export</code></td></tr>
+      <tr><td>二次元 ACG 条</td><td><strong>13/13</strong> 通过，pageErrors=0（吉祥物点一下台词轮换 + 元气值 +1；简洁模式刷新后仍关；顾客端/后台两端都挂上）</td><td><code>node tests\acg-e2e.mjs</code></td></tr>
+      <tr><td>DIY 独立探针 / 界面三测</td><td>独立探针 <strong>16/16</strong>（鉴权、非法输入 400、重启持久化、CSV 行号报错、合并/替换、一键剧本不动真实数据、导出无口令）；界面三测 <strong>6/6</strong>（改店名+主色刷新还在 → 导入 CSV 9→11 会员 → 点一次一键剧本 0.1 秒出结果）</td><td><code>团队/qa-evidence/SAIG21/diy-report.json</code> · <code>node tests\diy-ui-e2e.mjs</code></td></tr>
     </table>
   </div>
 
