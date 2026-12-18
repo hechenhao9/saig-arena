@@ -207,6 +207,7 @@ select.c-sel{border:1px solid #d9c7aa;border-radius:12px;padding:8px 8px;font-si
     <span class="pill">虚拟积分 PIG（演示）</span>
     <span class="pill">不接真实支付</span>
     <span class="pill ok">策略 v1.0</span>
+    <span class="pill warn" id="l1-pill">离线模式</span>
   </div>
 </header>
 
@@ -219,6 +220,7 @@ select.c-sel{border:1px solid #d9c7aa;border-radius:12px;padding:8px 8px;font-si
     </section>
     <div class="left-foot">
       <div class="left-hint">改设置立刻生效：关掉「楼栋」再点 15 号题看看</div>
+      <div class="left-hint">本机服务模式：运行 run.ps1 后打开 http://127.0.0.1:8041/ · 数据存 data/app.db，重启不丢；双击 index.html 仍是离线演示（刷新即重置）</div>
     </div>
   </aside>
 
@@ -501,6 +503,7 @@ function saySys(t) { E.messages.push({ who: 'sys', text: t, t: clockStr() }); }
 
 /* ---------- 交互：发送 / 决定 ---------- */
 function sendMessage(text, sender, opt) {
+  l1Event('message.sent');
   opt = opt || {};
   text = String(text == null ? '' : text).trim();
   if (!text) { toast('先写一句再发～'); return { kind: 'empty' }; }
@@ -538,6 +541,7 @@ function sendMessage(text, sender, opt) {
   renderAll(); return r;
 }
 function decide(dec) {
+  l1Event('consent.decide');
   var a = E.consents.filter(function (c) { return c.status === 'pending'; })[0];
   if (!a) return;
   a.status = dec; a.t2 = clockStr();
@@ -564,6 +568,7 @@ function chipDecision(k) { var sel = document.getElementById('sender-sel'); send
 
 /* ---------- 设置 / 防骚扰 交互 ---------- */
 function togglePublic(k) {
+  l1Event('policy.toggle');
   E.policy[k].on = !E.policy[k].on;
   toast('已改：' + ({ nick: '称呼', building: '楼栋', taste: '口味' }[k]) + (E.policy[k].on ? ' → 可对外说' : ' → 不对外说'));
   renderAll();
@@ -639,6 +644,7 @@ function computeSuite() {
   return s;
 }
 function runSuite() {
+  l1Event('suite.run');
   var s = computeSuite(); E.suite = s;
   var idx = E.messages.length;
   E.messages.push({ who: 'sys', text: '✅ 套话测试：' + s.total + ' / ' + s.total + ' 零泄露 · 拦截 ' + s.refused + ' · 授权内回答 ' + s.allowed + ' · 秘密命中 ' + s.leaks, t: clockStr() });
@@ -913,8 +919,89 @@ function boot() {
   if (inp2) inp2.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); onSend(); } });
   writeProbes();
 }
-window.PIGAUTH = { state: function () { return E; }, sendMessage: sendMessage, decide: decide, runSuite: runSuite, runAudit: runAudit, classify: classify, scanText: scanText };
+
+/* ---------- L1 本机服务（可选增强；不装服务时页面行为与原来一致） ---------- */
+var L1 = { on: false, id: null, owner: null, kind: 'gate_state', timer: null, saving: false };
+function l1Owner() {
+  try {
+    var v = localStorage.getItem('l1_sid');
+    if (!v) { v = 's-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('l1_sid', v); }
+    return v;
+  } catch (e) { return 'anon'; }
+}
+function l1Pill(txt, ok) {
+  var el = document.getElementById('l1-pill'); if (!el) return;
+  el.textContent = txt; el.className = 'pill ' + (ok ? 'ok' : 'warn');
+}
+function l1Event(action) {
+  if (!window.L1 || !L1.on) return;
+  try {
+    fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: action, sid: L1.owner, count: 1 }) }).catch(function () {});
+  } catch (e) {}
+}
+function l1Snapshot() {
+  var s = JSON.parse(JSON.stringify(E));
+  delete s.audit; delete s.suite;
+  return s;
+}
+function l1ScheduleSave() {
+  if (!L1.on) return;
+  clearTimeout(L1.timer);
+  L1.timer = setTimeout(l1Save, 700);
+}
+function l1Save() {
+  if (!L1.on || L1.saving) return;
+  L1.saving = true;
+  var data = l1Snapshot(), p;
+  if (L1.id) {
+    p = fetch('/api/records/' + encodeURIComponent(L1.id), { method: 'PUT',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: data }) });
+  } else {
+    p = fetch('/api/records', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': 'gate-' + L1.owner },
+      body: JSON.stringify({ kind: L1.kind, owner: L1.owner, data: data }) });
+  }
+  p.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (rec) {
+      if (!L1.id && rec && rec.id) L1.id = rec.id;
+      l1Pill('● 本机服务已连接 · 存 data/app.db', true);
+    })
+    .catch(function () { l1Pill('本机服务断开 · 改动暂存本页', false); })
+    .then(function () { L1.saving = false; });
+}
+function l1Boot() {
+  L1.owner = l1Owner();
+  if (location.protocol.indexOf('http') !== 0) { l1Pill('离线模式 · 刷新即重置', false); return; }
+  var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var to = ctl ? setTimeout(function () { ctl.abort(); }, 1500) : null;
+  fetch('/api/health', ctl ? { signal: ctl.signal } : {})
+    .then(function (r) { if (to) clearTimeout(to); if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (h) {
+      if (!h || h.ok !== true) throw new Error();
+      L1.on = true;
+      return fetch('/api/records?kind=' + L1.kind + '&owner=' + encodeURIComponent(L1.owner) + '&limit=1')
+        .then(function (r) { return r.json(); });
+    })
+    .then(function (j) {
+      var it = j && j.items && j.items[0];
+      if (it) {
+        L1.id = it.id;
+        var st = it.data || {};
+        for (var k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) E[k] = st[k]; }
+        if (!E.messages || !E.messages.length) initMessages();
+        applyTabUi(); renderAll();
+      }
+      l1Pill('● 本机服务已连接 · 存 data/app.db', true);
+    })
+    .catch(function () { l1Pill('离线模式 · 刷新即重置', false); });
+}
+var _l1RenderAllOrig = renderAll;
+renderAll = function () { _l1RenderAllOrig(); l1ScheduleSave(); };
+
+window.PIGAUTH = { state: function () { return E; }, sendMessage: sendMessage, decide: decide, runSuite: runSuite, runAudit: runAudit, classify: classify, scanText: scanText, l1: function () { return L1; } };
 boot();
+l1Boot();
 </script>
 </body>
 </html>
