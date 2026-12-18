@@ -370,6 +370,38 @@ a{color:inherit}
 }
 
 @media (max-width:420px){.res-title{font-size:21px}}
+
+/* ===== v1.2 · 带走信封 / 草稿条 / 口令 ===== */
+.draft-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:36em;margin-top:14px;padding:10px 14px;border:1px dashed rgba(181,122,44,.55);border-radius:12px;background:rgba(181,122,44,.06);font-size:13px;color:var(--ink2);line-height:1.6}
+.draft-bar[hidden]{display:none}
+.draft-bar .draft-text{flex:1 1 14em;min-width:0}
+.draft-bar .linklike{font-size:13px;white-space:nowrap}
+.takeaway{background:linear-gradient(180deg,rgba(181,122,44,.10),rgba(181,122,44,.03));border:1px solid rgba(181,122,44,.42);border-radius:16px;padding:18px 20px 16px;margin:16px 0 6px}
+.tk-kicker{font-size:11px;letter-spacing:.14em;color:#8a6420;font-weight:700}
+.tk-title{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.55;margin:6px 0 12px;color:var(--ink)}
+.tk-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.tk-actions .btn{font-size:14px}
+.tk-note{font-size:12.5px;color:var(--ink2);line-height:1.75;margin:0 0 8px}
+.tk-list{list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.tk-list li{display:flex;gap:8px;margin:4px 0}
+.tk-list li b{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#f7f1e2;font-size:11px;display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+.tk-status{font-size:12.5px;color:#5a6a2c;line-height:1.7;margin:10px 0 0;min-height:1em}
+.pass-box{margin:10px 0 2px;border:1px solid var(--line);border-radius:12px;background:rgba(255,253,246,.55);padding:0 12px}
+.pass-box summary{cursor:pointer;font-size:13px;color:var(--ink2);padding:10px 0;font-weight:600;list-style:none}
+.pass-box summary::-webkit-details-marker{display:none}
+.pass-box summary::before{content:'▸ ';color:var(--muted)}
+.pass-box[open] summary::before{content:'▾ '}
+.pass-row{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 8px}
+.pass-row input{flex:1 1 130px;min-width:0;border:1px solid rgba(23,26,38,.22);border-radius:9px;background:var(--card2);padding:9px 11px;font:inherit;font-size:13.5px;color:var(--ink)}
+.pass-row input:focus{outline:none;border-color:var(--ink)}
+.pass-note{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 10px}
+#reviewGet{margin-top:12px;padding:9px 11px;border-radius:10px;background:rgba(23,26,38,.05);color:var(--ink2)}
+@media (max-width:720px){
+  .takeaway{padding:16px 16px 14px}
+  .tk-title{font-size:17px}
+  .tk-actions .btn{width:100%}
+}
+@media print{.takeaway,.draft-bar{display:none!important}}
 </style>
 <style>/* Mark印 · 时间胶囊 — ext.css（T06 二次返工：DIY 面板 / 今天的新发现 / 功能地图 / 一键整包） */
 
@@ -732,6 +764,7 @@ html[data-anime="off"] .anime-sticker{display:none}
 @media (max-width:560px){#animeDock{right:8px;bottom:8px}.anime-mascot{width:54px;height:54px}.anime-bubble{font-size:11.5px}}
 
 </style>
+<!--__HEAD_END__-->
 </head>
 <body data-view="home">
 
@@ -773,19 +806,17 @@ html[data-anime="off"] .anime-sticker{display:none}
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="btnStart" type="button">开始写信 <span aria-hidden="true">→</span></button>
           <button class="btn btn-line btn-lg" id="btnSeeSample" type="button" data-sample-open="acheng">看一封示例信</button>
-          <button class="btn btn-line" id="btnOneClickHome" type="button" data-oc="1" title="一键生成企业活动整包（ZIP，6 个文件）">⚡ 一键活动整包</button>
+        </div>
+        <div class="draft-bar" id="draftBar" hidden>
+          <span class="draft-text" id="draftBarText"></span>
+          <button class="linklike" type="button" id="draftResume">继续写 →</button>
+          <button class="linklike" type="button" id="draftDiscard">重新写一封</button>
         </div>
         <div class="hero-facts">
           <span><b>5</b> 个问题</span>
           <span><b>3</b> 分钟</span>
-          <span><b>1</b> 张可写入 NFC 的卡片</span>
+          <span><b>1</b> 个可以带走的信封文件</span>
           <span>本人确认后才保存</span>
-        </div>
-        <div class="oracle-daily" id="oracleDaily" role="status">
-          <span class="od-tag">🔮 今日时空签</span>
-          <span class="od-text" id="oracleDailyText">小印每天替你抽一支签。</span>
-          <span class="od-poem" id="oracleDailyPoem" hidden></span>
-          <button class="linklike" type="button" id="oracleDailyDraw">看今天的签 →</button>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -818,8 +849,8 @@ html[data-anime="off"] .anime-sticker{display:none}
       </div>
       <div class="step-card">
         <div class="step-no">03</div>
-        <h3>存本机、加密链接，或写进 NFC 卡</h3>
-        <p>默认只存在这台设备。也可以生成一把钥匙只在链接 # 后面的加密链接，打印成卡片、写入 NFC 卡——只有拿到完整链接或卡的人才读得到。</p>
+        <h3>带走一个信封文件，十年后双击就能打开</h3>
+        <p>封存后得到一个独立的 .html 信封：里面装着整封信，不联网、不靠网站、不依赖这台设备。存进自己的邮箱、网盘或 U 盘，再把日历提醒存进手机。想写进 NFC 卡也可以（需本机服务）。</p>
       </div>
     </div>
 
@@ -892,7 +923,7 @@ html[data-anime="off"] .anime-sticker{display:none}
         <div class="timer-cap">从开始写信算起 · 目标 3:00</div>
         <div class="timer-big" id="sideTimer">00:00</div>
         <div class="side-letter" id="sideLetter" aria-live="polite"></div>
-        <div class="side-note" id="sideNote">你写下的每一句只会出现在这封信里。封存之前，什么都不会被保存——刷新页面，草稿就没了。</div>
+        <div class="side-note" id="sideNote">你写下的每一句只会出现在这封信里。草稿会自动存在这台设备上，误关页面可以接着写；封存前不会上传。</div>
       </aside>
     </div>
   </div>
@@ -928,14 +959,20 @@ html[data-anime="off"] .anime-sticker{display:none}
           <div class="card-mini-wrap"><canvas id="reviewCard" width="900" height="1260"></canvas></div>
         </div>
         <div class="side-block">
-          <h3>封存之后，放在哪里？</h3>
+          <h3>封存之后，这封信放在哪里？</h3>
           <div class="mode-row">
-            <label class="mode-opt on" id="modeLocalBox"><input type="radio" name="saveMode" id="saveModeLocal" value="local" checked>仅保存在本机<small>存在这台设备的浏览器里，默认。</small></label>
-            <label class="mode-opt" id="modeShareBox"><input type="radio" name="saveMode" id="saveModeShare" value="share">加密链接 / 写进 NFC 卡<small>内容会离开本机，存到这台电脑的胶囊服务。</small></label>
+            <label class="mode-opt on" id="modeLocalBox"><input type="radio" name="saveMode" id="saveModeLocal" value="local" checked>带走信封文件（.html）<small>推荐：存进邮箱 / 网盘 / U 盘，十年后任意设备双击就能打开——不用联网、不靠这个网站。</small></label>
+            <label class="mode-opt" id="modeShareBox"><input type="radio" name="saveMode" id="saveModeShare" value="share">加密链接 / 写进 NFC 卡<small>可选：需要这台电脑上的本机服务一直开着，适合现场演示与写卡。</small></label>
           </div>
-          <div class="warn" id="shareUnavailable" hidden>要用加密链接写卡，请先双击文件夹里的 <b>run.ps1</b>（或 start.cmd），再用它给出的本机地址打开本页。当前是离线文件，只能“仅保存在本机”。</div>
+          <div class="warn" id="shareUnavailable" hidden>要用加密链接写卡，请先双击文件夹里的 <b>run.ps1</b>（或 start.cmd），再用它给出的本机地址打开本页。当前是离线文件，可以先“带走信封文件”。</div>
           <div class="warn" id="shareWarn" hidden>加密链接里含密钥：<b>任何拿到完整链接或 NFC 卡的人都能读到这封信</b>。发给谁、把卡送给谁，由你决定。服务器只存密文，没有你的密钥打不开。</div>
+          <details class="pass-box" id="passBox">
+            <summary>🔒 给信封加一句口令（可选）</summary>
+            <div class="pass-row"><input id="envPass" type="password" maxlength="64" autocomplete="off" placeholder="口令（至少 4 位）"><input id="envPassHint" type="text" maxlength="40" autocomplete="off" placeholder="口令提示（可不填，写在信封封面上）"></div>
+            <p class="pass-note">留空：谁拿到信封文件，谁就能读——文件本身就是钥匙。<br>设了口令：文件被别人拿到也打不开，但十年后自己忘了口令就打不开。请把提示写清楚，或抄一份口令在纸上和信封分开收着。</p>
+          </details>
           <div class="privacy-line">启封日期：<b id="reviewOpenDate">2036 年 12 月 18 日</b>（十年后）</div>
+          <div class="privacy-line" id="reviewGet">封存后你会得到：<b>启封信封（.html）</b> + 日历提醒（.ics）+ 卡片（PNG）。</div>
           <label class="check" style="margin-top:14px"><input type="checkbox" id="confirmOwn"><span>这封信写的是<b>我自己的意思</b>，我确认现在封存。</span></label>
           <label class="check" id="confirmShareBox" hidden><input type="checkbox" id="confirmShare"><span>我同意生成含密钥的链接（内容会离开本机，拿到链接的人能读到）。</span></label>
           <div class="seal-row">
@@ -943,7 +980,7 @@ html[data-anime="off"] .anime-sticker{display:none}
             <button class="btn btn-ghost" id="btnBackChat" type="button">← 回去改某一句</button>
           </div>
           <div class="seal-err" id="sealErr" role="alert"></div>
-          <div class="privacy-line">点下“确认封存”之前，什么都不会被保存。封存后随时可以回来重看——时间只是提醒，不是锁。</div>
+          <div class="privacy-line">写的时候草稿自动留在本机（防误关），封存前不会上传。封存后，时间只是提醒，不是锁。</div>
         </div>
       </div>
     </div>
@@ -978,6 +1015,21 @@ html[data-anime="off"] .anime-sticker{display:none}
         <div class="result-main">
           <h2 class="res-title" id="resTitle">写给十年后的自己</h2>
           <div class="res-meta" id="resMeta"></div>
+          <div class="takeaway" id="takeawayBlock" hidden>
+            <div class="tk-kicker">TAKE IT WITH YOU · 这封信归你了</div>
+            <h3 class="tk-title">带走一个信封文件。十年后，换哪台设备都能打开。</h3>
+            <div class="tk-actions">
+              <button class="btn btn-primary" id="btnEnvHtml" type="button">⬇ 下载启封信封（.html）</button>
+              <button class="btn btn-line" id="btnEnvIcs" type="button">📅 存进日历，到时提醒我</button>
+            </div>
+            <p class="tk-note" id="envNote"></p>
+            <ul class="tk-list">
+              <li><b>1</b> 把这个 .html 文件存到至少两个地方：自己给自己发的邮件、网盘、U 盘或移动硬盘。</li>
+              <li><b>2</b> 点“存进日历”：手机会在启封日提醒你去邮箱 / 网盘里搜“时间信封”。</li>
+              <li><b>3</b> “下载卡片 PNG”和打印出来的纸面，是不依赖电脑的备份。</li>
+            </ul>
+            <p class="tk-status" id="envStatus" role="status"></p>
+          </div>
           <div class="oracle-result" id="oracleResult" hidden></div>
           <div class="res-sealed" id="resSealedCover" hidden>
             <div class="rs-lock" aria-hidden="true">封</div>
@@ -1038,9 +1090,9 @@ html[data-anime="off"] .anime-sticker{display:none}
 <section class="view" id="view-list">
   <div class="wrap">
     <div class="page-head">
-      <div class="kicker">MY CAPSULES · 只在这台设备</div>
+      <div class="kicker">MY CAPSULES · 本机便利清单</div>
       <h1 class="page-title">我的时间胶囊</h1>
-      <p class="page-lead">这里列出的是保存在这台设备浏览器里的胶囊记录（本机记录与加密链接的索引）。清浏览器数据、换设备就看不到了——想带走，就下载卡片或把链接写进 NFC 卡。</p>
+      <p class="page-lead">这里只是这台设备上的便利清单（清浏览器数据、换设备就看不到）。真正能陪你十年的，是封存时下载的<b>信封文件（.html）</b>——每条记录旁的“下载信封”可以随时再导出一份。</p>
     </div>
     <div class="sec-head" style="margin-bottom:14px">
       <h2 class="section-title" style="font-size:26px">这枚设备上的记录</h2>
@@ -1089,16 +1141,18 @@ html[data-anime="off"] .anime-sticker{display:none}
       <div class="guide-card">
         <h3><span class="gn">02</span>什么保存了、什么没保存</h3>
         <ul>
-          <li><b>封存前：</b>什么都不保存（答案只在内存里）；刷新页面，草稿就没了。</li>
-          <li><b>仅本机：</b>用 AES-GCM 加密后存进浏览器 localStorage（键 <code>saig33.v1</code>）；密钥也在本机。它防“别人翻本机缓存”，不防能打开这个浏览器的人。</li>
+          <li><b>写的时候：</b>草稿自动存在这台设备的浏览器里（键 <code>saig33.draft.v1</code>），误关页面能接着写；封存成功后草稿自动清掉，封存前不上传。</li>
+          <li><b>启封信封（默认，推荐）：</b>封存后下载一个独立的 <code>.html</code> 文件，里面装着整封信；不联网、不用服务器、不靠这个网站，十年后在任意电脑或手机浏览器里双击就能读。存进邮箱、网盘或 U 盘即可。可在封存前给信封设一句可选口令（PBKDF2-SHA256 + AES-GCM）。</li>
+          <li><b>本机清单：</b>封存时也在浏览器 localStorage 留一份密文（键 <code>saig33.v1</code>）方便现在重看；清浏览器数据/换设备就没了，它代替不了信封文件。</li>
           <li><b>加密链接：</b>把密文（iv + ct）POST 到本机服务，存在 <code>data/capsules/&lt;id&gt;.json</code>；密钥是随机 256 位，只放在链接的 <code>#k=</code> 后面。服务器不存密钥，日志只记条数与动作，不记内容。</li>
-          <li><b>删除：</b>“我的胶囊”里可以移除本机记录；服务端密文文件需自行删除（文件在文件夹里）。</li>
+          <li><b>日历提醒：</b>封存后可下载 <code>.ics</code>，导入手机/电脑日历，启封日当天提醒你去邮箱 / 网盘 / U 盘找“时间信封”。</li>
+          <li><b>删除：</b>“我的胶囊”里可以移除本机记录；服务端密文文件需自行删除（文件在文件夹里）；信封文件与日历事件由你自己保管或删除。</li>
         </ul>
       </div>
       <div class="guide-card">
         <h3><span class="gn">03</span>NFC 写卡与扫码</h3>
         <ul>
-          <li>先用本机服务模式封存（双击 <code>run.ps1</code> 或 <code>start.cmd</code>），拿到完整加密链接与二维码。</li>
+          <li>先双击 <code>run.ps1</code>（或 <code>start.cmd</code>），用它给出的本机地址打开本页，再选“加密链接 / 写进 NFC 卡”封存，拿到完整加密链接与二维码。</li>
           <li>安卓 Chrome 在 HTTPS / localhost 下支持网页一键写（<code>NDEFReader</code>）；本机 <code>http://192.168.x.x:8766</code> 通常不支持，请用手机写卡工具（NFC Tools 等）。</li>
           <li>NTAG213（约 144 字节）能装约 70–90 字符的链接，建议 NTAG215 更宽松；先用工具测容量。</li>
           <li>链接里带密钥：谁拿到完整链接或卡，谁就能读。卡片请当信物保管，别发到公开群里。</li>
@@ -1118,18 +1172,18 @@ html[data-anime="off"] .anime-sticker{display:none}
       <div class="guide-card">
         <h3><span class="gn">05</span>它能自己做的 / 必须人来定的</h3>
         <ul>
-          <li><b>它能做：</b>把五句回答原样排成信、补句末标点、加固定称呼/落款/日期、画卡片、用 WebCrypto 加密、存本机或生成加密链接、画二维码、尝试 NFC 写入、记使用条数。</li>
-          <li><b>要人确认：</b>信里的字是不是你的本意、是否公开、把链接/卡交给谁、是否提前打开、是否备份密文与密钥。</li>
-          <li><b>它不做：</b>不润色、不改写、不编造经历、不收集手机号/账号、不删服务端文件、不保证十年后链接仍在。</li>
+          <li><b>它能做：</b>把五句回答原样排成信、补句末标点、加固定称呼/落款/日期、画卡片、生成可带走的信封文件（.html）、导出日历提醒（.ics）、用 WebCrypto 加密、存本机或生成加密链接、画二维码、尝试 NFC 写入、记使用条数。</li>
+          <li><b>要人确认：</b>信里的字是不是你的本意、是否设口令、是否公开、把链接/卡交给谁、是否提前打开、把信封存在哪里。</li>
+          <li><b>它不做：</b>不润色、不改写、不编造经历、不收集手机号/账号、不删服务端文件、不保证十年后链接/网站仍在（信封文件不依赖它们）。</li>
         </ul>
       </div>
       <div class="guide-card">
         <h3><span class="gn">06</span>已知边界</h3>
         <ul>
-          <li>时间只是提醒：从加密链接打开时，想现在看就点“提前打开”；不是时间锁。</li>
-          <li>内容只本人可见是默认与设计目标：但任何拿到完整链接或 NFC 卡的人都可读。</li>
+          <li>时间只是提醒：信封文件或加密链接打开时，想现在看就能提前打开；不是时间锁。</li>
+          <li>内容只本人可见是默认与设计目标：拿到信封文件（未设口令时）或完整链接 / NFC 卡的人都能读；设了口令的信封需要口令。</li>
           <li>WebCrypto 需要较新的浏览器；没有它就无法封存或打开胶囊。</li>
-          <li>iframe / 无痕 / file:// 下 localStorage 可能不可用；请用 run.ps1 打开的 http 地址，或接受“本机不保存”的提示。</li>
+          <li>iframe / 无痕 / file:// 下 localStorage 可能不可用（草稿与本机清单不保存）；<b>信封文件与日历提醒不受影响</b>，照常下载。</li>
           <li>文件模式（file://）不能生成加密链接；NFC 写卡需手机浏览器能力，未在真机 NFC 硬件上自动化验证。</li>
         </ul>
       </div>
@@ -1147,7 +1201,7 @@ html[data-anime="off"] .anime-sticker{display:none}
         <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted)">不用改一行代码：点右上角「⚙ DIY 设置」（或按 <kbd>D</kbd>），改单位名 / 印章字 / 主色 / 首页文案 / 启封年限 → 保存；刷新后仍保留，点「恢复默认」一键回到出厂。</p>
         <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.9">
           <li><b>换数据：</b>DIY 设置里「下载样表 CSV」→ 按列填（createdAt, now, memory, question, wish, sign, theme, elapsedSec）→「导入并封存」：每行变成一枚加密胶囊，错行会被点名（第几行、哪个字段），可「撤销上次导入」。</li>
-          <li><b>一键整包：</b>点首页「⚡ 一键活动整包」或 DIY 面板里的按钮，一次生成 ZIP（活动配置 / 样表 / 名单 / 使用记录 / 活动说明 / 品牌卡片 PNG）。</li>
+          <li><b>一键整包：</b>DIY 面板里的「⚡ 一键生成活动整包」一次生成 ZIP（活动配置 / 样表 / 名单 / 使用记录 / 活动说明 / 品牌卡片 PNG）。</li>
           <li><b>管理员：</b>管理员 PIN 默认 <code>2026</code>（DIY 里可改）；清空本机数据需输入 PIN 并二次确认。</li>
           <li><b>快捷键：</b><code>1–5</code> 切页 · <code>?</code> 功能地图 · <code>D</code> DIY · <code>T</code> 二次元动效 / 简洁模式 · <code>Ctrl/⌘+Enter</code> 写信下一句。</li>
         </ul>
@@ -2124,11 +2178,470 @@ Minimum version required to store current data is: `+i+`.
   };
 });
 </script>
+<script>/* Mark印 时间胶囊 · envelope.js — 可带走的「启封信封」(.html) 与日历提醒 (.ics)
+ *
+ * 解决的真实痛点：原来封存只存进当前浏览器的 localStorage，十年后换手机/清缓存就没了；
+ * 「加密链接」要本机服务一直开着，换网络即失效。这里把整封信装进一个独立的 .html 文件：
+ *   - 不联网、不依赖服务器/账号/这个网站，十年后在任意电脑或手机的浏览器里双击就能读；
+ *   - 可以存进自己的邮箱、网盘、U 盘，也可以拷给任何一台设备；
+ *   - 可选：用一句口令（PBKDF2-SHA256 210k 轮 + AES-GCM 256）再包一层，文件泄露也打不开；
+ *   - 同一份数据还能导出 .ics，手机日历会在启封日提醒「去打开时间信封」。
+ *
+ * UMD：window.CapsuleEnvelope / module.exports
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.CapsuleEnvelope = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var ITER = 210000;
+
+  var THEMES = {
+    stars: { bg: '#0e1327', bg2: '#241b3c', ink: '#f7f0dd', acc: '#e3b877', soft: 'rgba(247,240,221,.64)', line: 'rgba(247,240,221,.2)' },
+    dawn: { bg: '#f6dcc0', bg2: '#e7a47a', ink: '#33211a', acc: '#a8481f', soft: 'rgba(51,33,26,.68)', line: 'rgba(51,33,26,.18)' },
+    sea: { bg: '#0a2433', bg2: '#134d5b', ink: '#f4eedf', acc: '#8fd0c6', soft: 'rgba(244,238,223,.64)', line: 'rgba(244,238,223,.2)' },
+    mountain: { bg: '#e3e9df', bg2: '#b3c5b8', ink: '#1d3029', acc: '#4f6a5e', soft: 'rgba(29,48,41,.68)', line: 'rgba(29,48,41,.18)' },
+    field: { bg: '#f5e6bf', bg2: '#dcc07f', ink: '#352915', acc: '#8a6f34', soft: 'rgba(53,41,21,.68)', line: 'rgba(53,41,21,.18)' }
+  };
+
+  /* ============ 小工具 ============ */
+  function b64uEnc(bytes) {
+    var s = '', i, chunk = 0x8000;
+    for (i = 0; i < bytes.length; i += chunk) s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function safeName(s) {
+    return String(s == null ? '' : s).replace(/[\\/:*?"<>|\r\n]/g, '_').replace(/\s+/g, '').trim().slice(0, 18) || '此刻的我';
+  }
+  function fileName(capsule) {
+    var c = capsule || {};
+    return '时间信封-' + String(c.openDate || '').replace(/-/g, '') + '启封-' + safeName(c.sign) + '.html';
+  }
+  function icsName(capsule) {
+    var c = capsule || {};
+    return '启封提醒-' + String(c.openDate || '').replace(/-/g, '') + '-' + safeName(c.sign) + '.ics';
+  }
+  function triggerDownload(blob, name) {
+    var a = document.createElement('a');
+    var u = URL.createObjectURL(blob);
+    a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 2000);
+  }
+
+  /* ============ 口令加密：PBKDF2-SHA256 → AES-GCM 256 ============ */
+  async function encryptPayload(content, passphrase) {
+    var sub = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+    if (!sub) throw new Error('这个浏览器不支持本地加密（WebCrypto）');
+    var enc = new TextEncoder();
+    var salt = new Uint8Array(16), iv = new Uint8Array(12);
+    crypto.getRandomValues(salt); crypto.getRandomValues(iv);
+    var base = await sub.importKey('raw', enc.encode(String(passphrase)), 'PBKDF2', false, ['deriveKey']);
+    var key = await sub.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    var ct = await sub.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(content)));
+    return { salt: b64uEnc(salt), iv: b64uEnc(iv), ct: b64uEnc(new Uint8Array(ct)), iter: ITER };
+  }
+
+  /* 日期归一到 YYYY-MM-DD：兼容 ISO 字符串与毫秒时间戳（旧胶囊/手写数据） */
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(v) {
+    if (typeof v === 'number' || /^\d{10,}$/.test(String(v || ''))) {
+      var d = new Date(Number(v));
+      if (!isNaN(d.getTime())) return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+    }
+    var s = String(v || ''); var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? m[0] : s;
+  }
+
+  /* ============ 数据打包 ============ */
+  function contentOf(capsule) {
+    var c = capsule || {};
+    var L = (c.letter && c.letter.lines) ? c.letter.lines : [];
+    return {
+      salutation: (c.letter && c.letter.salutation) || '给十年后的自己：',
+      lines: L.map(function (l) { return (l && typeof l === 'object') ? String(l.text || '') : String(l || ''); }),
+      sign: c.sign || '此刻的我',
+      signLabel: '落款：',
+      dateLine: (c.letter && c.letter.dateLine) || ymd(c.createdAt).replace(/-/g, '.')
+    };
+  }
+
+  async function buildData(capsule, opts) {
+    opts = opts || {};
+    var pass = String(opts.passphrase || '');
+    var meta = {
+      created: ymd(capsule.createdAt),
+      open: ymd(capsule.openDate || capsule.createdAt),
+      theme: THEMES[capsule.theme] ? capsule.theme : 'stars',
+      sample: !!capsule.sample
+    };
+    if (pass) {
+      var hint = String(opts.hint || '').trim().slice(0, 60);
+      if (hint) meta.hint = hint;
+      return { v: 1, t: 'enc', meta: meta, enc: await encryptPayload(contentOf(capsule), pass) };
+    }
+    return { v: 1, t: 'plain', meta: meta, c: contentOf(capsule) };
+  }
+
+  function jsonForScript(obj) {
+    return JSON.stringify(obj).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  }
+
+  /* ============ 信封阅读器模板（完全独立、零外链、十年后仍可在浏览器里打开） ============ */
+  var READER = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="Mark印 时间胶囊 · 启封信封">
+<title>时间信封 · 给十年后的自己</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    --bg: #0e1327; --bg2: #241b3c; --ink: #f7f0dd; --acc: #e3b877;
+    --soft: rgba(247,240,221,.64); --line: rgba(247,240,221,.2);
+    min-height: 100vh; color: var(--ink);
+    background: radial-gradient(120% 90% at 80% 0%, var(--bg2) 0%, var(--bg) 62%) fixed;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased; line-height: 1.7;
+  }
+  body[data-theme="dawn"] { --bg:#f6dcc0; --bg2:#e7a47a; --ink:#33211a; --acc:#a8481f; --soft:rgba(51,33,26,.68); --line:rgba(51,33,26,.18); }
+  body[data-theme="sea"] { --bg:#0a2433; --bg2:#134d5b; --ink:#f4eedf; --acc:#8fd0c6; --soft:rgba(244,238,223,.64); --line:rgba(244,238,223,.2); }
+  body[data-theme="mountain"] { --bg:#e3e9df; --bg2:#b3c5b8; --ink:#1d3029; --acc:#4f6a5e; --soft:rgba(29,48,41,.68); --line:rgba(29,48,41,.18); }
+  body[data-theme="field"] { --bg:#f5e6bf; --bg2:#dcc07f; --ink:#352915; --acc:#8a6f34; --soft:rgba(53,41,21,.68); --line:rgba(53,41,21,.18); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 46px; }
+  .cover { text-align: center; padding-top: 4vh; }
+  .kicker { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--soft); }
+  .seal {
+    width: 86px; height: 86px; margin: 30px auto 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--acc); color: var(--acc); font-size: 36px; font-weight: 700;
+    font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+    box-shadow: 0 0 0 6px rgba(255,255,255,.04) inset;
+  }
+  h1 { font-family: "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif; font-size: 46px; letter-spacing: .18em; margin: 6px 0 14px; font-weight: 600; }
+  .lead { font-size: 16px; color: var(--soft); margin: 0 auto 10px; max-width: 30em; }
+  .lead b { color: var(--ink); font-weight: 600; }
+  .count { font-size: 14px; color: var(--acc); letter-spacing: .04em; margin: 6px 0 26px; }
+  .btn {
+    appearance: none; border: 0; cursor: pointer; padding: 13px 30px; border-radius: 999px;
+    background: var(--acc); color: #1a1410; font-size: 15px; font-weight: 700; letter-spacing: .06em;
+    font-family: inherit; transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:disabled { opacity: .55; cursor: default; transform: none; }
+  .pwbox { margin: 0 auto; max-width: 340px; text-align: left; }
+  .pwbox p.pwlab { font-size: 13px; color: var(--soft); margin: 0 0 8px; }
+  .pwbox input {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.06); color: var(--ink); font-size: 16px; font-family: inherit; margin-bottom: 10px; outline: none;
+  }
+  body[data-theme="dawn"] .pwbox input, body[data-theme="mountain"] .pwbox input, body[data-theme="field"] .pwbox input { background: rgba(255,255,255,.35); }
+  .pwbox input:focus { border-color: var(--acc); }
+  .pwbox .btn { width: 100%; }
+  .pwbox .err { color: #ff9c8a; font-size: 13px; min-height: 1.2em; margin: 8px 0 0; }
+  .pwbox .hint { color: var(--soft); font-size: 12.5px; margin: 4px 0 0; }
+  .note { max-width: 30em; margin: 30px auto 0; font-size: 12px; color: var(--soft); line-height: 1.8; }
+  .sample { display: inline-block; margin-top: 14px; font-size: 11px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--acc); color: var(--acc); }
+  .paper {
+    background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 18px;
+    padding: 34px 34px 28px; box-shadow: 0 22px 60px rgba(0,0,0,.18);
+  }
+  body[data-theme="dawn"] .paper, body[data-theme="mountain"] .paper, body[data-theme="field"] .paper { background: rgba(255,255,255,.42); }
+  .ph { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; letter-spacing: .12em; color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 24px; text-transform: uppercase; }
+  .paper h2 { font-family: "Songti SC", "Noto Serif SC", "SimSun", "STSong", Georgia, serif; font-size: 24px; font-weight: 600; margin: 0 0 20px; }
+  .ln { font-family: "Songti SC", "Noto Serif SC", "SimSun", "STSong", Georgia, serif; font-size: 19px; line-height: 2; margin: 0 0 14px; white-space: pre-wrap; word-break: break-word; }
+  .sig { font-family: "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif; font-size: 17px; text-align: right; margin-top: 30px; }
+  .date { font-family: "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif; font-size: 13px; text-align: right; color: var(--soft); margin-top: 6px; }
+  .acts { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+  .btn2 { appearance: none; cursor: pointer; font-family: inherit; font-size: 13px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+  .btn2:hover { border-color: var(--acc); color: var(--acc); }
+  footer { text-align: center; font-size: 11px; color: var(--soft); margin-top: 34px; letter-spacing: .04em; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) {
+    .wrap { padding: 26px 16px 36px; }
+    h1 { font-size: 34px; }
+    .paper { padding: 24px 20px 22px; border-radius: 14px; }
+    .ln { font-size: 17px; }
+    .seal { width: 70px; height: 70px; font-size: 30px; margin-top: 18px; }
+  }
+  @media print {
+    body { background: #fff !important; color: #111 !important; }
+    .cover, .acts, footer { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .paper { border: 0; box-shadow: none; background: transparent !important; padding: 0; }
+    .ph, .date { color: #555 !important; }
+  }
+</style>
+</head>
+<body data-theme="__THEME__">
+<div class="wrap">
+  <section class="cover" id="cover">
+    <div class="kicker">MARK 印 · 时间胶囊 · TIME ENVELOPE</div>
+    <div class="seal" aria-hidden="true">封</div>
+    <h1>时间信封</h1>
+    <p class="lead">这封信封存于 <b id="envCreated"></b>，<br>约定在 <b id="envOpen"></b> 启封。</p>
+    <p class="count" id="envCount"></p>
+    <div id="plainBox" hidden>
+      <button class="btn" id="btnOpen" type="button">启封这封信</button>
+    </div>
+    <form id="pwBox" class="pwbox" hidden>
+      <p class="pwlab">这封信上了一把口令锁。输入你当年设的那句话：</p>
+      <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="口令">
+      <button class="btn" id="btnUnlock" type="submit">用口令启封</button>
+      <p class="err" id="pwErr" role="alert"></p>
+      <p class="hint" id="pwHint" hidden></p>
+    </form>
+    <p class="note">这个文件本身就是你的时间胶囊：不用联网、不用账号、不靠任何网站。存进自己的邮箱、网盘或 U 盘，十年后在任意一台电脑或手机的浏览器里打开它。</p>
+    <p class="sample" id="sampleMark" hidden>示例 · 虚构演示</p>
+  </section>
+
+  <article id="letter" hidden>
+    <div class="paper">
+      <div class="ph"><span>MARK 印 · 时间胶囊</span><span id="envHeadDate"></span></div>
+      <h2 id="envSalute"></h2>
+      <div id="envLines"></div>
+      <div class="sig" id="envSig"></div>
+      <div class="date" id="envDate"></div>
+    </div>
+    <div class="acts">
+      <button class="btn2" id="btnPrint" type="button">打印 / 存成 PDF</button>
+      <button class="btn2" id="btnBack" type="button">合上信封</button>
+    </div>
+  </article>
+
+  <footer>Mark印 · 时间胶囊 — 封存于 <span id="footCreated"></span> · 本文件自带全部内容，离线可读</footer>
+</div>
+
+<script id="env-data" type="application/json">__DATA_JSON__<\/script>
+<script>
+(function () {
+  'use strict';
+  var D = null;
+  try { D = JSON.parse(document.getElementById('env-data').textContent); } catch (e) { D = null; }
+  var $ = function (id) { return document.getElementById(id); };
+  function txt(id, s) { var el = $(id); if (el) el.textContent = s; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function cnDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return String(iso || '');
+    return p[0] + ' 年 ' + Number(p[1]) + ' 月 ' + Number(p[2]) + ' 日';
+  }
+  function parseISO(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return null;
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  if (!D || !D.meta) {
+    document.body.innerHTML = '<div class="wrap"><p style="padding:40px 0">这个信封文件不完整，无法读取。请换取一份完好的副本。</p></div>';
+    return;
+  }
+  var M = D.meta;
+  document.body.setAttribute('data-theme', M.theme || 'stars');
+  txt('envCreated', cnDate(M.created));
+  txt('envOpen', cnDate(M.open));
+  txt('footCreated', cnDate(M.created));
+  if (M.sample) { var sm = $('sampleMark'); if (sm) sm.hidden = false; }
+
+  /* 倒计时：只是提醒，不是锁 */
+  (function () {
+    var d = parseISO(M.open); if (!d) return;
+    var now = new Date(); var a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.ceil((d - a) / 86400000);
+    var s;
+    if (days > 0) s = days > 365 ? ('距离启封还有 ' + days + ' 天（约 ' + (days / 365).toFixed(1) + ' 年）') : ('距离启封还有 ' + days + ' 天');
+    else s = '启封日已经到了。现在打开它吧。';
+    txt('envCount', s);
+  })();
+
+  function reveal(c) {
+    if (!c) return;
+    txt('envSalute', c.salutation || '给十年后的自己：');
+    var box = $('envLines'); box.innerHTML = '';
+    (c.lines || []).forEach(function (line) {
+      var p = document.createElement('p'); p.className = 'ln'; p.textContent = line; box.appendChild(p);
+    });
+    txt('envSig', (c.signLabel || '落款：') + (c.sign || ''));
+    txt('envDate', c.dateLine || '');
+    txt('envHeadDate', '封存于 ' + cnDate(M.created));
+    $('cover').hidden = true; $('letter').hidden = false;
+    try { document.title = '时间信封 · 启封于 ' + cnDate(M.open); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  function tryReveal() {
+    var d = parseISO(M.open);
+    if (d && d.getTime() > Date.now()) {
+      var ok = true;
+      try { ok = window.confirm('约定的启封日是 ' + cnDate(M.open) + '。\\n现在就要提前打开吗？'); } catch (e) { ok = true; }
+      if (!ok) return;
+    }
+    reveal(D.c);
+  }
+  if ($('btnOpen')) $('btnOpen').addEventListener('click', tryReveal);
+  if ($('btnPrint')) $('btnPrint').addEventListener('click', function () { try { window.print(); } catch (e) {} });
+  if ($('btnBack')) $('btnBack').addEventListener('click', function () { $('letter').hidden = true; $('cover').hidden = false; window.scrollTo(0, 0); });
+
+  /* ---- 口令解锁（PBKDF2-SHA256 + AES-GCM 256） ---- */
+  function b64u(s) {
+    s = String(s || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var b = atob(s), a = new Uint8Array(b.length), i;
+    for (i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return a;
+  }
+  function subtle() {
+    var c = (typeof crypto !== 'undefined') ? crypto : null;
+    if (!c || !c.subtle) throw new Error('这个浏览器太旧，不支持 AES 解密；请换较新的浏览器（Chrome / Edge / Safari / Firefox）');
+    return c.subtle;
+  }
+  function decrypt(pass, enc) {
+    var sub = subtle();
+    var e = new TextEncoder();
+    return sub.importKey('raw', e.encode(String(pass)), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return sub.deriveKey({ name: 'PBKDF2', salt: b64u(enc.salt), iterations: enc.iter || 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (key) {
+      return sub.decrypt({ name: 'AES-GCM', iv: b64u(enc.iv) }, key, b64u(enc.ct));
+    }).then(function (buf) {
+      return JSON.parse(new TextDecoder().decode(buf));
+    });
+  }
+  if (D.t === 'enc') {
+    if ($('plainBox')) $('plainBox').hidden = true;
+    if ($('pwBox')) $('pwBox').hidden = false;
+    if (M.hint) { var h = $('pwHint'); if (h) { h.hidden = false; h.textContent = '口令提示：' + M.hint; } }
+    if ($('pwBox')) $('pwBox').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var pw = $('pw').value; var err = $('pwErr'); var btn = $('btnUnlock');
+      if (!pw) { if (err) err.textContent = '请先输入口令。'; return; }
+      if (err) err.textContent = '';
+      if (btn) { btn.disabled = true; btn.textContent = '正在开锁…'; }
+      decrypt(pw, D.enc).then(function (c) {
+        reveal(c);
+      }).catch(function () {
+        if (err) err.textContent = '口令不对，或这个文件被改过。再想想当年写的那句话。';
+        if (btn) { btn.disabled = false; btn.textContent = '用口令启封'; }
+      });
+    });
+  } else {
+    if ($('plainBox')) $('plainBox').hidden = false;
+  }
+})();
+<\/script>
+</body>
+</html>`;
+
+  async function build(capsule, opts) {
+    var data = await buildData(capsule || {}, opts || {});
+    var th = THEMES[(data.meta && data.meta.theme) || 'stars'] || THEMES.stars;
+    var html = READER;
+    html = html.replace('__THEME__', function () { return (data.meta && data.meta.theme) || 'stars'; });
+    html = html.replace('__DATA_JSON__', function () { return jsonForScript(data); });
+    return html;
+  }
+
+  async function download(capsule, opts) {
+    var html = await build(capsule, opts);
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var name = fileName(capsule);
+    triggerDownload(blob, name);
+    return { name: name, size: blob.size, html: html };
+  }
+
+  /* ============ 日历提醒（.ics，RFC 5545） ============ */
+  function icsEscape(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function fold(line) {
+    var out = [], cur = '', curBytes = 0, i = 0;
+    var enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+    while (i < line.length) {
+      var ch = line.charAt(i); var step = 1;
+      var code = line.charCodeAt(i);
+      if (code >= 0xD800 && code <= 0xDBFF && i + 1 < line.length) { ch = line.substr(i, 2); step = 2; }
+      i += step;
+      var b = enc ? enc.encode(ch).length : ch.length;
+      if (cur && curBytes + b > 74) { out.push(cur); cur = ' '; curBytes = 1; }
+      cur += ch; curBytes += b;
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function icsDate(iso) { return String(iso || '').replace(/-/g, ''); }
+  function nextDay(iso) {
+    var p = String(iso || '').split('-'); if (p.length !== 3) return '';
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + 1);
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function ics(capsule, opts) {
+    opts = opts || {};
+    var c = capsule || {};
+    var open = c.openDate || c.createdAt || '1970-01-01';
+    var fn = fileName(c);
+    var now = new Date();
+    var stamp = now.getUTCFullYear() + pad2(now.getUTCMonth() + 1) + pad2(now.getUTCDate()) + 'T' + pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
+    var title = '启封时间信封：写给 ' + (c.openYears || 10) + ' 年后的自己';
+    var desc = [
+      '十年之约到期了。',
+      '找到你当年保存的「' + fn + '」，双击用浏览器打开它（不用联网、不用这个网站）。',
+      '如果你把它存进了自己的邮箱 / 网盘 / U 盘，去那里搜「时间信封」就能找到。',
+      '信封里也可能有一句只有你记得的口令。',
+      '',
+      '—— Mark印 · 时间胶囊（封存于 ' + (c.createdAt || '') + '，落款：' + (c.sign || '此刻的我') + '）'
+    ].join('\n');
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//MarkYin//TimeCapsule//SAIG33//ZH',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:' + 'saig33-' + icsDate(open) + '-' + Math.random().toString(36).slice(2, 10) + '@markyin.local',
+      'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + icsDate(open),
+      'DTEND;VALUE=DATE:' + nextDay(open),
+      'SUMMARY:' + icsEscape(title),
+      'DESCRIPTION:' + icsEscape(desc),
+      'LOCATION:' + icsEscape('你保存「时间信封」文件的地方（邮箱 / 网盘 / U 盘）'),
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEscape('启封时间信封：去邮箱 / 网盘 / U 盘找到那个 .html 文件，双击打开。'),
+      'TRIGGER;RELATED=START:PT9H',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    return lines.map(fold).join('\r\n') + '\r\n';
+  }
+  function downloadIcs(capsule) {
+    var blob = new Blob([ics(capsule)], { type: 'text/calendar;charset=utf-8' });
+    var name = icsName(capsule);
+    triggerDownload(blob, name);
+    return { name: name, size: blob.size };
+  }
+
+  return {
+    VERSION: '1.0.0',
+    ITER: ITER,
+    THEMES: THEMES,
+    build: build,
+    buildData: buildData,
+    download: download,
+    fileName: fileName,
+    icsName: icsName,
+    ics: ics,
+    downloadIcs: downloadIcs
+  };
+});
+</script>
 <script>/* Mark印 · 时间胶囊 — app.js（原生 JS，无外部依赖） */
 (function () {
   'use strict';
-  var C = window.CapsuleCore, D = window.CapsuleCard, X = window.CapsuleCrypto;
-  var INDEX_KEY = 'saig33.v1', LOG_KEY = 'saig33.log.v1';
+  var C = window.CapsuleCore, D = window.CapsuleCard, X = window.CapsuleCrypto, E = window.CapsuleEnvelope;
+  var INDEX_KEY = 'saig33.v1', LOG_KEY = 'saig33.log.v1', DRAFT_KEY = 'saig33.draft.v1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -2150,6 +2663,43 @@ Minimum version required to store current data is: `+i+`.
   function saveIndex(a) { localStorage.setItem(INDEX_KEY, JSON.stringify(a)); }
   function loadLogs() { try { var a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function saveLogs() { try { localStorage.setItem(LOG_KEY, JSON.stringify(S.logs)); } catch (e) {} }
+
+  /* ============================ 草稿（误关页面可以接着写） ============================ */
+  function loadDraft() {
+    try {
+      var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (!d || d.v !== 1 || !d.answers || typeof d.answers !== 'object') return null;
+      if (!C.hasContent(d.answers) && !(d.cur && String(d.cur).trim())) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} renderDraftBar(); }
+  function saveDraft() {
+    if (!S.active || S.replay || S.sealed) return;
+    try {
+      var cur = (S.step < 5 && S.view === 'chat' && byId('chatInput')) ? (byId('chatInput').value || '') : '';
+      if (!C.hasContent(S.answers) && !cur.trim()) return;
+      var d = { v: 1, savedAt: Date.now(), step: S.step, answers: S.answers, cur: cur, curStep: S.step, theme: S.theme, elapsed: currentElapsed() };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+  function renderDraftBar() {
+    var bar = byId('draftBar'); if (!bar) return;
+    var d = loadDraft(); var btn = byId('btnStart');
+    if (!d) {
+      bar.hidden = true;
+      if (btn) btn.innerHTML = '开始写信 <span aria-hidden="true">→</span>';
+      return;
+    }
+    var a = C.normalizeAnswers(d.answers || {}), done = 0;
+    ['now', 'memory', 'question', 'wish'].forEach(function (k) { if (a[k]) done++; });
+    var when = '';
+    try { var dt = new Date(d.savedAt); when = (dt.getMonth() + 1) + '-' + pad2(dt.getDate()) + ' ' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()); } catch (e) {}
+    var where = (d.step >= 5) ? '整封信都写好了，就差封存' : ('写到第 ' + (Math.min(4, d.step) + 1) + ' 句');
+    byId('draftBarText').textContent = '草稿自动存在这台设备上 · ' + where + '（已写 ' + done + ' 句' + (when ? ' · ' + when : '') + '）';
+    bar.hidden = false;
+    if (btn) btn.innerHTML = '继续写上次的信 <span aria-hidden="true">→</span>';
+  }
 
   function toast(msg) {
     var w = byId('toastWrap'); if (!w) return;
@@ -2203,6 +2753,7 @@ Minimum version required to store current data is: `+i+`.
     if (v === 'guide') renderLogs();
     if (v === 'list') renderList();
     updateTimerLabels();
+    if (v === 'home') renderDraftBar();
     window.scrollTo(0, 0);
   }
 
@@ -2245,10 +2796,31 @@ Minimum version required to store current data is: `+i+`.
     stopTicking();
     S.active = true; S.step = 0; S.answers = {}; S.elapsedBase = 0; S.elapsedFrozen = false;
     S.replay = false; S.replaySample = null; S.theme = 'stars'; S.result = null; S.save = null; S.sealed = false; S.sealing = false; S.opened = true;
+    S.envOpts = null;
     byId('linkError').hidden = true; byId('resultContent').hidden = false;
     S.startAt = Date.now(); startTicking();
     renderChat(); showView('chat');
     logEvent('开始写信', '');
+  }
+
+  function resumeDraft() {
+    var d = loadDraft(); if (!d) { startFreshChat(); return; }
+    stopTicking();
+    S.active = true; S.answers = d.answers || {}; S.step = Math.min(5, Math.max(0, Number(d.step) || 0));
+    S.theme = (d.theme && C.themeById(d.theme)) ? d.theme : 'stars';
+    S.replay = false; S.replaySample = null; S.result = null; S.save = null; S.sealed = false; S.sealing = false; S.opened = true;
+    S.envOpts = null;
+    S.elapsedBase = Math.max(0, Number(d.elapsed) || 0); S.elapsedFrozen = false; S.startAt = Date.now();
+    byId('linkError').hidden = true; byId('resultContent').hidden = false;
+    startTicking();
+    if (S.step >= 5) { S.step = 5; showReview(); }
+    else {
+      renderChat(); showView('chat');
+      var inp = byId('chatInput');
+      if (d.curStep === S.step && d.cur) { inp.value = d.cur; updateCounter(); }
+      try { inp.focus(); } catch (e) {}
+    }
+    logEvent('继续草稿', '第 ' + (Math.min(4, S.step) + 1) + ' 句');
   }
 
   function replayChat(id, step, elapsed) {
@@ -2326,6 +2898,7 @@ Minimum version required to store current data is: `+i+`.
     S.step = step + 1;
     if (S.step >= 5) { finishQuestions(); return; }
     renderChat();
+    saveDraft();
     try { byId('chatInput').focus(); } catch (e) {}
   }
   function finishQuestions() { S.step = 5; showReview(); }
@@ -2363,10 +2936,13 @@ Minimum version required to store current data is: `+i+`.
     byId('modeShareBox').classList.toggle('disabled', !ok);
     if (!ok && shareRadio.checked) { shareRadio.checked = false; byId('saveModeLocal').checked = true; }
     byId('shareUnavailable').hidden = ok;
+    byId('envPass').value = (S.envOpts && S.envOpts.passphrase) || '';
+    byId('envPassHint').value = (S.envOpts && S.envOpts.hint) || '';
     byId('confirmOwn').checked = false; byId('confirmShare').checked = false;
     byId('sealErr').textContent = '';
     updateSealState();
     showView('review');
+    saveDraft();
     oracleHook('onReview');
   }
 
@@ -2389,8 +2965,12 @@ Minimum version required to store current data is: `+i+`.
     var errBox = byId('sealErr'); errBox.textContent = '';
     if (!own) { errBox.textContent = '请先勾选：这封信写的是我自己的意思。'; return; }
     if (share && !agree) { errBox.textContent = '请勾选同意：生成含密钥的链接。'; return; }
-    if (share && !S.server.ok) { errBox.textContent = '本机胶囊服务未连接：请双击 run.ps1 后用它给的地址打开本页，或改选“仅保存在本机”。'; return; }
+    if (share && !S.server.ok) { errBox.textContent = '本机胶囊服务未连接：请双击 run.ps1 后用它给的地址打开本页，或改选“带走信封文件（.html）”。'; return; }
     if (!C.hasContent(S.answers)) { errBox.textContent = '至少要写一句（四句里任意一句），这封信才有你的话。'; return; }
+    var envPass = (byId('envPass').value || '').trim();
+    var envHint = (byId('envPassHint').value || '').trim();
+    if (envPass && envPass.length < 4) { errBox.textContent = '信封口令至少 4 位；不设口令就把口令框留空。'; return; }
+    S.envOpts = { passphrase: envPass, hint: envHint };
     S.sealing = true; byId('btnSeal').disabled = true;
     var elapsed = currentElapsed();
     try {
@@ -2417,9 +2997,11 @@ Minimum version required to store current data is: `+i+`.
       stopAndFreezeTimer(elapsed);
       S.result = { capsule: capsule, key: key, pack: pack, sample: !!capsule.sample, elapsedSec: elapsed };
       S.save = save; S.sealed = true; S.active = false; S.opened = true;
-      logEvent('确认封存', share ? '加密链接 ' + save.id : '仅本机 ' + save.id);
+      clearDraft();
+      logEvent('确认封存', (share ? '加密链接 ' + save.id : '本机 ' + save.id) + (envPass ? ' · 信封带口令' : ' · 信封无口令'));
       renderResult(); showView('result');
       if (share) logEvent('生成链接', save.id);
+      if (!share) { try { downloadEnvelope(true); } catch (e) {} }
     } catch (e) {
       errBox.textContent = '封存失败：' + ((e && e.message) ? e.message : String(e)) + '（没有保存任何内容，可以重试或改选“仅保存在本机”）';
     } finally {
@@ -2455,8 +3037,8 @@ Minimum version required to store current data is: `+i+`.
     var rb = byId('resBanner');
     if (sample) { rb.className = 'res-badge sample'; rb.textContent = '示例 · 虚构演示 · 不是真实用户'; }
     else if (mode === 'link') { rb.className = 'res-badge link'; rb.textContent = '从加密链接打开的胶囊'; }
-    else if (mode === 'share') { rb.className = 'res-badge'; rb.textContent = '已封存 · 已生成加密链接'; }
-    else { rb.className = 'res-badge'; rb.textContent = '已封存 · 仅本人可见'; }
+    else if (mode === 'share') { rb.className = 'res-badge'; rb.textContent = '已封存 · 已生成加密链接与信封'; }
+    else { rb.className = 'res-badge'; rb.textContent = '已封存 · 已生成启封信封'; }
     byId('resTitle').textContent = sample ? '一封示例信：写给十年后的自己。' : ('这封信，封存于 ' + dot(c.createdAt) + '。');
     var el = Math.round(c.elapsedSec || 0);
     byId('resMeta').innerHTML = '封存 <b>' + dot(c.createdAt) + '</b><span class="dot">·</span>启封 <b>' + dot(c.openDate) + '</b><span class="dot">·</span>主题 <b>' + esc(th.name) + '</b><span class="dot">·</span>用时 <b>' + fmt(el) + '</b>' + (el <= 180 ? '（在 3 分钟内）' : '（超过了 3 分钟一点）') + '<span class="dot">·</span>正文 <b>' + (c.letter ? c.letter.charCount : 0) + '</b> 字';
@@ -2482,10 +3064,23 @@ Minimum version required to store current data is: `+i+`.
 
     var note = '';
     if (sample) note = '这是虚构示例信，用来展示“问题 → 你的原话 → 一封信”的样子。示例不会公开任何人的真实内容。';
-    else if (mode === 'local') note = '这封信只存在这台设备的浏览器里（localStorage，AES-GCM 加密；密钥也在本机）。换设备或清浏览器数据就会丢；卡片 PNG 可以保存下来——上面的字是印出来的，请像保管照片一样保管它。';
-    else if (mode === 'share') note = '这封信的密文存在本机服务的 data/capsules/ 里，密钥只在这条链接的 #k= 后面。服务器不存密钥；任何拿到完整链接或 NFC 卡的人都能读到它。';
-    else if (mode === 'link') note = '这是从加密链接打开的胶囊。查看动作已记入本机记录（只记动作与时间，不记内容）。';
+    else if (mode === 'local') note = '刚才下载的 .html 信封文件就是这封信的正式备份：存进邮箱 / 网盘 / U 盘，十年后任意设备双击就能打开——不用联网、不靠这个网站。下面的“我的胶囊”只是这台设备上的便利清单（清浏览器数据、换设备就没了）。';
+    else if (mode === 'share') note = '这封信的密文存在本机服务的 data/capsules/ 里，密钥只在这条链接的 #k= 后面；服务器不存密钥，任何拿到完整链接或 NFC 卡的人都能读到它。想留一份十年后不依赖本机服务的备份，用上面的“下载启封信封”。';
+    else if (mode === 'link') note = '这是从加密链接打开的胶囊。查看动作已记入本机记录（只记动作与时间，不记内容）。想留一份不依赖本机服务的备份，用上面的“下载启封信封”。';
     byId('localNote').textContent = note;
+
+    /* 带走区：真实信件才显示（示例信不催促） */
+    var tk = byId('takeawayBlock');
+    if (tk) {
+      tk.hidden = !!sample;
+      if (!sample) {
+        var passOn = !!(S.envOpts && S.envOpts.passphrase);
+        byId('envNote').textContent = passOn
+          ? '这个信封已设口令：打开时要输入它，口令提示会印在信封封面上。十年后忘了口令就打不开——把提示写清楚，或抄一份口令和信封分开收着。'
+          : '这个信封没有设口令：谁拿到这个文件，谁就能读。请把它当成信本身来保管（发给自己、存网盘、拷 U 盘）。';
+        byId('envStatus').textContent = '';
+      }
+    }
 
     var url = (S.save && S.save.url) ? S.save.url : '';
     var canShare = !!url && mode !== 'link';
@@ -2554,6 +3149,7 @@ Minimum version required to store current data is: `+i+`.
         try { D.drawCard(cv, { theme: c.theme, quote: c.quote, sign: c.sign, createdAt: c.createdAt, openDate: c.openDate, sample: !!c.sample }, { scale: 1 }); cv.style.width = '96px'; cv.style.height = '134px'; } catch (e) {}
         info.innerHTML = '<div class="cap-name">' + esc(c.sign) + '</div><div class="cap-meta">' + esc(th.name) + ' · 封存 ' + esc(dot(c.createdAt)) + ' · 启封 ' + esc(dot(c.openDate)) + ' · 用时 ' + fmt(c.elapsedSec || 0) + (c.sample ? ' · 示例' : '') + '</div>';
         var h = '<button class="btn btn-primary btn-sm" type="button" data-open-record="' + rec.id + '">打开</button>';
+        h += '<button class="btn btn-line btn-sm" type="button" data-env-record="' + rec.id + '">下载信封</button>';
         if (rec.url) h += '<button class="btn btn-line btn-sm" type="button" data-open-url="' + rec.id + '">打开加密链接</button>';
         h += '<button class="btn btn-ghost btn-sm" type="button" data-remove="' + rec.id + '">移除本机记录</button>';
         acts.innerHTML = h;
@@ -2665,6 +3261,54 @@ Minimum version required to store current data is: `+i+`.
     } catch (e) { toast('示例链接生成失败：' + ((e && e.message) ? e.message : e)); }
   }
 
+  /* ============================ 信封 / 日历（带走） ============================ */
+  async function downloadEnvelope(auto) {
+    if (!S.result || !S.result.capsule) return null;
+    var btn = byId('btnEnvHtml'), st = byId('envStatus');
+    var opts = S.envOpts || {};
+    var old = btn ? btn.textContent : '';
+    try {
+      if (btn) { btn.disabled = true; btn.textContent = '正在打包信封…'; }
+      var res = await E.download(S.result.capsule, { passphrase: opts.passphrase || '', hint: opts.hint || '' });
+      var kb = Math.max(1, Math.round(res.size / 1024));
+      if (st) st.textContent = (opts.passphrase ? '已生成带口令的信封：' : '已生成信封：') + res.name + '（' + kb + ' KB）。把它存到至少两个地方：自己的邮箱、网盘或 U 盘。';
+      logEvent('下载信封', (opts.passphrase ? '有口令 ' : '无口令 ') + kb + 'KB' + (auto ? ' · 封存时自动' : ''));
+      toast('启封信封已下载：' + res.name);
+      return res;
+    } catch (e) {
+      if (st) st.textContent = '信封生成失败：' + ((e && e.message) ? e.message : String(e)) + '（点按钮可重试）';
+      toast('信封生成失败，请重试');
+      return null;
+    } finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+  }
+
+  function downloadIcs() {
+    if (!S.result || !S.result.capsule) return null;
+    var st = byId('envStatus');
+    try {
+      var res = E.downloadIcs(S.result.capsule);
+      if (st) st.textContent = '日历提醒已下载：' + res.name + '。在手机上打开它（或用“日历 → 导入”）就会在启封日提醒你。';
+      logEvent('下载日历提醒', res.name);
+      toast('日历提醒已下载');
+      return res;
+    } catch (e) {
+      if (st) st.textContent = '日历提醒生成失败：' + ((e && e.message) ? e.message : String(e));
+      return null;
+    }
+  }
+
+  async function downloadEnvelopeForRecord(id) {
+    var rec = findRecord(id);
+    if (!rec) { toast('找不到这条记录'); return null; }
+    try {
+      var cap = await X.decryptJSON(rec.pack, rec.key);
+      var res = await E.download(cap, {});
+      logEvent('下载信封', 'record ' + id);
+      toast('信封已下载：' + res.name);
+      return res;
+    } catch (e) { toast('信封生成失败：' + ((e && e.message) ? e.message : e)); return null; }
+  }
+
   /* ============================ probe / boot ============================ */
   function probeServer() {
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return Promise.resolve();
@@ -2706,7 +3350,12 @@ Minimum version required to store current data is: `+i+`.
   }
 
   function bind() {
-    byId('btnStart').addEventListener('click', function () { startFreshChat(); try { byId('chatInput').focus(); } catch (e) {} });
+    byId('btnStart').addEventListener('click', function () {
+      if (loadDraft()) resumeDraft(); else startFreshChat();
+      if (S.view === 'chat') { try { byId('chatInput').focus(); } catch (e) {} }
+    });
+    byId('draftResume').addEventListener('click', resumeDraft);
+    byId('draftDiscard').addEventListener('click', function () { clearDraft(); startFreshChat(); try { byId('chatInput').focus(); } catch (e) {} });
     byId('brandBtn').addEventListener('click', function () { showView('home'); });
 
     document.addEventListener('click', function (ev) {
@@ -2715,22 +3364,23 @@ Minimum version required to store current data is: `+i+`.
       if ((el = t.closest('[data-go]'))) { handleGo(el.getAttribute('data-go')); return; }
       if ((el = t.closest('[data-sample-open]'))) { openSampleResult(el.getAttribute('data-sample-open')); return; }
       if ((el = t.closest('[data-sample-replay]'))) { var s = C.getSample(el.getAttribute('data-sample-replay')); if (s) replayChat(s.id, 4, s.elapsedSec); return; }
-      if ((el = t.closest('[data-edit]'))) { S.step = C.stepIndex(el.getAttribute('data-edit')); renderChat(); showView('chat'); return; }
+      if ((el = t.closest('[data-edit]'))) { S.step = C.stepIndex(el.getAttribute('data-edit')); renderChat(); showView('chat'); saveDraft(); return; }
       if ((el = t.closest('[data-theme]'))) {
         S.theme = el.getAttribute('data-theme');
         $$('#themePicker .theme-btn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === S.theme); });
-        drawReviewCard(); return;
+        drawReviewCard(); saveDraft(); return;
       }
       if ((el = t.closest('[data-open-record]'))) { openRecord(el.getAttribute('data-open-record')); return; }
+      if ((el = t.closest('[data-env-record]'))) { downloadEnvelopeForRecord(el.getAttribute('data-env-record')); return; }
       if ((el = t.closest('[data-open-url]'))) { var rec = findRecord(el.getAttribute('data-open-url')); if (rec && rec.url) window.open(rec.url, '_blank', 'noopener'); return; }
       if ((el = t.closest('[data-remove]'))) { removeRecord(el.getAttribute('data-remove')); return; }
     });
 
     byId('chatNext').addEventListener('click', function () { acceptAnswer(false); });
     byId('btnSkip').addEventListener('click', function () { acceptAnswer(true); });
-    byId('btnPrev').addEventListener('click', function () { if (S.step > 0) { S.step -= 1; renderChat(); try { byId('chatInput').focus(); } catch (e) {} } });
-    byId('btnChatRestart').addEventListener('click', function () { startFreshChat(); });
-    byId('chatInput').addEventListener('input', function () { updateCounter(); byId('chatErr').textContent = ''; });
+    byId('btnPrev').addEventListener('click', function () { if (S.step > 0) { S.step -= 1; renderChat(); saveDraft(); try { byId('chatInput').focus(); } catch (e) {} } });
+    byId('btnChatRestart').addEventListener('click', function () { clearDraft(); startFreshChat(); });
+    byId('chatInput').addEventListener('input', function () { updateCounter(); byId('chatErr').textContent = ''; saveDraft(); });
     byId('chatInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); acceptAnswer(false); } });
     byId('chatBannerLink').addEventListener('click', function () { if (S.replaySample) openSampleResult(S.replaySample); });
 
@@ -2740,7 +3390,13 @@ Minimum version required to store current data is: `+i+`.
     byId('confirmOwn').addEventListener('change', updateSealState);
     byId('confirmShare').addEventListener('change', updateSealState);
 
-    byId('btnAgain').addEventListener('click', function () { startFreshChat(); });
+    byId('btnAgain').addEventListener('click', function () { clearDraft(); startFreshChat(); });
+    byId('btnEnvHtml').addEventListener('click', function () { downloadEnvelope(false); });
+    byId('btnEnvIcs').addEventListener('click', downloadIcs);
+    byId('envPass').addEventListener('input', function () { S.envOpts = { passphrase: (byId('envPass').value || '').trim(), hint: (byId('envPassHint').value || '').trim() }; });
+    byId('envPassHint').addEventListener('input', function () { S.envOpts = { passphrase: (byId('envPass').value || '').trim(), hint: (byId('envPassHint').value || '').trim() }; });
+    window.addEventListener('pagehide', function () { try { saveDraft(); } catch (e) {} });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { try { saveDraft(); } catch (e) {} } });
     byId('btnOpenEarly').addEventListener('click', function () {
       S.opened = true; renderResult();
       logEvent('提前打开', (S.save && S.save.id) ? 'id=' + S.save.id : '');
@@ -2783,14 +3439,18 @@ Minimum version required to store current data is: `+i+`.
   }
 
   window.SAIG33 = {
-    version: '1.1.0',
+    version: '1.2.0',
     refresh: refreshAll,
+    draft: function () { return loadDraft(); },
+    envelope: function () { return downloadEnvelope(false); },
+    ics: function () { return downloadIcs(); },
+    resumeDraft: resumeDraft,
     log: function (kind, detail) { logEvent(kind, detail); },
     answers: function () { return S.answers || {}; },
     resultAnswers: function () { return (S.result && S.result.capsule) ? (S.result.capsule.answers || null) : null; },
     setTheme: function (id) { if (!C.themeById(id)) return false; S.theme = id; if (S.view === 'review') showReview(); return true; },
     state: function () {
-      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, sample: !!S.replaySample, save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
+      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, sample: !!S.replaySample, hasDraft: !!loadDraft(), envPass: !!(S.envOpts && S.envOpts.passphrase), save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
     }
   };
 
@@ -3122,6 +3782,7 @@ Minimum version required to store current data is: `+i+`.
       var on = !!seed && seed.t === cur;
       if (on) anyOn = true;
       b.classList.toggle('on', on);
+      b.classList.toggle('used', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var note = byId('oracleSeedsNote');
@@ -4194,5 +4855,6 @@ Minimum version required to store current data is: `+i+`.
 })();
 
 </script>
+<!--__BODY_END__-->
 </body>
 </html>

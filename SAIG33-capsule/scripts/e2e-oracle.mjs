@@ -33,17 +33,14 @@ async function typeAnswer(page, text) {
 const p = await launch({ width: 1440, height: 900, port: 9381 });
 await p.send('Page.addScriptToEvaluateOnNewDocument', { source: ERRCATCH });
 await p.goto(BASE, 900);
-const d0 = await p.eval(`(function(){var e=document.getElementById('oracleDaily'); var r=e.getBoundingClientRect(); return {visible:!e.hidden && r.height>20, text:document.getElementById('oracleDailyText').textContent, btn:document.getElementById('oracleDailyDraw').textContent, poemHidden:document.getElementById('oracleDailyPoem').hidden};})()`);
-ck('A1 首页有今日时空签', d0.visible && /小印/.test(d0.text) && /今天/.test(d0.btn), JSON.stringify(d0));
-await p.eval(`document.getElementById('oracleDailyDraw').click()`); await sleep(250);
-const d1 = await p.eval(`(function(){return {poem:document.getElementById('oracleDailyPoem').textContent, hidden:document.getElementById('oracleDailyPoem').hidden, ls:localStorage.getItem('saig33.oracle.daily'), log:SAIG33.state().logs};})()`);
-ck('A2 点开今日签：出签诗 + 记下今天', d1.hidden === false && d1.poem.length > 12 && /^\d{4}-\d{2}-\d{2}$/.test(d1.ls || ''), JSON.stringify(d1));
-await p.screenshot(resolve(SHOTS, '23-home-daily.png'));
+const d0 = await p.eval(`(function(){var b=document.getElementById('btnStart'); return {daily:!!document.getElementById('oracleDaily'), oc:!!document.getElementById('btnOneClickHome'), btn:b.textContent.trim(), facts:document.querySelector('.hero-facts').textContent, hero:document.getElementById('heroCard').toDataURL().length};})()`);
+ck('A1 首页只留主路径：没有每日抽签和首页一键整包', d0.daily === false && d0.oc === false && /开始写信/.test(d0.btn) && /信封/.test(d0.facts) && d0.hero > 50000, JSON.stringify(d0));
+await p.screenshot(resolve(SHOTS, '23-home.png'));
 
 /* ============================ B: 写信页 小印 / 灵力 / 签语 ============================ */
 await p.eval(`document.getElementById('btnStart').click()`); await sleep(320);
 const b0 = await p.eval(`(function(){var line=document.getElementById('oracleLine'); var say=document.getElementById('oracleSay'); return {view:SAIG33.state().view, lineVisible:!!line && !line.hidden && line.getBoundingClientRect().height>30, say:say.textContent, mood:line.getAttribute('data-mood'), chips:document.querySelectorAll('#oracleSeedsList .seed-chip').length, chip0:document.querySelector('#oracleSeedsList .seed-chip span').textContent, mana:document.getElementById('oracleManaTxt').textContent, ava:document.getElementById('oracleAva').querySelectorAll('svg').length, exHidden:document.getElementById('chatExBox').hidden};})()`);
-ck('B1 写信页出现小印占卜师', b0.view === 'view-chat' && b0.lineVisible && b0.say.length > 5 && b0.ava === 1, JSON.stringify({ say: b0.say, mood: b0.mood }));
+ck('B1 写信页出现小印占卜师', b0.view === 'chat' && b0.lineVisible && b0.say.length > 5 && b0.ava === 1, JSON.stringify({ say: b0.say, mood: b0.mood }));
 ck('B2 四句签语种子可点 + 示例已让位', b0.chips === 4 && b0.chip0.length > 6 && b0.exHidden === true, b0.chip0);
 ck('B3 灵力从 0% 起', b0.mana === '0%', b0.mana);
 await p.screenshot(resolve(SHOTS, '24-chat-oracle.png'));
@@ -75,11 +72,11 @@ const r3 = await p.eval(`(function(){return {mana:document.getElementById('oracl
 ck('C8 答到第三句：灵力 75%', r3.mana === '75%' && r3.step === 3, r3.mana);
 await clickSeed(p, 0); await submit(p);
 const step5 = await p.eval(`(function(){return {mana:document.getElementById('oracleManaTxt').textContent, seeds:Array.prototype.map.call(document.querySelectorAll('#oracleSeedsList .seed-chip span'),function(s){return s.textContent;}), q:document.getElementById('chatQuestion').textContent};})()`);
-ck('C9 第五句（落款）→ 灵力 100% + 落款种子', step5.mana === '100%' && step5.seeds.length === 4 && /落款/.test(step5.q), step5.mana + ' ' + step5.seeds.join('/'));
+ck('C9 第五句（落款）→ 灵力 100% + 落款种子', step5.mana === '100%' && step5.seeds.length === 4 && /署名/.test(step5.q), step5.mana + ' ' + step5.seeds.join('/'));
 await p.screenshot(resolve(SHOTS, '26-chat-sign-step.png'));
 await clickSeed(p, 2);
 await p.eval(`document.getElementById('chatNext').click()`); await sleep(450);
-ck('C10 五句答完进入审核页', (await p.eval(`SAIG33.state().view`)) === 'view-review');
+ck('C10 五句答完进入审核页', (await p.eval(`SAIG33.state().view`)) === 'review');
 
 /* ============================ D: 审核页解签 + 翻牌 ============================ */
 const rev0 = await p.eval(`(function(){var blk=document.getElementById('oracleBlock'); var r=blk.getBoundingClientRect(); return {block:!blk.hidden && r.height>40, teaser:document.getElementById('oracleTeaser').hidden, btn:document.getElementById('btnOracleOpen').textContent, miniHidden:document.getElementById('oracleMini').hidden, theme:SAIG33.state().theme};})()`);
@@ -90,9 +87,9 @@ const m0 = await p.eval(`(function(){var m=document.getElementById('oracleModal'
 ck('D2 弹层打开：签面朝上、解读未出', m0.open && m0.flipped === false && m0.info === true && m0.more === true && /oracle-modal-open/.test(m0.cls), JSON.stringify(m0));
 await p.screenshot(resolve(SHOTS, '28-sign-front.png'));
 await p.eval(`document.getElementById('signFlip').click()`); await sleep(1150);
-const m1 = await p.eval(`(function(){var cv=document.getElementById('oracleRadar'); var ctx=cv.getContext('2d'); var d=ctx.getImageData(0,0,cv.width,cv.height).data; var n=0; for(var i=3;i<d.length;i+=4){ if(d[i]>0) n++; } var t=window.CapsuleOracle.analyze(SAIG33.answers()); return {flipped:document.getElementById('signFlip').classList.contains('flipped'), info:document.getElementById('oracleInfo').hidden, more:document.getElementById('oracleMore').hidden, name:document.getElementById('sbName').textContent, code:document.getElementById('sbCode').textContent, head:document.getElementById('oracleHeadline').textContent, poem:document.getElementById('oraclePoem').textContent.split('\\n').length, read:document.getElementById('oracleRead').textContent.length, keys:document.querySelectorAll('#oracleKeys span').length, ten:document.getElementById('oracleTen').textContent, bonus:document.getElementById('oracleBonus').hidden, dims:document.querySelectorAll('#oracleDims li').length, basis:document.getElementById('oracleBasisBody').textContent.length, radarPx:n, themeBtn:document.getElementById('btnSignTheme').hidden, theme:SAIG33.state().theme, typeId:t.type.id, typeName:t.type.name, typeTheme:t.type.theme, sbGlyph:document.getElementById('sbGlyph').textContent};})()`);
+const m1 = await p.eval(`(function(){var cv=document.getElementById('oracleRadar'); var ctx=cv.getContext('2d'); var d=ctx.getImageData(0,0,cv.width,cv.height).data; var n=0; for(var i=3;i<d.length;i+=4){ if(d[i]>0) n++; } var t=window.CapsuleOracle.analyze(SAIG33.answers()); return {flipped:document.getElementById('signFlip').classList.contains('flipped'), info:document.getElementById('oracleInfo').hidden, more:document.getElementById('oracleMore').hidden, name:document.getElementById('sbName').textContent, code:document.getElementById('sbCode').textContent, head:document.getElementById('oracleHeadline').textContent, poem:document.getElementById('oraclePoem').textContent.split('\\n').length, read:document.getElementById('oracleRead').textContent.length, keys:document.querySelectorAll('#oracleKeys span').length, ten:document.getElementById('oracleTen').textContent, bonus:document.getElementById('oracleBonus').hidden, dims:document.querySelectorAll('#oracleDims li').length, basis:document.getElementById('oracleBasisBody').textContent, radarPx:n, themeBtn:document.getElementById('btnSignTheme').hidden, theme:SAIG33.state().theme, typeId:t.type.id, typeName:t.type.name, typeTheme:t.type.theme, sbGlyph:document.getElementById('sbGlyph').textContent};})()`);
 ck('D3 翻开：解读/签诗/关键词/十年后齐出', m1.flipped && m1.info === false && m1.more === false && m1.name === m1.typeName && m1.poem === 4 && m1.read > 30 && m1.keys === 3 && /^十年后：/.test(m1.ten) && m1.bonus === false, m1.name + ' / ' + m1.code);
-ck('D4 五维星盘与依据可复核', m1.dims === 5 && m1.radarPx > 3000 && m1.basis > 60 && m1.basis.includes('词表命中'), 'dims=' + m1.dims + ' px=' + m1.radarPx + ' basis=' + m1.basis);
+ck('D4 五维星盘与依据可复核', m1.dims === 5 && m1.radarPx > 3000 && m1.basis.length > 60 && m1.basis.includes('词表命中'), 'dims=' + m1.dims + ' px=' + m1.radarPx + ' basisLen=' + m1.basis.length);
 ck('D5 签与卡面主题不同→出现换卡面按钮', m1.theme !== m1.typeTheme && m1.themeBtn === false, m1.theme + ' / ' + m1.typeTheme);
 await p.screenshot(resolve(SHOTS, '29-sign-back.png'));
 
@@ -142,7 +139,7 @@ await p.close();
 /* ============================ F: 手机 390×844 ============================ */
 const m = await launch({ width: 390, height: 844, port: 9382 });
 await m.send('Page.addScriptToEvaluateOnNewDocument', { source: ERRCATCH });
-await m.goto(BASE + '?demo=chat&sample=acheng&step=1&elapsed=40', 1100);
+await m.goto(BASE + '?demo=chat&sample=acheng&step=0&elapsed=40', 1100);
 const mc = await m.eval(`(function(){var ov=${OVERFLOW}; var inp=document.getElementById('chatInput').getBoundingClientRect(); var seeds=document.getElementById('oracleSeedsList'); var r=seeds.getBoundingClientRect(); return {ov:ov, inputTop:Math.round(inp.top), ih:innerHeight, seedsScroll:seeds.scrollWidth>seeds.clientWidth, seedsH:Math.round(r.height), chips:document.querySelectorAll('#oracleSeedsList .seed-chip').length, say:document.getElementById('oracleSay').textContent, errs:window.__errs};})()`);
 ck('F1 手机写信页：不横向溢出、输入框在首屏', mc.ov.sw <= mc.ov.cw + 1 && mc.inputTop < mc.ih && mc.errs.length === 0, JSON.stringify(mc));
 ck('F2 手机签语：横滑一行、4 条', mc.chips === 4 && mc.seedsH < 90, 'h=' + mc.seedsH + ' scroll=' + mc.seedsScroll);

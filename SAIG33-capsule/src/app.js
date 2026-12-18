@@ -1,8 +1,8 @@
 /* Mark印 · 时间胶囊 — app.js（原生 JS，无外部依赖） */
 (function () {
   'use strict';
-  var C = window.CapsuleCore, D = window.CapsuleCard, X = window.CapsuleCrypto;
-  var INDEX_KEY = 'saig33.v1', LOG_KEY = 'saig33.log.v1';
+  var C = window.CapsuleCore, D = window.CapsuleCard, X = window.CapsuleCrypto, E = window.CapsuleEnvelope;
+  var INDEX_KEY = 'saig33.v1', LOG_KEY = 'saig33.log.v1', DRAFT_KEY = 'saig33.draft.v1';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -24,6 +24,43 @@
   function saveIndex(a) { localStorage.setItem(INDEX_KEY, JSON.stringify(a)); }
   function loadLogs() { try { var a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function saveLogs() { try { localStorage.setItem(LOG_KEY, JSON.stringify(S.logs)); } catch (e) {} }
+
+  /* ============================ 草稿（误关页面可以接着写） ============================ */
+  function loadDraft() {
+    try {
+      var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (!d || d.v !== 1 || !d.answers || typeof d.answers !== 'object') return null;
+      if (!C.hasContent(d.answers) && !(d.cur && String(d.cur).trim())) return null;
+      return d;
+    } catch (e) { return null; }
+  }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} renderDraftBar(); }
+  function saveDraft() {
+    if (!S.active || S.replay || S.sealed) return;
+    try {
+      var cur = (S.step < 5 && S.view === 'chat' && byId('chatInput')) ? (byId('chatInput').value || '') : '';
+      if (!C.hasContent(S.answers) && !cur.trim()) return;
+      var d = { v: 1, savedAt: Date.now(), step: S.step, answers: S.answers, cur: cur, curStep: S.step, theme: S.theme, elapsed: currentElapsed() };
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+  function renderDraftBar() {
+    var bar = byId('draftBar'); if (!bar) return;
+    var d = loadDraft(); var btn = byId('btnStart');
+    if (!d) {
+      bar.hidden = true;
+      if (btn) btn.innerHTML = '开始写信 <span aria-hidden="true">→</span>';
+      return;
+    }
+    var a = C.normalizeAnswers(d.answers || {}), done = 0;
+    ['now', 'memory', 'question', 'wish'].forEach(function (k) { if (a[k]) done++; });
+    var when = '';
+    try { var dt = new Date(d.savedAt); when = (dt.getMonth() + 1) + '-' + pad2(dt.getDate()) + ' ' + pad2(dt.getHours()) + ':' + pad2(dt.getMinutes()); } catch (e) {}
+    var where = (d.step >= 5) ? '整封信都写好了，就差封存' : ('写到第 ' + (Math.min(4, d.step) + 1) + ' 句');
+    byId('draftBarText').textContent = '草稿自动存在这台设备上 · ' + where + '（已写 ' + done + ' 句' + (when ? ' · ' + when : '') + '）';
+    bar.hidden = false;
+    if (btn) btn.innerHTML = '继续写上次的信 <span aria-hidden="true">→</span>';
+  }
 
   function toast(msg) {
     var w = byId('toastWrap'); if (!w) return;
@@ -77,6 +114,7 @@
     if (v === 'guide') renderLogs();
     if (v === 'list') renderList();
     updateTimerLabels();
+    if (v === 'home') renderDraftBar();
     window.scrollTo(0, 0);
   }
 
@@ -119,10 +157,31 @@
     stopTicking();
     S.active = true; S.step = 0; S.answers = {}; S.elapsedBase = 0; S.elapsedFrozen = false;
     S.replay = false; S.replaySample = null; S.theme = 'stars'; S.result = null; S.save = null; S.sealed = false; S.sealing = false; S.opened = true;
+    S.envOpts = null;
     byId('linkError').hidden = true; byId('resultContent').hidden = false;
     S.startAt = Date.now(); startTicking();
     renderChat(); showView('chat');
     logEvent('开始写信', '');
+  }
+
+  function resumeDraft() {
+    var d = loadDraft(); if (!d) { startFreshChat(); return; }
+    stopTicking();
+    S.active = true; S.answers = d.answers || {}; S.step = Math.min(5, Math.max(0, Number(d.step) || 0));
+    S.theme = (d.theme && C.themeById(d.theme)) ? d.theme : 'stars';
+    S.replay = false; S.replaySample = null; S.result = null; S.save = null; S.sealed = false; S.sealing = false; S.opened = true;
+    S.envOpts = null;
+    S.elapsedBase = Math.max(0, Number(d.elapsed) || 0); S.elapsedFrozen = false; S.startAt = Date.now();
+    byId('linkError').hidden = true; byId('resultContent').hidden = false;
+    startTicking();
+    if (S.step >= 5) { S.step = 5; showReview(); }
+    else {
+      renderChat(); showView('chat');
+      var inp = byId('chatInput');
+      if (d.curStep === S.step && d.cur) { inp.value = d.cur; updateCounter(); }
+      try { inp.focus(); } catch (e) {}
+    }
+    logEvent('继续草稿', '第 ' + (Math.min(4, S.step) + 1) + ' 句');
   }
 
   function replayChat(id, step, elapsed) {
@@ -200,6 +259,7 @@
     S.step = step + 1;
     if (S.step >= 5) { finishQuestions(); return; }
     renderChat();
+    saveDraft();
     try { byId('chatInput').focus(); } catch (e) {}
   }
   function finishQuestions() { S.step = 5; showReview(); }
@@ -237,10 +297,13 @@
     byId('modeShareBox').classList.toggle('disabled', !ok);
     if (!ok && shareRadio.checked) { shareRadio.checked = false; byId('saveModeLocal').checked = true; }
     byId('shareUnavailable').hidden = ok;
+    byId('envPass').value = (S.envOpts && S.envOpts.passphrase) || '';
+    byId('envPassHint').value = (S.envOpts && S.envOpts.hint) || '';
     byId('confirmOwn').checked = false; byId('confirmShare').checked = false;
     byId('sealErr').textContent = '';
     updateSealState();
     showView('review');
+    saveDraft();
     oracleHook('onReview');
   }
 
@@ -263,8 +326,12 @@
     var errBox = byId('sealErr'); errBox.textContent = '';
     if (!own) { errBox.textContent = '请先勾选：这封信写的是我自己的意思。'; return; }
     if (share && !agree) { errBox.textContent = '请勾选同意：生成含密钥的链接。'; return; }
-    if (share && !S.server.ok) { errBox.textContent = '本机胶囊服务未连接：请双击 run.ps1 后用它给的地址打开本页，或改选“仅保存在本机”。'; return; }
+    if (share && !S.server.ok) { errBox.textContent = '本机胶囊服务未连接：请双击 run.ps1 后用它给的地址打开本页，或改选“带走信封文件（.html）”。'; return; }
     if (!C.hasContent(S.answers)) { errBox.textContent = '至少要写一句（四句里任意一句），这封信才有你的话。'; return; }
+    var envPass = (byId('envPass').value || '').trim();
+    var envHint = (byId('envPassHint').value || '').trim();
+    if (envPass && envPass.length < 4) { errBox.textContent = '信封口令至少 4 位；不设口令就把口令框留空。'; return; }
+    S.envOpts = { passphrase: envPass, hint: envHint };
     S.sealing = true; byId('btnSeal').disabled = true;
     var elapsed = currentElapsed();
     try {
@@ -291,9 +358,11 @@
       stopAndFreezeTimer(elapsed);
       S.result = { capsule: capsule, key: key, pack: pack, sample: !!capsule.sample, elapsedSec: elapsed };
       S.save = save; S.sealed = true; S.active = false; S.opened = true;
-      logEvent('确认封存', share ? '加密链接 ' + save.id : '仅本机 ' + save.id);
+      clearDraft();
+      logEvent('确认封存', (share ? '加密链接 ' + save.id : '本机 ' + save.id) + (envPass ? ' · 信封带口令' : ' · 信封无口令'));
       renderResult(); showView('result');
       if (share) logEvent('生成链接', save.id);
+      if (!share) { try { downloadEnvelope(true); } catch (e) {} }
     } catch (e) {
       errBox.textContent = '封存失败：' + ((e && e.message) ? e.message : String(e)) + '（没有保存任何内容，可以重试或改选“仅保存在本机”）';
     } finally {
@@ -329,8 +398,8 @@
     var rb = byId('resBanner');
     if (sample) { rb.className = 'res-badge sample'; rb.textContent = '示例 · 虚构演示 · 不是真实用户'; }
     else if (mode === 'link') { rb.className = 'res-badge link'; rb.textContent = '从加密链接打开的胶囊'; }
-    else if (mode === 'share') { rb.className = 'res-badge'; rb.textContent = '已封存 · 已生成加密链接'; }
-    else { rb.className = 'res-badge'; rb.textContent = '已封存 · 仅本人可见'; }
+    else if (mode === 'share') { rb.className = 'res-badge'; rb.textContent = '已封存 · 已生成加密链接与信封'; }
+    else { rb.className = 'res-badge'; rb.textContent = '已封存 · 已生成启封信封'; }
     byId('resTitle').textContent = sample ? '一封示例信：写给十年后的自己。' : ('这封信，封存于 ' + dot(c.createdAt) + '。');
     var el = Math.round(c.elapsedSec || 0);
     byId('resMeta').innerHTML = '封存 <b>' + dot(c.createdAt) + '</b><span class="dot">·</span>启封 <b>' + dot(c.openDate) + '</b><span class="dot">·</span>主题 <b>' + esc(th.name) + '</b><span class="dot">·</span>用时 <b>' + fmt(el) + '</b>' + (el <= 180 ? '（在 3 分钟内）' : '（超过了 3 分钟一点）') + '<span class="dot">·</span>正文 <b>' + (c.letter ? c.letter.charCount : 0) + '</b> 字';
@@ -356,10 +425,23 @@
 
     var note = '';
     if (sample) note = '这是虚构示例信，用来展示“问题 → 你的原话 → 一封信”的样子。示例不会公开任何人的真实内容。';
-    else if (mode === 'local') note = '这封信只存在这台设备的浏览器里（localStorage，AES-GCM 加密；密钥也在本机）。换设备或清浏览器数据就会丢；卡片 PNG 可以保存下来——上面的字是印出来的，请像保管照片一样保管它。';
-    else if (mode === 'share') note = '这封信的密文存在本机服务的 data/capsules/ 里，密钥只在这条链接的 #k= 后面。服务器不存密钥；任何拿到完整链接或 NFC 卡的人都能读到它。';
-    else if (mode === 'link') note = '这是从加密链接打开的胶囊。查看动作已记入本机记录（只记动作与时间，不记内容）。';
+    else if (mode === 'local') note = '刚才下载的 .html 信封文件就是这封信的正式备份：存进邮箱 / 网盘 / U 盘，十年后任意设备双击就能打开——不用联网、不靠这个网站。下面的“我的胶囊”只是这台设备上的便利清单（清浏览器数据、换设备就没了）。';
+    else if (mode === 'share') note = '这封信的密文存在本机服务的 data/capsules/ 里，密钥只在这条链接的 #k= 后面；服务器不存密钥，任何拿到完整链接或 NFC 卡的人都能读到它。想留一份十年后不依赖本机服务的备份，用上面的“下载启封信封”。';
+    else if (mode === 'link') note = '这是从加密链接打开的胶囊。查看动作已记入本机记录（只记动作与时间，不记内容）。想留一份不依赖本机服务的备份，用上面的“下载启封信封”。';
     byId('localNote').textContent = note;
+
+    /* 带走区：真实信件才显示（示例信不催促） */
+    var tk = byId('takeawayBlock');
+    if (tk) {
+      tk.hidden = !!sample;
+      if (!sample) {
+        var passOn = !!(S.envOpts && S.envOpts.passphrase);
+        byId('envNote').textContent = passOn
+          ? '这个信封已设口令：打开时要输入它，口令提示会印在信封封面上。十年后忘了口令就打不开——把提示写清楚，或抄一份口令和信封分开收着。'
+          : '这个信封没有设口令：谁拿到这个文件，谁就能读。请把它当成信本身来保管（发给自己、存网盘、拷 U 盘）。';
+        byId('envStatus').textContent = '';
+      }
+    }
 
     var url = (S.save && S.save.url) ? S.save.url : '';
     var canShare = !!url && mode !== 'link';
@@ -428,6 +510,7 @@
         try { D.drawCard(cv, { theme: c.theme, quote: c.quote, sign: c.sign, createdAt: c.createdAt, openDate: c.openDate, sample: !!c.sample }, { scale: 1 }); cv.style.width = '96px'; cv.style.height = '134px'; } catch (e) {}
         info.innerHTML = '<div class="cap-name">' + esc(c.sign) + '</div><div class="cap-meta">' + esc(th.name) + ' · 封存 ' + esc(dot(c.createdAt)) + ' · 启封 ' + esc(dot(c.openDate)) + ' · 用时 ' + fmt(c.elapsedSec || 0) + (c.sample ? ' · 示例' : '') + '</div>';
         var h = '<button class="btn btn-primary btn-sm" type="button" data-open-record="' + rec.id + '">打开</button>';
+        h += '<button class="btn btn-line btn-sm" type="button" data-env-record="' + rec.id + '">下载信封</button>';
         if (rec.url) h += '<button class="btn btn-line btn-sm" type="button" data-open-url="' + rec.id + '">打开加密链接</button>';
         h += '<button class="btn btn-ghost btn-sm" type="button" data-remove="' + rec.id + '">移除本机记录</button>';
         acts.innerHTML = h;
@@ -539,6 +622,54 @@
     } catch (e) { toast('示例链接生成失败：' + ((e && e.message) ? e.message : e)); }
   }
 
+  /* ============================ 信封 / 日历（带走） ============================ */
+  async function downloadEnvelope(auto) {
+    if (!S.result || !S.result.capsule) return null;
+    var btn = byId('btnEnvHtml'), st = byId('envStatus');
+    var opts = S.envOpts || {};
+    var old = btn ? btn.textContent : '';
+    try {
+      if (btn) { btn.disabled = true; btn.textContent = '正在打包信封…'; }
+      var res = await E.download(S.result.capsule, { passphrase: opts.passphrase || '', hint: opts.hint || '' });
+      var kb = Math.max(1, Math.round(res.size / 1024));
+      if (st) st.textContent = (opts.passphrase ? '已生成带口令的信封：' : '已生成信封：') + res.name + '（' + kb + ' KB）。把它存到至少两个地方：自己的邮箱、网盘或 U 盘。';
+      logEvent('下载信封', (opts.passphrase ? '有口令 ' : '无口令 ') + kb + 'KB' + (auto ? ' · 封存时自动' : ''));
+      toast('启封信封已下载：' + res.name);
+      return res;
+    } catch (e) {
+      if (st) st.textContent = '信封生成失败：' + ((e && e.message) ? e.message : String(e)) + '（点按钮可重试）';
+      toast('信封生成失败，请重试');
+      return null;
+    } finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+  }
+
+  function downloadIcs() {
+    if (!S.result || !S.result.capsule) return null;
+    var st = byId('envStatus');
+    try {
+      var res = E.downloadIcs(S.result.capsule);
+      if (st) st.textContent = '日历提醒已下载：' + res.name + '。在手机上打开它（或用“日历 → 导入”）就会在启封日提醒你。';
+      logEvent('下载日历提醒', res.name);
+      toast('日历提醒已下载');
+      return res;
+    } catch (e) {
+      if (st) st.textContent = '日历提醒生成失败：' + ((e && e.message) ? e.message : String(e));
+      return null;
+    }
+  }
+
+  async function downloadEnvelopeForRecord(id) {
+    var rec = findRecord(id);
+    if (!rec) { toast('找不到这条记录'); return null; }
+    try {
+      var cap = await X.decryptJSON(rec.pack, rec.key);
+      var res = await E.download(cap, {});
+      logEvent('下载信封', 'record ' + id);
+      toast('信封已下载：' + res.name);
+      return res;
+    } catch (e) { toast('信封生成失败：' + ((e && e.message) ? e.message : e)); return null; }
+  }
+
   /* ============================ probe / boot ============================ */
   function probeServer() {
     if (location.protocol !== 'http:' && location.protocol !== 'https:') return Promise.resolve();
@@ -580,7 +711,12 @@
   }
 
   function bind() {
-    byId('btnStart').addEventListener('click', function () { startFreshChat(); try { byId('chatInput').focus(); } catch (e) {} });
+    byId('btnStart').addEventListener('click', function () {
+      if (loadDraft()) resumeDraft(); else startFreshChat();
+      if (S.view === 'chat') { try { byId('chatInput').focus(); } catch (e) {} }
+    });
+    byId('draftResume').addEventListener('click', resumeDraft);
+    byId('draftDiscard').addEventListener('click', function () { clearDraft(); startFreshChat(); try { byId('chatInput').focus(); } catch (e) {} });
     byId('brandBtn').addEventListener('click', function () { showView('home'); });
 
     document.addEventListener('click', function (ev) {
@@ -589,22 +725,23 @@
       if ((el = t.closest('[data-go]'))) { handleGo(el.getAttribute('data-go')); return; }
       if ((el = t.closest('[data-sample-open]'))) { openSampleResult(el.getAttribute('data-sample-open')); return; }
       if ((el = t.closest('[data-sample-replay]'))) { var s = C.getSample(el.getAttribute('data-sample-replay')); if (s) replayChat(s.id, 4, s.elapsedSec); return; }
-      if ((el = t.closest('[data-edit]'))) { S.step = C.stepIndex(el.getAttribute('data-edit')); renderChat(); showView('chat'); return; }
+      if ((el = t.closest('[data-edit]'))) { S.step = C.stepIndex(el.getAttribute('data-edit')); renderChat(); showView('chat'); saveDraft(); return; }
       if ((el = t.closest('[data-theme]'))) {
         S.theme = el.getAttribute('data-theme');
         $$('#themePicker .theme-btn').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === S.theme); });
-        drawReviewCard(); return;
+        drawReviewCard(); saveDraft(); return;
       }
       if ((el = t.closest('[data-open-record]'))) { openRecord(el.getAttribute('data-open-record')); return; }
+      if ((el = t.closest('[data-env-record]'))) { downloadEnvelopeForRecord(el.getAttribute('data-env-record')); return; }
       if ((el = t.closest('[data-open-url]'))) { var rec = findRecord(el.getAttribute('data-open-url')); if (rec && rec.url) window.open(rec.url, '_blank', 'noopener'); return; }
       if ((el = t.closest('[data-remove]'))) { removeRecord(el.getAttribute('data-remove')); return; }
     });
 
     byId('chatNext').addEventListener('click', function () { acceptAnswer(false); });
     byId('btnSkip').addEventListener('click', function () { acceptAnswer(true); });
-    byId('btnPrev').addEventListener('click', function () { if (S.step > 0) { S.step -= 1; renderChat(); try { byId('chatInput').focus(); } catch (e) {} } });
-    byId('btnChatRestart').addEventListener('click', function () { startFreshChat(); });
-    byId('chatInput').addEventListener('input', function () { updateCounter(); byId('chatErr').textContent = ''; });
+    byId('btnPrev').addEventListener('click', function () { if (S.step > 0) { S.step -= 1; renderChat(); saveDraft(); try { byId('chatInput').focus(); } catch (e) {} } });
+    byId('btnChatRestart').addEventListener('click', function () { clearDraft(); startFreshChat(); });
+    byId('chatInput').addEventListener('input', function () { updateCounter(); byId('chatErr').textContent = ''; saveDraft(); });
     byId('chatInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); acceptAnswer(false); } });
     byId('chatBannerLink').addEventListener('click', function () { if (S.replaySample) openSampleResult(S.replaySample); });
 
@@ -614,7 +751,13 @@
     byId('confirmOwn').addEventListener('change', updateSealState);
     byId('confirmShare').addEventListener('change', updateSealState);
 
-    byId('btnAgain').addEventListener('click', function () { startFreshChat(); });
+    byId('btnAgain').addEventListener('click', function () { clearDraft(); startFreshChat(); });
+    byId('btnEnvHtml').addEventListener('click', function () { downloadEnvelope(false); });
+    byId('btnEnvIcs').addEventListener('click', downloadIcs);
+    byId('envPass').addEventListener('input', function () { S.envOpts = { passphrase: (byId('envPass').value || '').trim(), hint: (byId('envPassHint').value || '').trim() }; });
+    byId('envPassHint').addEventListener('input', function () { S.envOpts = { passphrase: (byId('envPass').value || '').trim(), hint: (byId('envPassHint').value || '').trim() }; });
+    window.addEventListener('pagehide', function () { try { saveDraft(); } catch (e) {} });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { try { saveDraft(); } catch (e) {} } });
     byId('btnOpenEarly').addEventListener('click', function () {
       S.opened = true; renderResult();
       logEvent('提前打开', (S.save && S.save.id) ? 'id=' + S.save.id : '');
@@ -657,14 +800,18 @@
   }
 
   window.SAIG33 = {
-    version: '1.1.0',
+    version: '1.2.0',
     refresh: refreshAll,
+    draft: function () { return loadDraft(); },
+    envelope: function () { return downloadEnvelope(false); },
+    ics: function () { return downloadIcs(); },
+    resumeDraft: resumeDraft,
     log: function (kind, detail) { logEvent(kind, detail); },
     answers: function () { return S.answers || {}; },
     resultAnswers: function () { return (S.result && S.result.capsule) ? (S.result.capsule.answers || null) : null; },
     setTheme: function (id) { if (!C.themeById(id)) return false; S.theme = id; if (S.view === 'review') showReview(); return true; },
     state: function () {
-      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, sample: !!S.replaySample, save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
+      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, sample: !!S.replaySample, hasDraft: !!loadDraft(), envPass: !!(S.envOpts && S.envOpts.passphrase), save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
     }
   };
 

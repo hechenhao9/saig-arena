@@ -14,6 +14,7 @@ const parts = [
   ['CORE', 'src/core.js'],
   ['CARD', 'src/card.js'],
   ['CRYPTO', 'src/crypto.js'],
+  ['ENVELOPE', 'src/envelope.js'],
   ['APP', 'src/app.js'],
   ['ORACLE', 'src/oracle.js'],
   ['EXT', 'src/ext.js']
@@ -35,9 +36,11 @@ if (left) { console.error('还有未替换占位符: ' + left.join(',')); proces
 // T06 二次元增强层（原创 SVG 吉祥物 + 气泡台词 + 贴纸；右下角「简洁模式」一键关）
 // 注意：app.js 内部也可能含 '</head>' / '</body>' 字符串，只改文档最后出现的那一处
 {
-  const hi = out.lastIndexOf('</head>');
+  const hi = out.indexOf('<!--__HEAD_END__-->');
+  if (hi < 0) { console.error('缺少 __HEAD_END__ 注入点'); process.exit(1); }
   out = out.slice(0, hi) + '<style>\n' + read('src/oracle.css') + '\n' + read('src/anime.css') + '\n</style>\n' + out.slice(hi);
-  const bi = out.lastIndexOf('</body>');
+  const bi = out.indexOf('<!--__BODY_END__-->');
+  if (bi < 0) { console.error('缺少 __BODY_END__ 注入点'); process.exit(1); }
   out = out.slice(0, bi) + '<script>\n' + read('src/anime.js') + '\n</script>\n' + out.slice(bi);
 }
 fs.writeFileSync(path.join(dir, 'index.html'), out, 'utf8');

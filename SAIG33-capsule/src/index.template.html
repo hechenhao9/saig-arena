@@ -7,6 +7,7 @@
 <meta name="description" content="用三分钟，回答五个问题，给十年后的自己写一封信。信里每一句都是你的原话；本人确认后才保存，内容只本人可见。">
 <style>/*__INLINE_CSS__*/</style>
 <style>/*__INLINE_EXTCSS__*/</style>
+<!--__HEAD_END__-->
 </head>
 <body data-view="home">
 
@@ -48,19 +49,17 @@
         <div class="hero-cta">
           <button class="btn btn-primary btn-lg" id="btnStart" type="button">开始写信 <span aria-hidden="true">→</span></button>
           <button class="btn btn-line btn-lg" id="btnSeeSample" type="button" data-sample-open="acheng">看一封示例信</button>
-          <button class="btn btn-line" id="btnOneClickHome" type="button" data-oc="1" title="一键生成企业活动整包（ZIP，6 个文件）">⚡ 一键活动整包</button>
+        </div>
+        <div class="draft-bar" id="draftBar" hidden>
+          <span class="draft-text" id="draftBarText"></span>
+          <button class="linklike" type="button" id="draftResume">继续写 →</button>
+          <button class="linklike" type="button" id="draftDiscard">重新写一封</button>
         </div>
         <div class="hero-facts">
           <span><b>5</b> 个问题</span>
           <span><b>3</b> 分钟</span>
-          <span><b>1</b> 张可写入 NFC 的卡片</span>
+          <span><b>1</b> 个可以带走的信封文件</span>
           <span>本人确认后才保存</span>
-        </div>
-        <div class="oracle-daily" id="oracleDaily" role="status">
-          <span class="od-tag">🔮 今日时空签</span>
-          <span class="od-text" id="oracleDailyText">小印每天替你抽一支签。</span>
-          <span class="od-poem" id="oracleDailyPoem" hidden></span>
-          <button class="linklike" type="button" id="oracleDailyDraw">看今天的签 →</button>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -93,8 +92,8 @@
       </div>
       <div class="step-card">
         <div class="step-no">03</div>
-        <h3>存本机、加密链接，或写进 NFC 卡</h3>
-        <p>默认只存在这台设备。也可以生成一把钥匙只在链接 # 后面的加密链接，打印成卡片、写入 NFC 卡——只有拿到完整链接或卡的人才读得到。</p>
+        <h3>带走一个信封文件，十年后双击就能打开</h3>
+        <p>封存后得到一个独立的 .html 信封：里面装着整封信，不联网、不靠网站、不依赖这台设备。存进自己的邮箱、网盘或 U 盘，再把日历提醒存进手机。想写进 NFC 卡也可以（需本机服务）。</p>
       </div>
     </div>
 
@@ -167,7 +166,7 @@
         <div class="timer-cap">从开始写信算起 · 目标 3:00</div>
         <div class="timer-big" id="sideTimer">00:00</div>
         <div class="side-letter" id="sideLetter" aria-live="polite"></div>
-        <div class="side-note" id="sideNote">你写下的每一句只会出现在这封信里。封存之前，什么都不会被保存——刷新页面，草稿就没了。</div>
+        <div class="side-note" id="sideNote">你写下的每一句只会出现在这封信里。草稿会自动存在这台设备上，误关页面可以接着写；封存前不会上传。</div>
       </aside>
     </div>
   </div>
@@ -203,14 +202,20 @@
           <div class="card-mini-wrap"><canvas id="reviewCard" width="900" height="1260"></canvas></div>
         </div>
         <div class="side-block">
-          <h3>封存之后，放在哪里？</h3>
+          <h3>封存之后，这封信放在哪里？</h3>
           <div class="mode-row">
-            <label class="mode-opt on" id="modeLocalBox"><input type="radio" name="saveMode" id="saveModeLocal" value="local" checked>仅保存在本机<small>存在这台设备的浏览器里，默认。</small></label>
-            <label class="mode-opt" id="modeShareBox"><input type="radio" name="saveMode" id="saveModeShare" value="share">加密链接 / 写进 NFC 卡<small>内容会离开本机，存到这台电脑的胶囊服务。</small></label>
+            <label class="mode-opt on" id="modeLocalBox"><input type="radio" name="saveMode" id="saveModeLocal" value="local" checked>带走信封文件（.html）<small>推荐：存进邮箱 / 网盘 / U 盘，十年后任意设备双击就能打开——不用联网、不靠这个网站。</small></label>
+            <label class="mode-opt" id="modeShareBox"><input type="radio" name="saveMode" id="saveModeShare" value="share">加密链接 / 写进 NFC 卡<small>可选：需要这台电脑上的本机服务一直开着，适合现场演示与写卡。</small></label>
           </div>
-          <div class="warn" id="shareUnavailable" hidden>要用加密链接写卡，请先双击文件夹里的 <b>run.ps1</b>（或 start.cmd），再用它给出的本机地址打开本页。当前是离线文件，只能“仅保存在本机”。</div>
+          <div class="warn" id="shareUnavailable" hidden>要用加密链接写卡，请先双击文件夹里的 <b>run.ps1</b>（或 start.cmd），再用它给出的本机地址打开本页。当前是离线文件，可以先“带走信封文件”。</div>
           <div class="warn" id="shareWarn" hidden>加密链接里含密钥：<b>任何拿到完整链接或 NFC 卡的人都能读到这封信</b>。发给谁、把卡送给谁，由你决定。服务器只存密文，没有你的密钥打不开。</div>
+          <details class="pass-box" id="passBox">
+            <summary>🔒 给信封加一句口令（可选）</summary>
+            <div class="pass-row"><input id="envPass" type="password" maxlength="64" autocomplete="off" placeholder="口令（至少 4 位）"><input id="envPassHint" type="text" maxlength="40" autocomplete="off" placeholder="口令提示（可不填，写在信封封面上）"></div>
+            <p class="pass-note">留空：谁拿到信封文件，谁就能读——文件本身就是钥匙。<br>设了口令：文件被别人拿到也打不开，但十年后自己忘了口令就打不开。请把提示写清楚，或抄一份口令在纸上和信封分开收着。</p>
+          </details>
           <div class="privacy-line">启封日期：<b id="reviewOpenDate">2036 年 12 月 18 日</b>（十年后）</div>
+          <div class="privacy-line" id="reviewGet">封存后你会得到：<b>启封信封（.html）</b> + 日历提醒（.ics）+ 卡片（PNG）。</div>
           <label class="check" style="margin-top:14px"><input type="checkbox" id="confirmOwn"><span>这封信写的是<b>我自己的意思</b>，我确认现在封存。</span></label>
           <label class="check" id="confirmShareBox" hidden><input type="checkbox" id="confirmShare"><span>我同意生成含密钥的链接（内容会离开本机，拿到链接的人能读到）。</span></label>
           <div class="seal-row">
@@ -218,7 +223,7 @@
             <button class="btn btn-ghost" id="btnBackChat" type="button">← 回去改某一句</button>
           </div>
           <div class="seal-err" id="sealErr" role="alert"></div>
-          <div class="privacy-line">点下“确认封存”之前，什么都不会被保存。封存后随时可以回来重看——时间只是提醒，不是锁。</div>
+          <div class="privacy-line">写的时候草稿自动留在本机（防误关），封存前不会上传。封存后，时间只是提醒，不是锁。</div>
         </div>
       </div>
     </div>
@@ -253,6 +258,21 @@
         <div class="result-main">
           <h2 class="res-title" id="resTitle">写给十年后的自己</h2>
           <div class="res-meta" id="resMeta"></div>
+          <div class="takeaway" id="takeawayBlock" hidden>
+            <div class="tk-kicker">TAKE IT WITH YOU · 这封信归你了</div>
+            <h3 class="tk-title">带走一个信封文件。十年后，换哪台设备都能打开。</h3>
+            <div class="tk-actions">
+              <button class="btn btn-primary" id="btnEnvHtml" type="button">⬇ 下载启封信封（.html）</button>
+              <button class="btn btn-line" id="btnEnvIcs" type="button">📅 存进日历，到时提醒我</button>
+            </div>
+            <p class="tk-note" id="envNote"></p>
+            <ul class="tk-list">
+              <li><b>1</b> 把这个 .html 文件存到至少两个地方：自己给自己发的邮件、网盘、U 盘或移动硬盘。</li>
+              <li><b>2</b> 点“存进日历”：手机会在启封日提醒你去邮箱 / 网盘里搜“时间信封”。</li>
+              <li><b>3</b> “下载卡片 PNG”和打印出来的纸面，是不依赖电脑的备份。</li>
+            </ul>
+            <p class="tk-status" id="envStatus" role="status"></p>
+          </div>
           <div class="oracle-result" id="oracleResult" hidden></div>
           <div class="res-sealed" id="resSealedCover" hidden>
             <div class="rs-lock" aria-hidden="true">封</div>
@@ -313,9 +333,9 @@
 <section class="view" id="view-list">
   <div class="wrap">
     <div class="page-head">
-      <div class="kicker">MY CAPSULES · 只在这台设备</div>
+      <div class="kicker">MY CAPSULES · 本机便利清单</div>
       <h1 class="page-title">我的时间胶囊</h1>
-      <p class="page-lead">这里列出的是保存在这台设备浏览器里的胶囊记录（本机记录与加密链接的索引）。清浏览器数据、换设备就看不到了——想带走，就下载卡片或把链接写进 NFC 卡。</p>
+      <p class="page-lead">这里只是这台设备上的便利清单（清浏览器数据、换设备就看不到）。真正能陪你十年的，是封存时下载的<b>信封文件（.html）</b>——每条记录旁的“下载信封”可以随时再导出一份。</p>
     </div>
     <div class="sec-head" style="margin-bottom:14px">
       <h2 class="section-title" style="font-size:26px">这枚设备上的记录</h2>
@@ -364,16 +384,18 @@
       <div class="guide-card">
         <h3><span class="gn">02</span>什么保存了、什么没保存</h3>
         <ul>
-          <li><b>封存前：</b>什么都不保存（答案只在内存里）；刷新页面，草稿就没了。</li>
-          <li><b>仅本机：</b>用 AES-GCM 加密后存进浏览器 localStorage（键 <code>saig33.v1</code>）；密钥也在本机。它防“别人翻本机缓存”，不防能打开这个浏览器的人。</li>
+          <li><b>写的时候：</b>草稿自动存在这台设备的浏览器里（键 <code>saig33.draft.v1</code>），误关页面能接着写；封存成功后草稿自动清掉，封存前不上传。</li>
+          <li><b>启封信封（默认，推荐）：</b>封存后下载一个独立的 <code>.html</code> 文件，里面装着整封信；不联网、不用服务器、不靠这个网站，十年后在任意电脑或手机浏览器里双击就能读。存进邮箱、网盘或 U 盘即可。可在封存前给信封设一句可选口令（PBKDF2-SHA256 + AES-GCM）。</li>
+          <li><b>本机清单：</b>封存时也在浏览器 localStorage 留一份密文（键 <code>saig33.v1</code>）方便现在重看；清浏览器数据/换设备就没了，它代替不了信封文件。</li>
           <li><b>加密链接：</b>把密文（iv + ct）POST 到本机服务，存在 <code>data/capsules/&lt;id&gt;.json</code>；密钥是随机 256 位，只放在链接的 <code>#k=</code> 后面。服务器不存密钥，日志只记条数与动作，不记内容。</li>
-          <li><b>删除：</b>“我的胶囊”里可以移除本机记录；服务端密文文件需自行删除（文件在文件夹里）。</li>
+          <li><b>日历提醒：</b>封存后可下载 <code>.ics</code>，导入手机/电脑日历，启封日当天提醒你去邮箱 / 网盘 / U 盘找“时间信封”。</li>
+          <li><b>删除：</b>“我的胶囊”里可以移除本机记录；服务端密文文件需自行删除（文件在文件夹里）；信封文件与日历事件由你自己保管或删除。</li>
         </ul>
       </div>
       <div class="guide-card">
         <h3><span class="gn">03</span>NFC 写卡与扫码</h3>
         <ul>
-          <li>先用本机服务模式封存（双击 <code>run.ps1</code> 或 <code>start.cmd</code>），拿到完整加密链接与二维码。</li>
+          <li>先双击 <code>run.ps1</code>（或 <code>start.cmd</code>），用它给出的本机地址打开本页，再选“加密链接 / 写进 NFC 卡”封存，拿到完整加密链接与二维码。</li>
           <li>安卓 Chrome 在 HTTPS / localhost 下支持网页一键写（<code>NDEFReader</code>）；本机 <code>http://192.168.x.x:8766</code> 通常不支持，请用手机写卡工具（NFC Tools 等）。</li>
           <li>NTAG213（约 144 字节）能装约 70–90 字符的链接，建议 NTAG215 更宽松；先用工具测容量。</li>
           <li>链接里带密钥：谁拿到完整链接或卡，谁就能读。卡片请当信物保管，别发到公开群里。</li>
@@ -393,18 +415,18 @@
       <div class="guide-card">
         <h3><span class="gn">05</span>它能自己做的 / 必须人来定的</h3>
         <ul>
-          <li><b>它能做：</b>把五句回答原样排成信、补句末标点、加固定称呼/落款/日期、画卡片、用 WebCrypto 加密、存本机或生成加密链接、画二维码、尝试 NFC 写入、记使用条数。</li>
-          <li><b>要人确认：</b>信里的字是不是你的本意、是否公开、把链接/卡交给谁、是否提前打开、是否备份密文与密钥。</li>
-          <li><b>它不做：</b>不润色、不改写、不编造经历、不收集手机号/账号、不删服务端文件、不保证十年后链接仍在。</li>
+          <li><b>它能做：</b>把五句回答原样排成信、补句末标点、加固定称呼/落款/日期、画卡片、生成可带走的信封文件（.html）、导出日历提醒（.ics）、用 WebCrypto 加密、存本机或生成加密链接、画二维码、尝试 NFC 写入、记使用条数。</li>
+          <li><b>要人确认：</b>信里的字是不是你的本意、是否设口令、是否公开、把链接/卡交给谁、是否提前打开、把信封存在哪里。</li>
+          <li><b>它不做：</b>不润色、不改写、不编造经历、不收集手机号/账号、不删服务端文件、不保证十年后链接/网站仍在（信封文件不依赖它们）。</li>
         </ul>
       </div>
       <div class="guide-card">
         <h3><span class="gn">06</span>已知边界</h3>
         <ul>
-          <li>时间只是提醒：从加密链接打开时，想现在看就点“提前打开”；不是时间锁。</li>
-          <li>内容只本人可见是默认与设计目标：但任何拿到完整链接或 NFC 卡的人都可读。</li>
+          <li>时间只是提醒：信封文件或加密链接打开时，想现在看就能提前打开；不是时间锁。</li>
+          <li>内容只本人可见是默认与设计目标：拿到信封文件（未设口令时）或完整链接 / NFC 卡的人都能读；设了口令的信封需要口令。</li>
           <li>WebCrypto 需要较新的浏览器；没有它就无法封存或打开胶囊。</li>
-          <li>iframe / 无痕 / file:// 下 localStorage 可能不可用；请用 run.ps1 打开的 http 地址，或接受“本机不保存”的提示。</li>
+          <li>iframe / 无痕 / file:// 下 localStorage 可能不可用（草稿与本机清单不保存）；<b>信封文件与日历提醒不受影响</b>，照常下载。</li>
           <li>文件模式（file://）不能生成加密链接；NFC 写卡需手机浏览器能力，未在真机 NFC 硬件上自动化验证。</li>
         </ul>
       </div>
@@ -422,7 +444,7 @@
         <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted)">不用改一行代码：点右上角「⚙ DIY 设置」（或按 <kbd>D</kbd>），改单位名 / 印章字 / 主色 / 首页文案 / 启封年限 → 保存；刷新后仍保留，点「恢复默认」一键回到出厂。</p>
         <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.9">
           <li><b>换数据：</b>DIY 设置里「下载样表 CSV」→ 按列填（createdAt, now, memory, question, wish, sign, theme, elapsedSec）→「导入并封存」：每行变成一枚加密胶囊，错行会被点名（第几行、哪个字段），可「撤销上次导入」。</li>
-          <li><b>一键整包：</b>点首页「⚡ 一键活动整包」或 DIY 面板里的按钮，一次生成 ZIP（活动配置 / 样表 / 名单 / 使用记录 / 活动说明 / 品牌卡片 PNG）。</li>
+          <li><b>一键整包：</b>DIY 面板里的「⚡ 一键生成活动整包」一次生成 ZIP（活动配置 / 样表 / 名单 / 使用记录 / 活动说明 / 品牌卡片 PNG）。</li>
           <li><b>管理员：</b>管理员 PIN 默认 <code>2026</code>（DIY 里可改）；清空本机数据需输入 PIN 并二次确认。</li>
           <li><b>快捷键：</b><code>1–5</code> 切页 · <code>?</code> 功能地图 · <code>D</code> DIY · <code>T</code> 二次元动效 / 简洁模式 · <code>Ctrl/⌘+Enter</code> 写信下一句。</li>
         </ul>
@@ -573,8 +595,10 @@
 <script>/*__INLINE_CORE__*/</script>
 <script>/*__INLINE_CARD__*/</script>
 <script>/*__INLINE_CRYPTO__*/</script>
+<script>/*__INLINE_ENVELOPE__*/</script>
 <script>/*__INLINE_APP__*/</script>
 <script>/*__INLINE_ORACLE__*/</script>
 <script>/*__INLINE_EXT__*/</script>
+<!--__BODY_END__-->
 </body>
 </html>

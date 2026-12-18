@@ -2,11 +2,11 @@
 import { launch, sleep } from './cdp.mjs';
 import { writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'http://127.0.0.1:8766/';
-const ERRCATCH = `window.__errs=[];addEventListener('error',e=>window.__errs.push(String(e.message||e.error)));addEventListener('unhandledrejection',e=>window.__errs.push('rej '+String(e.reason)));`;
+const ERRCATCH = `window.confirm=function(){return true;};window.__errs=[];addEventListener('error',e=>window.__errs.push(String(e.message||e.error)));addEventListener('unhandledrejection',e=>window.__errs.push('rej '+String(e.reason)));HTMLAnchorElement.prototype.click=(function(){var c=HTMLAnchorElement.prototype.click;return function(){if(this.download){window.__lastDL=this.download;return;}return c.apply(this,arguments);};})();`;
 
 const d = await launch({ width: 1440, height: 900, port: 9371 });
 await d.send('Page.addScriptToEvaluateOnNewDocument', { source: ERRCATCH });
@@ -29,14 +29,11 @@ await d.goto(BASE + '?demo=review&sample=acheng&elapsed=128', 1100);
 await d.eval(`window.scrollTo(0, 300)`);
 await shot(d, '03-review', '03-review.png', 700);
 
-await d.goto(BASE + '?demo=capsule&sample=acheng', 1100);
-await shot(d, '04-result-sample', '04-result-sample.png', 900);
-
 await d.goto(BASE + '?demo=capsule&sample=acheng&share=1', 1300);
 await d.waitFor(`SAIG33.state().save && SAIG33.state().save.mode === 'share' && !document.getElementById('nfcPanel').hidden`, 6000);
 await d.waitFor(`document.getElementById('nfcQr').toDataURL().length > 2000`, 5000);
 await d.eval(`document.getElementById('nfcPanel').scrollIntoView(); window.scrollBy(0, -88);`);
-await shot(d, '05-share-nfc', '05-share-nfc.png', 700);
+await shot(d, '13-share-nfc', '13-share-nfc.png', 700);
 
 /* 06-list / 08-guide：在页面里现场写一封本机胶囊 */
 await d.goto(BASE, 1000);
@@ -55,7 +52,20 @@ await d.eval(`document.querySelector('#themePicker [data-theme="field"]').click(
 await d.eval(`document.getElementById('confirmOwn').click()`); await sleep(150);
 await d.eval(`document.getElementById('btnSeal').click()`);
 await d.waitFor(`SAIG33.state().view === 'result' && SAIG33.state().hasResult`, 5000);
-await sleep(300);
+await sleep(400);
+await shot(d, '04-result', '04-result.png', 500);
+/* 信封阅读页：把同一封信的启封信封生成到临时文件，再用 file:// 打开截图 */
+{
+  const envHtml = await d.eval(`(function(){var c=CapsuleCore.makeCapsule({now:'此刻，我在县城的小店门口收摊，手上全是面粉。',memory:'我想记住闺女第一次踮着脚给我系围裙的那个早上。',question:'十年后的你，还能一口气爬上店后面的小山吗？',wish:'少抽点烟，多听她说话。',sign:'老周'},{createdAt:CapsuleCore.todayISO(),elapsedSec:128,theme:'field',openYears:10}); return CapsuleEnvelope.build(c);})()`);
+  writeFileSync(resolve(ROOT, 'scripts/_tmp/shot-envelope.html'), envHtml, 'utf8');
+  const pe = await launch({ width: 1200, height: 900, port: 9373 });
+  await pe.send('Page.addScriptToEvaluateOnNewDocument', { source: ERRCATCH });
+  await pe.goto(pathToFileURL(resolve(ROOT, 'scripts/_tmp/shot-envelope.html')).href, 800);
+  await pe.eval(`document.getElementById('btnOpen').click()`);
+  await sleep(700);
+  await pe.screenshot(resolve(ROOT, 'screenshots', '05-envelope.png'));
+  await pe.close();
+}
 await d.eval(`document.querySelector('#nav [data-go="list"]').click()`);
 await d.waitFor(`document.querySelectorAll('#capsuleList .cap-item').length > 0 && document.querySelector('#capsuleList .cap-name') && document.querySelector('#capsuleList .cap-name').textContent !== '正在解密…'`, 5000);
 await shot(d, '06-list', '06-list.png', 500);

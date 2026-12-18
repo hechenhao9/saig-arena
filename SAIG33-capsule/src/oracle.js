@@ -323,6 +323,7 @@
       var on = !!seed && seed.t === cur;
       if (on) anyOn = true;
       b.classList.toggle('on', on);
+      b.classList.toggle('used', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var note = byId('oracleSeedsNote');
