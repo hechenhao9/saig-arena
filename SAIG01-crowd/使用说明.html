@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#01 大客流风险识别与预警 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:#0f1829;color:#e6edf7;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">展示页</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+<h1>#01 大客流风险识别与预警 · 一页使用说明</h1>
+<p><strong>一句话</strong>：上传一张人群图片，本机只数「人」，按划定区域算密度并给蓝/黄/橙/红四级提示；全程离线、不做人脸识别、只作提示需人工复核。</p>
+<h2>一、怎么打开（约 1 分钟）</h2>
+<ul>
+<li>环境：Windows 10/11，Python 3.10+（实测 3.12），CPU 即可，无需联网；模型已随包：<code>models/yolo11s.pt</code>（19.3MB）、<code>models/yolo11m.pt</code>（40.7MB，可选）。</li>
+<li>启动：双击 <code>start.cmd</code>，或在本文件夹打开 PowerShell 执行：</li>
+</ul>
+<p>  <code>powershell -ExecutionPolicy Bypass -File run.ps1</code></p>
+<ul>
+<li>浏览器打开 <code>http://127.0.0.1:8001/</code>（缺依赖时脚本自动 <code>pip install</code>）；画布出现图片即预热完成（约 3 秒）。窗口 1440×900 最佳。</li>
+<li>端口被占：<code>powershell -File run.ps1 -Port 8002</code>，地址改为 8002。</li>
+</ul>
+<h2>二、三步上手</h2>
+<ol>
+<li>点「换一张图」选本地图片，或在「选择示例图片」里挑（8 张 COCO128 公开数据集图片）。</li>
+<li>点「画监测区域」在图上依次点 ≥3 个点、双击闭合；点「画出入口线」点两下（不画区域时全画面为区域）。</li>
+<li>右栏「预警阈值与标定」改黄/橙/红密度、每像素米数、帧间隔、起始时间，立即重算；「保存到本机」写入 <code>saves/*.json</code>，可载入/重置。</li>
+</ol>
+<h2>三、5 分钟演示直达（<code>?demo=</code> 参数）</h2>
+<table>
+<tr><th>参数</th><th>内容</th><th>可核对数字</th></tr>
+<tr><td><code>?demo=1</code></td><td>单图（图 257，左半幅区域）</td><td>总人数 18、区域 11、密度 0.16 人/m²、区域 67.6 m²、橙色提示</td></tr>
+<tr><td><code>?demo=2</code></td><td>5 帧序列 + 趋势</td><td>10:00→10:12 折线；线性外推 10:12 约 77 人（＋60.0 人/10 分钟）</td></tr>
+<tr><td><code>?demo=3</code></td><td>阈值下调变红</td><td>红色紧急提示；把「红 ≥」改 0.5 立刻回橙色</td></tr>
+<tr><td><code>?demo=4</code></td><td>进出人数</td><td>进入 13 / 离开 0（区域人数变化口径）</td></tr>
+<tr><td><code>?demo=5</code></td><td>换图（389 号图）</td><td>总 11、区域 5、黄色</td></tr>
+</table>
+<p>演示顺序与台词见 <code>demo-script.md</code>；把黄/橙/红依次设为 0.4/0.5/0.6、0.05/0.2/0.3、0.05/0.10/0.20、0.05/0.08/0.1 可看齐蓝/黄/橙/红四级。</p>
+<h2>四、实测数字（可复跑）</h2>
+<ul>
+<li>126 张 COCO128 批量（yolo11s / imgsz 960 / conf 0.20 / CPU）：整体 254 标注 vs 246 预测，<strong>误差 3.1%</strong>；单张中位 114 ms、P90 170 ms、最大 254 ms。</li>
+<li>弱项：逐图口径（≥3 人的 29 张）误差 ≤10% 的仅 <strong>11/29</strong>；小目标/遮挡漏检明显，已写入 README 与 <code>验收自查.md</code>。</li>
+<li>复跑：<code>python evaluate.py</code>（结果写 <code>eval_results.json</code>）。</li>
+</ul>
+<h2>五、边界与红线</h2>
+<ul>
+<li>只处理图片、只保留 person 一类；<strong>不做人脸识别、不做身份比对、不输出任何身份信息</strong>。</li>
+<li>四级预警只是提示，须人工复核，不自动定性、不自动处置。</li>
+<li>演示序列是 5 张公开数据集图片按人数排序，不是同一台相机的连续画面；「每像素米数」为人工标定值，不是测距结果；10 分钟趋势是线性外推，不是预测模型。</li>
+</ul>
+<h2>六、文件清单</h2>
+<ul>
+<li>启动：<code>start.cmd</code>、<code>run.ps1</code>；程序：<code>app.py</code>、<code>engine.py</code>、<code>evaluate.py</code>、<code>requirements.txt</code>。</li>
+<li>模型：<code>models/</code>；示例：<code>samples/</code>、<code>datasets/</code>；静态页：<code>static/</code>；测试：<code>tests/</code>；截图：<code>screenshots/</code>（7 张）。</li>
+<li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
+</ul>
+  <footer>SAIG #01 · 大客流风险识别与预警 · 公开数据集 COCO128 演示 · 仅作提示、须人工复核</footer>
+</div>
+</body>
+</html>

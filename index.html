@@ -49,7 +49,7 @@
 <div class="wrap">
   <header>
     <h1>SAIG 参赛作品站</h1>
-    <p>可在线运行的作品合集 · 每一单一个独立目录 · 下面这张卡片打开即可演示。</p>
+    <p>作品合集 · 每一单一个独立目录 · 纯静态离线单打开即可演示；本地 Python 服务单提供展示页 + 本地运行方式。</p>
     <div class="rule">地址规则：https://hechenhao9.github.io/saig-arena/&lt;订单目录&gt;/</div>
   </header>
 
@@ -93,6 +93,46 @@
         </div>
       </div>
     </article>
+
+    <article class="card">
+      <a href="SAIG07-track/" target="_blank" rel="noopener">
+        <img class="thumb" src="SAIG07-track/screenshots/02-person-track.png" alt="SAIG07 人与物图片轨迹溯源截图">
+      </a>
+      <div class="body">
+        <div class="tagrow">
+          <span class="tag">S 本地服务 · Python</span>
+          <span class="tag">CPU 离线 · 仅外观特征</span>
+          <span class="tag">合成演示数据</span>
+        </div>
+        <h2>#07 人与物图片轨迹溯源（跨摄像头）</h2>
+        <p>江岸区公安分局 · S100：一张人 / 物截图 → 4 机位 49 帧合成抓拍中找回目标，按时间串轨迹画到街区图；三类查询 6/6、3/3、4/4，单次检索 23–223 ms。不做人脸、结果待人工复核。</p>
+        <div class="links">
+          <a class="btn primary" href="SAIG07-track/" target="_blank" rel="noopener">查看展示页</a>
+          <a class="btn" href="SAIG07-track/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">一页使用说明</a>
+          <a class="btn" href="SAIG07-track/screenshots/06-method-redline.png" target="_blank" rel="noopener">方法与红线</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a href="SAIG01-crowd/" target="_blank" rel="noopener">
+        <img class="thumb" src="SAIG01-crowd/screenshots/demo1.png" alt="SAIG01 大客流风险识别与预警截图">
+      </a>
+      <div class="body">
+        <div class="tagrow">
+          <span class="tag ok">⚠️ 有条件通过</span>
+          <span class="tag">B 本地服务 · Python + YOLO11</span>
+          <span class="tag">CPU · 离线</span>
+        </div>
+        <h2>#01 大客流风险识别与预警</h2>
+        <p>上传一张人群图片，本机只数「人」：划定区域算密度、四级预警阈值可改、出入口进出、未来 10 分钟线性趋势。整体误差 3.1%，逐图 11/29 已披露。不做人脸识别，离线本地。</p>
+        <div class="links">
+          <a class="btn primary" href="SAIG01-crowd/" target="_blank" rel="noopener">展示页 + 5 张截图</a>
+          <a class="btn" href="SAIG01-crowd/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.html" target="_blank" rel="noopener">一页使用说明</a>
+        </div>
+      </div>
+    </article>
+
   </div>
 
   <section class="shots">
@@ -147,9 +187,61 @@
     </div>
   </section>
 
+  <section class="shots">
+    <h3>#07 关键截图（5 张）</h3>
+    <div class="shotgrid">
+      <a class="shot" href="SAIG07-track/screenshots/01-initial.png" target="_blank" rel="noopener">
+        <img src="SAIG07-track/screenshots/01-initial.png" alt="01 初始页" loading="lazy">
+        <span>01 · 初始页：三个演示目标 + 上传区 + 4 机位街区图 + 演示数据标识</span>
+      </a>
+      <a class="shot" href="SAIG07-track/screenshots/02-person-track.png" target="_blank" rel="noopener">
+        <img src="SAIG07-track/screenshots/02-person-track.png" alt="02 人物轨迹" loading="lazy">
+        <span>02 · 红衣黑包人物：6/6 条结果按时间排序 + 地图连线</span>
+      </a>
+      <a class="shot" href="SAIG07-track/screenshots/03-suitcase-track.png" target="_blank" rel="noopener">
+        <img src="SAIG07-track/screenshots/03-suitcase-track.png" alt="03 行李箱轨迹" loading="lazy">
+        <span>03 · 蓝色行李箱：3/3 条结果，4 个机位中 3 个出现</span>
+      </a>
+      <a class="shot" href="SAIG07-track/screenshots/05-evidence-lightbox.png" target="_blank" rel="noopener">
+        <img src="SAIG07-track/screenshots/05-evidence-lightbox.png" alt="05 原图候选框与人工复核" loading="lazy">
+        <span>05 · 点结果放大：原图候选框 + 「待人工复核 · 外观提示」</span>
+      </a>
+      <a class="shot" href="SAIG07-track/screenshots/06-method-redline.png" target="_blank" rel="noopener">
+        <img src="SAIG07-track/screenshots/06-method-redline.png" alt="06 方法与红线" loading="lazy">
+        <span>06 · 方法与红线：实时自测 6/6、3/3、4/4 + 数据与运行边界</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="shots">
+    <h3>#01 关键截图（5 张）</h3>
+    <div class="shotgrid">
+      <a class="shot" href="SAIG01-crowd/screenshots/demo1.png" target="_blank" rel="noopener">
+        <img src="SAIG01-crowd/screenshots/demo1.png" alt="demo1 单图分析" loading="lazy">
+        <span>demo1 · 单图分析：区域多边形 + 热力图（总 18 / 区域 11 / 密度 0.16 / 橙色）</span>
+      </a>
+      <a class="shot" href="SAIG01-crowd/screenshots/demo2.png" target="_blank" rel="noopener">
+        <img src="SAIG01-crowd/screenshots/demo2.png" alt="demo2 趋势" loading="lazy">
+        <span>demo2 · 5 帧序列 + 未来 10 分钟趋势（10:12 约 77 人）</span>
+      </a>
+      <a class="shot" href="SAIG01-crowd/screenshots/demo3.png" target="_blank" rel="noopener">
+        <img src="SAIG01-crowd/screenshots/demo3.png" alt="demo3 阈值下调变红" loading="lazy">
+        <span>demo3 · 阈值下调 → 红色紧急提示</span>
+      </a>
+      <a class="shot" href="SAIG01-crowd/screenshots/demo4.png" target="_blank" rel="noopener">
+        <img src="SAIG01-crowd/screenshots/demo4.png" alt="demo4 进出人数" loading="lazy">
+        <span>demo4 · 入口线 + 进出人数（进入 13 / 离开 0）</span>
+      </a>
+      <a class="shot" href="SAIG01-crowd/screenshots/demo5.png" target="_blank" rel="noopener">
+        <img src="SAIG01-crowd/screenshots/demo5.png" alt="demo5 换图保留区域" loading="lazy">
+        <span>demo5 · 换图保留区域（389 号图：总 11 / 区域 5 / 黄色）</span>
+      </a>
+    </div>
+  </section>
+
   <div class="empty">
     其余订单正在逐单上线：每完成一单，就把它加进同一个仓库的独立目录。<br>
-    需要本地 Python 后端的订单（#01 / #07 / #09 / #17 / #21 等）另给运行方式，不靠这个静态站。
+    需要本地 Python 后端的订单（#07 / #09 / #17 / #21 等）另给运行方式，不靠这个静态站；#01 已上线展示页（页面内给本地启动方式）。
   </div>
 
   <footer>

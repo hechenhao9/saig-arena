@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG #01 大客流风险识别与预警 · 展示页</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111b2e;--line:#1f2d45;--text:#e6edf7;--muted:#8fa3bf;--accent:#4da3ff;--accent2:#3ddc97;--warn:#f5a524}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16325a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0f3b33 0,transparent 55%),var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;min-height:100vh;padding:32px 20px 60px;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px}
+  header h1{font-size:clamp(26px,4.5vw,40px);margin:14px 0 8px}
+  header .lead{margin:0 0 12px;color:#c9d6e8;font-size:15.5px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{background:var(--accent2);color:#0b1220;border-color:transparent;font-weight:600}
+  .notice{margin-top:18px;padding:14px 16px;border:1px solid #3a4d1a;background:#1a2408;border-radius:12px;font-size:14px;color:#e8e4c9}
+  .notice code{background:#0f1829;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px}
+  h2{font-size:20px;margin:34px 0 12px}
+  .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .cardbox{border:1px solid var(--line);border-radius:12px;background:#0f1829;padding:14px 18px}
+  .cardbox h3{margin:0 0 8px;font-size:16px}
+  .cardbox ul,.cardbox ol{margin:0;padding-left:20px;color:#c9d6e8;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:#0f1829;color:#c9d6e8}
+  td{color:#c9d6e8}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="../">← SAIG 参赛作品站</a></nav>
+  <header>
+    <h1>#01 大客流风险识别与预警</h1>
+    <p class="lead">上传一张人群图片 → 本机只数「人」→ 按划定区域算密度并给蓝 / 黄 / 橙 / 红四级提示 → 多图序列看进出与未来 10 分钟线性趋势。<strong>所有结果只作提示，需人工复核；全程离线，不做人脸识别与身份比对。</strong></p>
+    <div class="tagrow">
+      <span class="tag ok">S · 100 分</span>
+      <span class="tag">本地 Python 服务（Flask + YOLO11）</span>
+      <span class="tag">CPU 可运行</span>
+      <span class="tag">离线 · 公开数据集 COCO128</span>
+      <span class="tag">仅作提示 · 须人工复核</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压提交包 <code>SAIG01-crowd.zip</code> → 双击 <code>start.cmd</code>（或 <code>powershell -ExecutionPolicy Bypass -File run.ps1</code>）→ 浏览器打开 <code>http://127.0.0.1:8001/</code>。需要 Python 3.10+（实测 3.12），CPU 即可，模型权重随包；缺依赖时启动脚本自动 <code>pip install -r requirements.txt</code>。端口被占：<code>run.ps1 -Port 8002</code>。
+  </div>
+
+  <h2>关键截图（5 张，点击看大图）</h2>
+  <div class="shotgrid">
+<a class="shot" href="screenshots/demo1.png" target="_blank" rel="noopener"><img src="screenshots/demo1.png" alt="01 · 单图分析（257 号图）" loading="lazy"><span>01 · 单图分析（257 号图）：区域多边形 + 热力图 + 检测框；总人数 18、区域 11、密度 0.16 人/m²、橙色警示</span></a>
+<a class="shot" href="screenshots/demo2.png" target="_blank" rel="noopener"><img src="screenshots/demo2.png" alt="02 · 5 帧序列 + 未来 10 分钟趋势" loading="lazy"><span>02 · 5 帧序列 + 未来 10 分钟趋势：10:00→10:12 折线，线性外推 10:12 约 77 人</span></a>
+<a class="shot" href="screenshots/demo3.png" target="_blank" rel="noopener"><img src="screenshots/demo3.png" alt="03 · 阈值下调 → 红色紧急提示（把「红 ≥」改 0.5 即回橙色）" loading="lazy"><span>03 · 阈值下调 → 红色紧急提示（把「红 ≥」改 0.5 即回橙色）</span></a>
+<a class="shot" href="screenshots/demo4.png" target="_blank" rel="noopener"><img src="screenshots/demo4.png" alt="04 · 入口线 + 进出人数" loading="lazy"><span>04 · 入口线 + 进出人数：进入 13 / 离开 0（区域人数变化口径）</span></a>
+<a class="shot" href="screenshots/demo5.png" target="_blank" rel="noopener"><img src="screenshots/demo5.png" alt="05 · 换图保留区域（389 号图）" loading="lazy"><span>05 · 换图保留区域（389 号图）：总 11、区域 5、黄色提示</span></a>
+  </div>
+
+  <div class="two">
+    <div class="cardbox">
+      <h3>它做什么</h3>
+      <ul>
+        <li>只保留 person 一类：数画面总人数、区域人数、区域密度（人/m²）、区域面积</li>
+        <li>画任意多边形监测区域与出入口线；连续帧按跨线方向或区域人数变化统计进入 / 离开</li>
+        <li>密度热力图覆盖在画布上，颜色越暖越密；图例在左下角</li>
+        <li>蓝（关注·正常）/ 黄 / 橙 / 红四级提示；黄橙红阈值、每像素米数、帧间隔、起始时间都可在右栏改，改完立即重算</li>
+        <li>多帧序列给最近 5 点线性外推的「未来 10 分钟」趋势（标注「线性外推 · 仅作趋势提示」）</li>
+        <li>区域 + 线 + 阈值 + 标定可「保存到本机」（saves/*.json）并载入 / 重置</li>
+      </ul>
+    </div>
+    <div class="cardbox">
+      <h3>三步上手</h3>
+      <ol>
+        <li>双击 <code>start.cmd</code>（或 <code>run.ps1</code>）→ 打开 <code>http://127.0.0.1:8001/</code>；画布出现图片即预热完成</li>
+        <li>「换一张图」选本地图片，或「选择示例图片」挑 8 张 COCO128 之一</li>
+        <li>「画监测区域」（≥3 点双击闭合）、「画出入口线」（点两下）→ 改阈值看四级变化；「保存到本机」留配置</li>
+      </ol>
+      <h3 style="margin-top:14px">5 分钟演示直达（<code>?demo=</code>）</h3>
+      <table>
+        <tr><th>参数</th><th>内容</th><th>可核对数字</th></tr>
+        <tr><td><code>?demo=1</code></td><td>单图（257 号图，左半幅区域）</td><td>总 18、区域 11、密度 0.16 人/m²、面积 67.6 m²、橙色</td></tr>
+        <tr><td><code>?demo=2</code></td><td>5 帧序列 + 趋势</td><td>10:00→10:12；外推 10:12 约 77 人（+60.0 人/10 分钟）</td></tr>
+        <tr><td><code>?demo=3</code></td><td>阈值下调变红</td><td>红色紧急提示；把「红 ≥」改 0.5 回橙色</td></tr>
+        <tr><td><code>?demo=4</code></td><td>进出人数</td><td>进入 13 / 离开 0</td></tr>
+        <tr><td><code>?demo=5</code></td><td>换图（389 号图）+ 半幅区域</td><td>总 11、区域 5、黄色</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>实测数字（可复跑）</h2>
+  <div class="cardbox">
+    <table>
+      <tr><th>项</th><th>实测</th><th>怎么复跑</th></tr>
+      <tr><td>人数（整体口径）</td><td>COCO128 126 张：标注 254 vs 预测 246，误差 <strong>3.1%</strong></td><td><code>python evaluate.py</code> → <code>eval_results.json</code></td></tr>
+      <tr><td>人数（逐图口径，标注≥3 人的 29 张）</td><td>误差 ≤10% 的 <strong>11/29</strong>（中位 20%，均值 23.6%）——小目标 / 遮挡漏检明显，已在说明中如实披露</td><td>同上</td></tr>
+      <tr><td>单张耗时（预热后，CPU）</td><td>批量中位 <strong>114 ms</strong>、P90 170 ms、最大 254 ms；API 实测 total_ms 中位 169 ms、最大 326 ms</td><td>同上；页面状态栏「推理 ms · 端到端 ms」</td></tr>
+      <tr><td>四级预警 + 阈值可配</td><td>CDP 真实填表逐档断言 21/21：橙 → 蓝 → 黄 → 红 → 恢复橙</td><td><code>tests/scenarios/SAIG01-alerts.json</code></td></tr>
+      <tr><td>交互（画区域 / 画线 / 改阈值 / 上传换图）</td><td>CDP 场景 24 动作 0 失败；pageErrors=0；网络请求全部 127.0.0.1</td><td><code>tests/scenarios/SAIG01-interactions.json</code></td></tr>
+    </table>
+  </div>
+
+  <h2>边界与红线</h2>
+  <div class="cardbox">
+    <ul>
+      <li><strong>不做人脸识别、不做身份比对、不输出任何身份信息</strong>；模型输出只保留 person(0) 一类。</li>
+      <li>四级预警只是提示，须人工复核，不自动定性、不自动处置。</li>
+      <li>图片只在本机 <code>127.0.0.1</code> 处理，无外链、无云接口；示例图为公开数据集 COCO128，不使用真实监控画面。</li>
+      <li>「每像素米数」是人工标定值（默认 0.02 m/px），不是测距结果；10 分钟趋势是线性外推，不是预测模型。</li>
+      <li>演示序列是 5 张不同照片按人数排序（COCO128 无连续帧），只验证时序逻辑，不是同一台相机的连续画面。</li>
+      <li>模型：Ultralytics YOLO11s / YOLO11m（COCO-80 预训练，AGPL-3.0）；详见来源与许可。</li>
+    </ul>
+  </div>
+
+  <h2>文档</h2>
+  <div class="links">
+    <a class="btn primary" href="使用说明.html">一页使用说明</a>
+    <a class="btn" href="一页使用说明.md" download>一页使用说明.md</a>
+    <a class="btn" href="来源与许可.md">来源与许可</a>
+  </div>
+
+  <footer>
+    SAIG #01 · 大客流风险识别与预警 · 演示素材为公开数据集 COCO128，识别结果仅作提示、须人工复核。<br>
+    GitHub Pages 仅托管本展示页；运行请按上方方式在本地启动。
+  </footer>
+</div>
+</body>
+</html>

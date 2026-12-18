@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG07 · 人与物图片轨迹溯源（跨摄像头）</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111b2e; --line:#1f2d45; --text:#e6edf7; --muted:#8fa3bf;
+    --accent:#4da3ff; --accent2:#3ddc97; --warn:#f5b84d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, #16325a 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #0f3b33 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.75;padding:40px 20px 60px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px}
+  .top a{color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 8px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{color:#0b1220;background:var(--accent2);border-color:transparent;font-weight:600}
+  .tag.warn{color:#1d1505;background:var(--warn);border-color:transparent;font-weight:600}
+  .notice{background:#1a2338;border:1px solid #2c3f60;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .notice strong{color:#cfe4ff}
+  .panel{background:linear-gradient(180deg,#121d31,#0f1829);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  h2{font-size:20px;margin:0 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  code{background:#0a1322;border:1px solid #223a59;border-radius:5px;padding:1px 6px;font-size:13px;
+    font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#0e1a2e;color:#b9cdea}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .kpi{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;color:#fff}
+  .kpi span{font-size:12.5px;color:var(--muted)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;
+    text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  a.btn{display:inline-block;padding:9px 14px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  .warnbox{background:#2a2213;border:1px solid #5c4720;border-radius:10px;padding:12px 16px;font-size:14px;margin:14px 0}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.8}
+  @media (max-width:640px){body{padding:24px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="使用说明.html">一页使用说明（网页版）</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#07 人与物图片轨迹溯源（跨摄像头）</h1>
+  <p class="sub">江岸区公安分局 · S100 · T01 公共安全视觉 AI · 输入一张人（衣着、背包等外观）或物（行李箱、电动车）的截图，在 4 个虚拟机位的 49 张合成抓拍图中找回相似图片，按时间串成轨迹画在街区平面图上。</p>
+
+  <div class="tagrow">
+    <span class="tag warn">本地 Python 服务 · 静态站仅展示</span>
+    <span class="tag">CPU 离线推理</span>
+    <span class="tag">仅外观特征 · 不做人脸</span>
+    <span class="tag">结果待人工复核</span>
+    <span class="tag">合成演示数据</span>
+  </div>
+
+  <div class="notice">
+    <strong>本单需要本地运行（Python 3.12，无 GPU）：</strong>静态站无法执行 Python 后端，这里放的是展示页与运行截图。完整程序在提交包 <code>SAIG07-track.zip</code> 内：解压后双击 <code>start.cmd</code>（或 <code>powershell -ExecutionPolicy Bypass -File run.ps1</code>），浏览器打开 <code>http://127.0.0.1:8017/</code>。首次启动会安装 numpy / opencv-python-headless / Pillow 三个依赖。
+  </div>
+
+  <div class="panel">
+    <h2>实测数字（合成数据 · 样本内自测）</h2>
+    <div class="kpis">
+      <div class="kpi"><b>6/6 · 3/3 · 4/4</b><span>人物 / 行李箱 / 电动车 召回</span></div>
+      <div class="kpi"><b>100%</b><span>三类查询精确率（返回数 = 真值数）</span></div>
+      <div class="kpi"><b>23–223 ms</b><span>单次检索（本机 CPU）</span></div>
+      <div class="kpi"><b>49 帧 · 59 候选</b><span>4 机位，索引约 1.1 秒</span></div>
+    </div>
+    <table>
+      <tr><th>查询</th><th>找回 / 真值</th><th>召回</th><th>返回数 / 精确率</th><th>首次实测耗时</th></tr>
+      <tr><td>红衣黑包人物</td><td>6 / 6</td><td>100%</td><td>6 / 100%</td><td>222.9 ms</td></tr>
+      <tr><td>蓝色行李箱</td><td>3 / 3</td><td>100%</td><td>3 / 100%</td><td>23.3 ms</td></tr>
+      <tr><td>黄色电动车</td><td>4 / 4</td><td>100%</td><td>4 / 100%</td><td>115.4 ms</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:13.5px">数据由 <code>tools/make_dataset.py</code> 程序合成，真值集与调参集是同一批 49 帧，属<strong>样本内自测</strong>，不代表真实监控/遮挡/低分辨率/跨场景的泛化能力。复核入口：页面「方法与红线」实时重算，或 <code>python tools/run_selftest.py</code>、<code>python tools/test_invariants.py</code>。</p>
+  </div>
+
+  <div class="panel">
+    <h2>三步上手</h2>
+    <ol>
+      <li>左侧选演示目标（<strong>红衣黑包人物 / 蓝色行李箱 / 黄色电动车</strong>），或拖入自己裁剪的截图，点「开始外观检索」。</li>
+      <li>中间看按时间排序的结果卡片与相似度；右侧街区图显示 4 个机位、编号和连线，下方是轨迹时间表。</li>
+      <li>点任一结果放大原图、确认候选框；全部结果标注「待人工复核」。</li>
+    </ol>
+    <h3>演示直达参数</h3>
+    <p><code>/?demo=2</code> 人物 · <code>/?demo=3</code> 行李箱 · <code>/?demo=4</code> 电动车 · <code>/?demo=6</code> 方法弹层（实时自测）。</p>
+  </div>
+
+  <div class="panel">
+    <h2>5 张关键截图（真实运行画面）</h2>
+    <div class="shots">
+      <a class="shot" href="screenshots/01-initial.png" target="_blank" rel="noopener">
+        <img src="screenshots/01-initial.png" alt="01 初始页" loading="lazy">
+        <span>01 · 初始页：三个演示目标 + 上传区 + 4 机位街区图 + 演示数据标识</span>
+      </a>
+      <a class="shot" href="screenshots/02-person-track.png" target="_blank" rel="noopener">
+        <img src="screenshots/02-person-track.png" alt="02 人物轨迹" loading="lazy">
+        <span>02 · 红衣黑包人物：6/6 条结果按时间排序（10:12→16:05）+ 地图连线</span>
+      </a>
+      <a class="shot" href="screenshots/03-suitcase-track.png" target="_blank" rel="noopener">
+        <img src="screenshots/03-suitcase-track.png" alt="03 行李箱轨迹" loading="lazy">
+        <span>03 · 蓝色行李箱：3/3 条结果，4 个机位中 3 个出现</span>
+      </a>
+      <a class="shot" href="screenshots/05-evidence-lightbox.png" target="_blank" rel="noopener">
+        <img src="screenshots/05-evidence-lightbox.png" alt="05 原图候选框与人工复核" loading="lazy">
+        <span>05 · 点结果放大：原图候选框 + 像素框坐标 + 「待人工复核 · 外观提示」</span>
+      </a>
+      <a class="shot" href="screenshots/06-method-redline.png" target="_blank" rel="noopener">
+        <img src="screenshots/06-method-redline.png" alt="06 方法与红线" loading="lazy">
+        <span>06 · 方法与红线：实时自测 6/6、3/3、4/4 + 数据与运行边界 + 已知限制</span>
+      </a>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:10px">另有 <code>04-scooter-track.png</code>（黄色电动车 4/4）与 <code>07-mobile-person.png</code>（390×844 手机视口）。</p>
+  </div>
+
+  <div class="panel">
+    <h2>红线与边界（逐条守住）</h2>
+    <ul>
+      <li><strong>不做人脸识别、不做身份比对、不输出身份信息</strong>：引擎只用 HSV 颜色、Lab 空间色块、主色构成、HOG、ORB、长宽比等外观统计特征；无人脸模型、无姓名/证件字段。</li>
+      <li><strong>只作提示、进入人工复核</strong>：每张结果卡与大图固定标「待人工复核」，没有自动定性、自动派单或自动处置逻辑。</li>
+      <li><strong>本地离线</strong>：服务仅绑定 <code>127.0.0.1:8017</code>，前端只请求同源 <code>/api/*</code>，无 CDN、无在线字体、无外部接口；上传图片只在本机内存处理。</li>
+      <li><strong>只用合成数据</strong>：49 帧抓拍图 + 4 张背景图由 <code>tools/make_dataset.py</code> 程序化绘制，画面右下常驻「合成演示画面」，不含真实监控图或真人照片。</li>
+      <li><strong>如实声明局限</strong>：100% 为样本内自测；真实场景需合法来源素材重新标定，遮挡、逆光、低分辨率、颜色相近均会降低召回。</li>
+    </ul>
+  </div>
+
+  <div class="btnrow">
+    <a class="btn primary" href="使用说明.html">打开一页使用说明</a>
+    <a class="btn" href="一页使用说明.md" download>下载使用说明 Markdown</a>
+    <a class="btn" href="../">返回作品站首页</a>
+  </div>
+
+  <footer>
+    SAIG #07 · 人与物图片轨迹溯源（跨摄像头）· S100 · 演示数据全部为程序合成的模拟画面，不含任何真实监控图片或真人信息。<br>
+    运行需要本地 Python 3.12（Windows 10/11，CPU 即可）。提交口径：可运行包 + 一页说明 + 5 张关键截图。
+  </footer>
+</div>
+</body>
+</html>

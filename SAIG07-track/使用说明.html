@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#07 人与物图片轨迹溯源（跨摄像头） · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  p{margin:8px 0}
+  .lead{background:#eef4ff;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  .note{background:#fff8e6;border-left:4px solid #d99a1e;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:10px 0}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fafcfe}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">展示页</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#07 人与物图片轨迹溯源（跨摄像头） · 一页使用说明</h1>
+
+  <p class="lead"><strong>一句话：</strong>输入一张人（衣着、背包等外观）或物（行李箱、电动车）的截图，在 4 个虚拟机位的 49 张合成抓拍图中找回相似图片，按时间排序并画到街区平面图上；本机 CPU 离线完成，只作外观线索提示。</p>
+
+  <h2>一、怎么打开（约 1 分钟）</h2>
+  <ul>
+    <li><strong>环境</strong>：Windows 10/11、Python 3.12，不需要 GPU，也不需要联网下载模型。</li>
+    <li><strong>启动</strong>：解压提交包后，双击 <code>start.cmd</code>，或在包目录打开 PowerShell 执行：<code>powershell -ExecutionPolicy Bypass -File run.ps1</code>。</li>
+    <li>首次启动会在本机安装 3 个依赖（numpy、opencv-python-headless、Pillow）；随后自动打开 <code>http://127.0.0.1:8017/</code>（未自动打开时手动访问）。</li>
+    <li>备用命令：<code>python app.py --port 8017</code>。端口被占用时可换 <code>--port 8018</code>。</li>
+    <li><strong>线上页面说明</strong>：本单依赖本地 Python 服务，GitHub Pages 只放展示页、使用说明与截图（<code>SAIG07-track/</code>）；可运行程序在提交包 <code>SAIG07-track.zip</code> 内。</li>
+  </ul>
+
+  <h2>二、三步上手</h2>
+  <ol>
+    <li>左侧选演示目标（<strong>红衣黑包人物 / 蓝色行李箱 / 黄色电动车</strong>），或拖入自己的裁剪截图，点「开始外观检索」。</li>
+    <li>中间看按时间排序的结果卡片与相似度；右侧街区图显示 4 个机位、编号和连线，下方是轨迹时间表。</li>
+    <li>点任一结果放大大图、确认候选框；全部结果标注「待人工复核」。</li>
+  </ol>
+
+  <h2>三、现场演示直达</h2>
+  <ul>
+    <li><code>/?demo=2</code> 人物（红衣黑包）、<code>/?demo=3</code> 行李箱（蓝色）、<code>/?demo=4</code> 电动车（黄色）、<code>/?demo=6</code> 方法弹层（实时自测数字）。</li>
+    <li>演示顺序可照 <code>demo-script.md</code> 的 5 分钟表：人物 → 大图 → 行李箱 → 电动车 → 方法与红线 → 换图 → 自测。</li>
+  </ul>
+
+  <h2>四、实测数字（合成数据）</h2>
+  <table>
+    <tr><th>查询</th><th>找回 / 真值</th><th>召回率</th><th>返回数 / 精确率</th><th>检索耗时</th></tr>
+    <tr><td>红衣黑包人物</td><td>6 / 6</td><td>100%</td><td>6 / 100%</td><td>222.9 ms</td></tr>
+    <tr><td>蓝色行李箱</td><td>3 / 3</td><td>100%</td><td>3 / 100%</td><td>23.3 ms</td></tr>
+    <tr><td>黄色电动车</td><td>4 / 4</td><td>100%</td><td>4 / 100%</td><td>115.4 ms</td></tr>
+  </table>
+  <p>索引 49 帧、59 个候选，1143.0 ms；<code>python tools/run_selftest.py</code>、<code>python tools/test_invariants.py</code> 可复跑。</p>
+  <div class="note"><strong>这是合成数据样本内自测</strong>（真值集与调参集为同一批 49 帧），不代表真实监控、遮挡、低分辨率或跨场景的泛化能力。</div>
+
+  <h2>五、边界与红线</h2>
+  <ul>
+    <li>仅处理图片；只比较衣着、箱包、车身等外观统计特征；<strong>不做人脸识别、不做身份比对、不输出身份信息</strong>。</li>
+    <li>结果全部是线索提示，必须人工复核；不自动定性、不自动处置。</li>
+    <li>演示只有程序合成的模拟画面（49 帧）；4 个机位位置、时间、抓拍图均为程序设定，不代表真实街区。</li>
+    <li>服务仅监听 <code>127.0.0.1</code>，前端只请求同源接口；无外链 CDN / 网络字体 / 外部接口，上传图只在本机内存处理。</li>
+  </ul>
+
+  <h2>六、文件清单</h2>
+  <ul>
+    <li>启动：<code>start.cmd</code>、<code>run.ps1</code>、<code>app.py</code>；引擎：<code>core.py</code>；页面：<code>index.html</code>；依赖：<code>requirements.txt</code>。</li>
+    <li>素材：<code>data/</code>（captures、backgrounds、manifest）、<code>demo_assets/</code>；自测工具：<code>tools/</code>；截图：<code>screenshots/</code>（7 张）。</li>
+    <li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
+  </ul>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-initial.png"><img src="screenshots/01-initial.png" alt="01 初始页"></a><figcaption>01-initial · 初始页：三个演示目标 + 上传区 + 4 机位街区图 + 演示数据标识</figcaption></figure>
+    <figure class="shot"><a href="screenshots/02-person-track.png"><img src="screenshots/02-person-track.png" alt="02 人物轨迹"></a><figcaption>02-person-track · 红衣黑包人物：6/6 条结果按时间排序（10:12→16:05）+ 地图连线</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03-suitcase-track.png"><img src="screenshots/03-suitcase-track.png" alt="03 行李箱轨迹"></a><figcaption>03-suitcase-track · 蓝色行李箱：3/3 条结果，4 个机位中 3 个出现</figcaption></figure>
+    <figure class="shot"><a href="screenshots/05-evidence-lightbox.png"><img src="screenshots/05-evidence-lightbox.png" alt="05 原图候选框与人工复核"></a><figcaption>05-evidence-lightbox · 点结果放大：原图候选框 + 像素框坐标 + 「待人工复核 · 外观提示」</figcaption></figure>
+    <figure class="shot"><a href="screenshots/06-method-redline.png"><img src="screenshots/06-method-redline.png" alt="06 方法与红线"></a><figcaption>06-method-redline · 方法与红线：实时自测 6/6、3/3、4/4 + 数据与运行边界 + 已知限制</figcaption></figure>
+  </div>
+
+  <footer>SAIG #07 · 人与物图片轨迹溯源（跨摄像头）· 全部演示画面为程序合成的模拟数据，不含任何真实监控图片或个人信息。</footer>
+</div>
+</body>
+</html>
