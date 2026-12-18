@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16333A">
+<title>蜂鸟创意 · 施工打卡 · 现场验收（演示数据）</title>
+<style>/* SAIG28 施工打卡 · 样式（移动优先 390×844，桌面居中呈手机宽度） */
+:root {
+  --ink: #17262B; --teal: #16333A; --paper: #F1ECE1; --card: #FFFDF8;
+  --line: #E4DCC9; --gold: #E7B24C; --gold2: #F3C969; --red: #C0442C;
+  --green: #1F7A4D; --amber: #B8791B; --muted: #8B8371; --muted2: #9A917D;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: #DCD5C4;
+  color: var(--ink);
+  font: 12.5px/1.45 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+#app {
+  position: relative; display: flex; flex-direction: column;
+  width: 100%; max-width: 430px; margin: 0 auto;
+  height: 100vh; height: 100dvh; overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 0 44px rgba(10, 20, 22, .22);
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  flex: 0 0 50px; height: 50px; display: flex; align-items: center; gap: 9px;
+  padding: 0 13px; background: var(--teal); color: #F6F1E6;
+}
+.topbar .bm { flex: 0 0 26px; display: block; }
+.brand { min-width: 0; }
+.brand b { display: block; font-size: 13.5px; line-height: 1.1; letter-spacing: .02em; }
+.brand i { display: block; font-style: normal; font-size: 9px; opacity: .62; letter-spacing: .04em; margin-top: 2px; white-space: nowrap; }
+.topbar .chip {
+  margin-left: auto; flex: 0 0 auto; font-size: 9.5px; padding: 2px 8px; border-radius: 10px;
+  color: var(--gold2); border: 1px solid rgba(243, 201, 105, .5); white-space: nowrap;
+}
+
+/* ---------- 主视图 ---------- */
+.view { flex: 1 1 auto; overflow-y: auto; padding: 11px 13px 14px; }
+.view::-webkit-scrollbar { width: 0; }
+.sech { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 2px 6px; }
+.sech.top { margin-top: 2px; }
+.sech h2 { margin: 0; font-size: 13.5px; letter-spacing: .01em; }
+.sech span { font-size: 10px; color: var(--muted); }
+.hint { font-size: 10px; line-height: 1.6; color: var(--muted); margin: 8px 2px 0; }
+
+/* ---------- 打卡 · 顶部进度卡 ---------- */
+.hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--teal); color: #F6F1E5; border-radius: 14px; padding: 12px 15px;
+}
+.hero-l { min-width: 0; }
+.hk { display: block; font-size: 10px; opacity: .62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 196px; }
+.hv { display: block; font: 800 36px/1.02 "Arial Black", Arial, sans-serif; color: var(--gold2); margin: 3px 0 2px; }
+.hv i { font-style: normal; font-size: 15px; font-weight: 700; margin-left: 1px; }
+.hs { font-size: 10.5px; opacity: .78; }
+.hero-r { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.hbar { width: 116px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.hbar i { display: block; height: 100%; background: var(--gold2); border-radius: 3px; }
+.hchips { display: flex; gap: 4px; font-size: 10px; }
+.hchips span { padding: 1px 5px; border-radius: 8px; background: rgba(255, 255, 255, .10); }
+.c-ok { color: #9ADBB5; } .c-miss { color: var(--gold2); } .c-bad { color: #F0A08E; } .c-wait { color: #B9C2C4; }
+.hnote { font-size: 9px; opacity: .5; }
+
+/* ---------- 步骤条 ---------- */
+.steps { display: flex; align-items: center; gap: 6px; margin: 10px 2px 2px; font-size: 11px; color: #8B8371; }
+.steps em { font-style: normal; color: #C3BAA3; }
+.st { display: inline-flex; align-items: center; gap: 4px; }
+.st i {
+  font-style: normal; width: 16px; height: 16px; border-radius: 8px; border: 1px solid #CFC6B0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9.5px; font-weight: 700; color: #9B927E; background: #F7F3E8;
+}
+.st.on { color: var(--ink); font-weight: 700; }
+.st.on i { background: var(--ink); border-color: var(--ink); color: var(--gold2); }
+.st.done { color: var(--green); }
+.st.done i { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ---------- 点位行 ---------- */
+.prow {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+  padding: 6px 9px 6px 6px; margin-bottom: 6px; cursor: pointer;
+}
+.prow:active { background: #F7F2E4; }
+.pthumb { width: 74px; height: 49px; border-radius: 7px; flex: 0 0 74px; display: block; background: #eee; }
+.pinfo { flex: 1 1 auto; min-width: 0; }
+.pinfo b { display: block; font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pinfo i { display: block; font-style: normal; font-size: 10px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pstat { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.pstat i { font-style: normal; font-size: 9.5px; color: var(--muted2); }
+.pill { font-style: normal; font-size: 9.5px; padding: 1.5px 7px; border-radius: 9px; white-space: nowrap; font-weight: 700; letter-spacing: .01em; }
+.pill.done { background: #E2EFE4; color: #1F7A4D; }
+.pill.missing { background: #FAEDD0; color: #99690F; }
+.pill.mismatch { background: #F7E1DA; color: #B03A23; }
+.pill.wait { background: #EDE9DD; color: #7F7662; }
+
+/* ---------- 打卡 · 第 2 步 ---------- */
+.backlink { background: none; border: 0; color: #5C6A6A; font-size: 11px; padding: 2px 0 0; cursor: pointer; }
+.phead { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+.phm { flex: 1 1 auto; min-width: 0; }
+.phm b { display: block; font-size: 13px; }
+.phm i { display: block; font-style: normal; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.shotwrap { position: relative; margin-top: 9px; border-radius: 12px; overflow: hidden; background: #0F1D21; border: 1px solid var(--line); }
+.shotwrap canvas { display: block; width: 100%; height: auto; }
+.shot-tag { position: absolute; left: 8px; top: 8px; background: rgba(16, 30, 34, .74); color: var(--gold2); font-size: 9.5px; padding: 2px 8px; border-radius: 8px; }
+.opts { display: flex; gap: 6px; }
+.opt { flex: 1; font-size: 10.5px; padding: 7px 2px; border-radius: 9px; border: 1px solid #D9D0BA; background: var(--card); color: #5D5647; cursor: pointer; white-space: nowrap; }
+.opt.on { border-color: var(--ink); background: var(--ink); color: var(--gold2); font-weight: 700; }
+.two { display: flex; gap: 8px; margin-top: 9px; }
+.btn { font-size: 12px; border-radius: 10px; padding: 9px 10px; border: 1px solid #D9D0BA; background: var(--card); color: var(--ink); cursor: pointer; flex: 1; white-space: nowrap; }
+.btn.gold { background: var(--gold); border-color: var(--gold); font-weight: 700; }
+.btn.ghost { background: var(--card); }
+.btn.big { display: block; width: 100%; margin-top: 10px; font-size: 13.5px; padding: 11px; }
+.btn.sm { flex: 1; font-size: 11px; padding: 6px 8px; border-radius: 8px; }
+
+/* ---------- 打卡 · 第 3 步 ---------- */
+.verdict { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+.verdict.done { background: #E2EFE4; border: 1px solid #BFDCC6; }
+.verdict.missing { background: #FAEDD0; border: 1px solid #EBD49E; }
+.verdict.mismatch { background: #F7E1DA; border: 1px solid #EBC1B4; }
+.vseal { width: 34px; height: 34px; border-radius: 17px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; font-weight: 800; flex: 0 0 34px; }
+.verdict.done .vseal { background: var(--green); }
+.verdict.missing .vseal { background: #C08A1E; }
+.verdict.mismatch .vseal { background: #B03A23; }
+.verdict b { display: block; font-size: 13px; }
+.verdict i { display: block; font-style: normal; font-size: 10px; opacity: .72; margin-top: 2px; }
+.pair { display: flex; gap: 8px; margin-top: 8px; }
+.pcell { flex: 1; min-width: 0; }
+.pcell canvas { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.pcell span { display: block; text-align: center; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+.vlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--card); }
+.vlist li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #EFE9DB; font-size: 11.5px; }
+.vlist li:last-child { border-bottom: 0; }
+.vlist .vn { font-size: 9.5px; color: var(--muted2); width: 18px; flex: 0 0 18px; }
+.vlist b { flex: 1; font-weight: 600; }
+.vlist em { font-style: normal; font-size: 10px; color: var(--muted); }
+.vtag { font-size: 9.5px; padding: 1px 6px; border-radius: 8px; font-weight: 700; }
+li.ok .vtag { background: #E2EFE4; color: #1F7A4D; }
+li.missing .vtag { background: #FAEDD0; color: #99690F; }
+li.mismatch .vtag { background: #F7E1DA; color: #B03A23; }
+li.mismatch { background: #FDF5F2; }
+li.missing { background: #FDF9EF; }
+.notel { display: block; margin-top: 9px; }
+.notel span { font-size: 10px; color: var(--muted); }
+.note { width: 100%; margin-top: 3px; border: 1px solid #D9D0BA; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 12px; background: var(--card); }
+
+/* ---------- 进度 ---------- */
+.sumbig { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 11px 13px; align-items: center; }
+.sbl { flex: 0 0 auto; }
+.sbl > span { font-size: 10px; color: var(--muted); display: block; }
+.sbl b { font: 800 34px/1.05 "Arial Black", Arial, sans-serif; display: block; color: var(--ink); }
+.sbl b i { font-style: normal; font-size: 14px; color: var(--muted); }
+.sbs { font-size: 9.5px; color: var(--muted); }
+.sbr { flex: 1 1 auto; min-width: 0; }
+.seg { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #EDE9DD; gap: 1px; }
+.seg i { display: block; height: 8px; }
+.sg-done { background: var(--green); }
+.sg-mismatch { background: var(--red); }
+.sg-missing { background: #E0A63C; }
+.sg-wait { background: #D8D1BF; }
+.sg4 { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 6px; font-size: 10px; color: #5D5647; }
+.scell { display: inline-flex; align-items: center; gap: 4px; }
+.scell em { width: 7px; height: 7px; border-radius: 3.5px; display: inline-block; }
+.scell b { font-weight: 700; }
+.sbn { display: block; font-size: 9.5px; color: var(--muted); margin-top: 3px; }
+.acts { display: flex; gap: 8px; margin-top: 8px; }
+.icard {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--red);
+  border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer;
+}
+.icard.missing { border-left-color: #E0A63C; }
+.icard .iico { width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: 0 0 20px; color: #fff; background: var(--red); }
+.icard.missing .iico { background: #C08A1E; }
+.imain { flex: 1 1 auto; min-width: 0; }
+.imain b { display: block; font-size: 12px; }
+.imain i { display: block; font-style: normal; font-size: 10px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.igo { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.grows { border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--card); }
+.grow { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #EFE9DB; padding: 7px 10px; cursor: pointer; }
+.grow:last-child { border-bottom: 0; }
+.grow.flash { background: #FFF6DC; }
+.gid { flex: 0 0 34px; font-size: 10px; font-weight: 700; color: var(--muted2); letter-spacing: .02em; }
+.gnm { flex: 1 1 auto; font-size: 11.5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gnm i { font-style: normal; font-size: 9.5px; color: var(--muted2); margin-left: 5px; }
+.gt { font-size: 9.5px; color: var(--muted2); flex: 0 0 32px; text-align: right; }
+
+/* ---------- 点位清单 ---------- */
+.pcard { background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 8px; margin-bottom: 8px; }
+.pct { display: flex; gap: 9px; align-items: center; }
+.pthumb2 { flex: 0 0 92px; width: 92px; height: 61px; border-radius: 7px; display: block; background: #eee; }
+.pcm { flex: 1 1 auto; min-width: 0; }
+.pcm b { display: block; font-size: 12.5px; }
+.pcm i { display: block; font-style: normal; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.pci { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.pci em { font-style: normal; font-size: 10px; color: #5D5647; background: #F4EFE2; border-radius: 6px; padding: 1px 6px; }
+
+/* ---------- 说明 ---------- */
+.hcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; margin-bottom: 8px; }
+.hno { font-size: 9.5px; font-weight: 700; color: #C08A1E; letter-spacing: .08em; }
+.hcard h3 { margin: 1px 0 5px; font-size: 13px; }
+.hcard ul { margin: 0; padding-left: 15px; }
+.hcard li { font-size: 11px; line-height: 1.55; margin-bottom: 2px; color: #4C4A42; }
+
+/* ---------- 底栏 ---------- */
+.tabbar { flex: 0 0 52px; height: 52px; display: flex; background: var(--card); border-top: 1px solid var(--line); }
+.tab { flex: 1; background: none; border: 0; color: var(--muted); font-size: 9.5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; }
+.tab .ticon { position: relative; display: flex; }
+.tab.on { color: var(--ink); font-weight: 700; }
+.tab.on .ticon { color: #1F7A4D; }
+.tbadge { position: absolute; top: -3px; right: -9px; background: var(--red); color: #fff; font-size: 8.5px; font-style: normal; border-radius: 8px; padding: 0 4px; line-height: 13px; height: 13px; }
+
+/* ---------- 弹层 / 提示 ---------- */
+.mask { position: fixed; inset: 0; background: rgba(12, 24, 27, .55); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+.sheet { width: 100%; max-width: 430px; background: var(--card); border-radius: 16px 16px 0 0; padding: 12px 14px 16px; max-height: 80vh; overflow: auto; }
+.sheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sheet-h b { font-size: 13.5px; }
+.sheet-h button { background: none; border: 0; font-size: 11px; color: var(--muted); cursor: pointer; }
+.progtext { background: #F4EFE2; border-radius: 9px; padding: 9px 10px; font-size: 10.5px; line-height: 1.6; white-space: pre-wrap; margin: 0 0 10px; font-family: "Microsoft YaHei", sans-serif; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 72px; background: var(--ink); color: var(--gold2); font-size: 11px; padding: 7px 14px; border-radius: 18px; z-index: 60; max-width: 330px; text-align: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .28); }
+
+/* ---------- 设置 · DIY ---------- */
+.setblk { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.setblk h3 { margin: 0 0 6px; font-size: 12.5px; }
+.hint2 { font-size: 9.5px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.srow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.srow > span { flex: 0 0 96px; font-size: 10.5px; color: #5D5647; }
+.inp { flex: 1 1 auto; min-width: 0; width: 100%; border: 1px solid #D9D0BA; border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 11.5px; background: #FFFDF8; color: var(--ink); }
+.swatches { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; flex: 1; }
+.swatch { width: 20px; height: 20px; border-radius: 10px; border: 2px solid #FFFDF8; box-shadow: 0 0 0 1px #CFC6B0; cursor: pointer; padding: 0; }
+.swatch.on { box-shadow: 0 0 0 2px var(--ink); }
+.colorinp { width: 30px; height: 22px; border: 1px solid #D9D0BA; border-radius: 5px; padding: 0; background: none; }
+.diyprev { margin-top: 6px; background: #F4EFE2; border-radius: 8px; padding: 7px 9px; font-size: 10.5px; line-height: 1.5; }
+.diyprev b { font-size: 12px; }
+.diyprev i { font-style: normal; color: var(--muted); }
+.setbtns { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+.setbtns .btn { flex: 1 1 40%; }
+.setbtns label.btn { display: flex; align-items: center; justify-content: center; }
+.sethint { font-size: 9.5px; line-height: 1.55; color: var(--muted); margin: 5px 0 0; }
+.errlist { margin: 6px 0 0; padding: 6px 10px 6px 24px; background: #FDF1EC; border: 1px solid #EBC1B4; border-radius: 8px; }
+.errlist li { font-size: 10px; color: #B03A23; line-height: 1.55; }
+.okline { font-size: 10px; color: var(--green); margin: 6px 0 0; }
+.loglist { list-style: none; margin: 0; padding: 0; }
+.loglist li { font-size: 10px; line-height: 1.6; color: #4C4A42; border-bottom: 1px dashed #E9E2D2; padding: 2px 0; }
+.loglist li:last-child { border-bottom: 0; }
+.loglist li b { font-weight: 700; color: var(--muted); margin-right: 4px; }
+.loglist li i { font-style: normal; color: var(--muted); }
+.loglist li.none { color: var(--muted); }
+.lockscreen { text-align: center; }
+.lockscreen .inp { margin: 8px 0; }
+.btn.danger { color: #B03A23; border-color: #EBC1B4; }
+.btn[disabled] { opacity: .45; }
+
+/* ---------- 新发现 / 统计 / 撤销 / 地图 ---------- */
+.disc { display: flex; align-items: center; gap: 7px; background: #FFF6DC; border: 1px solid #EBD49E; border-radius: 11px; padding: 6px 8px; margin-bottom: 8px; }
+.dstar { flex: 0 0 auto; font-size: 9px; font-weight: 700; background: var(--gold); color: var(--ink); padding: 2px 6px; border-radius: 7px; white-space: nowrap; }
+.dtxt { flex: 1 1 auto; min-width: 0; font-size: 10px; line-height: 1.45; color: #5D5647; }
+.dtxt b { display: block; font-size: 11px; color: var(--ink); }
+.dnext { flex: 0 0 auto; background: none; border: 0; font-size: 10px; color: #99690F; cursor: pointer; padding: 2px 2px; white-space: nowrap; }
+.statline { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 9.5px; color: var(--muted); margin: 7px 2px 0; }
+.statline b { color: var(--ink); }
+kbd { display: inline-block; min-width: 14px; padding: 0 4px; border: 1px solid #CFC6B0; border-bottom-width: 2px; border-radius: 4px; background: #FFFDF8; font: 700 9.5px/1.4 Consolas, monospace; color: var(--ink); text-align: center; }
+.tnew { position: absolute; top: -5px; right: -13px; background: var(--gold); color: var(--ink); font-size: 8px; font-style: normal; border-radius: 6px; padding: 0 3px; line-height: 12px; height: 12px; font-weight: 700; }
+.undobtn { margin-left: 8px; background: var(--gold); color: var(--ink); border: 0; border-radius: 10px; font-size: 10px; font-weight: 700; padding: 2px 8px; cursor: pointer; }
+.maplist { list-style: none; margin: 0; padding: 0; }
+.maplist li { display: flex; align-items: baseline; gap: 6px; font-size: 11px; line-height: 1.7; border-bottom: 1px dashed #E9E2D2; padding: 4px 0; }
+.maplist li:last-child { border-bottom: 0; }
+.maplist li span { flex: 1; color: #4C4A42; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>/* SAIG28 施工打卡 · 引擎（UMD：浏览器 window.CheckinEngine / Node require） */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.CheckinEngine = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var META = {
+    brand: '蜂鸟创意',
+    app: '施工打卡 · 现场验收',
+    project: '2026 春日品牌发布会（示例）',
+    date: '2026-03-18',
+    note: '演示数据 · 自拟示例'
+  };
+  var ZONE_NAMES = { A: '入口区', B: '主会场', C: '序厅', D: '公共区' };
+  var STEP_LABELS = ['选点位', '拍照', '提交'];
+  var MAX_STEPS = 3;
+  var STATUS = {
+    done: { label: '已完成' },
+    missing: { label: '缺项' },
+    mismatch: { label: '与效果图不符' },
+    wait: { label: '未开始' }
+  };
+  /* 图像比对口径（0–255 平均绝对差） */
+  var ITEM_T = 26;      // 单项 bbox 平均差 > 26 → 该项异常
+  var STD_RATIO = 0.55; // 现场纹理低于效果图该比例 → 判为缺项，否则为不符
+  var STD_FLOOR = 6;
+  var FULL_SCALE = 128; // 相符度 = clamp(1 - 最大项差/128)
+
+  /* ---------- 点位清单（自拟演示数据，12 个点位 / 60 件应装） ---------- */
+  var POINTS = [
+    { id: 'P01', name: '入口门头', zone: 'A', bg: '#EFE8D8',
+      items: [{ name: '门头拱门', qty: 1 }, { name: '导视牌', qty: 1 }, { name: '地毯', qty: 1 }],
+      elems: [
+        { item: 0, kind: 'arch', x: 150, y: 34, w: 420, h: 330, color: '#17262B', text: '2026 春日品牌发布会' },
+        { item: 1, kind: 'sign', x: 604, y: 250, w: 86, h: 186, color: '#E7B24C', text: '入口' },
+        { item: 2, kind: 'carpet', x: 190, y: 392, w: 340, h: 56, color: '#C0442C' }
+      ],
+      demoMissing: 1, demoMismatch: { el: 0, color: '#C0442C' } },
+
+    { id: 'P02', name: '签到区', zone: 'A', bg: '#EFE8D8',
+      items: [{ name: '签到台', qty: 1 }, { name: '签到簿', qty: 1 }, { name: '背景板', qty: 1 }, { name: '桌花', qty: 1 }],
+      elems: [
+        { item: 2, kind: 'board', x: 110, y: 40, w: 500, h: 296, color: '#F7F1E3', text: '欢迎签到', sub: 'WELCOME' },
+        { item: 0, kind: 'desk', x: 210, y: 326, w: 300, h: 104, color: '#17262B' },
+        { item: 1, kind: 'book', x: 238, y: 300, w: 78, h: 30, color: '#E7B24C' },
+        { item: 3, kind: 'flower', x: 430, y: 268, w: 52, h: 56, color: '#C0442C' }
+      ],
+      demoMissing: 3, demoMismatch: { el: 1, color: '#C0442C' } },
+
+    { id: 'P03', name: '主舞台', zone: 'B', bg: '#16262B',
+      items: [{ name: '桁架背景板', qty: 1 }, { name: '舞台地毯', qty: 1 }, { name: '灯光音响', qty: 1 }, { name: '花艺', qty: 1 }, { name: '讲台', qty: 1 }],
+      elems: [
+        { item: 0, kind: 'board', x: 60, y: 26, w: 600, h: 310, color: '#1E3A41', text: 'SPRING', sub: '春日品牌发布会', accent: '#C0442C' },
+        { item: 1, kind: 'stage', x: 92, y: 340, w: 536, h: 62, color: '#E7B24C' },
+        { item: 2, kind: 'speaker', x: 28, y: 272, w: 58, h: 130, color: '#0F1D21' },
+        { item: 2, kind: 'speaker', x: 634, y: 272, w: 58, h: 130, color: '#0F1D21' },
+        { item: 3, kind: 'flower', x: 372, y: 284, w: 56, h: 56, color: '#C0442C' },
+        { item: 4, kind: 'podium', x: 486, y: 262, w: 60, h: 94, color: '#F3C969' }
+      ],
+      demoMissing: 4, demoMismatch: { el: 1, color: '#C0442C' } },
+
+    { id: 'P04', name: '产品展示区', zone: 'B', bg: '#EFE8D8',
+      items: [{ name: '展板', qty: 2 }, { name: '洽谈桌椅', qty: 2 }, { name: '射灯', qty: 2 }],
+      elems: [
+        { item: 0, kind: 'panel', x: 70, y: 100, w: 150, h: 220, color: '#E7B24C', text: '展板 01' },
+        { item: 0, kind: 'panel', x: 240, y: 100, w: 150, h: 220, color: '#C0442C', text: '展板 02' },
+        { item: 1, kind: 'table', x: 430, y: 250, w: 118, h: 130, color: '#17262B' },
+        { item: 1, kind: 'table', x: 562, y: 250, w: 118, h: 130, color: '#17262B' },
+        { item: 2, kind: 'light', x: 100, y: 28, w: 72, h: 46, color: '#E7B24C' },
+        { item: 2, kind: 'light', x: 270, y: 28, w: 72, h: 46, color: '#E7B24C' }
+      ],
+      demoMissing: 1, demoMismatch: { el: 0, color: '#C0442C' } },
+
+    { id: 'P05', name: '洽谈区', zone: 'B', bg: '#EFE8D8',
+      items: [{ name: '洽谈桌椅', qty: 2 }, { name: '茶几', qty: 1 }, { name: '绿植', qty: 2 }],
+      elems: [
+        { item: 0, kind: 'table', x: 90, y: 250, w: 150, h: 130, color: '#17262B' },
+        { item: 0, kind: 'table', x: 270, y: 250, w: 150, h: 130, color: '#17262B' },
+        { item: 1, kind: 'tea', x: 470, y: 300, w: 140, h: 90, color: '#17262B' },
+        { item: 2, kind: 'plant', x: 28, y: 260, w: 52, h: 120, color: '#2E7D55' },
+        { item: 2, kind: 'plant', x: 640, y: 260, w: 52, h: 120, color: '#2E7D55' }
+      ],
+      demoMissing: 2, demoMismatch: { el: 2, color: '#C0442C' } },
+
+    { id: 'P06', name: '茶歇区', zone: 'C', bg: '#EFE8D8',
+      items: [{ name: '椅套', qty: 4 }, { name: '茶歇长桌', qty: 1 }, { name: '桌布', qty: 1 }, { name: '茶歇牌', qty: 1 }],
+      elems: [
+        { item: 0, kind: 'chair', x: 120, y: 240, w: 80, h: 120, color: '#2C4A4F' },
+        { item: 0, kind: 'chair', x: 240, y: 240, w: 80, h: 120, color: '#2C4A4F' },
+        { item: 0, kind: 'chair', x: 360, y: 240, w: 80, h: 120, color: '#2C4A4F' },
+        { item: 0, kind: 'chair', x: 480, y: 240, w: 80, h: 120, color: '#2C4A4F' },
+        { item: 1, kind: 'teatable', x: 130, y: 300, w: 460, h: 86, color: '#17262B' },
+        { item: 2, kind: 'cloth', x: 130, y: 296, w: 460, h: 58, color: '#C0442C' },
+        { item: 3, kind: 'card', x: 596, y: 250, w: 96, h: 46, color: '#E7B24C', text: '茶歇' }
+      ],
+      demoMissing: 6, demoMismatch: { el: 0, color: '#C0442C' } },
+
+    { id: 'P07', name: '媒体采访区', zone: 'C', bg: '#E9E2D2',
+      items: [{ name: '采访背景板', qty: 1 }, { name: '麦克风', qty: 1 }, { name: '座椅', qty: 2 }],
+      elems: [
+        { item: 0, kind: 'board', x: 90, y: 36, w: 540, h: 290, color: '#17262B', text: '媒体采访区', sub: 'MEDIA INTERVIEW' },
+        { item: 1, kind: 'mic', x: 640, y: 250, w: 48, h: 130, color: '#E7B24C' },
+        { item: 2, kind: 'seat', x: 160, y: 300, w: 120, h: 110, color: '#2C4A4F' },
+        { item: 2, kind: 'seat', x: 440, y: 300, w: 120, h: 110, color: '#2C4A4F' }
+      ],
+      demoMissing: 1, demoMismatch: { el: 2, color: '#C0442C' } },
+
+    { id: 'P08', name: '礼品发放区', zone: 'C', bg: '#EFE8D8',
+      items: [{ name: '礼品台', qty: 1 }, { name: '展架', qty: 1 }],
+      elems: [
+        { item: 0, kind: 'desk', x: 140, y: 250, w: 320, h: 120, color: '#17262B' },
+        { item: 1, kind: 'rack', x: 520, y: 70, w: 130, h: 270, color: '#E7B24C' }
+      ],
+      demoMissing: 1, demoMismatch: { el: 0, color: '#C0442C' } },
+
+    { id: 'P09', name: '导视系统', zone: 'D', bg: '#EFE8D8',
+      items: [{ name: '导视立牌', qty: 4 }, { name: '地贴', qty: 6 }],
+      elems: [
+        { item: 0, kind: 'sign', x: 40, y: 140, w: 130, h: 200, color: '#17262B', text: '主舞台' },
+        { item: 0, kind: 'sign', x: 205, y: 140, w: 130, h: 200, color: '#17262B', text: '签到区' },
+        { item: 0, kind: 'sign', x: 370, y: 140, w: 130, h: 200, color: '#17262B', text: '展区' },
+        { item: 0, kind: 'sign', x: 535, y: 140, w: 130, h: 200, color: '#17262B', text: '出口' },
+        { item: 1, kind: 'sticker', x: 64, y: 392, w: 40, h: 40, color: '#C0442C' },
+        { item: 1, kind: 'sticker', x: 164, y: 404, w: 40, h: 40, color: '#C0442C' },
+        { item: 1, kind: 'sticker', x: 264, y: 392, w: 40, h: 40, color: '#C0442C' },
+        { item: 1, kind: 'sticker', x: 364, y: 404, w: 40, h: 40, color: '#C0442C' },
+        { item: 1, kind: 'sticker', x: 464, y: 392, w: 40, h: 40, color: '#C0442C' },
+        { item: 1, kind: 'sticker', x: 564, y: 404, w: 40, h: 40, color: '#C0442C' }
+      ],
+      demoMissing: 3, demoMismatch: { el: 0, color: '#C0442C' } },
+
+    { id: 'P10', name: '灯光音响', zone: 'B', bg: '#16262B',
+      items: [{ name: '灯光架', qty: 1 }, { name: '音箱', qty: 2 }, { name: '调音台', qty: 1 }],
+      elems: [
+        { item: 0, kind: 'lightstand', x: 110, y: 48, w: 500, h: 84, color: '#E7B24C' },
+        { item: 1, kind: 'speaker', x: 40, y: 280, w: 80, h: 140, color: '#0F1D21' },
+        { item: 1, kind: 'speaker', x: 600, y: 280, w: 80, h: 140, color: '#0F1D21' },
+        { item: 2, kind: 'mixer', x: 270, y: 330, w: 180, h: 86, color: '#2C4A4F' }
+      ],
+      demoMissing: 0, demoMismatch: { el: 3, color: '#C0442C' } },
+
+    { id: 'P11', name: '花艺布置', zone: 'D', bg: '#EFE8D8',
+      items: [{ name: '花艺', qty: 6 }, { name: '花柱', qty: 2 }],
+      elems: [
+        { item: 1, kind: 'stand', x: 120, y: 110, w: 110, h: 290, color: '#E7B24C' },
+        { item: 1, kind: 'stand', x: 490, y: 110, w: 110, h: 290, color: '#E7B24C' },
+        { item: 0, kind: 'flower', x: 24, y: 330, w: 60, h: 60, color: '#C0442C' },
+        { item: 0, kind: 'flower', x: 240, y: 340, w: 60, h: 60, color: '#E7B24C' },
+        { item: 0, kind: 'flower', x: 318, y: 300, w: 60, h: 60, color: '#C0442C' },
+        { item: 0, kind: 'flower', x: 396, y: 340, w: 60, h: 60, color: '#E7B24C' },
+        { item: 0, kind: 'flower', x: 628, y: 330, w: 60, h: 60, color: '#C0442C' },
+        { item: 0, kind: 'flower', x: 240, y: 170, w: 60, h: 60, color: '#E7B24C' }
+      ],
+      demoMissing: 1, demoMismatch: { el: 0, color: '#1F7A4D' } },
+
+    { id: 'P12', name: '出口', zone: 'A', bg: '#EFE8D8',
+      items: [{ name: '出口指引牌', qty: 1 }, { name: '易拉宝', qty: 1 }],
+      elems: [
+        { item: 0, kind: 'sign', x: 130, y: 180, w: 150, h: 240, color: '#17262B', text: '出口 →' },
+        { item: 1, kind: 'banner', x: 430, y: 120, w: 140, h: 290, color: '#C0442C', text: '易拉宝' }
+      ],
+      demoMissing: 1, demoMismatch: { el: 0, color: '#C0442C' } }
+  ];
+
+  /* 开场演示：8 个点位已打卡（5 完成 / 2 缺项 / 1 不符），4 个未开始 */
+  var SEED = [
+    { id: 'P01', variant: 'ok', time: '08:42' },
+    { id: 'P02', variant: 'ok', time: '09:05' },
+    { id: 'P03', variant: 'ok', time: '10:20' },
+    { id: 'P04', variant: 'missing', time: '11:05' },
+    { id: 'P05', variant: 'ok', time: '11:30' },
+    { id: 'P06', variant: 'ok', time: '12:10' },
+    { id: 'P07', variant: 'mismatch', time: '13:25' },
+    { id: 'P08', variant: 'missing', time: '14:02' }
+  ];
+
+  /* ---------- 小工具 ---------- */
+  function num(v, dflt) { var n = Number(v); return isFinite(n) ? n : dflt; }
+  function hexToRgb(hex) {
+    var h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
+  }
+  function colorDist(a, b) {
+    var dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+    return Math.sqrt(dr * dr + dg * dg + db * db);
+  }
+  function lumOf(r, g, b) { return 0.299 * r + 0.587 * g + 0.114 * b; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  /* 在单色背景上采样，得到该点位 bg 的 RGB（供测试/比对用） */
+  function bgRgb(point) { return hexToRgb(point.bg); }
+
+  function pointById(points, id) {
+    for (var i = 0; i < points.length; i++) if (points[i].id === id) return points[i];
+    return null;
+  }
+  function clonePoints() { return JSON.parse(JSON.stringify(POINTS)); }
+
+  /* ---------- 像素比对（纯函数，可 Node 测试） ---------- */
+  /* a,b：Uint8ClampedArray（RGBA），W：宽；box：{x,y,w,h}（画布像素） */
+  function boxStats(a, b, W, box) {
+    var x0 = Math.max(0, Math.round(box.x)), y0 = Math.max(0, Math.round(box.y));
+    var x1 = Math.round(box.x + box.w), y1 = Math.round(box.y + box.h);
+    var n = 0, diffSum = 0;
+    var sr = 0, sg = 0, sb = 0, tr = 0, tg = 0, tb = 0;
+    var sL = 0, sL2 = 0, tL = 0, tL2 = 0;
+    for (var y = y0; y < y1; y++) {
+      for (var x = x0; x < x1; x++) {
+        var i = (y * W + x) * 4;
+        var ar = a[i], ag = a[i + 1], ab = a[i + 2];
+        var br = b[i], bg = b[i + 1], bb = b[i + 2];
+        diffSum += Math.abs(ar - br) + Math.abs(ag - bg) + Math.abs(ab - bb);
+        sr += ar; sg += ag; sb += ab; tr += br; tg += bg; tb += bb;
+        var la = lumOf(ar, ag, ab), lb = lumOf(br, bg, bb);
+        sL += la; sL2 += la * la; tL += lb; tL2 += lb * lb;
+        n++;
+      }
+    }
+    if (!n) return { n: 0, diff: 0, meanA: [0, 0, 0], meanB: [0, 0, 0], stdA: 0, stdB: 0 };
+    var mL = sL / n, mL2 = sL2 / n, tmL = tL / n, tmL2 = tL2 / n;
+    return {
+      n: n,
+      diff: diffSum / (3 * n),
+      meanA: [sr / n, sg / n, sb / n],
+      meanB: [tr / n, tg / n, tb / n],
+      stdA: Math.sqrt(Math.max(0, mL2 - mL * mL)),
+      stdB: Math.sqrt(Math.max(0, tmL2 - tmL * tmL))
+    };
+  }
+
+  /* 单项判定：ok / missing / mismatch（opt 可覆盖阈值：{itemT,stdRatio,stdFloor}） */
+  function threshold(opt) {
+    return {
+      itemT: (opt && opt.itemT != null) ? +opt.itemT : ITEM_T,
+      stdRatio: (opt && opt.stdRatio != null) ? +opt.stdRatio : STD_RATIO,
+      stdFloor: (opt && opt.stdFloor != null) ? +opt.stdFloor : STD_FLOOR
+    };
+  }
+  function classify(st, opt) {
+    var o = threshold(opt);
+    if (!st || st.n === 0) return 'ok';
+    if (st.diff <= o.itemT) return 'ok';
+    if (st.stdB < st.stdA * o.stdRatio || st.stdB < o.stdFloor) return 'missing';
+    return 'mismatch';
+  }
+
+  /* effect / site：ImageData（含 .data）或 Uint8ClampedArray；W,H：画布像素 */
+  function analyze(effect, site, W, H, point, opt) {
+    var T = threshold(opt).itemT;
+    var a = effect && effect.data ? effect.data : effect;
+    var b = site && site.data ? site.data : site;
+    var items = [], missing = [], mismatch = [];
+    var nE = [];
+    for (var ei0 = 0; ei0 < point.elems.length; ei0++) { var ei1 = point.elems[ei0].item; nE[ei1] = (nE[ei1] || 0) + 1; }
+    var worst = 0, missQ = 0, mismQ = 0;
+    for (var ii = 0; ii < point.items.length; ii++) {
+      var it = point.items[ii];
+      var st = 'ok', maxDiff = 0, missN = 0, mismN = 0;
+      for (var ei = 0; ei < point.elems.length; ei++) {
+        var el = point.elems[ei];
+        if (el.item !== ii) continue;
+        var s = boxStats(a, b, W, el);
+        var k = classify(s, opt);
+        if (s.diff > maxDiff) maxDiff = s.diff;
+        if (k === 'mismatch') { st = 'mismatch'; mismN += 1; }
+        else if (k === 'missing') { missN += 1; if (st !== 'mismatch') st = 'missing'; }
+      }
+      if (st === 'missing') missing.push(ii);
+      if (st === 'mismatch') mismatch.push(ii);
+      var nEl = nE[ii] || 0;
+      var missU = nEl ? Math.round(it.qty * missN / nEl) : missN;
+      var mismU = nEl ? Math.round(it.qty * mismN / nEl) : mismN;
+      missQ += missU; mismQ += mismU;
+      if (maxDiff > worst) worst = maxDiff;
+      items.push({ idx: ii, name: it.name, qty: it.qty, status: st, diff: round1(maxDiff), miss: missU, mism: mismU });
+    }
+    var verdict = mismatch.length ? 'mismatch' : (missing.length ? 'missing' : 'done');
+    var score = Math.max(0, Math.min(1, 1 - worst / FULL_SCALE));
+    return {
+      verdict: verdict,
+      verdictLabel: STATUS[verdict].label,
+      items: items,
+      missing: missing,
+      mismatch: mismatch,
+      missingQty: missQ,
+      mismatchQty: mismQ,
+      score: Math.round(score * 1000) / 1000,
+      worstDiff: round1(worst),
+      itemT: T
+    };
+  }
+
+  /* ---------- 进度表 ---------- */
+  function statusOf(checkins, pointId) {
+    var c = checkins && checkins[pointId];
+    if (!c) return 'wait';
+    if (c.mismatch && c.mismatch.length) return 'mismatch';
+    if (c.missing && c.missing.length) return 'missing';
+    return 'done';
+  }
+
+  function rows(points, checkins) {
+    return points.map(function (p) {
+      var c = checkins && checkins[p.id];
+      var qtyTotal = p.items.reduce(function (s, it) { return s + it.qty; }, 0);
+      var st = statusOf(checkins, p.id);
+      var missing = [], mismatch = [], score = null, time = '', note = '', variant = '';
+      var mq = 0, xq = 0;
+      if (c) {
+        missing = (c.missing || []).map(function (i) { return p.items[i] ? p.items[i].name : String(i); });
+        mismatch = (c.mismatch || []).map(function (i) { return p.items[i] ? p.items[i].name : String(i); });
+        score = c.score == null ? null : c.score;
+        time = c.time || '';
+        note = c.note || '';
+        variant = c.variant || '';
+        (c.items || []).forEach(function (it) {
+          if (it.status === 'missing') mq += it.miss != null ? it.miss : it.qty;
+          if (it.status === 'mismatch') xq += it.mism != null ? it.mism : it.qty;
+        });
+      }
+      return {
+        id: p.id, name: p.name, zone: p.zone, zoneName: ZONE_NAMES[p.zone] || p.zone,
+        qtyTotal: qtyTotal, status: st, statusLabel: STATUS[st].label,
+        missing: missing, mismatch: mismatch, score: score, time: time, note: note, variant: variant,
+        missingQty: mq, mismatchQty: xq,
+        items: (c && c.items) || null
+      };
+    });
+  }
+
+  function summarize(points, checkins) {
+    var rs = rows(points, checkins);
+    var sum = { total: rs.length, done: 0, missing: 0, mismatch: 0, wait: 0, ratePct: 0,
+      itemsTotal: 0, itemsMissing: 0, itemsMismatch: 0 };
+    rs.forEach(function (r) {
+      sum[r.status] += 1;
+      sum.itemsTotal += r.qtyTotal;
+      sum.itemsMissing += r.missingQty || 0;
+      sum.itemsMismatch += r.mismatchQty || 0;
+    });
+    sum.ratePct = sum.total ? Math.round(sum.done * 100 / sum.total) : 0;
+    return sum;
+  }
+
+  function joinNames(arr) { return arr && arr.length ? arr.join('、') : ''; }
+
+  function progressText(points, checkins, asOf, opts) {
+    var rs = rows(points, checkins);
+    var s = summarize(points, checkins);
+    var L = [];
+    var suffix = (opts && opts.suffix != null) ? opts.suffix : '（演示数据）';
+    L.push('【施工进度】' + ((opts && opts.project) || META.project));
+    L.push((asOf || META.date) + ' · ' + s.total + ' 个点位 · 应装 ' + s.itemsTotal + ' 件' + suffix);
+    L.push('已完成 ' + s.done + ' · 缺项 ' + s.missing + ' · 与效果图不符 ' + s.mismatch + ' · 未开始 ' + s.wait + '（完成率 ' + s.ratePct + '%）');
+    var g;
+    g = rs.filter(function (r) { return r.status === 'mismatch'; });
+    if (g.length) {
+      L.push('');
+      L.push('✗ 与效果图不符 ' + g.length + ' 处');
+      g.forEach(function (r) {
+        var mm = [];
+        (r.items || []).forEach(function (it) {
+          if (it.status === 'mismatch') mm.push(it.name + ' ×' + (it.mism != null ? it.mism : it.qty));
+        });
+        L.push('- ' + r.id + ' ' + r.name + '（' + r.zoneName + '）：不符项 ' + (mm.length ? mm.join('、') : joinNames(r.mismatch)) +
+          (r.score != null ? '；相符度 ' + Math.round(r.score * 100) + '%' : ''));
+      });
+    }
+    g = rs.filter(function (r) { return r.status === 'missing'; });
+    if (g.length) {
+      L.push('');
+      L.push('⚠ 缺项 ' + g.length + ' 处');
+      g.forEach(function (r) {
+        var qty = [];
+        (r.items || []).forEach(function (it) {
+          if (it.status === 'missing') qty.push(it.name + ' ×' + (it.miss != null ? it.miss : it.qty));
+        });
+        if (!qty.length) {
+          var p = pointById(points, r.id);
+          r.missing.forEach(function (nm) {
+            var it = p && p.items.filter(function (x) { return x.name === nm; })[0];
+            qty.push(nm + ' ×' + (it ? it.qty : 1));
+          });
+        }
+        L.push('- ' + r.id + ' ' + r.name + '（' + r.zoneName + '）：缺 ' + qty.join('、'));
+      });
+    }
+    g = rs.filter(function (r) { return r.status === 'wait'; });
+    if (g.length) {
+      L.push('');
+      L.push('○ 未开始 ' + g.length + ' 处');
+      L.push('- ' + g.map(function (r) { return r.id + ' ' + r.name; }).join('、'));
+    }
+    g = rs.filter(function (r) { return r.status === 'done'; });
+    if (g.length) {
+      L.push('');
+      L.push('✓ 已完成 ' + g.length + ' 处');
+      L.push('- ' + g.map(function (r) { return r.id + ' ' + r.name; }).join('、'));
+    }
+    L.push('');
+    L.push('注：缺项 / 不符不计入已完成；照片只在本机比对' + ((opts && opts.foot) || '（演示数据）') + '。');
+    return L.join('\n');
+  }
+
+  function csvText(points, checkins) {
+    var rs = rows(points, checkins);
+    var s = summarize(points, checkins);
+    var out = ['序号,点位编号,点位名称,区域,状态,应装件数,缺项,不符项,相符度,打卡时间,备注'];
+    rs.forEach(function (r, i) {
+      out.push([
+        i + 1, r.id, r.name, r.zoneName, r.statusLabel, r.qtyTotal,
+        joinNames(r.missing), joinNames(r.mismatch),
+        r.score == null ? '' : Math.round(r.score * 100) + '%',
+        r.time, (r.note || '').replace(/[\r\n,]/g, ' ')
+      ].join(','));
+    });
+    out.push('');
+    out.push('汇总,' + '共 ' + s.total + ' 个点位,' + '已完成 ' + s.done + ',' + '缺项 ' + s.missing + ',' + '不符 ' + s.mismatch + ',' + '未开始 ' + s.wait + ',' + '完成率 ' + s.ratePct + '%,' + '应装 ' + s.itemsTotal + ' 件,');
+    return out.join('\r\n');
+  }
+
+  /* ---------- DIY：点位表 CSV（导入 / 下载样表）与自定义点位的自动绘图元素 ---------- */
+  var CSV_COLS = ['点位编号', '点位名称', '区域', '物料', '数量'];
+
+  function csvSplit(line) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (q) {
+        if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out;
+  }
+  function csvCell(x) {
+    var s = String(x == null ? '' : x);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function pointsToCsv(points) {
+    var L = [CSV_COLS.join(',')];
+    (points || []).forEach(function (p) {
+      (p.items || []).forEach(function (it) {
+        L.push([p.id, p.name, ZONE_NAMES[p.zone] || p.zone, it.name, it.qty].map(csvCell).join(','));
+      });
+    });
+    return L.join('\r\n');
+  }
+
+  /* 导入点位的自动绘图元素：按应装件数均分 720×480 画布，一件一块 panel */
+  function autoElems(items) {
+    var units = [];
+    (items || []).forEach(function (it, i) { for (var u = 0; u < it.qty; u++) units.push(i); });
+    var n = units.length;
+    if (!n) return [];
+    var PAL = ['#E7B24C', '#17262B', '#2F6FDB', '#1F7A4D', '#7A4FB5', '#B8791B', '#0F6E7A', '#3E6B2F'];
+    var cols = Math.max(1, Math.ceil(Math.sqrt(n * 1.6)));
+    var rows = Math.ceil(n / cols);
+    var x0 = 36, y0 = 46, x1 = 684, y1 = 438;
+    var cw = (x1 - x0) / cols, chh = (y1 - y0) / rows;
+    var elems = [];
+    units.forEach(function (ii, k) {
+      var cx = k % cols, cy = Math.floor(k / cols);
+      var w = Math.max(36, cw - 14), h = Math.max(40, Math.min(chh - 14, 150));
+      elems.push({
+        item: ii, kind: 'panel', text: (items[ii].name || '').slice(0, 6),
+        x: Math.round(x0 + cx * cw + (cw - w) / 2), y: Math.round(y0 + cy * chh + (chh - h) / 2),
+        w: Math.round(w), h: Math.round(h), color: PAL[ii % PAL.length]
+      });
+    });
+    return elems;
+  }
+
+  /* 解析点位表 CSV：表头可换列序，多余的列忽略；有任何一行不合格 → ok=false 且 points=[]（不覆盖原数据） */
+  function parsePointsCsv(text) {
+    var res = { ok: false, points: [], errors: [], rows: 0 };
+    function err(s) { if (res.errors.length < 12) res.errors.push(s); }
+    var raw = String(text == null ? '' : text).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
+    var lines = raw.split('\n');
+    var idx = null, byId = {}, order = [], MAXLEN = 40;
+    for (var i = 0; i < lines.length; i++) {
+      if (!lines[i].trim()) continue;
+      var cells = csvSplit(lines[i]).map(function (x) { return x.trim(); });
+      if (idx === null) {
+        var pos = {};
+        CSV_COLS.forEach(function (c) { pos[c] = cells.indexOf(c); });
+        var miss = CSV_COLS.filter(function (c) { return pos[c] < 0; });
+        if (miss.length) { err('第 1 行：表头缺少「' + miss.join('」「') + '」（应为 点位编号,点位名称,区域,物料,数量）'); break; }
+        idx = pos;
+        continue;
+      }
+      res.rows++;
+      if (res.rows > 600) { err('第 ' + (i + 1) + ' 行：超过 600 行上限，请只保留本项目点位'); break; }
+      var id = cells[idx['点位编号']] || '', nm = cells[idx['点位名称']] || '', zn = cells[idx['区域']] || '';
+      var mt = cells[idx['物料']] || '', qt = cells[idx['数量']] || '';
+      if (!id) { err('第 ' + (i + 1) + ' 行：点位编号为空'); continue; }
+      if (!/^[A-Za-z0-9_-]{1,10}$/.test(id)) { err('第 ' + (i + 1) + ' 行：点位编号「' + id + '」应为 1–10 位字母/数字/横线'); continue; }
+      if (!nm) { err('第 ' + (i + 1) + ' 行（' + id + '）：点位名称为空'); continue; }
+      if (nm.length > MAXLEN) { err('第 ' + (i + 1) + ' 行（' + id + '）：点位名称超过 ' + MAXLEN + ' 字'); continue; }
+      if (!zn) { err('第 ' + (i + 1) + ' 行（' + id + '）：区域为空'); continue; }
+      if (zn.length > 20) { err('第 ' + (i + 1) + ' 行（' + id + '）：区域超过 20 字'); continue; }
+      if (!mt) { err('第 ' + (i + 1) + ' 行（' + id + '）：物料为空'); continue; }
+      if (mt.length > MAXLEN) { err('第 ' + (i + 1) + ' 行（' + id + '）：物料超过 ' + MAXLEN + ' 字'); continue; }
+      if (!/^\d+$/.test(qt) || +qt < 1 || +qt > 999) { err('第 ' + (i + 1) + ' 行（' + id + '）：数量「' + qt + '」应为 1–999 的整数'); continue; }
+      if (byId[id]) {
+        if (byId[id].name !== nm) { err('第 ' + (i + 1) + ' 行：点位 ' + id + ' 的名称「' + nm + '」与前文「' + byId[id].name + '」不一致'); continue; }
+        if ((ZONE_NAMES[byId[id].zone] || byId[id].zone) !== zn) { err('第 ' + (i + 1) + ' 行：点位 ' + id + ' 的区域「' + zn + '」与前文不一致'); continue; }
+      } else {
+        if (order.length >= 60) { err('第 ' + (i + 1) + ' 行：超过 60 个点位上限'); break; }
+        byId[id] = { id: id, name: nm, zone: zn, items: [], _map: {} };
+        order.push(byId[id]);
+      }
+      var pt = byId[id];
+      if (pt._map[mt] != null) pt.items[pt._map[mt]].qty += +qt;
+      else { pt._map[mt] = pt.items.length; pt.items.push({ name: mt, qty: +qt }); }
+    }
+    if (!res.errors.length && idx === null) err('第 1 行：缺少表头（应为 点位编号,点位名称,区域,物料,数量）');
+    if (!res.errors.length && res.rows === 0) err('第 2 行：没有数据行');
+    if (res.errors.length) { res.ok = false; res.points = []; return res; }
+    res.points = order.map(function (p) {
+      var elems = autoElems(p.items);
+      return {
+        id: p.id, name: p.name, zone: p.zone, bg: '#EFE8D8', custom: true,
+        items: p.items, elems: elems,
+        demoMissing: elems.length - 1, demoMismatch: { el: 0, color: '#C0442C' }
+      };
+    });
+    res.ok = res.points.length > 0;
+    if (!res.ok) err('没有可用点位');
+    return res;
+  }
+
+  return {
+    VERSION: VERSION, META: META, ZONE_NAMES: ZONE_NAMES, STEP_LABELS: STEP_LABELS, MAX_STEPS: MAX_STEPS,
+    STATUS: STATUS, ITEM_T: ITEM_T, STD_RATIO: STD_RATIO, STD_FLOOR: STD_FLOOR, FULL_SCALE: FULL_SCALE,
+    POINTS: POINTS, SEED: SEED,
+    num: num, hexToRgb: hexToRgb, colorDist: colorDist, lumOf: lumOf, pad2: pad2, round1: round1,
+    bgRgb: bgRgb, pointById: pointById, clonePoints: clonePoints,
+    boxStats: boxStats, classify: classify, analyze: analyze,
+    statusOf: statusOf, rows: rows, summarize: summarize, progressText: progressText, csvText: csvText,
+    threshold: threshold, CSV_COLS: CSV_COLS, pointsToCsv: pointsToCsv, parsePointsCsv: parsePointsCsv, autoElems: autoElems
+  };
+});
+</script>
+<script>/* SAIG28 施工打卡 · 页面（IIFE，window.CheckinKit 对外） */
+(function () {
+  'use strict';
+  var E = window.CheckinEngine;
+  var W = 720, H = 480;
+
+  /* ================= 小工具 ================= */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
+    });
+  }
+  function lum(hex) { var c = E.hexToRgb(hex); return E.lumOf(c[0], c[1], c[2]); }
+  function inkOn(hex) { return lum(hex) > 150 ? '#17262B' : '#F4EFE2'; }
+  function shade(hex, k) {
+    var c = E.hexToRgb(hex);
+    return 'rgb(' + c.map(function (v) { return Math.max(0, Math.min(255, Math.round(v + k))); }).join(',') + ')';
+  }
+  function nowHHMM() {
+    var d = new Date();
+    return E.pad2(d.getHours()) + ':' + E.pad2(d.getMinutes());
+  }
+
+  /* ================= 画布基础 ================= */
+  function rr(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.arcTo(x + w, y, x + w, y + rad, rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+    ctx.lineTo(x + rad, y + h);
+    ctx.arcTo(x, y + h, x, y + h - rad, rad);
+    ctx.lineTo(x, y + rad);
+    ctx.arcTo(x, y, x + rad, y, rad);
+    ctx.closePath();
+  }
+  function frr(ctx, x, y, w, h, r, color) {
+    rr(ctx, x, y, w, h, r);
+    ctx.fillStyle = color; ctx.fill();
+  }
+  function t(ctx, s, x, y, size, color, align, weight) {
+    ctx.save();
+    ctx.font = (weight || 700) + ' ' + size + 'px "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(s), x, y);
+    ctx.restore();
+  }
+  function fitT(ctx, s, cx, cy, maxW, size, color, weight) {
+    ctx.save();
+    ctx.font = (weight || 800) + ' ' + size + 'px "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+    var w0 = ctx.measureText(String(s)).width;
+    var sz = size;
+    if (w0 > maxW && w0 > 0) sz = Math.max(8, size * maxW / w0);
+    ctx.font = (weight || 800) + ' ' + sz + 'px "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(s), cx, cy);
+    ctx.restore();
+  }
+
+  /* ================= 物料画法（720×480 坐标系） ================= */
+  function drawEl(ctx, el, color) {
+    var x = el.x, y = el.y, w = el.w, h = el.h, k = el.kind, i;
+    switch (k) {
+      case 'arch': {
+        var r = w / 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y + h); ctx.lineTo(x, y + r);
+        ctx.arc(x + r, y + r, r, Math.PI, 0);
+        ctx.lineTo(x + w, y + h); ctx.closePath();
+        ctx.fillStyle = color; ctx.fill();
+        ctx.strokeStyle = '#E7B24C'; ctx.lineWidth = 6; ctx.stroke();
+        var parts = String(el.text || '').split(' ');
+        t(ctx, parts[0] || '', x + w / 2, y + h * 0.44, 86, '#F3C969', 'center', 800);
+        t(ctx, parts.slice(1).join(' '), x + w / 2, y + h * 0.60, 46, '#F4EFE2', 'center', 700);
+        t(ctx, 'SPRING LAUNCH · 03.18', x + w / 2, y + h * 0.76, 21, '#E7B24C', 'center', 600);
+        break;
+      }
+      case 'sign': {
+        var bh = Math.round(h * 0.60);
+        ctx.fillStyle = '#20343A'; ctx.fillRect(x + w / 2 - 5, y + bh, 10, h - bh);
+        frr(ctx, x, y, w, bh, 6, color);
+        ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(x + 5, y + 4, w - 10, 3);
+        fitT(ctx, el.text || '', x + w / 2, y + bh / 2, w - 14, Math.min(bh * 0.36, w * 0.30), inkOn(color), 800);
+        break;
+      }
+      case 'carpet': {
+        frr(ctx, x, y, w, h, 5, color);
+        ctx.save(); rr(ctx, x, y, w, h, 5); ctx.clip();
+        ctx.strokeStyle = 'rgba(255,255,255,.26)'; ctx.lineWidth = 2;
+        for (i = x - w; i < x + w; i += 26) {
+          ctx.beginPath(); ctx.moveTo(i, y + h); ctx.lineTo(i + h, y); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#F3C969'; ctx.lineWidth = 2; rr(ctx, x + 4, y + 4, w - 8, h - 8, 3); ctx.stroke();
+        break;
+      }
+      case 'board': {
+        frr(ctx, x, y, w, h, 8, color);
+        if (el.accent) {
+          ctx.beginPath(); ctx.arc(x + w * 0.76, y + h * 0.42, Math.min(w, h) * 0.27, 0, Math.PI * 2);
+          ctx.fillStyle = el.accent; ctx.fill();
+        }
+        var col = inkOn(color);
+        fitT(ctx, el.text || '', x + w / 2, el.sub ? y + h * 0.42 : y + h / 2, w - 40, Math.min(h * 0.42, 140), col, 800);
+        if (el.sub) fitT(ctx, el.sub, x + w / 2, y + h * 0.68, w - 40, Math.min(h * 0.16, 34), col, 600);
+        break;
+      }
+      case 'desk': {
+        frr(ctx, x, y, w, h * 0.24, 4, color);
+        ctx.fillStyle = shade(color, 14); ctx.fillRect(x + 5, y + h * 0.24, w - 10, h * 0.56);
+        ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x + 18, y + h * 0.44); ctx.lineTo(x + w - 18, y + h * 0.44); ctx.stroke();
+        ctx.fillStyle = shade(color, -25); ctx.fillRect(x + 14, y + h * 0.80, 12, h * 0.20); ctx.fillRect(x + w - 26, y + h * 0.80, 12, h * 0.20);
+        ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x + 4, y + 3, w - 8, 3);
+        break;
+      }
+      case 'book': {
+        frr(ctx, x, y, w, h, 2, '#FBF7EC');
+        ctx.fillStyle = color; ctx.fillRect(x, y, w, h * 0.34);
+        ctx.strokeStyle = 'rgba(23,38,43,.30)'; ctx.lineWidth = 1.5;
+        for (i = 0; i < 2; i++) { ctx.beginPath(); ctx.moveTo(x + 6, y + h * 0.52 + i * 7); ctx.lineTo(x + w - 6, y + h * 0.52 + i * 7); ctx.stroke(); }
+        break;
+      }
+      case 'flower': {
+        var cx = x + w / 2, cy = y + h / 2, r0 = Math.min(w, h) * 0.20;
+        for (i = 0; i < 6; i++) {
+          ctx.beginPath(); ctx.arc(cx + Math.cos(i * Math.PI / 3) * r0, cy + Math.sin(i * Math.PI / 3) * r0, r0 * 0.82, 0, Math.PI * 2);
+          ctx.fillStyle = color; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, r0 * 0.62, 0, Math.PI * 2); ctx.fillStyle = '#F3C969'; ctx.fill();
+        break;
+      }
+      case 'stage': {
+        frr(ctx, x, y, w, h, 5, color);
+        ctx.strokeStyle = 'rgba(23,38,43,.35)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x, y + h * 0.5); ctx.lineTo(x + w, y + h * 0.5); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(x, y, w, 4);
+        break;
+      }
+      case 'speaker': {
+        frr(ctx, x, y, w, h, 5, color);
+        for (i = 0; i < 2; i++) {
+          var cy2 = y + h * (i ? 0.70 : 0.32);
+          ctx.beginPath(); ctx.arc(x + w / 2, cy2, w * 0.30, 0, Math.PI * 2);
+          ctx.fillStyle = '#0A1417'; ctx.fill();
+          ctx.strokeStyle = 'rgba(237,242,235,.25)'; ctx.lineWidth = 2; ctx.stroke();
+        }
+        break;
+      }
+      case 'podium': {
+        frr(ctx, x, y, w, h * 0.14, 2, color);
+        ctx.fillStyle = shade(color, -22); ctx.fillRect(x + 4, y + h * 0.14, w - 8, h * 0.86);
+        fitT(ctx, 'SPEAKER', x + w / 2, y + h * 0.56, w - 18, h * 0.15, '#17262B', 800);
+        break;
+      }
+      case 'panel': {
+        ctx.fillStyle = '#5C6268'; ctx.fillRect(x + 10, y + h * 0.82, 8, h * 0.18); ctx.fillRect(x + w - 18, y + h * 0.82, 8, h * 0.18);
+        frr(ctx, x, y, w, h * 0.82, 5, color);
+        fitT(ctx, el.text || '', x + w / 2, y + h * 0.41, w - 24, Math.min(h * 0.2, 38), inkOn(color), 800);
+        break;
+      }
+      case 'table': {
+        frr(ctx, x, y + h * 0.24, 18, h * 0.56, 4, '#2C4A4F');
+        frr(ctx, x + w - 18, y + h * 0.24, 18, h * 0.56, 4, '#2C4A4F');
+        frr(ctx, x + 10, y + h * 0.10, w - 20, h * 0.26, 6, color);
+        ctx.fillStyle = shade(color, -20); ctx.fillRect(x + w / 2 - 5, y + h * 0.36, 10, h * 0.5);
+        break;
+      }
+      case 'light': {
+        ctx.beginPath(); ctx.moveTo(x + w * 0.30, y + h * 0.4); ctx.lineTo(x + w * 0.70, y + h * 0.4);
+        ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath();
+        ctx.fillStyle = 'rgba(243,201,105,.22)'; ctx.fill();
+        frr(ctx, x, y, w, h * 0.42, 4, color);
+        break;
+      }
+      case 'tea': {
+        frr(ctx, x, y, w, h * 0.34, 5, color);
+        ctx.fillStyle = shade(color, -18); ctx.fillRect(x + 10, y + h * 0.34, 8, h * 0.55); ctx.fillRect(x + w - 18, y + h * 0.34, 8, h * 0.55);
+        ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(x + 6, y + 3, w - 12, 3);
+        break;
+      }
+      case 'plant': {
+        ctx.fillStyle = '#2E7D55';
+        ctx.beginPath(); ctx.ellipse(x + w * 0.5, y + h * 0.30, w * 0.20, h * 0.26, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x + w * 0.30, y + h * 0.34, w * 0.14, h * 0.22, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x + w * 0.70, y + h * 0.34, w * 0.14, h * 0.22, 0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#17262B';
+        ctx.beginPath(); ctx.moveTo(x + w * 0.18, y + h * 0.55); ctx.lineTo(x + w * 0.82, y + h * 0.55);
+        ctx.lineTo(x + w * 0.72, y + h); ctx.lineTo(x + w * 0.28, y + h); ctx.closePath(); ctx.fill();
+        break;
+      }
+      case 'chair': {
+        frr(ctx, x, y, w, h * 0.60, 6, color);
+        frr(ctx, x + 2, y + h * 0.50, w - 4, h * 0.32, 4, shade(color, 16));
+        ctx.fillStyle = shade(color, -20); ctx.fillRect(x + 6, y + h * 0.83, 8, h * 0.17); ctx.fillRect(x + w - 14, y + h * 0.83, 8, h * 0.17);
+        break;
+      }
+      case 'teatable': {
+        frr(ctx, x, y, w, h * 0.22, 4, color);
+        ctx.fillStyle = shade(color, 16); ctx.fillRect(x + 6, y + h * 0.22, w - 12, h * 0.60);
+        ctx.fillStyle = shade(color, -20); ctx.fillRect(x + 18, y + h * 0.82, 10, h * 0.18); ctx.fillRect(x + w - 28, y + h * 0.82, 10, h * 0.18);
+        break;
+      }
+      case 'cloth': {
+        frr(ctx, x, y, w, h, 6, color);
+        for (i = 0; i < 8; i++) {
+          ctx.beginPath(); ctx.arc(x + w * (i + 0.5) / 8, y + h, h * 0.28, 0, Math.PI);
+          ctx.fillStyle = color; ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(x + 4, y + 4, w - 8, 4);
+        break;
+      }
+      case 'card': {
+        ctx.beginPath(); ctx.moveTo(x + 6, y); ctx.lineTo(x + w - 6, y); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath();
+        ctx.fillStyle = '#FBF7EC'; ctx.fill();
+        ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
+        fitT(ctx, el.text || '', x + w / 2, y + h * 0.55, w - 18, h * 0.52, '#17262B', 800);
+        break;
+      }
+      case 'mic': {
+        ctx.fillStyle = '#22343A'; ctx.fillRect(x + w / 2 - 3, y + h * 0.45, 6, h * 0.52);
+        ctx.beginPath(); ctx.ellipse(x + w / 2, y + h * 0.97, w * 0.40, h * 0.055, 0, 0, Math.PI * 2); ctx.fillStyle = '#22343A'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x + w / 2, y + h * 0.25, w * 0.24, h * 0.20, 0, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+        break;
+      }
+      case 'seat': {
+        frr(ctx, x, y, w, h * 0.60, 6, color);
+        ctx.fillStyle = shade(color, 18); ctx.fillRect(x, y + h * 0.48, w, h * 0.22);
+        ctx.fillStyle = shade(color, -22); ctx.fillRect(x + 8, y + h * 0.70, 10, h * 0.30); ctx.fillRect(x + w - 18, y + h * 0.70, 10, h * 0.30);
+        break;
+      }
+      case 'rack': {
+        ctx.strokeStyle = '#20343A'; ctx.lineWidth = 6; ctx.beginPath();
+        ctx.moveTo(x + w * 0.5, y + h * 0.8); ctx.lineTo(x + w * 0.2, y + h);
+        ctx.moveTo(x + w * 0.5, y + h * 0.8); ctx.lineTo(x + w * 0.8, y + h); ctx.stroke();
+        frr(ctx, x, y, w, h * 0.86, 4, color);
+        ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.fillRect(x + 10, y + 10, w - 20, h * 0.86 - 20);
+        fitT(ctx, '礼品', x + w / 2, y + h * 0.42, w - 32, h * 0.2, '#17262B', 800);
+        break;
+      }
+      case 'sticker': {
+        ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, w / 2, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
+        ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, w * 0.30, 0, Math.PI * 2); ctx.fillStyle = '#FBF7EC'; ctx.fill();
+        break;
+      }
+      case 'lightstand': {
+        frr(ctx, x, y, w, h * 0.20, 6, color);
+        for (i = 0; i < 5; i++) {
+          ctx.beginPath(); ctx.arc(x + w * (i + 0.5) / 5, y + h * 0.36, w * 0.042, 0, Math.PI * 2);
+          ctx.fillStyle = '#F3C969'; ctx.fill();
+        }
+        break;
+      }
+      case 'mixer': {
+        ctx.beginPath(); ctx.moveTo(x + 10, y); ctx.lineTo(x + w - 10, y);
+        ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath();
+        ctx.fillStyle = color; ctx.fill();
+        ctx.fillStyle = '#F3C969';
+        for (var r2 = 0; r2 < 2; r2++) {
+          for (var c2 = 0; c2 < 6; c2++) {
+            ctx.beginPath(); ctx.arc(x + w * (0.14 + c2 * 0.145), y + h * (0.26 + r2 * 0.34), 4, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        break;
+      }
+      case 'stand': {
+        ctx.fillStyle = color; ctx.fillRect(x + w * 0.35, y + h * 0.30, w * 0.30, h * 0.70);
+        ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.26, w * 0.42, 0, Math.PI * 2); ctx.fillStyle = shade(color, 10); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + w * 0.5, y + h * 0.26, w * 0.20, 0, Math.PI * 2); ctx.fillStyle = '#C0442C'; ctx.fill();
+        break;
+      }
+      case 'banner': {
+        frr(ctx, x - 4, y, w + 8, 10, 2, '#20343A');
+        frr(ctx, x, y + 8, w, h * 0.84, 4, color);
+        var s2 = String(el.text || '');
+        for (i = 0; i < s2.length; i++) {
+          t(ctx, s2[i], x + w / 2, y + h * 0.22 + i * h * 0.18, Math.min(w * 0.58, h * 0.18), inkOn(color), 'center', 800);
+        }
+        frr(ctx, x - 2, y + h * 0.92, w + 4, h * 0.08, 2, '#20343A');
+        break;
+      }
+      default: {
+        frr(ctx, x, y, w, h, 4, color);
+      }
+    }
+  }
+
+  /* 场景：效果图（variant ok）或现场示例照（variant 改） */
+  function paintScene(ctx, p, o) {
+    o = o || {};
+    var variant = o.variant || 'ok';
+    ctx.save();
+    ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = p.bg === '#16262B' ? 0.07 : 0.05; ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+    for (var i = -H; i < W; i += 26) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + H, H); ctx.stroke(); }
+    ctx.restore();
+    for (var k = 0; k < p.elems.length; k++) {
+      if (variant === 'missing' && k === p.demoMissing) continue;
+      var el = p.elems[k];
+      var color = el.color;
+      if (variant === 'mismatch' && p.demoMismatch && k === p.demoMismatch.el) color = p.demoMismatch.color;
+      drawEl(ctx, el, color);
+    }
+    if (o.site) photoFx(ctx, p);
+    ctx.restore();
+  }
+
+  /* 现场照质感：确定性细噪点 + 轻微暗角（不改变几何，只让"现场"不像矢量图） */
+  function photoFx(ctx, p) {
+    var img = ctx.getImageData(0, 0, W, H), d = img.data;
+    var s = (12345 + (parseInt(String(p.id).replace(/\D/g, ''), 10) || 1) * 7919) >>> 0;
+    for (var y = 0; y < H; y++) {
+      var vy = (y - H / 2) / (H / 2);
+      for (var x = 0; x < W; x++) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        var n = ((s >>> 24) / 255 - 0.5) * 9;
+        var vx = (x - W / 2) / (W / 2);
+        var v = 1 - 0.04 * (vx * vx + vy * vy);
+        var i = (y * W + x) * 4;
+        d[i] = Math.max(0, Math.min(255, d[i] * v + n));
+        d[i + 1] = Math.max(0, Math.min(255, d[i + 1] * v + n));
+        d[i + 2] = Math.max(0, Math.min(255, d[i + 2] * v + n));
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  /* ================= 状态 ================= */
+  var DEFAULTS = {
+    brand: '蜂鸟创意', appName: '施工打卡 · 现场验收',
+    project: '2026 春日品牌发布会（示例）', primary: '#16333A', itemT: 26, pin: ''
+  };
+  var LS_CFG = 'saig28_diy_v1', LS_PTS = 'saig28_points_v1', LS_LOG = 'saig28_log_v1';
+  var LS_STATS = 'saig28_stats_v1', LS_DISC = 'saig28_new_v1', LS_SEEN = 'saig28_seen_v1';
+  var state = {
+    tab: 'checkin', step: 1, pointId: null, variant: 'ok',
+    photo: null, photoResult: null, note: '',
+    checkins: {}, dialog: null, toast: '', flash: null,
+    diy: { brand: DEFAULTS.brand, appName: DEFAULTS.appName, project: DEFAULTS.project, primary: DEFAULTS.primary, itemT: DEFAULTS.itemT, pin: DEFAULTS.pin },
+    points: [], pointsSource: 'default', pinOk: false, log: [], importErr: null, importOk: '',
+    stats: { streak: 1, total: 0 }, newIdx: 0, setupSeen: false, undoTip: false, busy: false
+  };
+  var rc = {};      /* 结果缓存：id|variant|阈值 */
+  var toastTimer = null;
+
+  /* ================= 本机存储 / DIY 设置 ================= */
+  function lsGet(k) { try { return window.localStorage ? window.localStorage.getItem(k) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) { } }
+  function lsDel(k) { try { if (window.localStorage) window.localStorage.removeItem(k); } catch (e) { } }
+  function cloneDiy() { return { brand: DEFAULTS.brand, appName: DEFAULTS.appName, project: DEFAULTS.project, primary: DEFAULTS.primary, itemT: DEFAULTS.itemT, pin: DEFAULTS.pin }; }
+  function hexOk(c) { return /^#[0-9a-fA-F]{6}$/.test(String(c || '')); }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + E.pad2(d.getMonth() + 1) + '-' + E.pad2(d.getDate()) + ' ' + E.pad2(d.getHours()) + ':' + E.pad2(d.getMinutes());
+  }
+  function saveDiy() { lsSet(LS_CFG, JSON.stringify(state.diy)); }
+  function loadSettings() {
+    var d = {};
+    try { d = JSON.parse(lsGet(LS_CFG) || 'null') || {}; } catch (e) { d = {}; }
+    var s = cloneDiy();
+    ['brand', 'appName', 'project'].forEach(function (k) {
+      if (typeof d[k] === 'string' && d[k].trim()) s[k] = d[k].trim().slice(0, 40);
+    });
+    if (hexOk(d.primary)) s.primary = d.primary;
+    if (d.itemT != null && isFinite(+d.itemT)) s.itemT = Math.max(5, Math.min(80, Math.round(+d.itemT)));
+    if (typeof d.pin === 'string' && /^(\d{4,8})?$/.test(d.pin)) s.pin = d.pin;
+    state.diy = s;
+  }
+  function loadPoints() {
+    state.points = E.clonePoints(); state.pointsSource = 'default';
+    var raw = lsGet(LS_PTS);
+    if (!raw) return;
+    try {
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length && arr.every(function (p) {
+        return p && typeof p.id === 'string' && Array.isArray(p.items) && p.items.length && Array.isArray(p.elems) && p.elems.length;
+      })) { state.points = arr; state.pointsSource = 'custom'; }
+    } catch (e) { /* 坏数据忽略，用内置点位 */ }
+  }
+  function loadLog() {
+    var arr = [];
+    try { arr = JSON.parse(lsGet(LS_LOG) || '[]'); } catch (e) { arr = []; }
+    state.log = Array.isArray(arr) ? arr.slice(-200) : [];
+  }
+  function logEvent(act, det) {
+    state.log.push({ t: stamp(), who: state.diy.pin ? '管理员' : '本机用户', act: String(act || ''), det: String(det || '') });
+    if (state.log.length > 200) state.log = state.log.slice(-200);
+    lsSet(LS_LOG, JSON.stringify(state.log));
+  }
+  function srcLabel() { return state.pointsSource === 'custom' ? '自定义点位表' : '演示数据 · 自拟示例'; }
+  function pOpts() {
+    return state.pointsSource === 'custom'
+      ? { project: state.diy.project, suffix: '（自定义点位表）', foot: '（本机数据）' }
+      : { project: state.diy.project };
+  }
+  function progressTextNow() { return E.progressText(state.points, state.checkins, E.META.date + ' ' + nowHHMM(), pOpts()); }
+  function applyTheme() {
+    var c = state.diy.primary || DEFAULTS.primary;
+    var hd = document.querySelector('.topbar');
+    document.documentElement.style.setProperty('--teal', c);
+    if (hd) { hd.style.background = c; hd.style.color = inkOn(c); }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', c);
+    var bb = document.querySelector('.brand b'), bi = document.querySelector('.brand i');
+    if (bb) bb.textContent = state.diy.brand || DEFAULTS.brand;
+    if (bi) bi.textContent = state.diy.appName || DEFAULTS.appName;
+    document.title = (state.diy.brand || DEFAULTS.brand) + ' · ' + (state.diy.appName || DEFAULTS.appName) + (state.pointsSource === 'custom' ? '' : '（演示数据）');
+  }
+  function previewText() {
+    return '<b>' + esc(state.diy.brand || DEFAULTS.brand) + '</b><i> · ' + esc(state.diy.appName || DEFAULTS.appName) + '</i><br>项目：' + esc(state.diy.project || DEFAULTS.project) + ' · 阈值 ' + state.diy.itemT;
+  }
+  function updatePreview() {
+    var pv = document.getElementById('diyPreview');
+    if (pv) pv.innerHTML = previewText();
+  }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + E.pad2(d.getMonth() + 1) + '-' + E.pad2(d.getDate());
+  }
+  function loadStats() {
+    var o = { last: '', streak: 0, total: 0 };
+    try { o = JSON.parse(lsGet(LS_STATS) || 'null') || o; } catch (e) { }
+    if (!isFinite(+o.total)) o.total = 0;
+    if (!isFinite(+o.streak)) o.streak = 0;
+    var y = new Date(Date.now() - 86400000);
+    var today = todayStr(), yest = y.getFullYear() + '-' + E.pad2(y.getMonth() + 1) + '-' + E.pad2(y.getDate());
+    if (o.last === today) { if (!o.streak) o.streak = 1; }
+    else if (o.last === yest) o.streak = (o.streak || 1) + 1;
+    else o.streak = 1;
+    o.last = today;
+    state.stats = { streak: o.streak, total: o.total };
+    lsSet(LS_STATS, JSON.stringify(o));
+  }
+
+  function freshCanvas() {
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    return c;
+  }
+  function getResult(p, variant) {
+    var key = p.id + '|' + variant + '|' + state.diy.itemT;
+    if (rc[key]) return rc[key];
+    var eff = freshCanvas(), site = freshCanvas();
+    var ec = eff.getContext('2d', { willReadFrequently: true });
+    var sc = site.getContext('2d', { willReadFrequently: true });
+    paintScene(ec, p, { variant: 'ok' });
+    paintScene(sc, p, { variant: variant, site: true });
+    var r = E.analyze(ec.getImageData(0, 0, W, H), sc.getImageData(0, 0, W, H), W, H, p, { itemT: state.diy.itemT });
+    rc[key] = r;
+    return r;
+  }
+
+  function buildSeed() {
+    state.checkins = {};
+    if (state.pointsSource !== 'default') return;
+    E.SEED.forEach(function (s) {
+      var p = E.pointById(state.points, s.id);
+      if (!p) return;
+      var r = getResult(p, s.variant);
+      state.checkins[s.id] = {
+        variant: s.variant, time: s.time, note: '',
+        score: r.score, items: r.items, missing: r.missing, mismatch: r.mismatch, verdict: r.verdict
+      };
+    });
+  }
+
+  function rowOf(id) {
+    var rs = E.rows(state.points, state.checkins);
+    for (var i = 0; i < rs.length; i++) if (rs[i].id === id) return rs[i];
+    return null;
+  }
+
+  function paintThumb(cv, p) {
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    paintScene(ctx, p, { variant: 'ok' });
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  function paintSiteInto(cv, p) {
+    var ctx = cv.getContext('2d');
+    if (state.photo && state.photo.canvas) {
+      ctx.drawImage(state.photo.canvas, 0, 0, cv.width, cv.height);
+    } else {
+      ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+      paintScene(ctx, p, { variant: state.variant, site: true });
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+  }
+
+  /* ================= 图标 ================= */
+  var ICON = {
+    cam: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>',
+    bars: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19v-7M12 19V5M19 19v-10"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+    book: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M8 8.5h6M8 12h6"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>'
+  };
+  var BRAND = '<svg class="bm" viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#E7B24C"/><path d="M8 13h5l2-3h6l2 3h5v13H8z" fill="#17262B"/><circle cx="18" cy="19.5" r="4" fill="#E7B24C" stroke="#F7F2E6" stroke-width="1.6"/></svg>';
+
+  /* ================= 顶栏 / 底栏 / 步骤条 ================= */
+  function topbar() {
+    return '<header class="topbar">' + BRAND
+      + '<div class="brand"><b>' + esc(state.diy.brand || DEFAULTS.brand) + '</b><i>' + esc(state.diy.appName || DEFAULTS.appName) + '</i></div>'
+      + '<span class="chip">' + esc(srcLabel()) + '</span></header>';
+  }
+  function tabbar() {
+    var s = E.summarize(state.points, state.checkins);
+    var pend = s.wait + s.missing + s.mismatch;
+    var items = [
+      { id: 'checkin', label: '打卡', icon: ICON.cam },
+      { id: 'progress', label: '进度', icon: ICON.bars, badge: pend },
+      { id: 'points', label: '点位', icon: ICON.pin },
+      { id: 'help', label: '说明', icon: ICON.book },
+      { id: 'setup', label: '设置', icon: ICON.gear, isNew: !state.setupSeen }
+    ];
+    return '<nav class="tabbar">' + items.map(function (it) {
+      return '<button class="tab' + (state.tab === it.id ? ' on' : '') + '" data-tab="' + it.id + '">'
+        + '<span class="ticon">' + it.icon + (it.badge ? '<i class="tbadge">' + it.badge + '</i>' : '') + (it.isNew ? '<i class="tnew">新</i>' : '') + '</span>'
+        + '<span>' + it.label + '</span></button>';
+    }).join('') + '</nav>';
+  }
+  function steps(n) {
+    return '<div class="steps">' + E.STEP_LABELS.map(function (l, i) {
+      var k = i + 1;
+      var cls = k < n ? 'done' : (k === n ? 'on' : '');
+      return '<span class="st ' + cls + '"><i>' + (k < n ? '✓' : k) + '</i>' + l + '</span>' + (k < 3 ? '<em>›</em>' : '');
+    }).join('') + '</div>';
+  }
+
+  /* ================= 打卡 · 第 1 步 ================= */
+  function vStep1() {
+    var s = E.summarize(state.points, state.checkins);
+    var rs = E.rows(state.points, state.checkins);
+    var order = { mismatch: 0, missing: 1, wait: 2, done: 3 };
+    var sorted = rs.slice().sort(function (a, b) { return (order[a.status] - order[b.status]) || a.id.localeCompare(b.id); });
+    lastList = sorted.map(function (r) { return r.id; });
+    var d = DISCOVER[state.newIdx % DISCOVER.length];
+    var h = '';
+    h += '<div class="disc"><span class="dstar">今天的新发现</span><span class="dtxt"><b>' + esc(d.t) + '</b>' + esc(d.d) + '</span>'
+      + '<button class="dnext" data-action="next-disc">下一条 →</button></div>';
+    h += '<section class="hero">'
+      + '<div class="hero-l"><span class="hk">' + esc(state.diy.project || DEFAULTS.project) + '</span>'
+      + '<b class="hv">' + s.ratePct + '<i>%</i></b>'
+      + '<span class="hs">已完成 ' + s.done + ' / ' + s.total + ' 个点位 · 应装 ' + s.itemsTotal + ' 件</span></div>'
+      + '<div class="hero-r"><div class="hbar"><i style="width:' + s.ratePct + '%"></i></div>'
+      + '<div class="hchips"><span class="c-ok">✓ ' + s.done + '</span><span class="c-miss">⚠ ' + s.missing + '</span><span class="c-bad">✗ ' + s.mismatch + '</span><span class="c-wait">○ ' + s.wait + '</span></div>'
+      + '<span class="hnote">现场自检 · ' + esc(srcLabel()) + '</span></div></section>';
+    h += '<div class="statline"><span>本机连续使用 <b>' + state.stats.streak + '</b> 天 · 累计打卡 <b>' + state.stats.total + '</b> 次</span><span>按 <kbd>?</kbd> 看快捷键</span></div>';
+    h += steps(1);
+    h += '<div class="sech"><h2>选点位</h2><span>待处理 ' + (s.wait + s.missing + s.mismatch) + ' 个 · 点一下进入拍照</span></div>';
+    h += '<div class="plist">';
+    sorted.forEach(function (r) {
+      h += '<button class="prow" data-action="open-point" data-id="' + r.id + '">'
+        + '<canvas class="pthumb" data-thumb="' + r.id + '" width="222" height="148"></canvas>'
+        + '<span class="pinfo"><b>' + r.id + ' ' + esc(r.name) + '</b><i>' + esc(r.zoneName) + ' · 应装 ' + r.qtyTotal + ' 件'
+        + (r.time ? ' · 已打卡 ' + r.time : '') + '</i></span>'
+        + '<span class="pstat"><em class="pill ' + r.status + '">' + r.statusLabel + '</em>' + (r.score != null ? '<i>' + Math.round(r.score * 100) + '%</i>' : '') + '</span>'
+        + '</button>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ================= 打卡 · 第 2 步 ================= */
+  function optBtn(v, label) {
+    var on = (!state.photo && state.variant === v);
+    return '<button class="opt' + (on ? ' on' : '') + '" data-action="pick-sample" data-v="' + v + '">' + label + '</button>';
+  }
+  function vStep2(p) {
+    var row = rowOf(p.id);
+    var h = '';
+    h += '<button class="backlink" data-action="step-back">← 重选点位</button>';
+    h += steps(2);
+    h += '<div class="phead"><canvas class="pthumb" data-thumb="' + p.id + '" width="222" height="148"></canvas>'
+      + '<div class="phm"><b>' + p.id + ' ' + esc(p.name) + '</b><i>' + esc(E.ZONE_NAMES[p.zone] || p.zone) + ' · 应装 ' + row.qtyTotal + ' 件 · 对照效果图</i></div>'
+      + '<em class="pill ' + row.status + '">' + row.statusLabel + '</em></div>';
+    h += '<div class="shotwrap"><canvas id="siteCanvas" width="720" height="480"></canvas>'
+      + '<span class="shot-tag">' + (state.photo ? '现场照 · 实拍' : '现场照 · 示例') + '</span></div>';
+    h += '<div class="sech"><h2>② 拍照</h2><span>选示例照，或用手机实拍</span></div>';
+    h += '<div class="opts">' + optBtn('ok', '正常') + optBtn('missing', '缺项（少 1 项）') + optBtn('mismatch', '不符（错色 1 项）') + '</div>';
+    h += '<div class="two"><button class="btn ghost" data-action="pick-photo">上传实拍照片</button>'
+      + '<button class="btn gold" data-action="to-review">下一步：比对确认 →</button></div>';
+    h += '<p class="hint">示例照由内置模板模拟：正常＝与效果图一致；缺项＝少装 1 项；不符＝某件物料颜色与效果图不同。实拍请正对点位、光线充足。</p>';
+    return h;
+  }
+
+  /* ================= 打卡 · 第 3 步 ================= */
+  function verdictTitle(r) {
+    if (r.verdict === 'done') return '比对通过 · 与效果图一致';
+    if (r.verdict === 'missing') return '缺项 · ' + r.missingQty + ' 件未装';
+    return '与效果图不符 · ' + r.mismatchQty + ' 件异常';
+  }
+  function vStep3(p) {
+    var r = state.photoResult || getResult(p, state.variant);
+    var v = r.verdict;
+    var h = '';
+    h += '<button class="backlink" data-action="step-back">← 重新拍照</button>';
+    h += steps(3);
+    h += '<div class="verdict ' + v + '"><span class="vseal">' + (v === 'done' ? '✓' : (v === 'missing' ? '!' : '✗')) + '</span>'
+      + '<div><b>' + verdictTitle(r) + '</b><i>相符度 ' + Math.round(r.score * 100) + '% · 最大项差 ' + r.worstDiff + '（阈值 ' + state.diy.itemT + '）· ' + r.items.length + ' 项逐件核对</i></div></div>';
+    h += '<div class="pair">'
+      + '<div class="pcell"><canvas data-pair="eff" data-id="' + p.id + '" width="360" height="240"></canvas><span>效果图</span></div>'
+      + '<div class="pcell"><canvas data-pair="site" data-id="' + p.id + '" width="360" height="240"></canvas><span>现场照</span></div>'
+      + '</div>';
+    h += '<div class="sech"><h2>逐件核对</h2><span>按点位清单自动比对</span></div>';
+    h += '<ul class="vlist">';
+    r.items.forEach(function (it) {
+      h += '<li class="' + it.status + '"><span class="vn">' + E.pad2(it.idx + 1) + '</span><b>' + esc(it.name) + '</b><em>×' + it.qty + '</em>'
+        + '<span class="vtag">' + (it.status === 'ok' ? '相符' : (it.status === 'missing' ? (it.miss && it.miss < it.qty ? '缺 ' + it.miss + ' 件' : '缺项') : '不符')) + '</span></li>';
+    });
+    h += '</ul>';
+    h += '<label class="notel"><span>备注（选填）</span><input id="noteInput" class="note" maxlength="60" placeholder="例：展板在车上，15 分钟后补" value="' + esc(state.note) + '"></label>';
+    h += '<button class="btn gold big" data-action="submit">提交打卡</button>';
+    h += '<p class="hint">提交后写入进度表；判定为提示，现场如有疑问请人工确认。数据只在本页内存中，不上传。</p>';
+    return h;
+  }
+
+  /* ================= 进度表 ================= */
+  function seg(cls, n, total) {
+    var p = total ? n * 100 / total : 0;
+    return p > 0 ? '<i class="sg-' + cls + '" style="width:' + p + '%"></i>' : '';
+  }
+  function scell(cls, label, n) {
+    return '<span class="scell"><em class="sg-' + cls + '"></em>' + label + ' <b>' + n + '</b></span>';
+  }
+  function icard(r) {
+    var p = E.pointById(state.points, r.id);
+    var detail = '';
+    if (r.status === 'mismatch') {
+      detail = '不符项：' + r.mismatch.join('、') + ' · 相符度 ' + Math.round(r.score * 100) + '%';
+    } else {
+      var mm = (r.items || []).filter(function (it) { return it.status === 'missing'; }).map(function (it) {
+        return it.name + ' ×' + (it.miss != null ? it.miss : it.qty);
+      });
+      if (!mm.length) mm = r.missing.map(function (nm) {
+        var it = p.items.filter(function (x) { return x.name === nm; })[0];
+        return nm + ' ×' + (it ? it.qty : 1);
+      });
+      detail = '缺：' + mm.join('、');
+    }
+    return '<button class="icard ' + r.status + '" data-action="open-point" data-id="' + r.id + '">'
+      + '<span class="iico">' + (r.status === 'mismatch' ? '✗' : '!') + '</span>'
+      + '<span class="imain"><b>' + r.id + ' ' + esc(r.name) + '</b><i>' + esc(detail) + '</i></span>'
+      + '<span class="igo">去打卡 →</span></button>';
+  }
+  function vProgress() {
+    var s = E.summarize(state.points, state.checkins);
+    var rs = E.rows(state.points, state.checkins);
+    var issu = rs.filter(function (r) { return r.status === 'mismatch' || r.status === 'missing'; });
+    var h = '';
+    h += '<div class="sech top"><h2>施工进度</h2><span>' + esc(E.META.date) + ' ' + nowHHMM() + ' · ' + esc(srcLabel()) + '</span></div>';
+    h += '<div class="sumbig"><div class="sbl"><span>完成率</span><b>' + s.ratePct + '<i>%</i></b>'
+      + '<span class="sbs">已完成 ' + s.done + ' / ' + s.total + ' 个点位</span></div>'
+      + '<div class="sbr"><div class="seg">' + seg('done', s.done, s.total) + seg('mismatch', s.mismatch, s.total)
+      + seg('missing', s.missing, s.total) + seg('wait', s.wait, s.total) + '</div>'
+      + '<div class="sg4">' + scell('done', '已完成', s.done) + scell('mismatch', '不符', s.mismatch)
+      + scell('missing', '缺项', s.missing) + scell('wait', '未开始', s.wait) + '</div>'
+      + '<span class="sbn">应装 ' + s.itemsTotal + ' 件 · 缺 ' + s.itemsMissing + ' 件 · 不符 ' + s.itemsMismatch + ' 件</span></div></div>';
+    h += '<div class="acts"><button class="btn sm" data-action="open-text">生成进度文字</button>'
+      + '<button class="btn sm" data-action="export-csv">导出 CSV</button></div>';
+    h += '<div class="acts"><button class="btn sm" data-action="undo-submit"' + (undoStack.length ? '' : ' disabled') + '>撤销上一次提交</button>'
+      + '<button class="btn sm" data-action="one-pack">一键导出整包</button></div>';
+    h += '<div class="sech"><h2>要处理 · ' + issu.length + ' 处</h2><span>点一行去打卡</span></div>';
+    h += issu.length ? issu.map(icard).join('') : '<p class="hint">全部点位已完成。</p>';
+    h += '<div class="sech"><h2>全部点位</h2><span>' + s.total + ' 个</span></div>';
+    h += '<div class="grows">' + rs.map(function (r) {
+      return '<button class="grow' + (state.flash === r.id ? ' flash' : '') + '" data-action="open-point" data-id="' + r.id + '">'
+        + '<span class="gid">' + r.id + '</span><span class="gnm">' + esc(r.name) + '<i>' + esc(r.zoneName) + '</i></span>'
+        + '<span class="gt">' + (r.time || '—') + '</span><em class="pill ' + r.status + '">' + r.statusLabel + '</em></button>';
+    }).join('') + '</div>';
+    h += '<p style="font-size:10px;line-height:1.6;color:#8B8371;margin:8px 2px 0">口径：有任一「不符」→ 与效果图不符；否则有「缺项」→ 缺项；全部相符且无漏装 → 已完成。缺项 / 不符不计入已完成。</p>';
+    return h;
+  }
+
+  /* ================= 点位清单 ================= */
+  function vPoints() {
+    var total = state.points.reduce(function (s, p) { return s + p.items.reduce(function (a, b) { return a + b.qty; }, 0); }, 0);
+    var h = '<div class="sech top"><h2>点位清单</h2><span>' + state.points.length + ' 个点位 · ' + total + ' 件 · ' + esc(srcLabel()) + '</span></div>';
+    state.points.forEach(function (p) {
+      var row = rowOf(p.id);
+      h += '<div class="pcard"><div class="pct"><canvas class="pthumb2" data-thumblg="' + p.id + '" width="360" height="240"></canvas>'
+        + '<div class="pcm"><b>' + p.id + ' ' + esc(p.name) + '</b><i>' + esc(E.ZONE_NAMES[p.zone] || p.zone) + ' · 应装 ' + row.qtyTotal + ' 件</i></div>'
+        + '<em class="pill ' + row.status + '">' + row.statusLabel + '</em></div>'
+        + '<div class="pci">' + p.items.map(function (it) { return '<em>' + esc(it.name) + ' ×' + it.qty + '</em>'; }).join('') + '</div></div>';
+    });
+    return h;
+  }
+
+  /* ================= 说明 ================= */
+  function vHelp() {
+    var cards = [
+      { no: '01', t: '三步打卡', ul: [
+        '① 在「打卡」页点一个点位（待处理的排最前）。',
+        '② 在「拍照」页选示例现场照，或点「上传实拍照片」用手机相机 / 相册。',
+        '③ 在「确认」页看自动比对结果，写一句备注（选填），点「提交打卡」。',
+        '全程 3 步：不填表、不选状态，状态由画面比对自动给出。'
+      ] },
+      { no: '02', t: '自动比对怎么判', ul: [
+        '效果图与现场照同画在 720×480 画布上，按点位清单逐件取外框区域比像素。',
+        '平均差 ≤ 阈值（默认 26，可在「设置」改，5–80）→ 相符；> 阈值且现场纹理消失（低于效果图 55% 或 < 6）→ 缺项；否则 → 与效果图不符。',
+        '点位结论：有任一不符 → 与效果图不符；否则有缺项 → 缺项；全相符 → 已完成。',
+        '相符度 = 1 − 最大项差 ÷ 128，只作参考，不参与判定。'
+      ] },
+      { no: '03', t: '进度表怎么读', ul: [
+        '顶部：完成率、四个状态计数、应装 / 缺 / 不符件数。',
+        '「要处理」只列缺项与不符，点一行直接进入该点位打卡。',
+        '「全部点位」按编号列出 12 个点位，带打卡时间与状态。',
+        '「生成进度文字」可一键复制发给负责人；「导出 CSV」可用 Excel 打开。'
+      ] },
+      { no: '04', t: '现场怎么验（对应验收）', ul: [
+        '打卡 ≤3 步（30 分）：选点位 → 拍照 → 提交，步条 ①②③ 可见。',
+        '进度表正确（30 分）：计数与逐行一致；提交一条打卡，汇总即时变。',
+        '识别不符（20 分）：选「不符（错色 1 项）」示例照 → 判与效果图不符；选「缺项」→ 判缺项。',
+        '说明完整（20 分）：本页 + README + demo-script 5 分钟脚本。'
+      ] },
+      { no: '05', t: '假设与限制', ul: [
+        '演示数据：12 个点位、60 件物料、12 套效果图全部自拟，不对应真实项目。',
+        '比对阈值按内置模板风格校准；真实照片受光线、角度、遮挡影响，结果只作提示，请人工确认。',
+        '上传照片会居中裁切铺满 720×480，不做透视校正；画面里的字不作为判据。',
+        '设置（品牌/主色/阈值/点位表）存在本机浏览器，刷新仍在；打卡结果在内存，刷新回演示初始（8 个已打卡）；不上传服务器、不联网。'
+      ] },
+      { no: '06', t: '数据与红线', ul: [
+        '照片只用于本项目内部比对：绘制与比对都在浏览器内存里完成。',
+        '页面不含任何真实客户、设计稿或历史照片；导出文件只含本页演示数据。',
+        '「设置」页可改单位名、主色、阈值、点位表：一键演示、一键导出整包、导出使用记录；按 ? 看快捷键地图。',
+        '版本 v1.1.0 · 单文件离线 HTML · 无外部依赖。'
+      ] }
+    ];
+    return cards.map(function (c) {
+      return '<div class="hcard"><span class="hno">' + c.no + '</span><h3>' + c.t + '</h3><ul>'
+        + c.ul.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+
+  /* ================= 新发现 / 撤销 / 一键 / DIY 操作 ================= */
+  var DISCOVER = [
+    { t: '按 ? 打开功能地图', d: '数字键 1–9 选点位 · Enter 下一步 · Esc 返回 · Ctrl+Z 撤销' },
+    { t: '导入你自己的点位表', d: '设置 → 下载样表 → 导入 CSV：换成你的点位，并自动生成对比画布' },
+    { t: '一键演示', d: '设置 → 一键演示：1 秒重置并跑完 P04 补装，完成率 42% → 50%' },
+    { t: '误提交可撤销', d: '提交后点提示条上的「撤销」，或按 Ctrl+Z 回到提交前' },
+    { t: '改单位名和主色', d: '设置 → 品牌与文案：改完立刻生效，刷新页面还在' },
+    { t: '阈值自己定', d: '设置 → 判定阈值 5–80：改完所有点位按新阈值重新判定' },
+    { t: '进度文字一键发', d: '进度页 → 生成进度文字 → 复制全文，直接发到负责人微信' }
+  ];
+  var SWATCHES = ['#16333A', '#17262B', '#1F7A4D', '#B03A23', '#7A4FB5', '#0F6E7A', '#99690F', '#3B4A6B'];
+  var undoStack = [];
+  var lastList = [];
+  function countQty(points) {
+    return points.reduce(function (s, p) { return s + p.items.reduce(function (a, b) { return a + b.qty; }, 0); }, 0);
+  }
+  function markSetupSeen() { if (!state.setupSeen) { state.setupSeen = true; lsSet(LS_SEEN, '1'); } }
+  function nextDisc() {
+    state.newIdx = (state.newIdx + 1) % DISCOVER.length;
+    lsSet(LS_DISC, String(state.newIdx));
+    render();
+  }
+  function openPointId(id) {
+    state.pointId = id; state.step = 2; state.variant = 'ok';
+    state.photo = null; state.photoResult = null; state.note = ''; state.tab = 'checkin';
+    render();
+  }
+  function snapUndo() {
+    undoStack.push({
+      checkins: JSON.parse(JSON.stringify(state.checkins)), flash: state.flash,
+      points: state.points, pointsSource: state.pointsSource, diy: JSON.parse(JSON.stringify(state.diy))
+    });
+    if (undoStack.length > 20) undoStack.shift();
+  }
+  function undoSubmit() {
+    if (!undoStack.length) { toast('没有可撤销的操作'); return; }
+    var s = undoStack.pop();
+    state.checkins = s.checkins; state.flash = s.flash; state.undoTip = false;
+    state.diy = s.diy; saveDiy();
+    state.points = s.points; state.pointsSource = s.pointsSource;
+    if (s.pointsSource === 'custom') lsSet(LS_PTS, JSON.stringify(s.points)); else lsDel(LS_PTS);
+    rc = {};
+    logEvent('撤销提交', '恢复提交前的进度表与设置');
+    state.tab = 'progress'; state.dialog = null; state.pointId = null; state.step = 1;
+    toast('已撤销上一次提交');
+  }
+
+  /* ---------- 设置 · DIY 面板 ---------- */
+  function vSetup() {
+    if (state.diy.pin && !state.pinOk) {
+      return '<div class="sech top"><h2>设置已锁定</h2><span>管理员口令</span></div>'
+        + '<div class="setblk lockscreen"><p class="sethint">本机已设管理员口令（4–8 位数字）。输入后解锁设置。</p>'
+        + '<input id="pinInput" class="inp" type="password" inputmode="numeric" maxlength="8" placeholder="管理员口令" autocomplete="off">'
+        + '<button class="btn gold" data-action="unlock-setup">解锁设置</button></div>';
+    }
+    var info = E.summarize(state.points, state.checkins);
+    var h = '';
+    h += '<div class="sech top"><h2>改成你自己的</h2><span>改完立刻生效 · 只存本机</span></div>';
+    h += '<div class="setblk"><h3>品牌与文案 <span class="hint2">刷新还在</span></h3>'
+      + '<label class="srow"><span>单位 / 品牌名</span><input id="diy-brand" class="inp" maxlength="40" value="' + esc(state.diy.brand) + '"></label>'
+      + '<label class="srow"><span>系统名（副标题）</span><input id="diy-app" class="inp" maxlength="40" value="' + esc(state.diy.appName) + '"></label>'
+      + '<label class="srow"><span>项目名</span><input id="diy-project" class="inp" maxlength="40" value="' + esc(state.diy.project) + '"></label>'
+      + '<div class="srow"><span>主色</span><span class="swatches">' + SWATCHES.map(function (c) {
+        return '<button class="swatch' + (String(state.diy.primary).toLowerCase() === c.toLowerCase() ? ' on' : '') + '" style="background:' + c + '" data-action="pick-color" data-color="' + c + '" aria-label="主色 ' + c + '"></button>';
+      }).join('') + '<input id="diy-primary" class="colorinp" type="color" value="' + esc(state.diy.primary) + '" aria-label="自定义主色"></span></div>'
+      + '<div class="diyprev" id="diyPreview">' + previewText() + '</div>'
+      + '</div>';
+    h += '<div class="setblk"><h3>判定阈值 <span class="hint2">默认 26</span></h3>'
+      + '<label class="srow"><span>逐件平均差上限（5–80）</span><input id="diy-itemt" class="inp" type="number" min="5" max="80" step="1" value="' + state.diy.itemT + '"></label>'
+      + '<p class="sethint">平均差 ≤ 阈值判「相符」；调低更严，调高更松。改完所有点位按新阈值重新判定。</p>'
+      + '</div>';
+    h += '<div class="setblk"><h3>点位表 <span class="hint2">' + state.points.length + ' 个点位 · ' + countQty(state.points) + ' 件 · ' + esc(srcLabel()) + '</span></h3>'
+      + '<p class="sethint">CSV 表头：点位编号,点位名称,区域,物料,数量。导入后立即换成你的点位，并按物料自动生成对比画布。</p>'
+      + '<div class="setbtns"><button class="btn sm" data-action="dl-sample">下载点位样表</button>'
+      + '<label class="btn sm" for="pointsFile">导入点位 CSV</label>'
+      + '<button class="btn sm" data-action="reset-points">恢复演示点位</button></div>'
+      + (state.importErr ? '<ul class="errlist">' + state.importErr.slice(0, 6).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '')
+      + (state.importOk ? '<p class="okline">' + esc(state.importOk) + '</p>' : '')
+      + '</div>';
+    h += '<div class="setblk"><h3>一键功能</h3>'
+      + '<div class="setbtns"><button class="btn gold" id="btnOneDemo" data-action="one-demo">一键演示（P04 补装 → 50%）</button></div>'
+      + '<div class="setbtns"><button class="btn" id="btnOnePack" data-action="one-pack">一键导出整包</button>'
+      + '<button class="btn" data-action="open-map">? 功能地图</button></div>'
+      + '<p class="sethint">一键演示＝恢复默认设置与演示点位，并跑完 P04 缺项补装提交，完成率 42% → 50%，1 秒内完成。</p>'
+      + '</div>';
+    h += '<div class="setblk"><h3>管理员口令 <span class="hint2">选填</span></h3>'
+      + '<label class="srow"><span>4–8 位数字 · 留空不锁</span><input id="diy-pin" class="inp" type="password" inputmode="numeric" maxlength="8" value="' + esc(state.diy.pin) + '" placeholder="留空 = 不设置"></label>'
+      + '</div>';
+    h += '<div class="setblk"><h3>使用记录 <span class="hint2">' + state.log.length + ' 条</span></h3>'
+      + '<ul class="loglist">' + (state.log.length ? state.log.slice(-6).reverse().map(function (x) {
+        return '<li><b>' + esc(x.t.slice(5)) + '</b> ' + esc(x.act) + ' <i>' + esc(x.det) + '</i></li>';
+      }).join('') : '<li class="none">暂无记录</li>') + '</ul>'
+      + '<div class="setbtns"><button class="btn sm" data-action="export-log">导出使用记录 CSV</button>'
+      + '<button class="btn sm danger" data-action="clear-all">清空本机数据</button></div></div>';
+    h += '<div class="setbtns" style="margin:12px 2px 4px"><button class="btn sm" data-action="reset-diy">恢复默认设置</button>'
+      + '<button class="btn sm" data-action="next-disc">下一条新发现 →</button></div>';
+    h += '<p class="hint">共 ' + info.total + ' 个点位 · 本机计数：连续 ' + state.stats.streak + ' 天 / 累计打卡 ' + state.stats.total + ' 次。设置只存在本机浏览器，不上传。</p>';
+    return h;
+  }
+
+  function mapDialog() {
+    return '<div class="mask"><div class="sheet"><div class="sheet-h"><b>快捷键 / 功能地图</b>'
+      + '<button data-action="close-dialog">关闭 ✕</button></div><ul class="maplist">'
+      + '<li><kbd>1</kbd>–<kbd>9</kbd><span>打卡第 1 步：选第 N 个点位（待处理排最前）</span></li>'
+      + '<li><kbd>Enter</kbd><span>第 2 步 → 比对确认</span></li>'
+      + '<li><kbd>Esc</kbd><span>返回上一步 / 关闭弹层</span></li>'
+      + '<li><kbd>Ctrl</kbd>+<kbd>Z</kbd><span>撤销上一次提交</span></li>'
+      + '<li><kbd>?</kbd><span>打开本功能地图</span></li>'
+      + '<li><span>设置：改单位名 / 主色 / 阈值 / 点位表 · 一键演示 · 一键导出整包</span></li>'
+      + '<li><span>今天的新发现：首屏每次打开轮换一条，点「下一条」看更多</span></li>'
+      + '</ul></div></div>';
+  }
+
+  function oneDemo() {
+    if (state.busy) return;
+    state.busy = true;
+    snapUndo();
+    state.diy = cloneDiy(); saveDiy();
+    state.points = E.clonePoints(); state.pointsSource = 'default'; lsDel(LS_PTS);
+    state.importErr = null; state.importOk = '';
+    rc = {};
+    buildSeed();
+    state.pointId = 'P04'; state.variant = 'ok'; state.step = 2;
+    state.photo = null; state.photoResult = null; state.note = '';
+    var s0 = E.summarize(state.points, state.checkins).ratePct;
+    submit(true);
+    var s1 = E.summarize(state.points, state.checkins).ratePct;
+    logEvent('一键演示', '重置并跑完 P04 补装：完成率 ' + s0 + '% → ' + s1 + '%');
+    toast('一键演示完成：P04 已补齐，完成率 ' + s1 + '%', true);
+    setTimeout(function () { state.busy = false; }, 400);
+  }
+
+  function packText() {
+    return '【施工进度整包】' + (state.diy.brand || DEFAULTS.brand) + ' · ' + E.META.date + '\n'
+      + '====================================\n'
+      + progressTextNow() + '\n\n'
+      + '=== 进度表 CSV ===\n' + E.csvText(state.points, state.checkins);
+  }
+  function exportPack() {
+    var name = '施工进度整包-' + E.META.date + '.txt';
+    downloadBlob(new Blob([packText()], { type: 'text/plain;charset=utf-8' }), name);
+    logEvent('一键导出整包', name);
+    toast('已导出整包：' + name);
+  }
+  function downloadSample() {
+    var csv = E.pointsToCsv(state.points);
+    var name = '点位表样表-' + (state.diy.brand || DEFAULTS.brand) + '.csv';
+    downloadBlob(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), name);
+    logEvent('下载点位样表', state.points.length + ' 个点位');
+    toast('已下载点位样表：改成你的点位后导入');
+  }
+  function importCsvText(text) {
+    var res = E.parsePointsCsv(text);
+    if (!res.ok) {
+      state.importErr = res.errors.slice(0, 6); state.importOk = '';
+      logEvent('导入点位表', '失败：' + res.errors[0]);
+      state.tab = 'setup';
+      toast('导入失败：' + res.errors[0]);
+      return res;
+    }
+    snapUndo();
+    state.points = res.points; state.pointsSource = 'custom'; state.checkins = {}; rc = {};
+    lsSet(LS_PTS, JSON.stringify(res.points));
+    state.importErr = null; state.importOk = '已导入 ' + res.points.length + ' 个点位 / ' + res.rows + ' 行（来源：自定义点位表）';
+    logEvent('导入点位表', res.points.length + ' 个点位 / ' + res.rows + ' 行');
+    state.tab = 'checkin'; state.pointId = null; state.step = 1;
+    toast('已换成你的点位：' + res.points.length + ' 个点位 / ' + E.summarize(state.points, state.checkins).itemsTotal + ' 件');
+    return res;
+  }
+  function readPointsFile(file) {
+    if (!file) return;
+    if (file.size > 300 * 1024) {
+      state.importErr = ['文件过大（上限 300 KB），请只保留点位表部分']; state.importOk = ''; state.tab = 'setup';
+      toast('导入失败：文件过大'); return;
+    }
+    var rd = new FileReader();
+    rd.onload = function () { importCsvText(String(rd.result || '')); };
+    rd.onerror = function () { toast('文件读取失败，请重试'); };
+    rd.readAsText(file, 'utf-8');
+  }
+  function resetPoints() {
+    snapUndo();
+    state.points = E.clonePoints(); state.pointsSource = 'default'; state.checkins = {}; rc = {}; lsDel(LS_PTS);
+    state.importErr = null; state.importOk = '';
+    buildSeed();
+    logEvent('恢复演示点位', '12 个点位 / 60 件');
+    toast('已恢复演示点位');
+  }
+  function resetDiy() {
+    state.diy = cloneDiy(); saveDiy(); applyTheme();
+    state.importErr = null; state.importOk = '';
+    logEvent('恢复默认设置', '品牌/主色/阈值/口令');
+    toast('已恢复默认设置');
+  }
+  function clearAll() {
+    [LS_CFG, LS_PTS, LS_LOG, LS_STATS, LS_DISC, LS_SEEN].forEach(lsDel);
+    state.diy = cloneDiy(); state.points = E.clonePoints(); state.pointsSource = 'default';
+    state.checkins = {}; state.log = []; undoStack.length = 0; state.undoTip = false;
+    state.stats = { streak: 1, total: 0 }; state.newIdx = 0; state.setupSeen = false;
+    state.importErr = null; state.importOk = ''; rc = {};
+    buildSeed();
+    state.tab = 'checkin'; state.pointId = null; state.step = 1;
+    toast('已清空本机数据：设置、点位表、使用记录');
+  }
+  function exportLog() {
+    var lines = ['时间,操作,说明'];
+    state.log.forEach(function (x) {
+      lines.push([x.t, x.act, x.det].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','));
+    });
+    var name = '使用记录-' + (state.diy.brand || DEFAULTS.brand) + '.csv';
+    downloadBlob(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), name);
+    var n = state.log.length;
+    logEvent('导出使用记录', n + ' 条');
+    toast('已导出使用记录：' + name);
+  }
+  function unlockSetup() {
+    var el = document.getElementById('pinInput');
+    var v = el ? String(el.value || '').trim() : '';
+    if (v && v === state.diy.pin) {
+      state.pinOk = true; logEvent('解锁设置', '管理员口令通过');
+      toast('设置已解锁');
+    } else {
+      toast('口令不对，请重试');
+    }
+  }
+  function onKey(e) {
+    var tg = e.target;
+    if (tg && /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)) return;
+    if (e.key === '?') {
+      e.preventDefault();
+      state.dialog = state.dialog === 'map' ? null : 'map';
+      render();
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
+      if (undoStack.length) { e.preventDefault(); undoSubmit(); }
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (state.dialog) { state.dialog = null; render(); }
+      else if (state.tab === 'checkin' && state.pointId) {
+        if (state.step === 3) { state.step = 2; } else { state.pointId = null; state.step = 1; }
+        render();
+      }
+      return;
+    }
+    if (e.key === 'Enter' && state.tab === 'checkin' && state.pointId && state.step === 2 && !state.dialog) {
+      e.preventDefault(); state.step = 3; render(); return;
+    }
+    if (/^[1-9]$/.test(e.key) && state.tab === 'checkin' && state.step === 1 && !state.dialog) {
+      var idx = parseInt(e.key, 10) - 1;
+      if (lastList[idx]) openPointId(lastList[idx]);
+    }
+  }
+
+  /* ================= 弹层 / 提示 ================= */
+  function dialogText() {
+    return '<div class="mask"><div class="sheet"><div class="sheet-h"><b>发给负责人的进度</b>'
+      + '<button data-action="close-dialog">关闭 ✕</button></div>'
+      + '<pre class="progtext">' + esc(progressTextNow()) + '</pre>'
+      + '<button class="btn gold big" data-action="copy-progress">复制全文</button></div></div>';
+  }
+  function render() {
+    var app = document.getElementById('app');
+    var view;
+    if (state.tab === 'progress') view = vProgress();
+    else if (state.tab === 'points') view = vPoints();
+    else if (state.tab === 'help') view = vHelp();
+    else if (state.tab === 'setup') view = vSetup();
+    else if (state.pointId) view = state.step === 3 ? vStep3(E.pointById(state.points, state.pointId)) : vStep2(E.pointById(state.points, state.pointId));
+    else view = vStep1();
+    var undoBtn = (state.undoTip && undoStack.length) ? ' <button class="undobtn" data-action="undo-submit">撤销</button>' : '';
+    app.innerHTML = topbar() + '<main class="view">' + view + '</main>' + tabbar()
+      + (state.dialog === 'text' ? dialogText() : '')
+      + (state.dialog === 'map' ? mapDialog() : '')
+      + (state.toast ? '<div class="toast">' + esc(state.toast) + undoBtn + '</div>' : '')
+      + '<input type="file" id="photoFile" accept="image/*" capture="environment" style="display:none">'
+      + '<input type="file" id="pointsFile" accept=".csv,text/csv" style="display:none">';
+    afterRender();
+  }
+  function afterRender() {
+    var i, c;
+    var q = document.querySelectorAll('canvas[data-thumb]');
+    for (i = 0; i < q.length; i++) { c = q[i]; paintThumb(c, E.pointById(state.points, c.getAttribute('data-thumb'))); }
+    var q2 = document.querySelectorAll('canvas[data-thumblg]');
+    for (i = 0; i < q2.length; i++) { c = q2[i]; paintThumb(c, E.pointById(state.points, c.getAttribute('data-thumblg'))); }
+    var p = state.pointId ? E.pointById(state.points, state.pointId) : null;
+    var sc = document.getElementById('siteCanvas');
+    if (sc && p) paintSiteInto(sc, p);
+    var pe = document.querySelector('canvas[data-pair="eff"]');
+    if (pe && p) paintThumb(pe, p);
+    var ps = document.querySelector('canvas[data-pair="site"]');
+    if (ps && p) paintSiteInto(ps, p);
+    applyTheme();
+  }
+  function toast(msg, keepUndo) {
+    state.toast = msg;
+    if (!keepUndo) state.undoTip = false;
+    render();
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      state.toast = '';
+      var el = document.querySelector('.toast');
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    }, 3200);
+  }
+
+  /* ================= 文本 / 下载 ================= */
+  function copyText(s) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(s).then(function () { }, function () { fallbackCopy(s); });
+    } else fallbackCopy(s);
+  }
+  function fallbackCopy(s) {
+    var ta = document.createElement('textarea');
+    ta.value = s; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) { }
+    document.body.removeChild(ta);
+  }
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+  }
+  function downloadCsv() {
+    var csv = E.csvText(state.points, state.checkins);
+    downloadBlob(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }), '施工进度-' + E.META.date + '.csv');
+    logEvent('导出 CSV', '施工进度-' + E.META.date + '.csv');
+    toast('已导出 CSV：施工进度-' + E.META.date + '.csv');
+  }
+
+  /* ================= 提交流程 ================= */
+  function submit(skipSnap) {
+    var p = E.pointById(state.points, state.pointId);
+    if (!p) return;
+    var r = state.photoResult || getResult(p, state.variant);
+    if (!skipSnap) snapUndo();
+    state.checkins[p.id] = {
+      variant: state.photo ? 'photo' : state.variant,
+      time: nowHHMM(), note: state.note || '',
+      score: r.score, items: r.items, missing: r.missing, mismatch: r.mismatch, verdict: r.verdict
+    };
+    state.stats.total += 1;
+    lsSet(LS_STATS, JSON.stringify({ last: todayStr(), streak: state.stats.streak, total: state.stats.total }));
+    state.flash = p.id;
+    var msg = '已提交：' + p.id + ' ' + p.name + ' · ' + E.STATUS[r.verdict].label;
+    logEvent('提交打卡', p.id + ' ' + p.name + ' · ' + E.STATUS[r.verdict].label);
+    state.undoTip = true;
+    state.tab = 'progress'; state.dialog = null; state.pointId = null; state.step = 1;
+    state.variant = 'ok'; state.photo = null; state.photoResult = null; state.note = '';
+    toast(msg, true);
+  }
+
+  /* ================= 事件 ================= */
+  function onClick(e) {
+    var t0 = e.target;
+    if (t0 && t0.classList && t0.classList.contains('mask')) { state.dialog = null; render(); return; }
+    var t = t0 && t0.closest ? t0.closest('[data-action],[data-tab]') : null;
+    if (!t) return;
+    var tab = t.getAttribute('data-tab');
+    if (tab) { state.tab = tab; state.dialog = null; if (tab === 'setup') markSetupSeen(); render(); return; }
+    var act = t.getAttribute('data-action');
+    if (act === 'open-point') {
+      openPointId(t.getAttribute('data-id'));
+    } else if (act === 'undo-submit') {
+      undoSubmit();
+    } else if (act === 'next-disc') {
+      nextDisc();
+    } else if (act === 'open-map') {
+      state.dialog = 'map'; render();
+    } else if (act === 'pick-color') {
+      var c = t.getAttribute('data-color');
+      if (hexOk(c)) { state.diy.primary = c; saveDiy(); logEvent('修改主色', c); render(); }
+    } else if (act === 'dl-sample') {
+      downloadSample();
+    } else if (act === 'reset-points') {
+      resetPoints();
+    } else if (act === 'reset-diy') {
+      resetDiy();
+    } else if (act === 'one-demo') {
+      oneDemo();
+    } else if (act === 'one-pack') {
+      exportPack();
+    } else if (act === 'clear-all') {
+      clearAll();
+    } else if (act === 'export-log') {
+      exportLog();
+    } else if (act === 'unlock-setup') {
+      unlockSetup();
+    } else if (act === 'step-back') {
+      if (state.step === 3) { state.step = 2; } else { state.pointId = null; state.step = 1; }
+      render();
+    } else if (act === 'pick-sample') {
+      state.variant = t.getAttribute('data-v'); state.photo = null; state.photoResult = null;
+      render();
+    } else if (act === 'to-review') {
+      state.step = 3; render();
+    } else if (act === 'submit') {
+      submit();
+    } else if (act === 'open-text') {
+      state.dialog = 'text'; render();
+    } else if (act === 'close-dialog') {
+      state.dialog = null; render();
+    } else if (act === 'copy-progress') {
+      copyText(progressTextNow());
+      toast('已复制进度文字');
+    } else if (act === 'export-csv') {
+      downloadCsv();
+    } else if (act === 'pick-photo') {
+      var f = document.getElementById('photoFile');
+      if (f) f.click();
+    }
+  }
+  function onChange(e) {
+    var t = e.target;
+    if (!t) return;
+    var id = t.id;
+    if (id === 'photoFile' && t.files && t.files[0]) {
+      handlePhoto(t.files[0]);
+    } else if (id === 'pointsFile' && t.files && t.files[0]) {
+      readPointsFile(t.files[0]);
+    } else if (id === 'diy-itemt') {
+      var v = parseInt(t.value, 10);
+      if (!isFinite(v) || v < 5 || v > 80) { toast('阈值须在 5–80 之间，已恢复 ' + state.diy.itemT); render(); return; }
+      if (v !== state.diy.itemT) {
+        var old = state.diy.itemT;
+        state.diy.itemT = v; saveDiy(); rc = {};
+        if (state.pointsSource === 'default') buildSeed(); else state.checkins = {};
+        logEvent('调整阈值', old + ' → ' + v);
+        toast('阈值已改为 ' + v + '，全部点位已按新阈值重新判定');
+      }
+    } else if (id === 'diy-pin') {
+      var pv = String(t.value || '').trim();
+      if (!/^(\d{4,8})?$/.test(pv)) { toast('口令须为 4–8 位数字，或留空'); render(); return; }
+      if (pv !== state.diy.pin) {
+        state.diy.pin = pv; saveDiy(); state.pinOk = true;
+        logEvent('设置管理员口令', pv ? '已设置（4–8 位）' : '已取消');
+        toast(pv ? '已设置管理员口令，下次进入设置需输入' : '已取消管理员口令');
+      }
+    } else if (id === 'diy-primary') {
+      logEvent('修改主色', state.diy.primary);
+    } else if (id === 'diy-brand' || id === 'diy-app' || id === 'diy-project') {
+      var k = id === 'diy-brand' ? 'brand' : (id === 'diy-app' ? 'appName' : 'project');
+      var vv = String(t.value || '').trim().slice(0, 40);
+      if (!vv) { vv = DEFAULTS[k]; t.value = vv; }
+      if (vv !== state.diy[k]) { state.diy[k] = vv; saveDiy(); applyTheme(); logEvent('修改设置', k + '=' + vv); updatePreview(); }
+    }
+  }
+  function onInput(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === 'noteInput') { state.note = t.value; }
+    else if (t.id === 'diy-brand' || t.id === 'diy-app' || t.id === 'diy-project') {
+      var k = t.id === 'diy-brand' ? 'brand' : (t.id === 'diy-app' ? 'appName' : 'project');
+      state.diy[k] = String(t.value || '').slice(0, 40); saveDiy(); applyTheme(); updatePreview();
+    } else if (t.id === 'diy-primary') {
+      if (hexOk(t.value)) { state.diy.primary = t.value; saveDiy(); applyTheme(); updatePreview(); }
+    }
+  }
+  function handlePhoto(file) {
+    var p = E.pointById(state.points, state.pointId);
+    if (!p) return;
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var c = freshCanvas(); var cx = c.getContext('2d', { willReadFrequently: true });
+      var s = Math.max(W / img.width, H / img.height);
+      var dw = img.width * s, dh = img.height * s;
+      cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, W, H);
+      cx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      var eff = freshCanvas(); var ec = eff.getContext('2d', { willReadFrequently: true });
+      paintScene(ec, p, { variant: 'ok' });
+      var r = E.analyze(ec.getImageData(0, 0, W, H), cx.getImageData(0, 0, W, H), W, H, p, { itemT: state.diy.itemT });
+      state.photo = { img: img, canvas: c };
+      state.photoResult = r;
+      toast('已载入实拍照片 · 自动比对完成');
+    };
+    img.onerror = function () { toast('照片读取失败，请换一张'); };
+    img.src = url;
+  }
+
+  /* ================= 对外 API（CDP 测试 / 演示脚本用） ================= */
+  window.CheckinKit = {
+    version: E.VERSION,
+    state: function () {
+      return {
+        tab: state.tab, step: state.step, pointId: state.pointId, variant: state.variant,
+        dialog: state.dialog, toast: state.toast, hasPhoto: !!state.photo,
+        summary: E.summarize(state.points, state.checkins),
+        rows: E.rows(state.points, state.checkins),
+        checkins: state.checkins,
+        pointsSource: state.pointsSource, itemT: state.diy.itemT, brand: state.diy.brand,
+        primary: state.diy.primary, streak: state.stats.streak, total: state.stats.total,
+        newIdx: state.newIdx, undo: undoStack.length, pinLocked: !!(state.diy.pin && !state.pinOk)
+      };
+    },
+    setTab: function (t) { state.tab = t; render(); },
+    openPoint: function (id) {
+      state.pointId = id; state.step = 2; state.variant = 'ok';
+      state.photo = null; state.photoResult = null; state.note = ''; state.tab = 'checkin'; render();
+    },
+    pickSample: function (v) { state.variant = v; state.photo = null; state.photoResult = null; render(); },
+    toReview: function () { state.step = 3; render(); },
+    submit: function () { submit(); },
+    setNote: function (s) { state.note = String(s || ''); var el = document.getElementById('noteInput'); if (el) el.value = state.note; },
+    progressText: function () { return progressTextNow(); },
+    csvText: function () { return E.csvText(state.points, state.checkins); },
+    analyze: function (id, variant) { return getResult(E.pointById(state.points, id), variant || 'ok'); },
+    openText: function () { state.dialog = 'text'; render(); },
+    closeDialog: function () { state.dialog = null; render(); },
+    resetDemo: function () {
+      state.checkins = {}; buildSeed(); state.flash = null; undoStack.length = 0; state.undoTip = false;
+      state.tab = 'checkin'; state.pointId = null; state.step = 1; state.variant = 'ok';
+      state.photo = null; state.photoResult = null; state.note = ''; state.dialog = null; render();
+    },
+    undo: function () { undoSubmit(); },
+    nextDisc: nextDisc,
+    diy: function () { return { brand: state.diy.brand, appName: state.diy.appName, project: state.diy.project, primary: state.diy.primary, itemT: state.diy.itemT, pin: state.diy.pin, pinLocked: !!(state.diy.pin && !state.pinOk) }; },
+    pointsInfo: function () { return { source: state.pointsSource, count: state.points.length, ids: state.points.map(function (p) { return p.id; }), qty: countQty(state.points) }; },
+    log: function () { return state.log.slice(); },
+    importCsv: function (text) { return importCsvText(String(text || '')); },
+    oneDemo: oneDemo,
+    resetPoints: resetPoints,
+    resetAll: clearAll,
+    unlock: function (pin) { var v = String(pin || '').trim(); if (v && v === state.diy.pin) { state.pinOk = true; render(); return true; } return false; },
+    sampleCsv: function () { return E.pointsToCsv(state.points); },
+    packText: packText
+  };
+
+  /* ================= 启动 ================= */
+  function init() {
+    loadSettings(); loadPoints(); loadLog(); loadStats();
+    state.diy.pinOk = false;
+    var prev = parseInt(lsGet(LS_DISC) || '-1', 10);
+    if (!isFinite(prev)) prev = -1;
+    state.newIdx = (prev + 1) % DISCOVER.length;
+    lsSet(LS_DISC, String(state.newIdx));
+    state.setupSeen = lsGet(LS_SEEN) === '1';
+    var params = new URLSearchParams(location.search);
+    var tb = params.get('tab');
+    if (tb && ['checkin', 'progress', 'points', 'help', 'setup'].indexOf(tb) >= 0) state.tab = tb;
+    if (state.tab === 'setup') markSetupSeen();
+    var pt = params.get('point');
+    if (pt && E.pointById(state.points, pt)) { state.pointId = pt; state.step = 2; }
+    var sm = params.get('sample');
+    if (sm && ['ok', 'missing', 'mismatch'].indexOf(sm) >= 0) state.variant = sm;
+    var st = params.get('step');
+    if (state.pointId && (st === '2' || st === '3')) state.step = +st;
+    buildSeed();
+    render();
+    document.addEventListener('click', onClick);
+    document.addEventListener('change', onChange);
+    document.addEventListener('input', onInput);
+    document.addEventListener('keydown', onKey);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
