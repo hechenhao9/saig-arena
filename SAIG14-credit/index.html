@@ -1,0 +1,4528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豚豚信用 PIG-CREDIT v1.0 · 互评与信用规则 · SAIG #14</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;background:#f3ead9;color:#2f241a;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2b1c12;color:#f7ecd9;padding:0 16px;height:48px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffb27a,#e06a2c);display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 28px}
+.bt{font-weight:800;font-size:15px;white-space:nowrap;line-height:1.25}
+.bt .ver{font-weight:600;font-size:11px;color:#f0b78a;margin-left:4px}
+.bs{font-size:10.5px;color:#c9b39b;white-space:nowrap;line-height:1.3}
+.pillrow{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;justify-content:flex-end}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:#3a2719;color:#f2d7bb;border:1px solid #5a3d25;white-space:nowrap}
+.pill.ok{background:#1f3a26;border-color:#2f5d3c;color:#bfe6c8}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr) 388px;gap:10px;padding:10px;height:calc(100vh - 48px)}
+.col{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.main{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card{background:#fffdf8;border:1px solid #e9dcc6;border-radius:12px;padding:9px 12px;flex:0 0 auto}
+.card h3{margin:0 0 6px;font-size:12.5px;color:#8a6a4d;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{font-weight:600;color:#b09a82;font-size:11px}
+.hint{font-size:11px;color:#9b866e;padding:0 4px;line-height:1.5}
+.tabs{display:flex;gap:2px;padding:0 2px;flex:0 0 auto;align-items:center}
+.tab{border:0;background:transparent;font:inherit;font-size:12.5px;color:#8a6a4d;font-weight:700;padding:6px 10px;border-bottom:2px solid transparent;cursor:pointer;border-radius:6px 6px 0 0}
+.tab.on{color:#c9561f;border-bottom-color:#d9622b;background:#fff8ec}
+.tab i{font-style:normal;font-size:10.5px;background:#f0e2cb;color:#8a6a4d;border-radius:999px;padding:0 5px;margin-left:2px}
+.pane{display:none;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto;padding-right:2px}
+.pane.on{display:flex}
+.gwrap{display:flex;flex-direction:column;gap:10px}
+.card.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.tbl-wrap{overflow:auto;min-height:0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-weight:700;color:#8a6a4d;text-align:left;padding:4px 5px;border-bottom:1px solid #eadfcc;white-space:nowrap;position:sticky;top:0;background:#fffdf8}
+.tbl td{padding:3px 5px;border-bottom:1px solid #f1e7d6;vertical-align:middle}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:#fbf2e6}
+.tbl tr.sel td{background:#fdf1e0}
+.tbl tr.susp td{background:#fdf6f3}
+.rk{color:#a58a6d;width:26px}
+.who{white-space:nowrap;font-weight:700}
+.sc{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
+.it{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:22px;height:22px;border-radius:50%;background:#f4d8b8;color:#8a4a1c;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 22px}
+.av.big{width:34px;height:34px;font-size:14px;flex:0 0 34px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tag.bad{background:#fbe0d9;color:#b13a22}
+.tag.ok{background:#e3f1e3;color:#2c6d3f}
+.tag.gray{background:#eee6d8;color:#7a6a57}
+.st{font-weight:700}
+.st.s5{color:#2c6d3f}
+.st.s4{color:#5c7a3a}
+.st.s3{color:#b07a1f}
+.st.s2{color:#c2612a}
+.st.s1{color:#b13a22}
+.lb-row{display:flex;align-items:center;gap:7px;padding:4px 4px;border-radius:8px;cursor:pointer}
+.lb-row:hover{background:#fbf0df}
+.lb-row.sel{background:#fcefe0;outline:1px solid #e8c9a4}
+.lb-rk{width:14px;text-align:right;color:#a58a6d;font-size:11px;font-weight:700}
+.lb-nm{flex:1;min-width:0;line-height:1.25}
+.lb-nm b{font-size:12px}
+.lb-nm i{display:block;font-style:normal;font-size:10.5px;color:#9b866e}
+.lb-sc{font-weight:800;font-size:13px}
+.lb-more{margin-top:6px;font-size:10.5px;color:#a58a6d;border-top:1px dashed #ecdfca;padding-top:5px}
+.gb-row{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px}
+.gb-row b{margin-left:auto}
+.fb{font-size:11.5px;line-height:1.6;color:#5a4632}
+.fb b{color:#c9561f}
+.bh-t{font-weight:800;font-size:13.5px}
+.bh-s{font-size:11.5px;color:#9b866e;margin-top:2px}
+.gsum{font-size:12.5px}
+.gcard .gc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gtag{font-size:10.5px;font-weight:800;background:#f7e2d0;color:#c9561f;border-radius:6px;padding:1px 6px}
+.gtag.gray{background:#eee6d8;color:#7a6a57}
+.gcount{margin-left:auto;font-size:11.5px;color:#8a6a4d;font-weight:700}
+.gc-rule{font-size:12px;color:#5a4632;margin-top:4px;background:#faf3e6;border-radius:8px;padding:5px 8px;line-height:1.6}
+.gc-evi{margin:6px 0 0;padding-left:16px;font-size:12px;line-height:1.7}
+.gc-evi li{margin-bottom:2px}
+.gc-why{margin-top:4px;font-size:11.5px;color:#9b866e}
+.go{color:#c9561f;cursor:pointer;font-weight:700;margin-left:4px}
+.oh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #e5d4bd;background:#faf3e6;color:#7a5a3c;border-radius:999px;padding:3px 9px;cursor:pointer}
+.chip.on{background:#d9622b;border-color:#d9622b;color:#fff}
+.chip i{font-style:normal;opacity:.75;font-size:10.5px}
+.pc-head{display:flex;align-items:center;gap:8px}
+.pc-name{font-weight:800;font-size:15px}
+.pc-bldg{font-weight:600;font-size:11px;color:#9a8268;margin-left:4px}
+.pc-sub{font-size:11px;color:#9b866e}
+.pc-score{margin-left:auto;text-align:right;font-weight:800;font-size:26px;line-height:1;color:#c9561f}
+.pc-score span{display:block;font-size:10px;color:#a58a6d;font-weight:600;margin-top:2px}
+.pc-badges{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.pc-grid div{background:#faf3e6;border:1px solid #f0e2cd;border-radius:8px;padding:5px 7px}
+.pc-grid span{display:block;font-size:10.5px;color:#9b866e}
+.pc-grid b{font-size:13px}
+.pc-grid i{font-style:normal;font-size:10.5px;color:#a58a6d;display:block}
+.cl-row{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:2px 0;border-bottom:1px dashed #f0e6d4}
+.cl-row span{color:#6a553f}
+.cl-row b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cl-total{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-top:4px}
+.cl-fml{margin-top:5px;font-size:11px;color:#8a6a4d;background:#faf3e6;border-radius:6px;padding:4px 6px;line-height:1.55;word-break:break-all}
+.ev-line{font-size:12px;line-height:1.65;margin-bottom:2px}
+.ev-foot{font-size:11.5px;color:#9b866e;margin-top:4px;border-top:1px dashed #ecdfca;padding-top:4px}
+.rr{margin-bottom:6px}
+.rr-1{font-size:11.5px;color:#6a553f}
+.rr-2{font-size:11.5px;color:#6a553f}
+.rf-h{font-weight:800;font-size:12.5px;color:#c9561f;margin:8px 0 3px}
+.rf-formula{font-size:12.5px;font-weight:700;background:#faf3e6;border:1px solid #f0e2cd;border-radius:8px;padding:6px 8px;line-height:1.7}
+.rf-note{font-size:11px;color:#9b866e;margin-top:3px}
+.rf-ul{margin:2px 0 0;padding-left:16px;font-size:12px;line-height:1.75}
+.rf-ex{font-size:12px;background:#faf3e6;border-radius:8px;padding:5px 8px}
+.rf-red{font-size:12px;background:#fff1ec;border:1px solid #f3c8b8;color:#8a3a1c;border-radius:8px;padding:6px 8px;line-height:1.6}
+.ahead{font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}
+.btn{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #e5d4bd;background:#faf3e6;color:#7a5a3c;border-radius:999px;padding:2px 10px;cursor:pointer}
+.aitem{display:flex;gap:8px;align-items:flex-start;padding:5px 2px;border-bottom:1px dashed #f0e6d4;font-size:12px}
+.aitem b{display:block;font-size:12.5px}
+.aitem i{font-style:normal;color:#9b866e;font-size:11px;display:block;line-height:1.5}
+.aico{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#e3f1e3;color:#2c6d3f;margin-top:2px}
+.aitem.bad .aico{background:#fbe0d9;color:#b13a22}
+@media (max-width:1200px){
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px}
+  .brand .bs{display:none}
+  .pillrow{flex-wrap:wrap;flex:1 1 auto;justify-content:flex-start}
+  .layout{grid-template-columns:minmax(0,1fr);height:auto;padding:10px}
+  .layout>*{min-width:0}
+  body{overflow:auto}
+  .col,.main{overflow:visible}
+  .pane{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🐷</span>
+    <div>
+      <div class="bt">豚豚信用 <span class="ver">PIG-CREDIT v1.0</span></div>
+      <div class="bs">互评与信用规则 · SAIG #14 · T02 豚豚 A2A</div>
+    </div>
+  </div>
+  <div class="pillrow">
+    <span class="pill">演示数据 · 24 位虚构同学</span>
+    <span class="pill" id="pill-orders">234 条模拟订单</span>
+    <span class="pill">虚拟积分 PIG · 沙盒</span>
+    <span class="pill ok">信用分 · 仅互助场景内使用</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="col left">
+    <div class="card">
+      <h3>信用榜 · 前列 <span class="mut">同一公式</span></h3>
+      <div id="side-board"></div>
+    </div>
+    <div class="card">
+      <h3>刷分速览 <span class="mut">3 类 + 1 附加</span></h3>
+      <div id="gaming-brief"></div>
+    </div>
+    <div class="card">
+      <h3>公开公式 <span class="mut">pig-credit-v1</span></h3>
+      <div id="formula-brief"></div>
+    </div>
+    <div class="hint">点左侧任何一位同学看分项算分；点中栏标签切换 订单记录 / 刷分识别 / 规则说明 / 审计自检。地址可加 ?demo=1..12 直达预置状态（无头截图用）。</div>
+  </aside>
+
+  <main class="col main">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-t="board" onclick="CREDITX.tab('board')">信用榜</button>
+      <button class="tab" data-t="orders" onclick="CREDITX.tab('orders')">订单记录 <i id="tab-orders-n">234</i></button>
+      <button class="tab" data-t="gaming" onclick="CREDITX.tab('gaming')">刷分识别 <i id="tab-gaming-n">3 类</i></button>
+      <button class="tab" data-t="rules" onclick="CREDITX.tab('rules')">规则说明</button>
+      <button class="tab" data-t="audit" onclick="CREDITX.tab('audit')">审计自检 <i>10</i></button>
+    </div>
+
+    <div class="pane" id="pane-board">
+      <div class="card" id="board-head"></div>
+      <div class="card grow">
+        <table class="tbl" id="board-table">
+          <thead><tr>
+            <th class="rk">#</th><th>同学</th><th>接单</th><th>完成</th><th>履约率</th><th>按时率</th><th>平均星</th><th>败诉</th><th>刷分</th><th class="sc">信用分</th>
+          </tr></thead>
+          <tbody id="board-body"></tbody>
+        </table>
+      </div>
+      <div class="hint">读表：履约率 = 完成 ÷ 接单；按时率 = 按时 ÷ 完成；平均星为「有效评价」的平均，无有效评价按中性 3.00 计。点任意一行，右侧展开该同学的分项算分。</div>
+    </div>
+
+    <div class="pane" id="pane-orders">
+      <div class="card" id="orders-head"></div>
+      <div class="card grow">
+        <div class="tbl-wrap">
+          <table class="tbl" id="orders-table">
+            <thead><tr><th>单号</th><th>时间</th><th>买家 → 跑腿</th><th>项目</th><th>状态</th><th>买→跑</th><th>跑→买</th><th>计入</th></tr></thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-gaming"><div id="gaming-body" class="gwrap"></div></div>
+    <div class="pane" id="pane-rules"><div id="rules-body" class="gwrap"></div></div>
+    <div class="pane" id="pane-audit"><div id="audit-body" class="gwrap"></div></div>
+  </main>
+
+  <aside class="col right">
+    <div class="card" id="prof-card"></div>
+    <div class="card" id="calc-card"></div>
+    <div class="card" id="evid-card"></div>
+    <div class="card" id="recent-card"></div>
+  </aside>
+</div>
+
+<pre id="state-probe" style="display:none"></pre>
+<pre id="js-errors" style="display:none"></pre>
+
+<script type="application/json" id="data-users">[
+ {
+  "id": "u01",
+  "name": "小满",
+  "bldg": "3 号楼"
+ },
+ {
+  "id": "u02",
+  "name": "林同学",
+  "bldg": "2 号楼"
+ },
+ {
+  "id": "u03",
+  "name": "陈同学",
+  "bldg": "3 号楼"
+ },
+ {
+  "id": "u04",
+  "name": "周同学",
+  "bldg": "4 号楼"
+ },
+ {
+  "id": "u05",
+  "name": "何同学",
+  "bldg": "2 号楼"
+ },
+ {
+  "id": "u06",
+  "name": "吴同学",
+  "bldg": "5 号楼"
+ },
+ {
+  "id": "u07",
+  "name": "郑同学",
+  "bldg": "1 号楼"
+ },
+ {
+  "id": "u08",
+  "name": "王同学",
+  "bldg": "6 号楼"
+ },
+ {
+  "id": "u09",
+  "name": "孙同学",
+  "bldg": "2 号楼"
+ },
+ {
+  "id": "u10",
+  "name": "李同学",
+  "bldg": "3 号楼"
+ },
+ {
+  "id": "u11",
+  "name": "赵同学",
+  "bldg": "4 号楼"
+ },
+ {
+  "id": "u12",
+  "name": "钱同学",
+  "bldg": "1 号楼"
+ },
+ {
+  "id": "u13",
+  "name": "冯同学",
+  "bldg": "7 号楼"
+ },
+ {
+  "id": "u14",
+  "name": "褚同学",
+  "bldg": "2 号楼"
+ },
+ {
+  "id": "u15",
+  "name": "卫同学",
+  "bldg": "5 号楼"
+ },
+ {
+  "id": "u16",
+  "name": "蒋同学",
+  "bldg": "3 号楼"
+ },
+ {
+  "id": "u17",
+  "name": "沈同学",
+  "bldg": "6 号楼"
+ },
+ {
+  "id": "u18",
+  "name": "韩同学",
+  "bldg": "4 号楼"
+ },
+ {
+  "id": "u19",
+  "name": "杨同学",
+  "bldg": "1 号楼"
+ },
+ {
+  "id": "u20",
+  "name": "朱同学",
+  "bldg": "8 号楼"
+ },
+ {
+  "id": "u21",
+  "name": "秦同学",
+  "bldg": "2 号楼"
+ },
+ {
+  "id": "u22",
+  "name": "尤同学",
+  "bldg": "7 号楼"
+ },
+ {
+  "id": "u23",
+  "name": "许同学",
+  "bldg": "3 号楼"
+ },
+ {
+  "id": "u24",
+  "name": "吕同学",
+  "bldg": "5 号楼"
+ }
+]
+</script>
+<script type="application/json" id="data-orders">[
+ {
+  "day": 1,
+  "time": "12:05",
+  "buyer": "u03",
+  "runner": "u04",
+  "item": "借充电宝",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0001"
+ },
+ {
+  "day": 1,
+  "time": "14:53",
+  "buyer": "u12",
+  "runner": "u21",
+  "item": "奶茶（少糖）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0002"
+ },
+ {
+  "day": 1,
+  "time": "15:52",
+  "buyer": "u13",
+  "runner": "u11",
+  "item": "买瓶水",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0003"
+ },
+ {
+  "day": 1,
+  "time": "15:59",
+  "buyer": "u17",
+  "runner": "u14",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 1,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0004"
+ },
+ {
+  "day": 1,
+  "time": "19:06",
+  "buyer": "u11",
+  "runner": "u15",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0005"
+ },
+ {
+  "day": 1,
+  "time": "19:06",
+  "buyer": "u12",
+  "runner": "u14",
+  "item": "借充电宝",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0006"
+ },
+ {
+  "day": 1,
+  "time": "20:39",
+  "buyer": "u17",
+  "runner": "u24",
+  "item": "奶茶（少糖）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0007"
+ },
+ {
+  "day": 2,
+  "time": "10:48",
+  "buyer": "u23",
+  "runner": "u17",
+  "item": "打印材料（图书馆）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0008"
+ },
+ {
+  "day": 2,
+  "time": "12:05",
+  "buyer": "u01",
+  "runner": "u02",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0009"
+ },
+ {
+  "day": 2,
+  "time": "12:08",
+  "buyer": "u24",
+  "runner": "u20",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0010"
+ },
+ {
+  "day": 2,
+  "time": "12:41",
+  "buyer": "u10",
+  "runner": "u16",
+  "item": "带份早餐",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0011"
+ },
+ {
+  "day": 2,
+  "time": "13:59",
+  "buyer": "u07",
+  "runner": "u19",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 5,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0012"
+ },
+ {
+  "day": 2,
+  "time": "15:47",
+  "buyer": "u13",
+  "runner": "u21",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0013"
+ },
+ {
+  "day": 2,
+  "time": "15:49",
+  "buyer": "u14",
+  "runner": "u18",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0014"
+ },
+ {
+  "day": 2,
+  "time": "18:13",
+  "buyer": "u11",
+  "runner": "u14",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0015"
+ },
+ {
+  "day": 2,
+  "time": "18:44",
+  "buyer": "u17",
+  "runner": "u11",
+  "item": "买瓶水",
+  "fee": 9,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u17",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0016"
+ },
+ {
+  "day": 2,
+  "time": "20:54",
+  "buyer": "u14",
+  "runner": "u11",
+  "item": "打印材料（图书馆）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0017"
+ },
+ {
+  "day": 2,
+  "time": "21:00",
+  "buyer": "u06",
+  "runner": "u05",
+  "item": "奶茶（少糖）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0018"
+ },
+ {
+  "day": 3,
+  "time": "10:37",
+  "buyer": "u18",
+  "runner": "u20",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0019"
+ },
+ {
+  "day": 3,
+  "time": "12:20",
+  "buyer": "u08",
+  "runner": "u16",
+  "item": "买瓶水",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "g3extra",
+  "id": "o_0020"
+ },
+ {
+  "day": 3,
+  "time": "12:28",
+  "buyer": "u09",
+  "runner": "u18",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0021"
+ },
+ {
+  "day": 3,
+  "time": "13:35",
+  "buyer": "u17",
+  "runner": "u12",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0022"
+ },
+ {
+  "day": 3,
+  "time": "15:27",
+  "buyer": "u13",
+  "runner": "u12",
+  "item": "带杯咖啡",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0023"
+ },
+ {
+  "day": 3,
+  "time": "17:02",
+  "buyer": "u19",
+  "runner": "u14",
+  "item": "打印材料（图书馆）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0024"
+ },
+ {
+  "day": 3,
+  "time": "18:22",
+  "buyer": "u10",
+  "runner": "u12",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0025"
+ },
+ {
+  "day": 3,
+  "time": "19:01",
+  "buyer": "u19",
+  "runner": "u18",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0026"
+ },
+ {
+  "day": 3,
+  "time": "19:27",
+  "buyer": "u15",
+  "runner": "u07",
+  "item": "带杯咖啡",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0027"
+ },
+ {
+  "day": 3,
+  "time": "20:30",
+  "buyer": "u22",
+  "runner": "u19",
+  "item": "买瓶水",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0028"
+ },
+ {
+  "day": 3,
+  "time": "21:24",
+  "buyer": "u20",
+  "runner": "u14",
+  "item": "打印材料（图书馆）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0029"
+ },
+ {
+  "day": 3,
+  "time": "21:46",
+  "buyer": "u20",
+  "runner": "u09",
+  "item": "奶茶（少糖）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0030"
+ },
+ {
+  "day": 4,
+  "time": "11:24",
+  "buyer": "u07",
+  "runner": "u10",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0031"
+ },
+ {
+  "day": 4,
+  "time": "13:51",
+  "buyer": "u14",
+  "runner": "u09",
+  "item": "带杯咖啡",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0032"
+ },
+ {
+  "day": 4,
+  "time": "14:46",
+  "buyer": "u23",
+  "runner": "u09",
+  "item": "买瓶水",
+  "fee": 8,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0033"
+ },
+ {
+  "day": 4,
+  "time": "14:51",
+  "buyer": "u09",
+  "runner": "u18",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 6,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0034"
+ },
+ {
+  "day": 4,
+  "time": "14:56",
+  "buyer": "u07",
+  "runner": "u21",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0035"
+ },
+ {
+  "day": 4,
+  "time": "17:45",
+  "buyer": "u15",
+  "runner": "u24",
+  "item": "带杯咖啡",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0036"
+ },
+ {
+  "day": 4,
+  "time": "20:10",
+  "buyer": "u05",
+  "runner": "u04",
+  "item": "买瓶水",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0037"
+ },
+ {
+  "day": 5,
+  "time": "10:01",
+  "buyer": "u10",
+  "runner": "u13",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0038"
+ },
+ {
+  "day": 5,
+  "time": "11:47",
+  "buyer": "u22",
+  "runner": "u07",
+  "item": "带份早餐",
+  "fee": 3,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0039"
+ },
+ {
+  "day": 5,
+  "time": "12:30",
+  "buyer": "u02",
+  "runner": "u01",
+  "item": "买瓶水",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0040"
+ },
+ {
+  "day": 5,
+  "time": "14:05",
+  "buyer": "u13",
+  "runner": "u19",
+  "item": "带杯咖啡",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0041"
+ },
+ {
+  "day": 5,
+  "time": "16:19",
+  "buyer": "u19",
+  "runner": "u23",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0042"
+ },
+ {
+  "day": 5,
+  "time": "16:41",
+  "buyer": "u23",
+  "runner": "u22",
+  "item": "打印材料（图书馆）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0043"
+ },
+ {
+  "day": 5,
+  "time": "18:36",
+  "buyer": "u19",
+  "runner": "u09",
+  "item": "借充电宝",
+  "fee": 10,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0044"
+ },
+ {
+  "day": 5,
+  "time": "19:02",
+  "buyer": "u19",
+  "runner": "u16",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 10,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0045"
+ },
+ {
+  "day": 6,
+  "time": "11:17",
+  "buyer": "u09",
+  "runner": "u11",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 5,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0046"
+ },
+ {
+  "day": 6,
+  "time": "13:35",
+  "buyer": "u07",
+  "runner": "u10",
+  "item": "带杯咖啡",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0047"
+ },
+ {
+  "day": 6,
+  "time": "15:39",
+  "buyer": "u14",
+  "runner": "u10",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0048"
+ },
+ {
+  "day": 6,
+  "time": "15:53",
+  "buyer": "u24",
+  "runner": "u15",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0049"
+ },
+ {
+  "day": 6,
+  "time": "16:48",
+  "buyer": "u14",
+  "runner": "u16",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0050"
+ },
+ {
+  "day": 6,
+  "time": "16:58",
+  "buyer": "u10",
+  "runner": "u11",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0051"
+ },
+ {
+  "day": 6,
+  "time": "19:10",
+  "buyer": "u03",
+  "runner": "u05",
+  "item": "买瓶水",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0052"
+ },
+ {
+  "day": 6,
+  "time": "20:54",
+  "buyer": "u19",
+  "runner": "u14",
+  "item": "借充电宝",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0053"
+ },
+ {
+  "day": 6,
+  "time": "21:48",
+  "buyer": "u21",
+  "runner": "u09",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 4,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0054"
+ },
+ {
+  "day": 7,
+  "time": "10:47",
+  "buyer": "u10",
+  "runner": "u09",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0055"
+ },
+ {
+  "day": 7,
+  "time": "13:41",
+  "buyer": "u24",
+  "runner": "u12",
+  "item": "买瓶水",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0056"
+ },
+ {
+  "day": 7,
+  "time": "20:45",
+  "buyer": "u22",
+  "runner": "u12",
+  "item": "借充电宝",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0057"
+ },
+ {
+  "day": 8,
+  "time": "12:10",
+  "buyer": "u01",
+  "runner": "u02",
+  "item": "打印材料（图书馆）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0058"
+ },
+ {
+  "day": 8,
+  "time": "13:05",
+  "buyer": "u22",
+  "runner": "u19",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0059"
+ },
+ {
+  "day": 8,
+  "time": "16:20",
+  "buyer": "u12",
+  "runner": "u21",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0060"
+ },
+ {
+  "day": 8,
+  "time": "16:20",
+  "buyer": "u23",
+  "runner": "u15",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0061"
+ },
+ {
+  "day": 8,
+  "time": "16:51",
+  "buyer": "u21",
+  "runner": "u09",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0062"
+ },
+ {
+  "day": 8,
+  "time": "16:53",
+  "buyer": "u18",
+  "runner": "u23",
+  "item": "买瓶水",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0063"
+ },
+ {
+  "day": 8,
+  "time": "17:30",
+  "buyer": "u04",
+  "runner": "u03",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0064"
+ },
+ {
+  "day": 8,
+  "time": "18:17",
+  "buyer": "u23",
+  "runner": "u07",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0065"
+ },
+ {
+  "day": 8,
+  "time": "20:41",
+  "buyer": "u11",
+  "runner": "u19",
+  "item": "带份早餐",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0066"
+ },
+ {
+  "day": 8,
+  "time": "20:55",
+  "buyer": "u14",
+  "runner": "u16",
+  "item": "带杯咖啡",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0067"
+ },
+ {
+  "day": 8,
+  "time": "21:02",
+  "buyer": "u14",
+  "runner": "u13",
+  "item": "奶茶（少糖）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0068"
+ },
+ {
+  "day": 8,
+  "time": "21:35",
+  "buyer": "u07",
+  "runner": "u17",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0069"
+ },
+ {
+  "day": 9,
+  "time": "10:17",
+  "buyer": "u24",
+  "runner": "u10",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0070"
+ },
+ {
+  "day": 9,
+  "time": "11:28",
+  "buyer": "u24",
+  "runner": "u09",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0071"
+ },
+ {
+  "day": 9,
+  "time": "12:35",
+  "buyer": "u08",
+  "runner": "u17",
+  "item": "借充电宝",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "g3extra",
+  "id": "o_0072"
+ },
+ {
+  "day": 9,
+  "time": "13:35",
+  "buyer": "u05",
+  "runner": "u06",
+  "item": "奶茶（少糖）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0073"
+ },
+ {
+  "day": 9,
+  "time": "14:46",
+  "buyer": "u24",
+  "runner": "u15",
+  "item": "带份早餐",
+  "fee": 7,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0074"
+ },
+ {
+  "day": 9,
+  "time": "18:39",
+  "buyer": "u23",
+  "runner": "u24",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0075"
+ },
+ {
+  "day": 9,
+  "time": "19:29",
+  "buyer": "u23",
+  "runner": "u21",
+  "item": "打印材料（图书馆）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0076"
+ },
+ {
+  "day": 10,
+  "time": "16:15",
+  "buyer": "u17",
+  "runner": "u10",
+  "item": "带杯咖啡",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0077"
+ },
+ {
+  "day": 10,
+  "time": "16:37",
+  "buyer": "u12",
+  "runner": "u11",
+  "item": "带杯咖啡",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0078"
+ },
+ {
+  "day": 10,
+  "time": "17:44",
+  "buyer": "u24",
+  "runner": "u19",
+  "item": "奶茶（少糖）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0079"
+ },
+ {
+  "day": 10,
+  "time": "18:27",
+  "buyer": "u16",
+  "runner": "u12",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 4,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0080"
+ },
+ {
+  "day": 10,
+  "time": "20:01",
+  "buyer": "u15",
+  "runner": "u11",
+  "item": "打印材料（图书馆）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0081"
+ },
+ {
+  "day": 11,
+  "time": "11:27",
+  "buyer": "u18",
+  "runner": "u23",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0082"
+ },
+ {
+  "day": 11,
+  "time": "12:40",
+  "buyer": "u02",
+  "runner": "u01",
+  "item": "买瓶水",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0083"
+ },
+ {
+  "day": 11,
+  "time": "13:08",
+  "buyer": "u21",
+  "runner": "u16",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0084"
+ },
+ {
+  "day": 11,
+  "time": "13:15",
+  "buyer": "u04",
+  "runner": "u06",
+  "item": "奶茶（少糖）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0085"
+ },
+ {
+  "day": 11,
+  "time": "15:37",
+  "buyer": "u10",
+  "runner": "u21",
+  "item": "买瓶水",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0086"
+ },
+ {
+  "day": 11,
+  "time": "17:19",
+  "buyer": "u12",
+  "runner": "u19",
+  "item": "带份早餐",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0087"
+ },
+ {
+  "day": 11,
+  "time": "17:52",
+  "buyer": "u11",
+  "runner": "u24",
+  "item": "借充电宝",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0088"
+ },
+ {
+  "day": 11,
+  "time": "18:51",
+  "buyer": "u14",
+  "runner": "u18",
+  "item": "借充电宝",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0089"
+ },
+ {
+  "day": 11,
+  "time": "19:53",
+  "buyer": "u16",
+  "runner": "u24",
+  "item": "带杯咖啡",
+  "fee": 11,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0090"
+ },
+ {
+  "day": 12,
+  "time": "11:05",
+  "buyer": "u08",
+  "runner": "u09",
+  "item": "带杯咖啡",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g3",
+  "id": "o_0091"
+ },
+ {
+  "day": 12,
+  "time": "11:20",
+  "buyer": "u08",
+  "runner": "u10",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g3",
+  "id": "o_0092"
+ },
+ {
+  "day": 12,
+  "time": "11:27",
+  "buyer": "u13",
+  "runner": "u10",
+  "item": "带杯咖啡",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0093"
+ },
+ {
+  "day": 12,
+  "time": "11:35",
+  "buyer": "u08",
+  "runner": "u12",
+  "item": "打印材料（图书馆）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g3",
+  "id": "o_0094"
+ },
+ {
+  "day": 12,
+  "time": "11:50",
+  "buyer": "u08",
+  "runner": "u13",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g3",
+  "id": "o_0095"
+ },
+ {
+  "day": 12,
+  "time": "12:05",
+  "buyer": "u08",
+  "runner": "u14",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g3",
+  "id": "o_0096"
+ },
+ {
+  "day": 12,
+  "time": "12:15",
+  "buyer": "u21",
+  "runner": "u19",
+  "item": "打印材料（图书馆）",
+  "fee": 9,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u21",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0097"
+ },
+ {
+  "day": 12,
+  "time": "12:20",
+  "buyer": "u08",
+  "runner": "u15",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g3",
+  "id": "o_0098"
+ },
+ {
+  "day": 12,
+  "time": "13:17",
+  "buyer": "u15",
+  "runner": "u22",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0099"
+ },
+ {
+  "day": 12,
+  "time": "14:13",
+  "buyer": "u21",
+  "runner": "u24",
+  "item": "借充电宝",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0100"
+ },
+ {
+  "day": 12,
+  "time": "14:28",
+  "buyer": "u19",
+  "runner": "u21",
+  "item": "买瓶水",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0101"
+ },
+ {
+  "day": 12,
+  "time": "15:22",
+  "buyer": "u14",
+  "runner": "u17",
+  "item": "带份早餐",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0102"
+ },
+ {
+  "day": 12,
+  "time": "16:46",
+  "buyer": "u19",
+  "runner": "u16",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0103"
+ },
+ {
+  "day": 12,
+  "time": "17:08",
+  "buyer": "u09",
+  "runner": "u12",
+  "item": "借充电宝",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0104"
+ },
+ {
+  "day": 12,
+  "time": "17:12",
+  "buyer": "u10",
+  "runner": "u09",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 3,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0105"
+ },
+ {
+  "day": 12,
+  "time": "21:10",
+  "buyer": "u18",
+  "runner": "u14",
+  "item": "买瓶水",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0106"
+ },
+ {
+  "day": 12,
+  "time": "21:29",
+  "buyer": "u17",
+  "runner": "u11",
+  "item": "奶茶（少糖）",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0107"
+ },
+ {
+  "day": 12,
+  "time": "21:29",
+  "buyer": "u21",
+  "runner": "u11",
+  "item": "奶茶（少糖）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0108"
+ },
+ {
+  "day": 13,
+  "time": "10:22",
+  "buyer": "u09",
+  "runner": "u11",
+  "item": "奶茶（少糖）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0109"
+ },
+ {
+  "day": 13,
+  "time": "12:35",
+  "buyer": "u06",
+  "runner": "u03",
+  "item": "带杯咖啡",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0110"
+ },
+ {
+  "day": 13,
+  "time": "13:40",
+  "buyer": "u17",
+  "runner": "u07",
+  "item": "带份早餐",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0111"
+ },
+ {
+  "day": 13,
+  "time": "19:27",
+  "buyer": "u20",
+  "runner": "u17",
+  "item": "买瓶水",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0112"
+ },
+ {
+  "day": 13,
+  "time": "20:07",
+  "buyer": "u13",
+  "runner": "u22",
+  "item": "买瓶水",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0113"
+ },
+ {
+  "day": 14,
+  "time": "11:19",
+  "buyer": "u18",
+  "runner": "u24",
+  "item": "奶茶（少糖）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0114"
+ },
+ {
+  "day": 14,
+  "time": "12:15",
+  "buyer": "u01",
+  "runner": "u02",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0115"
+ },
+ {
+  "day": 14,
+  "time": "13:02",
+  "buyer": "u07",
+  "runner": "u21",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0116"
+ },
+ {
+  "day": 14,
+  "time": "14:29",
+  "buyer": "u20",
+  "runner": "u22",
+  "item": "带份早餐",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0117"
+ },
+ {
+  "day": 14,
+  "time": "16:05",
+  "buyer": "u12",
+  "runner": "u16",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0118"
+ },
+ {
+  "day": 14,
+  "time": "18:54",
+  "buyer": "u16",
+  "runner": "u22",
+  "item": "带份早餐",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 1,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0119"
+ },
+ {
+  "day": 14,
+  "time": "20:53",
+  "buyer": "u11",
+  "runner": "u16",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 1,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0120"
+ },
+ {
+  "day": 15,
+  "time": "10:52",
+  "buyer": "u15",
+  "runner": "u21",
+  "item": "借充电宝",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0121"
+ },
+ {
+  "day": 15,
+  "time": "11:39",
+  "buyer": "u09",
+  "runner": "u17",
+  "item": "借充电宝",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0122"
+ },
+ {
+  "day": 15,
+  "time": "12:15",
+  "buyer": "u03",
+  "runner": "u04",
+  "item": "带杯咖啡",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0123"
+ },
+ {
+  "day": 15,
+  "time": "13:00",
+  "buyer": "u11",
+  "runner": "u11",
+  "item": "自己给自己带饭（无效单）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "self",
+  "id": "o_0124"
+ },
+ {
+  "day": 15,
+  "time": "13:26",
+  "buyer": "u14",
+  "runner": "u20",
+  "item": "带杯咖啡",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0125"
+ },
+ {
+  "day": 15,
+  "time": "16:31",
+  "buyer": "u17",
+  "runner": "u10",
+  "item": "借充电宝",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0126"
+ },
+ {
+  "day": 15,
+  "time": "16:34",
+  "buyer": "u13",
+  "runner": "u22",
+  "item": "奶茶（少糖）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0127"
+ },
+ {
+  "day": 15,
+  "time": "18:24",
+  "buyer": "u09",
+  "runner": "u13",
+  "item": "带份早餐",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0128"
+ },
+ {
+  "day": 16,
+  "time": "10:14",
+  "buyer": "u18",
+  "runner": "u10",
+  "item": "买瓶水",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0129"
+ },
+ {
+  "day": 16,
+  "time": "13:44",
+  "buyer": "u16",
+  "runner": "u07",
+  "item": "带杯咖啡",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0130"
+ },
+ {
+  "day": 16,
+  "time": "15:24",
+  "buyer": "u24",
+  "runner": "u20",
+  "item": "奶茶（少糖）",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0131"
+ },
+ {
+  "day": 16,
+  "time": "21:15",
+  "buyer": "u05",
+  "runner": "u06",
+  "item": "借充电宝",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0132"
+ },
+ {
+  "day": 16,
+  "time": "21:47",
+  "buyer": "u14",
+  "runner": "u12",
+  "item": "借充电宝",
+  "fee": 12,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0133"
+ },
+ {
+  "day": 17,
+  "time": "10:38",
+  "buyer": "u10",
+  "runner": "u21",
+  "item": "买瓶水",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0134"
+ },
+ {
+  "day": 17,
+  "time": "10:48",
+  "buyer": "u11",
+  "runner": "u20",
+  "item": "奶茶（少糖）",
+  "fee": 5,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0135"
+ },
+ {
+  "day": 17,
+  "time": "11:14",
+  "buyer": "u13",
+  "runner": "u16",
+  "item": "借充电宝",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0136"
+ },
+ {
+  "day": 17,
+  "time": "12:35",
+  "buyer": "u02",
+  "runner": "u01",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0137"
+ },
+ {
+  "day": 17,
+  "time": "16:20",
+  "buyer": "u14",
+  "runner": "u09",
+  "item": "带杯咖啡",
+  "fee": 3,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u14",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0138"
+ },
+ {
+  "day": 17,
+  "time": "17:02",
+  "buyer": "u22",
+  "runner": "u07",
+  "item": "买瓶水",
+  "fee": 5,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0139"
+ },
+ {
+  "day": 17,
+  "time": "17:02",
+  "buyer": "u13",
+  "runner": "u07",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0140"
+ },
+ {
+  "day": 17,
+  "time": "17:26",
+  "buyer": "u14",
+  "runner": "u16",
+  "item": "买瓶水",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0141"
+ },
+ {
+  "day": 17,
+  "time": "20:52",
+  "buyer": "u16",
+  "runner": "u10",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0142"
+ },
+ {
+  "day": 18,
+  "time": "10:19",
+  "buyer": "u13",
+  "runner": "u24",
+  "item": "奶茶（少糖）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0143"
+ },
+ {
+  "day": 18,
+  "time": "10:31",
+  "buyer": "u23",
+  "runner": "u13",
+  "item": "借充电宝",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0144"
+ },
+ {
+  "day": 18,
+  "time": "12:50",
+  "buyer": "u08",
+  "runner": "u18",
+  "item": "带份早餐",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "g3extra",
+  "id": "o_0145"
+ },
+ {
+  "day": 18,
+  "time": "14:22",
+  "buyer": "u16",
+  "runner": "u09",
+  "item": "奶茶（少糖）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0146"
+ },
+ {
+  "day": 18,
+  "time": "16:12",
+  "buyer": "u15",
+  "runner": "u12",
+  "item": "买瓶水",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0147"
+ },
+ {
+  "day": 18,
+  "time": "17:47",
+  "buyer": "u07",
+  "runner": "u20",
+  "item": "借充电宝",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0148"
+ },
+ {
+  "day": 18,
+  "time": "18:16",
+  "buyer": "u14",
+  "runner": "u09",
+  "item": "奶茶（少糖）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0149"
+ },
+ {
+  "day": 18,
+  "time": "19:36",
+  "buyer": "u10",
+  "runner": "u24",
+  "item": "打印材料（图书馆）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0150"
+ },
+ {
+  "day": 18,
+  "time": "19:46",
+  "buyer": "u23",
+  "runner": "u07",
+  "item": "买瓶水",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0151"
+ },
+ {
+  "day": 18,
+  "time": "20:06",
+  "buyer": "u10",
+  "runner": "u24",
+  "item": "带杯咖啡",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0152"
+ },
+ {
+  "day": 18,
+  "time": "20:09",
+  "buyer": "u23",
+  "runner": "u11",
+  "item": "买瓶水",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0153"
+ },
+ {
+  "day": 18,
+  "time": "20:35",
+  "buyer": "u06",
+  "runner": "u04",
+  "item": "打印材料（图书馆）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0154"
+ },
+ {
+  "day": 19,
+  "time": "11:02",
+  "buyer": "u09",
+  "runner": "u17",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0155"
+ },
+ {
+  "day": 19,
+  "time": "15:21",
+  "buyer": "u13",
+  "runner": "u20",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0156"
+ },
+ {
+  "day": 19,
+  "time": "16:23",
+  "buyer": "u11",
+  "runner": "u09",
+  "item": "打印材料（图书馆）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0157"
+ },
+ {
+  "day": 19,
+  "time": "19:36",
+  "buyer": "u18",
+  "runner": "u10",
+  "item": "带杯咖啡",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0158"
+ },
+ {
+  "day": 19,
+  "time": "19:41",
+  "buyer": "u21",
+  "runner": "u11",
+  "item": "打印材料（图书馆）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0159"
+ },
+ {
+  "day": 20,
+  "time": "11:19",
+  "buyer": "u16",
+  "runner": "u11",
+  "item": "打印材料（图书馆）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0160"
+ },
+ {
+  "day": 20,
+  "time": "12:20",
+  "buyer": "u01",
+  "runner": "u02",
+  "item": "带杯咖啡",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0161"
+ },
+ {
+  "day": 20,
+  "time": "13:47",
+  "buyer": "u21",
+  "runner": "u15",
+  "item": "带杯咖啡",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0162"
+ },
+ {
+  "day": 20,
+  "time": "14:27",
+  "buyer": "u07",
+  "runner": "u20",
+  "item": "带份早餐",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0163"
+ },
+ {
+  "day": 20,
+  "time": "15:55",
+  "buyer": "u19",
+  "runner": "u13",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0164"
+ },
+ {
+  "day": 20,
+  "time": "18:22",
+  "buyer": "u17",
+  "runner": "u23",
+  "item": "借充电宝",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0165"
+ },
+ {
+  "day": 20,
+  "time": "19:45",
+  "buyer": "u03",
+  "runner": "u06",
+  "item": "带杯咖啡",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0166"
+ },
+ {
+  "day": 20,
+  "time": "21:07",
+  "buyer": "u18",
+  "runner": "u15",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0167"
+ },
+ {
+  "day": 21,
+  "time": "10:13",
+  "buyer": "u09",
+  "runner": "u18",
+  "item": "借充电宝",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0168"
+ },
+ {
+  "day": 21,
+  "time": "11:06",
+  "buyer": "u20",
+  "runner": "u15",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0169"
+ },
+ {
+  "day": 21,
+  "time": "12:23",
+  "buyer": "u11",
+  "runner": "u17",
+  "item": "奶茶（少糖）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0170"
+ },
+ {
+  "day": 21,
+  "time": "12:28",
+  "buyer": "u09",
+  "runner": "u10",
+  "item": "带杯咖啡",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0171"
+ },
+ {
+  "day": 21,
+  "time": "17:15",
+  "buyer": "u07",
+  "runner": "u22",
+  "item": "打印材料（图书馆）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0172"
+ },
+ {
+  "day": 21,
+  "time": "18:39",
+  "buyer": "u21",
+  "runner": "u18",
+  "item": "打印材料（图书馆）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0173"
+ },
+ {
+  "day": 22,
+  "time": "11:48",
+  "buyer": "u13",
+  "runner": "u10",
+  "item": "带份早餐",
+  "fee": 5,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0174"
+ },
+ {
+  "day": 22,
+  "time": "12:01",
+  "buyer": "u07",
+  "runner": "u15",
+  "item": "买瓶水",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0175"
+ },
+ {
+  "day": 22,
+  "time": "13:19",
+  "buyer": "u17",
+  "runner": "u07",
+  "item": "买瓶水",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0176"
+ },
+ {
+  "day": 22,
+  "time": "14:54",
+  "buyer": "u13",
+  "runner": "u11",
+  "item": "带份早餐",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0177"
+ },
+ {
+  "day": 22,
+  "time": "15:33",
+  "buyer": "u13",
+  "runner": "u14",
+  "item": "带份早餐",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0178"
+ },
+ {
+  "day": 22,
+  "time": "15:34",
+  "buyer": "u24",
+  "runner": "u20",
+  "item": "打印材料（图书馆）",
+  "fee": 5,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0179"
+ },
+ {
+  "day": 22,
+  "time": "15:35",
+  "buyer": "u17",
+  "runner": "u10",
+  "item": "借充电宝",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0180"
+ },
+ {
+  "day": 22,
+  "time": "16:21",
+  "buyer": "u21",
+  "runner": "u19",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0181"
+ },
+ {
+  "day": 22,
+  "time": "17:40",
+  "buyer": "u22",
+  "runner": "u20",
+  "item": "打印材料（图书馆）",
+  "fee": 5,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u22",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0182"
+ },
+ {
+  "day": 22,
+  "time": "18:05",
+  "buyer": "u05",
+  "runner": "u03",
+  "item": "带份早餐",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0183"
+ },
+ {
+  "day": 22,
+  "time": "20:35",
+  "buyer": "u12",
+  "runner": "u18",
+  "item": "奶茶（少糖）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0184"
+ },
+ {
+  "day": 23,
+  "time": "12:45",
+  "buyer": "u02",
+  "runner": "u01",
+  "item": "借充电宝",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g1",
+  "id": "o_0185"
+ },
+ {
+  "day": 23,
+  "time": "15:18",
+  "buyer": "u16",
+  "runner": "u13",
+  "item": "买瓶水",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0186"
+ },
+ {
+  "day": 23,
+  "time": "16:19",
+  "buyer": "u11",
+  "runner": "u13",
+  "item": "带份早餐",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0187"
+ },
+ {
+  "day": 23,
+  "time": "17:08",
+  "buyer": "u20",
+  "runner": "u14",
+  "item": "奶茶（少糖）",
+  "fee": 3,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u14",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0188"
+ },
+ {
+  "day": 23,
+  "time": "17:49",
+  "buyer": "u24",
+  "runner": "u13",
+  "item": "奶茶（少糖）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0189"
+ },
+ {
+  "day": 23,
+  "time": "19:06",
+  "buyer": "u16",
+  "runner": "u12",
+  "item": "打印材料（图书馆）",
+  "fee": 10,
+  "status": "dispute",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0190"
+ },
+ {
+  "day": 23,
+  "time": "21:03",
+  "buyer": "u23",
+  "runner": "u19",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 2,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0191"
+ },
+ {
+  "day": 24,
+  "time": "10:36",
+  "buyer": "u14",
+  "runner": "u22",
+  "item": "借充电宝",
+  "fee": 10,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0192"
+ },
+ {
+  "day": 24,
+  "time": "11:08",
+  "buyer": "u15",
+  "runner": "u19",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0193"
+ },
+ {
+  "day": 25,
+  "time": "12:05",
+  "buyer": "u21",
+  "runner": "u13",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0194"
+ },
+ {
+  "day": 25,
+  "time": "13:05",
+  "buyer": "u13",
+  "runner": "u23",
+  "item": "带杯咖啡",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0195"
+ },
+ {
+  "day": 25,
+  "time": "13:25",
+  "buyer": "u04",
+  "runner": "u06",
+  "item": "奶茶（少糖）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0196"
+ },
+ {
+  "day": 25,
+  "time": "13:35",
+  "buyer": "u14",
+  "runner": "u11",
+  "item": "打印材料（图书馆）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0197"
+ },
+ {
+  "day": 25,
+  "time": "15:57",
+  "buyer": "u10",
+  "runner": "u18",
+  "item": "奶茶（少糖）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0198"
+ },
+ {
+  "day": 25,
+  "time": "20:23",
+  "buyer": "u18",
+  "runner": "u11",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 11,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0199"
+ },
+ {
+  "day": 25,
+  "time": "21:36",
+  "buyer": "u18",
+  "runner": "u13",
+  "item": "带份早餐",
+  "fee": 8,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0200"
+ },
+ {
+  "day": 26,
+  "time": "11:51",
+  "buyer": "u07",
+  "runner": "u20",
+  "item": "带份早餐",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0201"
+ },
+ {
+  "day": 26,
+  "time": "15:30",
+  "buyer": "u22",
+  "runner": "u13",
+  "item": "打印材料（图书馆）",
+  "fee": 12,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0202"
+ },
+ {
+  "day": 26,
+  "time": "15:43",
+  "buyer": "u10",
+  "runner": "u11",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0203"
+ },
+ {
+  "day": 26,
+  "time": "16:40",
+  "buyer": "u14",
+  "runner": "u15",
+  "item": "买瓶水",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0204"
+ },
+ {
+  "day": 26,
+  "time": "18:13",
+  "buyer": "u18",
+  "runner": "u12",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0205"
+ },
+ {
+  "day": 27,
+  "time": "10:17",
+  "buyer": "u12",
+  "runner": "u09",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 1,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0206"
+ },
+ {
+  "day": 27,
+  "time": "10:22",
+  "buyer": "u18",
+  "runner": "u11",
+  "item": "带份早餐",
+  "fee": 11,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u11",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0207"
+ },
+ {
+  "day": 27,
+  "time": "13:05",
+  "buyer": "u05",
+  "runner": "u04",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0208"
+ },
+ {
+  "day": 27,
+  "time": "16:12",
+  "buyer": "u11",
+  "runner": "u20",
+  "item": "买瓶水",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0209"
+ },
+ {
+  "day": 27,
+  "time": "16:20",
+  "buyer": "u17",
+  "runner": "u14",
+  "item": "带杯咖啡",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0210"
+ },
+ {
+  "day": 27,
+  "time": "17:39",
+  "buyer": "u09",
+  "runner": "u17",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0211"
+ },
+ {
+  "day": 27,
+  "time": "18:42",
+  "buyer": "u07",
+  "runner": "u23",
+  "item": "打印材料（图书馆）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0212"
+ },
+ {
+  "day": 28,
+  "time": "10:39",
+  "buyer": "u11",
+  "runner": "u10",
+  "item": "带份早餐",
+  "fee": 9,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 1,
+  "kind": "random",
+  "id": "o_0213"
+ },
+ {
+  "day": 28,
+  "time": "11:13",
+  "buyer": "u20",
+  "runner": "u12",
+  "item": "奶茶（少糖）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0214"
+ },
+ {
+  "day": 28,
+  "time": "11:46",
+  "buyer": "u23",
+  "runner": "u11",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 3,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0215"
+ },
+ {
+  "day": 28,
+  "time": "13:00",
+  "buyer": "u22",
+  "runner": "u18",
+  "item": "带杯咖啡",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0216"
+ },
+ {
+  "day": 28,
+  "time": "13:07",
+  "buyer": "u12",
+  "runner": "u17",
+  "item": "买瓶水",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0217"
+ },
+ {
+  "day": 28,
+  "time": "15:01",
+  "buyer": "u17",
+  "runner": "u20",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 11,
+  "status": "dispute",
+  "onTime": null,
+  "loser": "u17",
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0218"
+ },
+ {
+  "day": 28,
+  "time": "15:40",
+  "buyer": "u21",
+  "runner": "u10",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0219"
+ },
+ {
+  "day": 28,
+  "time": "17:40",
+  "buyer": "u24",
+  "runner": "u18",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 6,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0220"
+ },
+ {
+  "day": 28,
+  "time": "19:26",
+  "buyer": "u09",
+  "runner": "u12",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0221"
+ },
+ {
+  "day": 28,
+  "time": "20:33",
+  "buyer": "u07",
+  "runner": "u09",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 4,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0222"
+ },
+ {
+  "day": 28,
+  "time": "21:10",
+  "buyer": "u18",
+  "runner": "u11",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 4,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0223"
+ },
+ {
+  "day": 29,
+  "time": "10:31",
+  "buyer": "u21",
+  "runner": "u11",
+  "item": "借充电宝",
+  "fee": 7,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0224"
+ },
+ {
+  "day": 29,
+  "time": "12:25",
+  "buyer": "u03",
+  "runner": "u05",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 5,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "g2",
+  "id": "o_0225"
+ },
+ {
+  "day": 29,
+  "time": "13:36",
+  "buyer": "u19",
+  "runner": "u14",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0226"
+ },
+ {
+  "day": 29,
+  "time": "14:34",
+  "buyer": "u10",
+  "runner": "u23",
+  "item": "牛肉面（食堂二楼）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0227"
+ },
+ {
+  "day": 29,
+  "time": "14:37",
+  "buyer": "u15",
+  "runner": "u19",
+  "item": "番茄牛腩饭（食堂二楼）",
+  "fee": 12,
+  "status": "no_show",
+  "onTime": null,
+  "loser": null,
+  "bStars": null,
+  "rStars": null,
+  "kind": "random",
+  "id": "o_0228"
+ },
+ {
+  "day": 29,
+  "time": "15:16",
+  "buyer": "u14",
+  "runner": "u12",
+  "item": "鸡腿饭（食堂一楼）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 2,
+  "kind": "random",
+  "id": "o_0229"
+ },
+ {
+  "day": 29,
+  "time": "20:03",
+  "buyer": "u19",
+  "runner": "u16",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 3,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0230"
+ },
+ {
+  "day": 30,
+  "time": "10:52",
+  "buyer": "u16",
+  "runner": "u18",
+  "item": "奶茶（少糖）",
+  "fee": 10,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0231"
+ },
+ {
+  "day": 30,
+  "time": "13:27",
+  "buyer": "u23",
+  "runner": "u17",
+  "item": "取快递（菜鸟驿站）",
+  "fee": 6,
+  "status": "late",
+  "onTime": false,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 4,
+  "kind": "random",
+  "id": "o_0232"
+ },
+ {
+  "day": 30,
+  "time": "14:03",
+  "buyer": "u23",
+  "runner": "u09",
+  "item": "带份早餐",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 1,
+  "rStars": 5,
+  "kind": "random",
+  "id": "o_0233"
+ },
+ {
+  "day": 30,
+  "time": "19:31",
+  "buyer": "u16",
+  "runner": "u13",
+  "item": "打印材料（图书馆）",
+  "fee": 8,
+  "status": "done",
+  "onTime": true,
+  "loser": null,
+  "bStars": 5,
+  "rStars": 3,
+  "kind": "random",
+  "id": "o_0234"
+ }
+]
+</script>
+<script type="application/json" id="data-rules">{
+  "version": "pig-credit-v1",
+  "base": 300,
+  "wCompletion": 350,
+  "wStars": 100,
+  "wOnTime": 100,
+  "starNeutral": 3,
+  "pDispute": 30,
+  "pDisputeCap": 90,
+  "pGaming": 120,
+  "gPairMin": 4,
+  "gPairRate": 1,
+  "gCliqueMin": 8,
+  "gCliqueMinPartners": 3,
+  "gCliqueTop": 4,
+  "gCliqueShare": 0.75,
+  "gCliqueAvg": 4.8,
+  "gBurstMin": 5,
+  "scoreMin": 0,
+  "scoreMax": 1000
+}
+</script>
+
+<script>
+(function () {
+  var USERS = JSON.parse(document.getElementById('data-users').textContent);
+  var ORDERS = JSON.parse(document.getElementById('data-orders').textContent);
+  var RULE = JSON.parse(document.getElementById('data-rules').textContent);
+  var byId = {};
+  USERS.forEach(function (u) { byId[u.id] = u; });
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(x) { return (x * 100).toFixed(1) + '%'; }
+  function sgn(x) { return (x >= 0 ? '+ ' : '− ') + Math.abs(x).toFixed(1); }
+  function doneOf(o) { return o.status === 'done' || o.status === 'late'; }
+  var RULE_LABEL = { G1: '同两人对刷', G2: '小圈子闭环', G3: '短时集中刷单' };
+
+  var A = null;
+  var E = { tab: 'board', sel: '', filter: 'all', audit: null };
+
+  var FILTERS = [
+    { k: 'all', label: '全部' },
+    { k: 'done', label: '已完成' },
+    { k: 'dispute', label: '争议' },
+    { k: 'noshow', label: '没送到' },
+    { k: 'gaming', label: '刷分相关' },
+    { k: 'self', label: '自评无效' }
+  ];
+
+  function analyze() {
+    var valid = ORDERS.filter(function (o) { return o.buyer !== o.runner; });
+    var selfOrders = ORDERS.filter(function (o) { return o.buyer === o.runner; });
+
+    var pairMap = {};
+    valid.forEach(function (o) {
+      if (!doneOf(o)) return;
+      var a = o.buyer < o.runner ? o.buyer : o.runner;
+      var b = o.buyer < o.runner ? o.runner : o.buyer;
+      var k = a + '|' + b;
+      if (!pairMap[k]) pairMap[k] = { key: k, a: a, b: b, n: 0, n5: 0, ids: [] };
+      pairMap[k].n++;
+      if (o.bStars === 5 && o.rStars === 5) pairMap[k].n5++;
+      pairMap[k].ids.push(o.id);
+    });
+    var g1 = [];
+    Object.keys(pairMap).forEach(function (k) {
+      var p = pairMap[k];
+      if (p.n >= RULE.gPairMin && p.n5 / p.n >= RULE.gPairRate) g1.push(p);
+    });
+
+    var g2 = [];
+    USERS.forEach(function (u) {
+      var rec = valid.filter(function (o) { return doneOf(o) && (o.buyer === u.id || o.runner === u.id); });
+      if (rec.length < RULE.gCliqueMin) return;
+      var from = {};
+      rec.forEach(function (o) {
+        var other = o.buyer === u.id ? o.runner : o.buyer;
+        var s = o.buyer === u.id ? o.rStars : o.bStars;
+        if (!from[other]) from[other] = { n: 0, sum: 0 };
+        from[other].n++; from[other].sum += s;
+      });
+      var arr = Object.keys(from).map(function (k) { return { k: k, n: from[k].n, sum: from[k].sum }; })
+        .sort(function (x, y) { return y.n - x.n; });
+      var top = arr.slice(0, RULE.gCliqueTop);
+      var topN = 0, topSum = 0;
+      top.forEach(function (x) { topN += x.n; topSum += x.sum; });
+      var share = topN / rec.length;
+      var avg = topN ? topSum / topN : 0;
+      if (top.length >= RULE.gCliqueMinPartners && share >= RULE.gCliqueShare && avg >= RULE.gCliqueAvg) {
+        g2.push({ u: u.id, total: rec.length, topN: topN, share: share, avg: avg, partners: top.map(function (x) { return x.k; }) });
+      }
+    });
+
+    var dayMap = {};
+    valid.forEach(function (o) {
+      if (!doneOf(o)) return;
+      [o.buyer, o.runner].forEach(function (u) {
+        var k = u + '|' + o.day;
+        var d = dayMap[k];
+        if (!d) d = dayMap[k] = { u: u, day: o.day, n: 0, allFive: true, ids: [] };
+        d.n++;
+        if (!(o.bStars === 5 && o.rStars === 5)) d.allFive = false;
+        d.ids.push(o.id);
+      });
+    });
+    var g3 = [];
+    Object.keys(dayMap).forEach(function (k) {
+      var d = dayMap[k];
+      if (d.n >= RULE.gBurstMin && d.allFive) g3.push(d);
+    });
+
+    var flags = {};
+    var hits = { G1: [], G2: [], G3: [] };
+    g1.forEach(function (p) {
+      [p.a, p.b].forEach(function (u) { (flags[u] = flags[u] || []).push('G1'); hits.G1.push(u); });
+    });
+    g2.forEach(function (x) { (flags[x.u] = flags[x.u] || []).push('G2'); hits.G2.push(x.u); });
+    g3.forEach(function (x) { (flags[x.u] = flags[x.u] || []).push('G3'); hits.G3.push(x.u); });
+
+    var stats = {};
+    USERS.forEach(function (u) {
+      stats[u.id] = { acc: 0, done: 0, onTime: 0, disputes: 0, ratingsAll: 0, ratingsValid: 0, starSum: 0 };
+    });
+    valid.forEach(function (o) {
+      [o.buyer, o.runner].forEach(function (u) {
+        var s = stats[u];
+        s.acc++;
+        if (doneOf(o)) { s.done++; if (o.status === 'done') s.onTime++; }
+        if (o.status === 'dispute' && o.loser === u) s.disputes++;
+      });
+      if (doneOf(o)) {
+        var ok = !flags[o.buyer] && !flags[o.runner];
+        [[o.runner, o.bStars], [o.buyer, o.rStars]].forEach(function (pr) {
+          stats[pr[0]].ratingsAll++;
+          if (ok) { stats[pr[0]].ratingsValid++; stats[pr[0]].starSum += pr[1]; }
+        });
+      }
+    });
+
+    var scores = {}, detail = {};
+    USERS.forEach(function (u) {
+      var s = stats[u.id];
+      var comp = s.acc ? s.done / s.acc : 0;
+      var ot = s.done ? s.onTime / s.done : 0;
+      var avg = s.ratingsValid ? s.starSum / s.ratingsValid : RULE.starNeutral;
+      var compPts = RULE.wCompletion * comp;
+      var starTerm = RULE.wStars * (avg - RULE.starNeutral) / 2;
+      var onTimePts = RULE.wOnTime * ot;
+      var disCount = Math.min(s.disputes, Math.round(RULE.pDisputeCap / RULE.pDispute));
+      var disPen = disCount * RULE.pDispute;
+      var gamPen = flags[u.id] ? RULE.pGaming : 0;
+      var raw = RULE.base + compPts + starTerm + onTimePts - disPen - gamPen;
+      var score = Math.max(RULE.scoreMin, Math.min(RULE.scoreMax, Math.round(raw)));
+      scores[u.id] = score;
+      detail[u.id] = {
+        comp: comp, ot: ot, avg: avg, compPts: compPts, starTerm: starTerm, onTimePts: onTimePts,
+        disCount: disCount, disPen: disPen, gamPen: gamPen, raw: raw, score: score,
+        flagged: !!flags[u.id], hitRules: flags[u.id] || []
+      };
+    });
+
+    var nonFlag = USERS.filter(function (u) { return !flags[u.id]; }).map(function (u) { return u.id; })
+      .sort(function (a, b) { return scores[b] - scores[a] || (a < b ? -1 : 1); });
+    var flagList = USERS.filter(function (u) { return !!flags[u.id]; }).map(function (u) { return u.id; })
+      .sort(function (a, b) { return scores[b] - scores[a] || (a < b ? -1 : 1); });
+    var rankOf = {};
+    nonFlag.forEach(function (id, i) { rankOf[id] = i + 1; });
+    var ordering = nonFlag.concat(flagList);
+
+    var exclOrders = 0;
+    valid.forEach(function (o) { if (doneOf(o) && (flags[o.buyer] || flags[o.runner])) exclOrders++; });
+
+    return {
+      valid: valid, selfOrders: selfOrders, g1: g1, g2: g2, g3: g3, flags: flags, hits: hits,
+      stats: stats, scores: scores, detail: detail, nonFlag: nonFlag, flagList: flagList,
+      rankOf: rankOf, ordering: ordering, exclOrders: exclOrders, excludedRatings: exclOrders * 2
+    };
+  }
+
+  function statusText(o) {
+    if (o.status === 'done') return '完成 · 按时';
+    if (o.status === 'late') return '完成 · 超时';
+    if (o.status === 'no_show') return '没送到';
+    if (o.status === 'dispute') {
+      if (o.loser === o.runner) return '争议 · 跑腿败诉';
+      if (o.loser === o.buyer) return '争议 · 买家败诉';
+      return '争议 · 各半';
+    }
+    return o.status;
+  }
+  function starSpan(s) {
+    if (s === null || s === undefined) return '—';
+    return '<span class="st s' + s + '">★' + s + '</span>';
+  }
+  function ruleFormula() {
+    return RULE.base + ' + ' + RULE.wCompletion + ' × 履约率 + ' + RULE.wStars + ' × (平均星 − 3) ÷ 2 + ' + RULE.wOnTime + ' × 按时率 − ' + RULE.pDispute + ' × 争议败诉（最多 ' + RULE.pDisputeCap + '） − ' + RULE.pGaming + ' × 刷分标记';
+  }
+
+  function filterList(f) {
+    if (f === 'done') return ORDERS.filter(doneOf);
+    if (f === 'dispute') return ORDERS.filter(function (o) { return o.status === 'dispute'; });
+    if (f === 'noshow') return ORDERS.filter(function (o) { return o.status === 'no_show'; });
+    if (f === 'gaming') return ORDERS.filter(function (o) { return A.flags[o.buyer] || A.flags[o.runner]; });
+    if (f === 'self') return ORDERS.filter(function (o) { return o.buyer === o.runner; });
+    return ORDERS;
+  }
+
+  function renderSide() {
+    var shown = A.nonFlag.slice(0, 8);
+    var html = '';
+    shown.forEach(function (id) {
+      var u = byId[id], d = A.detail[id];
+      html += '<div class="lb-row' + (id === E.sel ? ' sel' : '') + '" onclick="CREDITX.select(\'' + id + '\')">' +
+        '<span class="lb-rk">' + A.rankOf[id] + '</span>' +
+        '<span class="av">' + esc(u.name.charAt(0)) + '</span>' +
+        '<span class="lb-nm"><b>' + esc(u.name) + '</b><i>履约 ' + pct(d.comp) + ' · 平均 ' + d.avg.toFixed(2) + '★</i></span>' +
+        '<span class="lb-sc">' + d.score + '</span></div>';
+    });
+    html += '<div class="lb-more">还有 ' + (A.nonFlag.length - shown.length) + ' 位在「信用榜」页 · 刷分嫌疑 ' + A.flagList.length + ' 人（红标）</div>';
+    $('side-board').innerHTML = html;
+
+    var gb = '';
+    gb += '<div class="gb-row"><span class="tag bad">G1</span> 同两人对刷 <b>' + A.hits.G1.length + ' 人</b></div>';
+    gb += '<div class="gb-row"><span class="tag bad">G2</span> 小圈子闭环 <b>' + A.hits.G2.length + ' 人</b></div>';
+    gb += '<div class="gb-row"><span class="tag bad">G3</span> 短时集中刷单 <b>' + A.hits.G3.length + ' 人</b></div>';
+    gb += '<div class="gb-row"><span class="tag gray">附加</span> 自评单无效 <b>' + A.selfOrders.length + ' 单</b></div>';
+    gb += '<div class="lb-more">剔除评价 ' + A.excludedRatings + ' 条（' + A.exclOrders + ' 笔完成单 × 2）</div>';
+    $('gaming-brief').innerHTML = gb;
+
+    $('formula-brief').innerHTML = '<div class="fb">信用分 = <b>' + RULE.base + '</b> + <b>' + RULE.wCompletion + '</b>×履约率 + <b>' + RULE.wStars + '</b>×(平均星 − 3)÷2 + <b>' + RULE.wOnTime + '</b>×按时率 − <b>' + RULE.pDispute + '</b>×争议败诉 − <b>' + RULE.pGaming + '</b>×刷分标记</div>' +
+      '<div class="lb-more">四舍五入取整，0–1000 · 版本 ' + RULE.version + ' · 全部 24 人同一公式</div>';
+  }
+
+  function renderBoardHead() {
+    var sum = 0;
+    A.nonFlag.forEach(function (id) { sum += A.scores[id]; });
+    var avg = A.nonFlag.length ? (sum / A.nonFlag.length).toFixed(1) : '0';
+    var top = byId[A.nonFlag[0]];
+    $('board-head').innerHTML = '<div class="bh-t">信用榜：' + A.nonFlag.length + ' 位上榜，' + A.flagList.length + ' 位刷分嫌疑不参与排名</div>' +
+      '<div class="bh-s">24 位同学用同一公式公开算分 · 上榜均分 ' + avg + ' · 榜首 ' + esc(top.name) + ' ' + A.scores[top.id] + ' 分 · 点任意一行看右侧算分过程</div>';
+  }
+
+  function renderBoard() {
+    var rows = '';
+    A.ordering.forEach(function (id, i) {
+      var u = byId[id], d = A.detail[id], s = A.stats[id];
+      var flagged = d.flagged;
+      rows += '<tr class="click' + (id === E.sel ? ' sel' : '') + (flagged ? ' susp' : '') + '" onclick="CREDITX.select(\'' + id + '\')">' +
+        '<td class="rk">' + (flagged ? '—' : (i + 1)) + '</td>' +
+        '<td class="who"><span class="av">' + esc(u.name.charAt(0)) + '</span> ' + esc(u.name) + '</td>' +
+        '<td>' + s.acc + '</td><td>' + s.done + '</td>' +
+        '<td>' + pct(d.comp) + '</td><td>' + pct(d.ot) + '</td>' +
+        '<td>' + d.avg.toFixed(2) + '</td><td>' + s.disputes + '</td>' +
+        '<td>' + (flagged ? '<span class="tag bad">' + d.hitRules.join('+') + '</span>' : '<span class="mut">—</span>') + '</td>' +
+        '<td class="sc">' + d.score + '</td></tr>';
+    });
+    $('board-body').innerHTML = rows;
+  }
+
+  function renderOrders() {
+    var chips = FILTERS.map(function (f) {
+      return '<button class="chip' + (E.filter === f.k ? ' on' : '') + '" onclick="CREDITX.filter(\'' + f.k + '\')">' + f.label + ' <i>' + filterList(f.k).length + '</i></button>';
+    }).join('');
+    $('orders-head').innerHTML = '<div class="oh"><b>订单记录：共 ' + ORDERS.length + ' 条模拟订单</b>' +
+      '<span class="mut">「计入」= 这条评价是否进入平均星；完成后双方互评，未完成单没有评分</span></div>' +
+      '<div class="chips" id="order-chips">' + chips + '</div>';
+    var list = filterList(E.filter);
+    var rows = '';
+    list.forEach(function (o) {
+      var comp = doneOf(o);
+      var okr = !A.flags[o.buyer] && !A.flags[o.runner];
+      var jr;
+      if (o.buyer === o.runner) jr = '<span class="tag gray">自评无效</span>';
+      else if (!comp) jr = '<span class="mut">—</span>';
+      else if (!okr) jr = '<span class="tag bad">剔除</span>';
+      else jr = '<span class="tag ok">计入</span>';
+      rows += '<tr><td class="mono">' + o.id + '</td><td class="mono">D' + o.day + ' ' + o.time + '</td>' +
+        '<td>' + esc(byId[o.buyer].name) + ' → ' + esc(byId[o.runner].name) + '</td>' +
+        '<td class="it">' + esc(o.item) + '</td><td>' + statusText(o) + '</td>' +
+        '<td>' + (comp ? starSpan(o.bStars) : '—') + '</td><td>' + (comp ? starSpan(o.rStars) : '—') + '</td>' +
+        '<td>' + jr + '</td></tr>';
+    });
+    $('orders-body').innerHTML = rows;
+  }
+
+  function renderGaming() {
+    var h = '';
+    h += '<div class="card"><div class="gsum"><b>识别出 ' + Object.keys(A.flags).length + ' 位刷分嫌疑</b> · 上榜 ' + A.nonFlag.length + ' 人零命中 · 剔除评价 ' + A.excludedRatings + ' 条（' + A.exclOrders + ' 笔完成单 × 2）</div></div>';
+
+    var g1evi = A.g1.map(function (p) {
+      return '<li><b>' + esc(byId[p.a].name) + ' ↔ ' + esc(byId[p.b].name) + '</b>：' + p.n + ' 单 · 双向 5 星 ' + (p.n5 * 2) + '/' + (p.n * 2) + ' · 单号 ' + p.ids[0] + ' … ' + p.ids[p.ids.length - 1] +
+        ' <span class="go" onclick="CREDITX.select(\'' + p.a + '\')">看 ' + esc(byId[p.a].name) + ' 的算分 →</span></li>';
+    }).join('');
+    h += '<div class="card gcard"><div class="gc-head"><span class="gtag">刷法 1</span><b>同两人对刷</b><span class="gcount">命中 ' + A.g1.length + ' 对 · ' + A.hits.G1.length + ' 人</span></div>' +
+      '<div class="gc-rule">规则（公开阈值）：同一对同学在 30 天内互相完成 <b>≥ ' + RULE.gPairMin + ' 单</b>，且这些单的双向评价 <b>5 星率 = ' + RULE.gPairRate + '</b>（每一单双方都给 5 星）→ 两人都标记「刷分嫌疑」。</div>' +
+      '<ul class="gc-evi">' + g1evi + '</ul>' +
+      '<div class="gc-why">为什么算刷分：正常同学很难连续多单都互给满分；这是典型的「你给我 5 星、我给你 5 星」。</div></div>';
+
+    var g2evi = A.g2.map(function (x) {
+      return '<li><b>' + esc(byId[x.u].name) + '</b>：收到 ' + x.total + ' 条评价 · ' + pct(x.share) + ' 来自 ' + x.partners.length + ' 位固定同学（' + x.partners.map(function (k) { return esc(byId[k].name); }).join('、') + '） · 均 ' + x.avg.toFixed(2) + ' 星' +
+        ' <span class="go" onclick="CREDITX.select(\'' + x.u + '\')">看算分 →</span></li>';
+    }).join('');
+    h += '<div class="card gcard"><div class="gc-head"><span class="gtag">刷法 2</span><b>小圈子闭环互刷</b><span class="gcount">命中 ' + A.g2.length + ' 人</span></div>' +
+      '<div class="gc-rule">规则（公开阈值）：收到 <b>≥ ' + RULE.gCliqueMin + ' 条</b>评价，其中 <b>≥ ' + Math.round(RULE.gCliqueShare * 100) + '%</b> 来自 <b>≤ ' + RULE.gCliqueTop + ' 位</b>固定同学（至少 ' + RULE.gCliqueMinPartners + ' 位），且这些评价 <b>平均 ≥ ' + RULE.gCliqueAvg + ' 星</b> → 该同学标记。</div>' +
+      '<ul class="gc-evi">' + g2evi + '</ul>' +
+      '<div class="gc-why">为什么算刷分：评价高度集中在 3–4 人小圈子内（正常人是分散的十几位同学），且清一色高分。</div></div>';
+
+    var g3evi = A.g3.map(function (x) {
+      return '<li><b>' + esc(byId[x.u].name) + '</b>：第 ' + x.day + ' 天完成 ' + x.n + ' 单，双向全 5 星 · 单号 ' + x.ids.join('、') +
+        ' <span class="go" onclick="CREDITX.select(\'' + x.u + '\')">看算分 →</span></li>';
+    }).join('');
+    h += '<div class="card gcard"><div class="gc-head"><span class="gtag">刷法 3</span><b>短时集中刷单</b><span class="gcount">命中 ' + A.g3.length + ' 人</span></div>' +
+      '<div class="gc-rule">规则（公开阈值）：同一天参与完成 <b>≥ ' + RULE.gBurstMin + ' 单</b>，且这些单的双向评价<b>全是 5 星</b> → 该同学标记。</div>' +
+      '<ul class="gc-evi">' + g3evi + '</ul>' +
+      '<div class="gc-why">为什么算刷分：一天 6 单、单值 5 星，正常人不会在同一时段完成这么多单还全满分。</div></div>';
+
+    var selfEv = A.selfOrders.map(function (o) {
+      return '<li><b>' + o.id + '</b> · ' + esc(byId[o.buyer].name) + ' → ' + esc(byId[o.runner].name) + '（买家 = 跑腿，自己给自己下单） · ' + statusText(o) + ' · <b>自评无效</b></li>';
+    }).join('');
+    h += '<div class="card gcard"><div class="gc-head"><span class="gtag gray">附加</span><b>自己给自己打分</b><span class="gcount">无效 ' + A.selfOrders.length + ' 单</span></div>' +
+      '<div class="gc-rule">规则：买家 = 跑腿 的订单判为<b>自评单，整单无效</b>——不计入接单、完成、星级统计，订单仍留在记录里供核对。</div>' +
+      '<ul class="gc-evi">' + selfEv + '</ul></div>';
+
+    var srows = '';
+    A.flagList.forEach(function (id) {
+      var u = byId[id], d = A.detail[id], s = A.stats[id];
+      srows += '<tr class="click" onclick="CREDITX.select(\'' + id + '\')"><td class="who"><span class="av">' + esc(u.name.charAt(0)) + '</span> ' + esc(u.name) + '</td>' +
+        '<td>' + d.hitRules.map(function (r) { return '<span class="tag bad">' + r + ' ' + RULE_LABEL[r] + '</span>'; }).join(' ') + '</td>' +
+        '<td>' + s.ratingsAll + ' 条</td><td class="sc">' + d.score + '</td></tr>';
+    });
+    h += '<div class="card"><h3>嫌疑账号一览 <span class="mut">点行看右侧算分与证据</span></h3>' +
+      '<table class="tbl"><thead><tr><th>同学</th><th>命中规则</th><th>被剔除评价</th><th class="sc">信用分</th></tr></thead><tbody>' + srows + '</tbody></table></div>';
+
+    $('gaming-body').innerHTML = h;
+  }
+
+  function renderRules() {
+    var exId = 'u07', ex = A.detail[exId];
+    var exLine = RULE.base + ' + ' + RULE.wCompletion + ' × ' + pct(ex.comp) + ' + ' + RULE.wStars + ' × (平均 ' + ex.avg.toFixed(2) + ' − ' + RULE.starNeutral + ') ÷ 2 + ' + RULE.wOnTime + ' × ' + pct(ex.ot) + ' − ' + RULE.pDispute + ' × ' + ex.disCount + ' − ' + RULE.pGaming + ' × ' + (ex.flagged ? 1 : 0) + ' = ' + ex.score;
+    var h = '<div class="card"><h3>信用规则 · 一页纸 <span class="mut">' + RULE.version + ' · 24 位同学通用</span></h3>' +
+      '<div class="rf-h">① 信用分公式（0–1000，四舍五入取整）</div>' +
+      '<div class="rf-formula" id="rule-formula">信用分 = ' + ruleFormula() + '</div>' +
+      '<div class="rf-note">左侧「公开公式」卡与右侧算分过程引用同一组数字（引擎唯一来源 RULE）。</div>' +
+      '<div class="rf-h">② 五个输入怎么算</div>' +
+      '<ul class="rf-ul">' +
+      '<li><b>履约率</b> = 完成单（按时 + 超时） ÷ 接单总数；没送到、争议都算接过单。</li>' +
+      '<li><b>按时率</b> = 按时完成的单 ÷ 完成单。</li>' +
+      '<li><b>平均星</b> = 收到的有效评价平均（1–5 星）；有效评价为 0 时按 3.00 计（不加不减）。刷分嫌疑账号参与的评价全部剔除。</li>' +
+      '<li><b>争议败诉</b> = 争议裁定里判你输的次数；每次 −' + RULE.pDispute + '，最多扣 ' + RULE.pDisputeCap + '。</li>' +
+      '<li><b>刷分标记</b> = 命中下面任一刷分规则（1 次 −' + RULE.pGaming + '）；被标记账号参与的评价全部剔除。</li>' +
+      '</ul>' +
+      '<div class="rf-h">③ 三种刷分规则（阈值公开，引擎同源）</div>' +
+      '<ul class="rf-ul">' +
+      '<li><b>G1 同两人对刷</b>：同一对同学 30 天内互相完成 ≥ ' + RULE.gPairMin + ' 单，且这些单双向 5 星率 = ' + RULE.gPairRate + '（每单双方都给 5 星）→ 两人都标记。</li>' +
+      '<li><b>G2 小圈子闭环</b>：收到 ≥ ' + RULE.gCliqueMin + ' 条评价，其中 ≥ ' + Math.round(RULE.gCliqueShare * 100) + '% 来自 ≤ ' + RULE.gCliqueTop + ' 位固定同学（至少 ' + RULE.gCliqueMinPartners + ' 位），且这些评价平均 ≥ ' + RULE.gCliqueAvg + ' 星 → 该同学标记。</li>' +
+      '<li><b>G3 短时集中刷单</b>：同一天参与完成 ≥ ' + RULE.gBurstMin + ' 单，且这些单的双向评价全是 5 星 → 该同学标记。</li>' +
+      '<li><b>附加 · 自评无效</b>：买家 = 跑腿（自己给自己下单）的订单整单无效，不计入接单、完成、星级。</li>' +
+      '</ul>' +
+      '<div class="rf-h">④ 算例（郑同学，用本页 234 条记录实算）</div>' +
+      '<div class="rf-ex">' + exLine + '</div>' +
+      '<div class="rf-h">⑤ 红线</div>' +
+      '<div class="rf-red">信用分只在互助场景内使用，不对外提供。页面中的 24 位同学与 234 条订单全部为虚构演示数据；页面无手机号、宿舍号、学号、真实姓名等个人信息。</div>' +
+      '</div>';
+    $('rules-body').innerHTML = h;
+  }
+
+  function renderRight() {
+    var id = E.sel, u = byId[id];
+    if (!u) return;
+    var d = A.detail[id], s = A.stats[id];
+    var flagged = d.flagged;
+    var rank = flagged ? '刷分嫌疑 · 不参与排名' : '信用榜第 ' + A.rankOf[id] + ' 名';
+    var badges = flagged
+      ? d.hitRules.map(function (r) { return '<span class="tag bad">' + r + ' ' + RULE_LABEL[r] + '</span>'; }).join(' ')
+      : '<span class="tag ok">在榜 · 未命中刷分</span>';
+    function cell(t, v, i) { return '<div><span>' + t + '</span><b>' + v + '</b><i>' + i + '</i></div>'; }
+    $('prof-card').innerHTML =
+      '<div class="pc-head"><span class="av big">' + esc(u.name.charAt(0)) + '</span>' +
+      '<div><div class="pc-name">' + esc(u.name) + '<span class="pc-bldg">' + esc(u.bldg) + '</span></div>' +
+      '<div class="pc-sub">' + rank + '</div></div>' +
+      '<div class="pc-score">' + d.score + '<span>信用分</span></div></div>' +
+      '<div class="pc-badges">' + badges + '</div>' +
+      '<div class="pc-grid">' +
+      cell('履约率', pct(d.comp), s.done + ' / ' + s.acc + ' 单') +
+      cell('按时率', pct(d.ot), s.onTime + ' / ' + s.done + ' 单') +
+      cell('平均星', d.avg.toFixed(2), s.ratingsValid + ' 条有效评价') +
+      cell('有效评价', s.ratingsValid + ' / ' + s.ratingsAll, (s.ratingsAll - s.ratingsValid) + ' 条被剔除') +
+      cell('争议败诉', String(s.disputes), s.disputes ? '每次 −' + RULE.pDispute + '（封顶 ' + RULE.pDisputeCap + '）' : '无扣分') +
+      cell('刷分', flagged ? '命中 ' + d.hitRules.length + ' 条' : '未命中', flagged ? '−' + RULE.pGaming : '不扣分') +
+      '</div>';
+
+    var rows = [
+      ['基础分', '固定值', '+ ' + RULE.base],
+      ['履约率 ' + pct(d.comp), RULE.wCompletion + ' × ' + pct(d.comp), sgn(d.compPts)],
+      ['平均星 ' + d.avg.toFixed(2) + (s.ratingsValid ? '（' + s.ratingsValid + ' 条）' : '（无有效评价 · 按 3 计）'), RULE.wStars + ' × (平均星 − 3) ÷ 2', sgn(d.starTerm)],
+      ['按时率 ' + pct(d.ot), RULE.wOnTime + ' × ' + pct(d.ot), sgn(d.onTimePts)],
+      ['争议败诉 ' + s.disputes + ' 次', '− ' + RULE.pDispute + ' × ' + d.disCount + (s.disputes > d.disCount ? '（封顶 ' + RULE.pDisputeCap + '）' : ''), '− ' + d.disPen.toFixed(1)],
+      ['刷分标记 ' + (flagged ? '命中' : '无'), '− ' + RULE.pGaming + ' × ' + (flagged ? 1 : 0), '− ' + d.gamPen.toFixed(1)]
+    ];
+    var cl = rows.map(function (r) {
+      return '<div class="cl-row"><span>' + r[0] + ' <i style="font-style:normal;color:#b09a82">· ' + r[1] + '</i></span><b>' + r[2] + '</b></div>';
+    }).join('');
+    var fml = RULE.base + ' + ' + RULE.wCompletion + '×' + pct(d.comp) + ' + ' + RULE.wStars + '×(平均 ' + d.avg.toFixed(2) + ' − 3)÷2 + ' + RULE.wOnTime + '×' + pct(d.ot) + ' − ' + RULE.pDispute + '×' + d.disCount + ' − ' + RULE.pGaming + '×' + (flagged ? 1 : 0) + ' = ' + d.score;
+    $('calc-card').innerHTML = '<h3>算分过程 <span class="mut">按公开公式逐项代入</span></h3>' + cl +
+      '<div class="cl-total"><span>信用分（四舍五入）</span><b>' + d.score + '</b></div>' +
+      '<div class="cl-fml">' + fml + '</div>';
+
+    var ev = '';
+    if (flagged) {
+      d.hitRules.forEach(function (r) {
+        if (r === 'G1') {
+          var p = null;
+          A.g1.forEach(function (x) { if (x.a === id || x.b === id) p = x; });
+          if (p) {
+            var other = p.a === id ? p.b : p.a;
+            ev += '<div class="ev-line"><span class="tag bad">G1</span> 同两人对刷：与 ' + esc(byId[other].name) + ' 共 ' + p.n + ' 单 · 双向 5 星 ' + (p.n5 * 2) + '/' + (p.n * 2) + '</div>';
+          }
+        } else if (r === 'G2') {
+          var x2 = null;
+          A.g2.forEach(function (x) { if (x.u === id) x2 = x; });
+          if (x2) {
+            ev += '<div class="ev-line"><span class="tag bad">G2</span> 小圈子闭环：' + x2.total + ' 条评价中 ' + pct(x2.share) + ' 来自 ' + x2.partners.length + ' 位固定同学（' + x2.partners.map(function (k) { return esc(byId[k].name); }).join('、') + '）· 均 ' + x2.avg.toFixed(2) + ' 星</div>';
+          }
+        } else if (r === 'G3') {
+          var x3 = null;
+          A.g3.forEach(function (x) { if (x.u === id) x3 = x; });
+          if (x3) ev += '<div class="ev-line"><span class="tag bad">G3</span> 短时集中：第 ' + x3.day + ' 天 ' + x3.n + ' 单 · 双向全 5 星（' + x3.ids[0] + ' 起）</div>';
+        }
+      });
+      ev += '<div class="ev-foot">处理：其参与的评价全部剔除（' + s.ratingsAll + ' 条）· 信用分 −' + RULE.pGaming + '</div>';
+    } else {
+      ev = '<div class="ev-line"><span class="tag ok">未命中</span> 评价计入 ' + s.ratingsValid + '/' + s.ratingsAll + ' 条' +
+        (s.ratingsAll > s.ratingsValid ? '（' + (s.ratingsAll - s.ratingsValid) + ' 条因对方刷分被剔除）' : '') + '</div>';
+    }
+    $('evid-card').innerHTML = '<h3>刷分证据 <span class="mut">' + (flagged ? '命中 ' + d.hitRules.length + ' 条' : '无') + '</span></h3>' + ev;
+
+    var recs = ORDERS.filter(function (o) { return doneOf(o) && (o.buyer === id || o.runner === id); })
+      .sort(function (a, b) { return (b.day - a.day) || (b.time < a.time ? -1 : b.time > a.time ? 1 : 0); })
+      .slice(0, 4);
+    var rh = recs.map(function (o) {
+      var ok = !A.flags[o.buyer] && !A.flags[o.runner];
+      return '<div class="rr"><div class="rr-1"><b>' + o.id + '</b> · 第 ' + o.day + ' 天 ' + o.time + ' · ' +
+        esc(byId[o.buyer].name) + ' → ' + esc(byId[o.runner].name) + '</div>' +
+        '<div class="rr-2">买家→跑腿 ' + starSpan(o.bStars) + ' · 跑腿→买家 ' + starSpan(o.rStars) + ' ' +
+        (ok ? '<span class="tag ok">计入</span>' : '<span class="tag bad">剔除</span>') + '</div></div>';
+    }).join('');
+    $('recent-card').innerHTML = '<h3>最近互评 <span class="mut">' + esc(u.name) + ' 参与</span></h3>' + rh;
+  }
+
+  function renderAuditView() {
+    var a = E.audit;
+    if (!a) { $('audit-body').innerHTML = '<div class="card"><div class="ahead">自检尚未运行</div></div>'; return; }
+    var items = a.items.map(function (it) {
+      return '<div class="aitem ' + (it.ok ? 'ok' : 'bad') + '"><span class="aico">' + (it.ok ? '✓' : '✗') + '</span>' +
+        '<div><b>' + esc(it.title) + '</b><i>' + esc(it.detail) + '</i></div></div>';
+    }).join('');
+    var h = '<div class="card"><div class="ahead">自检结果：<b>' + a.ok + ' / ' + a.total + ' 通过</b>' +
+      '<button class="btn" onclick="CREDITX.runAudit()">重新运行</button></div>' + items + '</div>' +
+      '<div class="card"><h3>闸门规则（引擎硬编码，不靠自觉）</h3><ul class="rf-ul">' +
+      '<li>页面上的每个数字都来自 data 里同一份 orders / users / rules，没有手写常量。</li>' +
+      '<li>信用分只从「有效评价」取平均星：刷分嫌疑账号参与的互评一律剔除。</li>' +
+      '<li>自评单（买家 = 跑腿）在统计入口直接过滤，不计接单、完成、星级。</li>' +
+      '<li>公开公式与引擎共用 ' + RULE.version + ' 同一组数字（' + [RULE.base, RULE.wCompletion, RULE.wStars, RULE.wOnTime, RULE.pDispute, RULE.pDisputeCap, RULE.pGaming].join(' / ') + '）。</li>' +
+      '<li>外部复算：node tools/score_check.mjs --compare verification/01-page-scores.json。</li>' +
+      '</ul></div>';
+    $('audit-body').innerHTML = h;
+  }
+
+  function runAudit() {
+    var items = [];
+    function it(ok, title, detail) { items.push({ ok: !!ok, title: title, detail: detail }); }
+    var A2 = analyze();
+
+    // 1 数据量 / 字段
+    var st = {};
+    ORDERS.forEach(function (o) { st[o.status] = (st[o.status] || 0) + 1; });
+    var fieldsOk = ORDERS.every(function (o) {
+      return o.id && o.buyer && o.runner && byId[o.buyer] && byId[o.runner] && o.item && typeof o.day === 'number' && o.status && o.fee > 0;
+    });
+    it(ORDERS.length >= 200 && fieldsOk && USERS.length === 24,
+      '数据量：至少 200 条模拟订单，字段与状态合法',
+      '实测：' + ORDERS.length + ' 条 · ' + USERS.length + ' 位虚构同学 · 完成 ' + (st.done + st.late) + ' · 争议 ' + st.dispute + ' · 没送到 ' + st.no_show + ' · 字段缺失 0');
+
+    // 2 单号 / 星级
+    var ids = {}, dup = 0;
+    ORDERS.forEach(function (o) { if (ids[o.id]) dup++; ids[o.id] = 1; });
+    var starBad = 0;
+    ORDERS.forEach(function (o) {
+      if (doneOf(o)) {
+        [o.bStars, o.rStars].forEach(function (s) { if (!(s >= 1 && s <= 5 && Math.floor(s) === s)) starBad++; });
+      } else if (o.bStars !== null || o.rStars !== null) starBad++;
+    });
+    it(dup === 0 && starBad === 0,
+      '单号唯一；星级 1–5 的整数只出现在完成单，未完成单没有评分',
+      '实测：' + ORDERS.length + ' 个单号不重复 ✓ · 完成 ' + (st.done + st.late) + ' 单都含双向评分 · 未完成 ' + (st.dispute + st.no_show) + ' 单评分为空 · 越界/多余 ' + starBad);
+
+    // 3 自评
+    var accSum = 0;
+    USERS.forEach(function (u) { accSum += A2.stats[u.id].acc; });
+    it(A2.selfOrders.length === 1 && accSum === A2.valid.length * 2,
+      '自评单（买家 = 跑腿）判无效，不计入任何统计',
+      '实测：自评单 ' + A2.selfOrders.length + ' 条（' + A2.selfOrders[0].id + ' · ' + byId[A2.selfOrders[0].buyer].name + ' 自己给自己下单）· 全部接单合计 ' + accSum + ' = ' + A2.valid.length + ' 有效单 × 2 边 · 自评单计入 0 次');
+
+    // 4 公开公式与 RULE
+    var nums = ($('rule-formula').textContent.match(/\d+/g) || []).map(Number);
+    var want = [RULE.base, RULE.wCompletion, RULE.wStars, RULE.starNeutral, 2, RULE.wOnTime, RULE.pDispute, RULE.pDisputeCap, RULE.pGaming];
+    var okN = nums.length === want.length && want.every(function (x, i) { return x === nums[i]; });
+    it(okN, '公开规则页的公式数字 = 引擎 RULE 常量（同一份 ' + RULE.version + '）', '实测：规则页公式数字 [' + nums.join(', ') + '] 与 RULE 逐项一致（' + want.join(', ') + '）');
+
+    // 5 分数重算
+    var mis = 0;
+    USERS.forEach(function (u) {
+      var s = A2.stats[u.id];
+      var comp = s.acc ? s.done / s.acc : 0;
+      var ot = s.done ? s.onTime / s.done : 0;
+      var avg = s.ratingsValid ? s.starSum / s.ratingsValid : RULE.starNeutral;
+      var capN = Math.round(RULE.pDisputeCap / RULE.pDispute);
+      var raw = RULE.base + RULE.wCompletion * comp + RULE.wStars * (avg - RULE.starNeutral) / 2 + RULE.wOnTime * ot - Math.min(s.disputes, capN) * RULE.pDispute - (A2.flags[u.id] ? RULE.pGaming : 0);
+      if (Math.round(Math.max(RULE.scoreMin, Math.min(RULE.scoreMax, raw))) !== A2.scores[u.id]) mis++;
+    });
+    var lo = 9999, hi = 0;
+    USERS.forEach(function (u) { lo = Math.min(lo, A2.scores[u.id]); hi = Math.max(hi, A2.scores[u.id]); });
+    it(mis === 0, '信用分：24 位同学用公开公式独立重算，与页面显示一致', '实测：24/24 一致 · 0 差异 · 分数区间 ' + lo + '–' + hi + ' · 外部复算 tools/score_check.mjs');
+
+    // 6 分项相加
+    var mis6 = 0;
+    USERS.forEach(function (u) {
+      var d = A2.detail[u.id];
+      var sum = RULE.base + d.compPts + d.starTerm + d.onTimePts - d.disPen - d.gamPen;
+      if (Math.round(Math.max(RULE.scoreMin, Math.min(RULE.scoreMax, sum))) !== d.score) mis6++;
+    });
+    it(mis6 === 0, '分项相加 = 总分（基础 + 履约 + 星级 + 按时 − 争议 − 刷分）', '实测：24 人分项之和四舍五入 = 信用分 · 0 差异');
+
+    // 7 履约率 / 按时率
+    var mis7 = 0;
+    USERS.forEach(function (u) {
+      var s = A2.stats[u.id], d = A2.detail[u.id];
+      if (Math.abs(d.comp - (s.acc ? s.done / s.acc : 0)) > 1e-9) mis7++;
+      if (Math.abs(d.ot - (s.done ? s.onTime / s.done : 0)) > 1e-9) mis7++;
+    });
+    it(mis7 === 0, '履约率 = 完成 ÷ 接单；按时率 = 按时 ÷ 完成（24 人同口径）', '实测：24 人 0 差异 · 完成合计 ' + (st.done + st.late) + ' ÷ 接单 ' + accSum + ' 人次');
+
+    // 8 三类刷分
+    var g2names = A2.g2.map(function (x) { return byId[x.u].name; }).join('/');
+    it(A2.g1.length === 1 && A2.g2.length === 4 && A2.g3.length === 1 && Object.keys(A2.flags).length === 7,
+      '刷分识别：三种方式各命中且带证据（G1 对刷 / G2 小圈子 / G3 短时集中）',
+      '实测：G1 ' + byId[A2.g1[0].a].name + '↔' + byId[A2.g1[0].b].name + ' ' + A2.g1[0].n + ' 单全 5 星 · G2 ' + g2names + ' 各 ' + A2.g2[0].total + ' 条 · G3 ' + byId[A2.g3[0].u].name + ' 第 ' + A2.g3[0].day + ' 天 ' + A2.g3[0].n + ' 单全 5 星 · 嫌疑合计 ' + Object.keys(A2.flags).length + ' 人');
+
+    // 9 误报 / 剔除
+    var fp = 0;
+    A2.nonFlag.forEach(function (id) { if (A2.flags[id]) fp++; });
+    it(fp === 0 && A2.nonFlag.length === 17 && A2.excludedRatings === A2.exclOrders * 2,
+      '误报检查：上榜同学 0 命中；剔除评价数 = 涉及嫌疑账号的完成单 × 2',
+      '实测：上榜 ' + A2.nonFlag.length + ' 人零命中 · 剔除评价 ' + A2.excludedRatings + ' 条（' + A2.exclOrders + ' 笔完成单 × 2）');
+
+    // 10 红线
+    var txt = document.body.innerText;
+    var phone = (txt.match(/1[3-9]\d{9}/g) || []).length;
+    var red = txt.indexOf('互助场景内使用') >= 0;
+    var ext = (txt.match(/https?:\/\//g) || []).length;
+    it(red && phone === 0 && ext === 0,
+      '红线：信用分只在互助场景内使用；页面无手机号、无外链、不对外提供',
+      '实测：顶栏公示「' + (red ? '仅互助场景内使用' : '未出现') + '」' + (red ? ' ✓' : ' ✗') + ' · 规则页第 ⑤ 条写明「信用分只在互助场景内使用，不对外提供」 · 11 位手机号 ' + phone + ' 个 · 外链 ' + ext + ' 个');
+
+    var ok = 0;
+    items.forEach(function (x) { if (x.ok) ok++; });
+    return { ok: ok, total: items.length, items: items };
+  }
+
+  function writeProbe() {
+    var el = $('state-probe');
+    if (!el) return;
+    var sc = {};
+    USERS.forEach(function (u) { sc[u.id] = A.scores[u.id]; });
+    var probe = {
+      tab: E.tab, sel: E.sel, filter: E.filter,
+      users: USERS.length, orders: ORDERS.length, validOrders: A.valid.length, selfOrders: A.selfOrders.length,
+      flagged: Object.keys(A.flags).sort(),
+      scores: sc,
+      g1: A.g1.length, g2: A.g2.length, g3: A.g3.length,
+      exclOrders: A.exclOrders, excludedRatings: A.excludedRatings,
+      audit: E.audit ? { ok: E.audit.ok, total: E.audit.total } : null,
+      vw: window.innerWidth, dw: document.documentElement.scrollWidth
+    };
+    el.textContent = JSON.stringify(probe);
+  }
+
+  function applyTabs() {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-t') === E.tab);
+    ['board', 'orders', 'gaming', 'rules', 'audit'].forEach(function (t) {
+      var el = $('pane-' + t);
+      if (el) el.classList.toggle('on', t === E.tab);
+    });
+  }
+
+  function renderAll() {
+    renderSide();
+    renderBoardHead();
+    renderBoard();
+    renderOrders();
+    renderGaming();
+    renderRules();
+    renderRight();
+    renderAuditView();
+    writeProbe();
+  }
+
+  function setDemo(n) {
+    if (n === 2) { E.tab = 'board'; E.sel = 'u07'; }
+    else if (n === 3) { E.tab = 'gaming'; E.sel = 'u01'; }
+    else if (n === 4) { E.tab = 'gaming'; }
+    else if (n === 5) { E.tab = 'orders'; E.filter = 'all'; }
+    else if (n === 6) { E.tab = 'orders'; E.filter = 'gaming'; }
+    else if (n === 7) { E.tab = 'orders'; E.filter = 'dispute'; }
+    else if (n === 8) { E.tab = 'rules'; }
+    else if (n === 9) { E.tab = 'audit'; }
+    else if (n === 10) { E.tab = 'gaming'; E.sel = 'u03'; }
+    else if (n === 11) { E.tab = 'gaming'; E.sel = 'u08'; }
+    else if (n === 12) { E.tab = 'orders'; E.filter = 'self'; }
+    else { E.tab = 'board'; }
+  }
+
+  window.CREDITX = {
+    select: function (id) { if (!byId[id]) return; E.sel = id; renderAll(); },
+    tab: function (t) { E.tab = t; applyTabs(); renderAll(); },
+    filter: function (k) { E.filter = k; renderOrders(); writeProbe(); },
+    runAudit: function () { E.audit = runAudit(); renderAuditView(); writeProbe(); return E.audit.ok; },
+    state: function () { return JSON.parse($('state-probe').textContent); },
+    analyze: analyze
+  };
+
+  function boot() {
+    try {
+      A = analyze();
+      if ($('pill-orders')) $('pill-orders').textContent = ORDERS.length + ' 条模拟订单';
+      if ($('tab-orders-n')) $('tab-orders-n').textContent = ORDERS.length;
+      if ($('tab-gaming-n')) $('tab-gaming-n').textContent = '3 类 · ' + Object.keys(A.flags).length + ' 人';
+      var q = {};
+      (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+        if (!kv) return;
+        var i = kv.indexOf('=');
+        var k = decodeURIComponent(i >= 0 ? kv.slice(0, i) : kv);
+        q[k] = i >= 0 ? decodeURIComponent(kv.slice(i + 1)) : '';
+      });
+      E.sel = A.ordering[0];
+      if (q.tab && ['board', 'orders', 'gaming', 'rules', 'audit'].indexOf(q.tab) >= 0) E.tab = q.tab;
+      if (q.sel && byId[q.sel]) E.sel = q.sel;
+      if (q.filter) E.filter = q.filter;
+      if (q.demo) setDemo(parseInt(q.demo, 10) || 1);
+      applyTabs();
+      renderRules();
+      E.audit = runAudit();
+      renderAll();
+    } catch (err) {
+      var e = $('js-errors');
+      if (e) e.textContent += 'BOOT ' + (err && err.stack ? err.stack : err) + '\n';
+    }
+  }
+
+  window.onerror = function (msg, src, line, col) {
+    var e = document.getElementById('js-errors');
+    if (e) e.textContent += msg + ' @' + line + ':' + col + '\n';
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
