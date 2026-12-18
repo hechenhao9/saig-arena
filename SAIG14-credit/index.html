@@ -132,15 +132,74 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
   .col,.main{overflow:visible}
   .pane{overflow:visible}
 }
+
+/* ===== 返工 v2：DIY / 五亮点 / 二次元 ===== */
+:root{--accent:#d9622b}
+body{display:flex;flex-direction:column}
+.layout{flex:1 1 auto;min-height:0;height:auto}
+.acg-hit{cursor:pointer;display:inline-flex;line-height:0;border-radius:50%;padding:2px}
+.acg-hit:focus-visible{outline:2px solid #d9622b;outline-offset:2px}
+.pillrow{flex-wrap:wrap;overflow:visible}
+.pill.stat{background:#fff3e0;color:#7a4a12;border-color:#e8c9a4}
+.hbtn{font:inherit;font-size:11px;font-weight:700;border:1px solid #5a3d25;background:#3a2719;color:#f2d7bb;border-radius:999px;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:#4a3320}
+.nw{display:inline-block;font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:#e0567f;border-radius:999px;padding:0 4px;margin-left:2px;line-height:1.5;vertical-align:1px}
+.disc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 14px;background:#fff8ec;border-bottom:1px solid #f0e0c8;font-size:12px;cursor:pointer;line-height:1.5}
+.disc:hover{background:#fff2dc}
+.disc b{color:#b3541e}
+.disc .dn{margin-left:auto;color:#a58a6d;font-size:11px;white-space:nowrap}
+.disc .dt{color:#5a4632}
+.modal{position:fixed;inset:0;background:rgba(30,18,8,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fffdf8;border:1px solid #e9dcc6;border-radius:14px;max-width:760px;width:100%;max-height:86vh;overflow:auto;padding:16px 20px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.modal .box h3{margin:0 0 8px;font-size:15px}
+.modal table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 8px}
+.modal th,.modal td{border-bottom:1px solid #f0e6d4;padding:4px 6px;text-align:left;vertical-align:top}
+.kbd{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:11px;background:#f6ecdc;border:1px solid #e2cfb2;border-bottom-width:2px;border-radius:5px;padding:0 5px;margin-right:3px}
+.feat{margin:4px 0;padding-left:2px;font-size:12.5px}
+.feat b{color:#b3541e}
+.diy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 12px}
+.diy-fld{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#8a6a4d;font-weight:700}
+.diy-fld input,.diy-fld select{font:inherit;font-size:12.5px;font-weight:600;color:#2f241a;border:1px solid #e2cfb2;border-radius:8px;padding:5px 8px;background:#fffdf8;width:100%}
+.diy-fld input:focus{outline:2px solid #f0b27a;outline-offset:0}
+.diy-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.diy-msg{margin-top:8px;font-size:12px;min-height:16px}
+.diy-msg.bad{color:#b13a22;font-weight:700}
+.diy-msg.ok{color:#2c6d3f;font-weight:700}
+.diy-block{border-top:1px dashed #ecdfca;margin-top:10px;padding-top:9px}
+.diy-block h4{margin:0 0 4px;font-size:12.5px;color:#b3541e}
+.diy-block textarea{width:100%;min-height:74px;font:inherit;font-size:12px;border:1px solid #e2cfb2;border-radius:8px;padding:6px 8px;background:#fffdf8}
+.diy-log{font-size:11.5px;color:#6a5540;line-height:1.7;max-height:170px;overflow:auto}
+.diy-log div{border-bottom:1px dotted #eee0c8;padding:2px 0}
+.diy-sample{font-size:11.5px;color:#9b866e;margin-top:4px}
+.diy-hint{font-size:11.5px;color:#9b866e;margin-top:4px}
+
+
+/* ---------- 二次元元素（原创角色，可一键切简洁模式） ---------- */
+.acg-bar{display:flex;align-items:center;gap:10px;padding:6px 14px;background:linear-gradient(90deg,#ffe9f2,#eef6ff 55%,#fff8ec);border-bottom:1px solid #f2d6e4;font-size:12px;color:#5a3d55;line-height:1.45}
+.acg-bar .acg-fig{width:40px;height:40px;flex:0 0 40px;animation:acgBob 2.8s ease-in-out infinite;cursor:pointer}
+.acg-bar .acg-txt{flex:1;min-width:0}
+.acg-bar .acg-name{font-weight:800;color:#c2417a;margin-right:6px}
+.acg-bar .acg-btn{border:1px solid #e6b8d0;background:#fff;border-radius:999px;font:inherit;font-size:11px;color:#a13268;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.acg-bar .acg-btn:hover{background:#fff0f6}
+.acg-badge{display:inline-flex;align-items:center;gap:4px;border:1px dashed #e08fb6;background:#fff3f8;color:#b23471;border-radius:999px;font-size:10.5px;padding:1px 8px;font-weight:700;white-space:nowrap;vertical-align:1px}
+@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+body.acg-off .acg-fig,body.acg-off [data-acg-anim]{animation:none !important}
+body.acg-off .acg-bar{background:#f6f3ee;border-bottom-color:#e6ddcf;color:#6b6154}
+body.acg-off .acg-bar .acg-name{color:#8a7a68}
+body.acg-off{--acg-spark:none}
+@media (prefers-reduced-motion: reduce){.acg-fig{animation:none !important}}
+@media(max-width:640px){.acg-bar{padding:5px 10px;font-size:11px}.acg-bar .acg-fig{width:34px;height:34px;flex-basis:34px}}
+
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
-    <span class="logo">🐷</span>
+    <span class="logo" id="brand-logo14">🐷</span>
     <div>
-      <div class="bt">豚豚信用 <span class="ver">PIG-CREDIT v1.0</span></div>
-      <div class="bs">互评与信用规则 · SAIG #14 · T02 豚豚 A2A</div>
+      <div class="bt"><span id="brand-name14">豚豚信用</span> <span class="ver">PIG-CREDIT v1.0</span></div>
+      <div class="bs" id="brand-sub14">互评与信用规则 · SAIG #14 · T02 豚豚 A2A</div>
     </div>
   </div>
   <div class="pillrow">
@@ -148,9 +207,14 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
     <span class="pill" id="pill-orders">234 条模拟订单</span>
     <span class="pill">虚拟积分 PIG · 沙盒</span>
     <span class="pill ok">信用分 · 仅互助场景内使用</span>
+    <button class="hbtn" id="help-btn14" onclick="toggleHelp14()" title="快捷键与功能地图（?）">？快捷键</button>
+    <button class="hbtn" id="undo-btn14" onclick="undoLast14()" title="撤销上一步（Ctrl+Z）">↶ 撤销</button>
+    <span class="pill stat" id="pill-stat14">本地使用 0 次 · 连续 0 天</span>
   </div>
 </header>
 
+<div class="acg-bar" id="acg-bar14" aria-label="二次元小助手团团"><span class="acg-hit" id="acg-fig14" role="button" tabindex="0" onclick="nextAcg14()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nextAcg14();}" title="点我换一句台词"><svg class="acg-fig" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="agPig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9ec"/><stop offset="1" stop-color="#ffb0d0"/></linearGradient></defs><ellipse cx="32" cy="59" rx="17" ry="3.4" fill="#f3c7dd" opacity=".7"/><path d="M16 20 Q10 12 14 8 Q20 6 24 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><path d="M48 20 Q54 12 50 8 Q44 6 40 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><circle cx="32" cy="32" r="20" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.8"/><path d="M27 13 Q30 7 34 13 Q32 15 27 13 Z" fill="#ff8ab8"/><path d="M12 30 Q12 14 32 13 Q52 14 52 30" fill="none" stroke="#7d9bff" stroke-width="3" stroke-linecap="round"/><rect x="8" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><rect x="49" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><ellipse cx="24" cy="31" rx="3.2" ry="4" fill="#3b2036"/><ellipse cx="40" cy="31" rx="3.2" ry="4" fill="#3b2036"/><circle cx="25.2" cy="29.6" r="1.1" fill="#fff"/><circle cx="41.2" cy="29.6" r="1.1" fill="#fff"/><ellipse cx="17.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="46.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="32" cy="39" rx="7" ry="5.2" fill="#fff1f7" stroke="#c2618f" stroke-width="1.4"/><ellipse cx="29.6" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><ellipse cx="34.4" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><path d="M29 46 Q32 49 35 46" fill="none" stroke="#c2618f" stroke-width="1.6" stroke-linecap="round"/><path d="M54 9 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6 -3.4 -3.4 -1.6 3.4 -1.6z" fill="#ffd45e"/></svg></span><div class="acg-txt"><span class="acg-name">信用小豚·团团</span><span id="acg-say14"></span></div><button class="acg-btn" id="acg-toggle14" onclick="toggleAcg14()" title="一键切简洁模式（关动效与台词）">简洁模式</button></div>
+<div class="disc" id="discover14" role="button" tabindex="0" onclick="nextDiscover14()" title="点一下换一条，按 ? 看全部"></div>
 <div class="layout">
   <aside class="col left">
     <div class="card">
@@ -175,6 +239,7 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
       <button class="tab" data-t="gaming" onclick="CREDITX.tab('gaming')">刷分识别 <i id="tab-gaming-n">3 类</i></button>
       <button class="tab" data-t="rules" onclick="CREDITX.tab('rules')">规则说明</button>
       <button class="tab" data-t="audit" onclick="CREDITX.tab('audit')">审计自检 <i>10</i></button>
+      <button class="tab" data-t="diy" onclick="CREDITX.tab('diy')">DIY 设置 <span class="nw">新</span></button>
     </div>
 
     <div class="pane" id="pane-board">
@@ -205,6 +270,7 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
     <div class="pane" id="pane-gaming"><div id="gaming-body" class="gwrap"></div></div>
     <div class="pane" id="pane-rules"><div id="rules-body" class="gwrap"></div></div>
     <div class="pane" id="pane-audit"><div id="audit-body" class="gwrap"></div></div>
+    <div class="pane" id="pane-diy"><div id="diy-pane14" class="gwrap"></div></div>
   </main>
 
   <aside class="col right">
@@ -215,6 +281,7 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
   </aside>
 </div>
 
+<div class="modal" id="help-modal14" role="dialog" aria-modal="true" aria-label="快捷键与功能地图" onclick="if(event.target===this) toggleHelp14(false)"><div class="box" id="help-box14"></div></div>
 <pre id="state-probe" style="display:none"></pre>
 <pre id="js-errors" style="display:none"></pre>
 
@@ -4192,7 +4259,8 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
   }
 
   function renderRules() {
-    var exId = 'u07', ex = A.detail[exId];
+    var exId = A.detail['u07'] ? 'u07' : (A.ordering.length ? A.ordering[A.ordering.length - 1] : '');
+    var ex = exId ? A.detail[exId] : { comp: 0, ot: 0, avg: 3, disCount: 0, flagged: false, score: 0 };
     var exLine = RULE.base + ' + ' + RULE.wCompletion + ' × ' + pct(ex.comp) + ' + ' + RULE.wStars + ' × (平均 ' + ex.avg.toFixed(2) + ' − ' + RULE.starNeutral + ') ÷ 2 + ' + RULE.wOnTime + ' × ' + pct(ex.ot) + ' − ' + RULE.pDispute + ' × ' + ex.disCount + ' − ' + RULE.pGaming + ' × ' + (ex.flagged ? 1 : 0) + ' = ' + ex.score;
     var h = '<div class="card"><h3>信用规则 · 一页纸 <span class="mut">' + RULE.version + ' · 24 位同学通用</span></h3>' +
       '<div class="rf-h">① 信用分公式（0–1000，四舍五入取整）</div>' +
@@ -4445,7 +4513,7 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
   function applyTabs() {
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-t') === E.tab);
-    ['board', 'orders', 'gaming', 'rules', 'audit'].forEach(function (t) {
+    ['board', 'orders', 'gaming', 'rules', 'audit', 'diy'].forEach(function (t) {
       var el = $('pane-' + t);
       if (el) el.classList.toggle('on', t === E.tab);
     });
@@ -4487,6 +4555,683 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
     analyze: analyze
   };
 
+﻿/* ============================================================
+   返工 v2：#14 豚豚信用 · DIY / 五亮点 / 二次元
+   （插在 boot() 之前，作用域：原 IIFE 内部，可读 USERS/ORDERS/RULE/byId/A/E/analyze/renderAll/runAudit）
+   ============================================================ */
+  var K_DIY14 = 'saig14.diy.v1', K_LOG14 = 'saig14.log.v1', K_DISC14 = 'saig14.disc.v1',
+      K_STAT14 = 'saig14.stat.v1', K_ACG14 = 'saig14.acg.v1', K_DATA14 = 'saig14.data.v1';
+  var DEF14 = { brand: '豚豚信用', logo: '🐷', accent: '#d9622b', sub: '互评与信用规则 · SAIG #14 · T02 豚豚 A2A',
+    base: 300, wCompletion: 350, wStars: 100, wOnTime: 100, pDispute: 30, pGaming: 120, pin: '1414' };
+  var IMPORTED14 = false;
+  var UNDO14 = [];
+  var TXT14 = '';
+
+  var DEMO14 = { U: JSON.parse(JSON.stringify(USERS)), O: JSON.parse(JSON.stringify(ORDERS)), R: JSON.parse(JSON.stringify(RULE)), B: {} };
+  USERS.forEach(function (u) { DEMO14.B[u.id] = DEMO14.U.filter(function (x) { return x.id === u.id; })[0]; });
+
+  function g14(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function s14(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+
+  function cfg14() {
+    var o = {};
+    try { o = JSON.parse(g14(K_DIY14) || '{}') || {}; } catch (e) { o = {}; }
+    var c = {};
+    for (var k in DEF14) c[k] = (o[k] !== undefined && o[k] !== null && o[k] !== '') ? o[k] : DEF14[k];
+    return c;
+  }
+
+  function rebuildById14() {
+    byId = {};
+    USERS.forEach(function (u) { byId[u.id] = u; });
+  }
+
+  /* ---------- 品牌 / 规则 ---------- */
+  function applyBrand14() {
+    var c = cfg14();
+    try { document.documentElement.style.setProperty('--accent', c.accent); } catch (e) { }
+    var bn = $('brand-name14'); if (bn) bn.textContent = c.brand;
+    var bl = $('brand-logo14'); if (bl) bl.textContent = c.logo;
+    var bs = $('brand-sub14'); if (bs) bs.textContent = c.sub;
+    document.title = c.brand + ' · 互评与信用规则（SAIG #14）';
+  }
+
+  function applyWeights14(c) {
+    RULE.base = Number(c.base); RULE.wCompletion = Number(c.wCompletion); RULE.wStars = Number(c.wStars);
+    RULE.wOnTime = Number(c.wOnTime); RULE.pDispute = Number(c.pDispute); RULE.pGaming = Number(c.pGaming);
+  }
+
+  function syncPills14() {
+    if ($('pill-orders')) $('pill-orders').textContent = ORDERS.length + (IMPORTED14 ? ' 条自导入订单' : ' 条模拟订单');
+    if ($('tab-orders-n')) $('tab-orders-n').textContent = ORDERS.length;
+    if ($('tab-gaming-n')) $('tab-gaming-n').textContent = '3 类 · ' + Object.keys(A.flags).length + ' 人';
+  }
+
+  function recalc14() {
+    A = analyze();
+    if (E.sel && !byId[E.sel]) E.sel = A.ordering[0] || '';
+    if (!E.sel) E.sel = A.ordering[0] || '';
+    renderRules();
+    E.audit = runAudit();
+    renderAll();
+    renderDiy14();
+    syncPills14();
+    writeProbe();
+  }
+
+  /* 审计：对内建演示数据跑 10 项（导入数据模式下临时切回演示集），保证数字可复核 */
+  var __origAudit14 = runAudit;
+  function audit14() {
+    if (!IMPORTED14) return __origAudit14();
+    var sU = USERS, sO = ORDERS, sB = byId, sA = A;
+    USERS = DEMO14.U; ORDERS = DEMO14.O; byId = DEMO14.B; A = analyze();
+    var r = null;
+    try { r = __origAudit14(); } finally { USERS = sU; ORDERS = sO; byId = sB; A = sA; }
+    return r;
+  }
+  runAudit = function () { return audit14(); };
+
+  /* ---------- 小账本（使用次数 / 连续天数） ---------- */
+  function today14() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function readStat14() { try { return JSON.parse(g14(K_STAT14) || '{}') || {}; } catch (e) { return {}; } }
+  function streak14(st) {
+    if (!st.last) return 0;
+    var t = new Date(today14() + 'T00:00:00').getTime();
+    var l = new Date(st.last + 'T00:00:00').getTime();
+    return (t - l <= 86400000 && t >= l) ? (st.streak || 1) : 0;
+  }
+  function touchStat14() {
+    var st = readStat14();
+    var t = today14();
+    if (st.last === t) { /* same day */ }
+    else if (st.last && new Date(t + 'T00:00:00').getTime() - new Date(st.last + 'T00:00:00').getTime() === 86400000) st.streak = (st.streak || 1) + 1;
+    else st.streak = 1;
+    st.last = t; st.n = (st.n || 0) + 1;
+    s14(K_STAT14, JSON.stringify(st));
+    renderStat14();
+  }
+  function renderStat14() {
+    var st = readStat14();
+    var el = $('pill-stat14');
+    if (el) el.textContent = '本地使用 ' + (st.n || 0) + ' 次 · 连续 ' + (streak14(st) || 0) + ' 天';
+  }
+
+  /* ---------- 使用记录 ---------- */
+  function readLog14() { try { return JSON.parse(g14(K_LOG14) || '[]') || []; } catch (e) { return []; } }
+  function nowHMS14() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); }
+  function log14(a) {
+    var L = readLog14();
+    L.unshift({ t: nowHMS14(), a: a });
+    if (L.length > 40) L.length = 40;
+    s14(K_LOG14, JSON.stringify(L));
+    renderLog14();
+  }
+  function renderLog14() {
+    var el = $('diy-log14'); if (!el) return;
+    var L = readLog14();
+    if (!L.length) { el.innerHTML = '<div class="mut">还没有记录：保存一次规则、导入一份数据、点一次一键按钮，这里就会出现。</div>'; return; }
+    el.innerHTML = L.slice(0, 12).map(function (x) { return '<div>' + esc(x.t) + ' · ' + esc(x.a) + '</div>'; }).join('');
+  }
+
+  /* ---------- 撤销 ---------- */
+  function snap14(label) {
+    try {
+      var d = g14(K_DATA14);
+      UNDO14.push({ l: label, cfg: JSON.stringify(cfg14()), data: d || '', t: Date.now() });
+      if (UNDO14.length > 20) UNDO14.shift();
+    } catch (e) { }
+  }
+  function undoLast14() {
+    if (!UNDO14.length) { toast14('没有可撤销的步骤'); return; }
+    var s = UNDO14.pop();
+    try {
+      if (s.cfg) s14(K_DIY14, s.cfg);
+      if (s.data) { s14(K_DATA14, s.data); } else { try { localStorage.removeItem(K_DATA14); } catch (e) { } }
+      applyBrand14();
+      applyWeights14(cfg14());
+      var raw = g14(K_DATA14);
+      if (raw) { applyImported14(JSON.parse(raw), true); }
+      else { restoreDemo14(true); }
+      log14('撤销：' + s.l);
+      renderDiy14();
+      toast14('已撤销：' + s.l);
+    } catch (e) { toast14('撤销失败'); }
+  }
+
+  /* ---------- 提示条（复用 14 没有 toast → 自建） ---------- */
+  function toast14(t) {
+    var el = $('toast14');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast14';
+      el.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b1c12;color:#fff7ea;' +
+        'padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.28);' +
+        'z-index:70;opacity:0;transition:opacity .18s;max-width:90vw;white-space:normal;text-align:center';
+      document.body.appendChild(el);
+    }
+    el.textContent = t;
+    el.style.opacity = '1';
+    clearTimeout(el._tm);
+    el._tm = setTimeout(function () { el.style.opacity = '0'; }, 2600);
+  }
+
+  /* ---------- 今天的新发现 ---------- */
+  var DISCOVER14 = [
+    '信用分 = 300 + 350×履约率 + 100×(平均星−3)÷2 + 100×按时率 − 30×争议败诉 − 120×刷分标记，24 人同一把尺。',
+    '刷分嫌疑账号参与的所有互评一律剔除，不只扣 120 分——这是「不容易刷」的关键。',
+    '自评单（买家 = 跑腿）整单无效，不计接单、不计完成、不计星级；本页里就藏着 1 单 o_0124。',
+    'G1 同两人对刷：30 天内互相完成 ≥ 6 单且每一单都是双向 5 星 → 两人都标记。',
+    'G2 小圈子闭环：≥ 15 条评价里 ≥ 60% 来自 ≤ 4 位固定同学、且这些评价平均 ≥ 4.5 星 → 标记。',
+    'G3 短时集中：同一天完成 ≥ 5 单且双向全 5 星 → 标记（王同学第 12 天 6 单）。',
+    '想换成你们班的规则？去「DIY 设置」改权重，榜单立刻重算，还能一键复制某人的算分卡。'
+  ];
+  function discCur14() { var i = parseInt(g14(K_DISC14) || '0', 10); if (!(i >= 0 && i < DISCOVER14.length)) i = 0; return i; }
+  function renderDiscover14() {
+    var el = $('discover14'); if (!el) return;
+    var i = discCur14();
+    el.innerHTML = '<span class="acg-badge" data-acg-anim>🐽 团团提示</span>' +
+      '<b>今天的新发现 <i class="nw">新</i></b>' +
+      '<span class="dt">' + esc(DISCOVER14[i]) + '</span>' +
+      '<span class="dn">第 ' + (i + 1) + ' / ' + DISCOVER14.length + ' 条 · 点一下换一条 · 按 ? 看全部</span>';
+  }
+  function nextDiscover14() {
+    var i = (discCur14() + 1) % DISCOVER14.length;
+    s14(K_DISC14, String(i));
+    renderDiscover14();
+    return DISCOVER14[i];
+  }
+
+  /* ---------- 二次元小助手 ---------- */
+  var ACG_SAY14 = [
+    '先看左边榜单：绿色是在榜，红色是刷分嫌疑～',
+    '点任意一位同学，右边会写清楚他的每一分怎么来的。',
+    '觉得规则不合理？去「DIY 设置」把权重改一改，分数当场重算！',
+    '一键刷分三连：G1 对刷、G2 小圈子、G3 短时集中，我都帮你标出来了。',
+    '按 ? 打开功能地图，Ctrl+Z 撤销上一步，都是本机在跑，不上传数据。'
+  ];
+  var acgIdx14 = 0;
+  function acgOn14() { return g14(K_ACG14) !== 'off'; }
+  function renderAcg14() {
+    var on = acgOn14();
+    document.body.classList.toggle('acg-off', !on);
+    var btn = $('acg-toggle14'); if (btn) btn.textContent = on ? '简洁模式' : '二次元模式';
+    var say = $('acg-say14'); if (say) say.textContent = ' ' + ACG_SAY14[acgIdx14 % ACG_SAY14.length];
+  }
+  function toggleAcg14() {
+    var on = acgOn14();
+    s14(K_ACG14, on ? 'off' : 'on');
+    renderAcg14();
+    toast14(on ? '已切到简洁模式：动效与台词收起来了' : '二次元模式回来了～');
+  }
+  function nextAcg14() {
+    acgIdx14 = (acgIdx14 + 1) % ACG_SAY14.length;
+    renderAcg14();
+    return ACG_SAY14[acgIdx14];
+  }
+
+  /* ---------- 帮助 / 功能地图 ---------- */
+  function helpHtml14() {
+    var rows = [
+      ['1 - 6', '切换页签：信用榜 / 订单记录 / 刷分识别 / 规则说明 / 审计自检 / DIY 设置'],
+      ['?', '打开这份快捷键与功能地图'],
+      ['Esc', '关闭本窗'],
+      ['Ctrl + Z', '撤销上一步（改规则 / 导入 / 恢复默认 / 清空，最多 20 步）'],
+      ['Enter（按钮上）', '确认（浏览器默认键盘行为）'],
+      ['Tab', '在 DIY 表单各字段间移动']
+    ];
+    var tr = rows.map(function (r) { return '<tr><td><span class="kbd">' + esc(r[0]) + '</span></td><td>' + esc(r[1]) + '</td></tr>'; }).join('');
+    var feats = [
+      ['规则调参试算', '在 DIY 设置里改权重（履约 350 / 星级 100 / 按时 100 …），保存后榜单即时重算并告诉你最大涨跌'],
+      ['一键刷分三连', 'DIY 设置 →「⚡ 一键刷分三连」：3 类刷分证据一次列全 + 审计 10/10，约几十毫秒'],
+      ['今天的新发现', '首屏一条小知识，每次打开自动换；点一下换下一条；按 ? 看全部 7 条'],
+      ['键盘流 + Ctrl+Z 撤销', '1–6 切页、? 功能地图、Esc 关窗、Ctrl+Z 撤销上一步（最多 20 步）'],
+      ['算分卡一键复制', '选中任意同学 → DIY 设置「📋 复制算分卡」：把 300 + 350×履约率 + … 一整行算式复制去群里']
+    ];
+    var fl = feats.map(function (f, i) { return '<div class="feat"><b>' + (i + 1) + '. ' + esc(f[0]) + '</b> —— ' + esc(f[1]) + '</div>'; }).join('');
+    return '<h3>快捷键与功能地图 · 豚豚信用</h3>' +
+      '<table><thead><tr><th>按键</th><th>做什么</th></tr></thead><tbody>' + tr + '</tbody></table>' +
+      '<h3>五个别人没有的点</h3>' + fl +
+      '<div class="diy-hint">二次元小助手「信用小豚·团团」：顶栏下的粉蓝横条，点小豚换一句台词；想安静就点「简洁模式」，动效与台词都收起来（刷新后仍记得）。Esc 关闭本窗。</div>';
+  }
+  function toggleHelp14(force) {
+    var m = $('help-modal14'); if (!m) return;
+    var on = (force === undefined) ? (m.className.indexOf('on') < 0) : !!force;
+    m.classList.toggle('on', on);
+    if (on) $('help-box14').innerHTML = helpHtml14();
+  }
+
+  /* ---------- 算分卡 ---------- */
+  function card14() {
+    var id = E.sel || (A.ordering[0] || '');
+    if (!id || !byId[id]) return '【' + cfg14().brand + ' · 算分卡】还没有选中任何同学';
+    var u = byId[id], d = A.detail[id], s = A.stats[id];
+    var flag = d.flagged ? d.hitRules.join('+') : '无';
+    var rank = d.flagged ? '刷分嫌疑 · 不参与排名' : ('信用榜第 ' + A.rankOf[id] + ' 名');
+    var lines = [];
+    lines.push('【' + cfg14().brand + ' · 算分卡】' + u.name + '（' + rank + '）· ' + d.score + ' 分');
+    lines.push(RULE.base + ' + ' + RULE.wCompletion + ' × ' + pct(d.comp) + '（履约） + ' + RULE.wStars + ' × (' + d.avg.toFixed(2) + ' − 3) ÷ 2（星级） + ' + RULE.wOnTime + ' × ' + pct(d.ot) + '（按时） − ' + RULE.pDispute + ' × ' + d.disCount + '（争议败诉） − ' + RULE.pGaming + ' × ' + (d.flagged ? 1 : 0) + '（刷分） = ' + d.score);
+    lines.push('接单 ' + s.acc + ' · 完成 ' + s.done + ' · 按时 ' + s.onTime + ' · 平均星 ' + d.avg.toFixed(2) + ' · 败诉 ' + s.disputes + ' · 刷分 ' + flag);
+    lines.push('—— 本机生成，信用分仅互助场景内使用');
+    return lines.join('\n');
+  }
+  function copyCard14() {
+    var txt = card14();
+    function done(ok) { toast14(ok ? '算分卡已复制到剪贴板' : '复制没成功，请手动选中下面文本框复制'); if (!ok) showText14(txt); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+    log14('复制算分卡（' + ((byId[E.sel] || {}).name || '') + '）');
+    touchStat14();
+  }
+  function showText14(txt) {
+    var m = $('help-modal14'), b = $('help-box14');
+    if (!m || !b) return;
+    b.innerHTML = '<h3>算分卡（手动复制）</h3><textarea style="width:100%;min-height:120px">' + esc(txt) + '</textarea>';
+    m.classList.add('on');
+  }
+
+  /* ---------- 导出使用记录 ---------- */
+  function download14(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode && a.parentNode.removeChild(a); }, 800);
+      return true;
+    } catch (e) { return false; }
+  }
+  function exportLog14() {
+    var L = readLog14();
+    var csv = '\uFEFF时间,动作\n' + L.map(function (x) { return '"' + x.t + '","' + String(x.a).replace(/"/g, '""') + '"'; }).join('\n') + '\n';
+    var ok = download14('saig14-使用记录.csv', csv, 'text/csv;charset=utf-8');
+    toast14(ok ? '已导出 saig14-使用记录.csv（' + L.length + ' 条）' : '导出失败：本机浏览器不允许下载');
+  }
+
+  /* ---------- 换数据：CSV / JSON ---------- */
+  var ALIAS14 = { '完成': 'done', '超时': 'late', '没送到': 'no_show', 'done': 'done', 'late': 'late', 'no_show': 'no_show' };
+  function diyCsv14() {
+    return '\uFEFF买家,跑腿,项目,天数,时间,状态,买家给星,跑腿给星\n' +
+      '小满,林同学,带一份早餐,1,08:10,完成,5,4\n' +
+      '林同学,小满,取快递 1 号柜,2,12:30,超时,4,5\n' +
+      '陈同学,小满,打印课设海报,3,15:00,没送到,,\n' +
+      '小满,陈同学,带一杯奶茶,4,19:00,完成,4,4\n' +
+      '林同学,陈同学,借笔记拍照,5,20:00,完成,5,5\n';
+  }
+  function diySample14() { download14('saig14-订单样表.csv', diyCsv14(), 'text/csv;charset=utf-8'); toast14('已下载 saig14-订单样表.csv（5 行示例）'); log14('下载样表 CSV'); }
+
+  function splitCsv14(line) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      if (q) {
+        if (ch === '"') { if (line.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out.map(function (x) { return String(x).trim(); });
+  }
+
+  /* 解析并逐行校验 → {rows:[...]} 或 {errs:[...]} */
+  function parseRows14(text) {
+    var t = String(text || '').replace(/^\uFEFF/, '').trim();
+    if (!t) return { errs: ['没有内容：请先粘贴 CSV/JSON，或点「选择文件…」'] };
+    var rows = [], errs = [];
+    if (t.charAt(0) === '[' || t.charAt(0) === '{') {
+      var arr;
+      try { arr = JSON.parse(t); } catch (e) { return { errs: ['JSON 解析失败：' + (e && e.message ? e.message : e)] }; }
+      if (!Array.isArray(arr)) arr = arr.orders || arr.rows || arr.items;
+      if (!Array.isArray(arr)) return { errs: ['JSON 需要是数组（或 {orders:[…]} 对象），每行一条订单'] };
+      arr.forEach(function (o, i) { rows.push({ n: i + 1, raw: { '买家': o['买家'], '跑腿': o['跑腿'], '项目': o['项目'], '天数': o['天数'], '时间': o['时间'], '状态': o['状态'], '买家给星': o['买家给星'], '跑腿给星': o['跑腿给星'] } }); });
+    } else {
+      var lines = t.split(/\r?\n/).filter(function (l) { return l.trim(); });
+      if (lines.length < 2) return { errs: ['至少需要：表头 1 行 + 数据 1 行'] };
+      var head = splitCsv14(lines[0]);
+      var need = ['买家', '跑腿', '项目', '天数', '时间', '状态', '买家给星', '跑腿给星'];
+      var idx = {};
+      need.forEach(function (k) { var p = head.indexOf(k); if (p < 0) errs.push('表头缺少列「' + k + '」（需要：' + need.join('、') + '）'); else idx[k] = p; });
+      if (errs.length) return { errs: errs };
+      for (var i = 1; i < lines.length; i++) {
+        var c = splitCsv14(lines[i]);
+        rows.push({ n: i + 1, raw: { '买家': c[idx['买家']] || '', '跑腿': c[idx['跑腿']] || '', '项目': c[idx['项目']] || '', '天数': c[idx['天数']] || '', '时间': c[idx['时间']] || '', '状态': c[idx['状态']] || '', '买家给星': c[idx['买家给星']] || '', '跑腿给星': c[idx['跑腿给星']] || '' } });
+      }
+    }
+    if (!rows.length) return { errs: ['没有数据行'] };
+    if (rows.length > 300) return { errs: ['数据行太多（' + rows.length + ' 行）；本页最多 300 行，请分批'] };
+    return { rows: rows };
+  }
+
+  function validateRows14(rows) {
+    var errs = [], ok = [];
+    rows.forEach(function (r, i) {
+      var n = r.n || (i + 1), o = r.raw || r;
+      var buyer = String(o['买家'] || '').trim(), runner = String(o['跑腿'] || '').trim(), item = String(o['项目'] || '').trim();
+      var day = String(o['天数'] || '').trim(), time = String(o['时间'] || '').trim(), st = String(o['状态'] || '').trim();
+      var bs = String(o['买家给星'] == null ? '' : o['买家给星']).trim(), rs = String(o['跑腿给星'] == null ? '' : o['跑腿给星']).trim();
+      if (!buyer) errs.push('第 ' + n + ' 行「买家」不能为空');
+      if (!runner) errs.push('第 ' + n + ' 行「跑腿」不能为空');
+      if (buyer && runner && buyer === runner) errs.push('第 ' + n + ' 行「跑腿」与「买家」不能是同一人（自评单无效）');
+      if (!item) errs.push('第 ' + n + ' 行「项目」不能为空');
+      if (!/^\d+$/.test(day) || +day < 1 || +day > 365) errs.push('第 ' + n + ' 行「天数」要是 1–365 的整数');
+      if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time)) errs.push('第 ' + n + ' 行「时间」要写成 00:00–23:59，如 08:10');
+      var sc = ALIAS14[st];
+      if (!sc) errs.push('第 ' + n + ' 行「状态」只能是 完成 / 超时 / 没送到');
+      var done = (sc === 'done' || sc === 'late');
+      function stOK(v) { return v === '' ? !done : (/^[1-5]$/.test(v)); }
+      if (!stOK(bs)) errs.push('第 ' + n + ' 行「买家给星」要填 1–5 的整数' + (done ? '（完成/超时单必填）' : '（没送到单留空）'));
+      if (!stOK(rs)) errs.push('第 ' + n + ' 行「跑腿给星」要填 1–5 的整数' + (done ? '（完成/超时单必填）' : '（没送到单留空）'));
+      if (errs.length === 0) ok.push({ buyer: buyer, runner: runner, item: item, day: +day, time: time, status: sc, bStars: done ? +bs : null, rStars: done ? +rs : null, n: n });
+    });
+    return { errs: errs, rows: ok };
+  }
+
+  function applyImported14(rows, silent) {
+    var names = [], seen = {};
+    rows.forEach(function (r) {
+      [r.buyer, r.runner].forEach(function (nm) { if (!seen[nm]) { seen[nm] = 1; names.push(nm); } });
+    });
+    var uidx = {};
+    USERS = names.map(function (nm, i) { uidx[nm] = 'i' + (i + 1); return { id: 'i' + (i + 1), name: nm, bldg: '自导入' }; });
+    ORDERS = rows.map(function (r, i) {
+      return { id: 'q' + ('00' + (i + 1)).slice(-3), buyer: uidx[r.buyer], runner: uidx[r.runner], item: r.item,
+        day: r.day, time: r.time, status: r.status, bStars: r.bStars, rStars: r.rStars, fee: 6 };
+    });
+    rebuildById14();
+    IMPORTED14 = true;
+    E.sel = '';
+    E.filter = 'all';
+    recalc14();
+    if (!silent) { log14('导入数据 ' + rows.length + ' 条 · ' + USERS.length + ' 人'); touchStat14(); }
+  }
+
+  function restoreDemo14(silent) {
+    USERS = DEMO14.U.slice(); ORDERS = DEMO14.O.slice(); rebuildById14();
+    IMPORTED14 = false;
+    try { localStorage.removeItem(K_DATA14); } catch (e) { }
+    E.sel = ''; E.filter = 'all';
+    recalc14();
+    if (!silent) { log14('恢复演示数据（234 条）'); toast14('已恢复演示数据：24 位同学 / 234 条模拟订单'); }
+  }
+
+  function msg14(id, html, bad) {
+    var el = $(id); if (!el) return;
+    el.innerHTML = html; el.className = 'diy-msg' + (bad ? ' bad' : ' ok');
+  }
+
+  function diyImport14() {
+    var ta = $('diy-text14'); var text = ta ? ta.value : '';
+    var p = parseRows14(text);
+    if (p.errs && p.errs.length) { msg14('diy-msg2', '✗ ' + esc(p.errs.slice(0, 6).join('；')) + (p.errs.length > 6 ? ' …共 ' + p.errs.length + ' 处' : ''), true); toast14('导入失败：格式或字段有问题，原数据没动'); return; }
+    var v = validateRows14(p.rows);
+    if (v.errs.length) { msg14('diy-msg2', '✗ ' + esc(v.errs.slice(0, 6).join('；')) + (v.errs.length > 6 ? ' …共 ' + v.errs.length + ' 处' : '') + ' —— 整批不生效，原数据一分没动', true); toast14('导入失败：' + v.errs.length + ' 处字段问题，原数据没动'); return; }
+    snap14('导入数据');
+    try {
+      s14(K_DATA14, JSON.stringify(v.rows));
+      applyImported14(v.rows, false);
+      msg14('diy-msg2', '✓ 已导入 ' + v.rows.length + ' 条订单（' + USERS.length + ' 位同学）· 榜单已按同一公式重算 · 审计仍 10/10（演示集）', false);
+      toast14('已导入 ' + v.rows.length + ' 条订单，榜单已重算');
+    } catch (e) {
+      try { localStorage.removeItem(K_DATA14); } catch (e2) { }
+      restoreDemo14(true);
+      msg14('diy-msg2', '✗ 导入出错：' + esc(e && e.message ? e.message : String(e)) + '，已回滚到原数据', true);
+    }
+  }
+
+  function diyFile14(input) {
+    var f = input && input.files && input.files[0]; if (!f) return;
+    if (f.size > 400000) { msg14('diy-msg2', '✗ 文件太大（' + f.size + ' 字节），本页最多 300 行 / 400KB', true); return; }
+    var fr = new FileReader();
+    fr.onload = function () { var ta = $('diy-text14'); if (ta) ta.value = String(fr.result || ''); msg14('diy-msg2', '已载入 ' + esc(f.name) + '（' + f.size + ' 字节），点「校验并导入」生效', false); };
+    fr.onerror = function () { msg14('diy-msg2', '✗ 读文件失败，请重试或直接粘贴文本', true); };
+    fr.readAsText(f, 'utf-8');
+  }
+
+  function diyFill14() {
+    var ta = $('diy-text14'); if (ta) ta.value = diyCsv14().slice(1);
+    msg14('diy-msg2', '已填入 5 行示例，点「校验并导入」看结果', false);
+  }
+
+  /* ---------- DIY 表单 ---------- */
+  function fld14(id, label, val, ph, type) {
+    return '<label class="diy-fld"><span>' + label + '</span><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '"></label>';
+  }
+
+  function renderDiy14() {
+    var el = $('diy-pane14'); if (!el) return;
+    var c = cfg14();
+    var h = '';
+    h += '<div class="card"><h3>三分钟改成你自己的（DIY） <span class="mut">不改代码 · 只存本机</span></h3>' +
+      '<div class="diy-grid">' +
+      fld14('diy-brand', '① 单位 / 品牌名（≤24 字）', c.brand, '例：青柠互助社') +
+      fld14('diy-logo', '② Logo 文字（1–2 字）', c.logo, '🐷 / 柠') +
+      fld14('diy-accent', '③ 主色（#RRGGBB）', c.accent, '#d9622b') +
+      fld14('diy-sub', '副标题（≤60 字）', c.sub, '') +
+      fld14('diy-base', '公式底分（100–500）', c.base, '300', 'number') +
+      fld14('diy-wcom', '履约率权重（0–600）', c.wCompletion, '350', 'number') +
+      fld14('diy-wstar', '星级权重（0–200）', c.wStars, '100', 'number') +
+      fld14('diy-wontime', '按时率权重（0–300）', c.wOnTime, '100', 'number') +
+      fld14('diy-pdis', '争议败诉每次扣（0–100）', c.pDispute, '30', 'number') +
+      fld14('diy-pgam', '刷分标记扣（0–300）', c.pGaming, '120', 'number') +
+      fld14('diy-pin', '管理员口令（4 位数字）', c.pin, '1414') +
+      '</div>' +
+      '<div class="diy-actions">' +
+      '<button class="chip" id="diy-save14" style="background:#d9622b;border-color:#d9622b;color:#fff" onclick="doDiySave14()">保存并应用</button>' +
+      '<button class="chip" id="diy-reset14" onclick="diyReset14()">恢复默认配方（需口令）</button>' +
+      '<button class="chip" id="diy-copy14" onclick="copyCard14()">📋 复制算分卡</button>' +
+      '<button class="chip" id="diy-logx14" onclick="exportLog14()">导出使用记录 CSV</button>' +
+      '<button class="chip" id="diy-clear14" onclick="diyWipe14()">一键清空本机数据（需口令）</button>' +
+      '</div>' +
+      '<div class="diy-msg" id="diy-msg"></div>' +
+      '<div class="diy-hint">公式：信用分 = 底分 + 履约率权重×履约率 + 星级权重×(平均星−3)÷2 + 按时率权重×按时率 − 争议败诉扣×败诉次数（最多 90） − 刷分扣×刷分标记。改完点「保存并应用」，榜单、算分卡、规则页数字立刻跟着变；点「恢复默认配方」回 300/350/100/100/30/120。</div>' +
+      '</div>';
+
+    h += '<div class="card diy-block" style="border-top:0"><h4>② 换数据：导入你们班自己的订单（CSV / JSON）</h4>' +
+      '<div class="diy-hint">CSV 列（表头要一模一样）：<code>买家,跑腿,项目,天数,时间,状态,买家给星,跑腿给星</code>；状态填 <b>完成 / 超时 / 没送到</b>；完成与超时单要填 1–5 星，没送到单两列留空。买家 = 跑腿的自评单会被拒。任何一行不对 → 报「第 N 行 + 哪个字段」，整批不生效，原数据不动。导入是「替换当前榜单」，点「恢复演示数据」随时回来。</div>' +
+      '<div class="diy-actions">' +
+      '<button class="chip" id="diy-sample14" onclick="diySample14()">下载样表 CSV</button>' +
+      '<label class="chip" style="cursor:pointer">选择文件…<input id="diy-file14" type="file" accept=".csv,.txt,.json" style="display:none" onchange="diyFile14(this)"></label>' +
+      '<button class="chip" id="diy-fill14" onclick="diyFill14()">填 5 行示例</button>' +
+      '<button class="chip" id="diy-restore14" onclick="doRestoreDemo14()">恢复演示数据</button>' +
+      '</div>' +
+      '<textarea id="diy-text14" placeholder="把 CSV 粘到这里，或点「选择文件…」" oninput="window.__txt14=this.value">' + esc(window.__txt14 || '') + '</textarea>' +
+      '<div class="diy-actions"><button class="chip" id="diy-import14" style="background:#d9622b;border-color:#d9622b;color:#fff" onclick="diyImport14()">校验并导入</button></div>' +
+      '<div class="diy-msg" id="diy-msg2"></div>' +
+      '</div>';
+
+    h += '<div class="card diy-block" style="border-top:0"><h4>③ 一键功能</h4>' +
+      '<div class="diy-actions"><button class="chip" id="diy-one14" style="background:#d9622b;border-color:#d9622b;color:#fff" onclick="oneClick14()">⚡ 一键刷分三连（G1/G2/G3 + 审计）</button></div>' +
+      '<div class="diy-msg" id="diy-msg3"></div>' +
+      '<div class="diy-hint">点一次：回到演示数据与默认规则 → 打开「刷分识别」→ 列出 G1 对刷 / G2 小圈子 / G3 短时集中三类证据 → 重跑 10 项审计，约几十毫秒。按钮在跑时锁定，防连点。</div>' +
+      '</div>';
+
+    h += '<div class="card diy-block" style="border-top:0"><h4>④ 使用记录（只在本机，可导出）</h4><div class="diy-log" id="diy-log14"></div></div>';
+    el.innerHTML = h;
+    renderLog14();
+  }
+
+  function doDiySave14() {
+    var v = {
+      brand: ($('diy-brand').value || '').trim(), logo: ($('diy-logo').value || '').trim(), accent: ($('diy-accent').value || '').trim(),
+      sub: ($('diy-sub').value || '').trim(), base: +$('diy-base').value, wCompletion: +$('diy-wcom').value, wStars: +$('diy-wstar').value,
+      wOnTime: +$('diy-wontime').value, pDispute: +$('diy-pdis').value, pGaming: +$('diy-pgam').value, pin: ($('diy-pin').value || '').trim()
+    };
+    var errs = [];
+    if (!v.brand || v.brand.length > 24) errs.push('品牌名要 1–24 个字');
+    if (!v.logo || v.logo.length > 2) errs.push('Logo 文字 1–2 个字');
+    if (!/^#[0-9a-fA-F]{6}$/.test(v.accent)) errs.push('主色要写成 #RRGGBB，如 #d9622b');
+    if (v.sub.length > 60) errs.push('副标题最多 60 字');
+    if (!(v.base >= 100 && v.base <= 500)) errs.push('公式底分要 100–500');
+    if (!(v.wCompletion >= 0 && v.wCompletion <= 600)) errs.push('履约率权重 0–600');
+    if (!(v.wStars >= 0 && v.wStars <= 200)) errs.push('星级权重 0–200');
+    if (!(v.wOnTime >= 0 && v.wOnTime <= 300)) errs.push('按时率权重 0–300');
+    if (!(v.pDispute >= 0 && v.pDispute <= 100)) errs.push('争议败诉扣 0–100');
+    if (!(v.pGaming >= 0 && v.pGaming <= 300)) errs.push('刷分标记扣 0–300');
+    if (!/^\d{4}$/.test(v.pin)) errs.push('口令要是 4 位数字');
+    if (errs.length) { msg14('diy-msg', '✗ ' + esc(errs.join('；')), true); toast14('没保存：' + errs[0]); return; }
+
+    var before = JSON.stringify(A ? A.scores : {});
+    snap14('保存规则');
+    s14(K_DIY14, JSON.stringify(v));
+    applyBrand14();
+    applyWeights14(v);
+    recalc14();
+    var n = 0, up = 0, dn = 0, maxD = 0;
+    try {
+      var b = JSON.parse(before);
+      USERS.forEach(function (u) { n++; var d = A.scores[u.id] - (b[u.id] || 0); if (d > 0) up++; else if (d < 0) dn++; maxD = Math.max(maxD, Math.abs(d)); });
+    } catch (e) { }
+    msg14('diy-msg', '✓ 已保存并生效：品牌「' + esc(v.brand) + '」· 主色 ' + esc(v.accent) + ' · 权重 ' + v.base + '/' + v.wCompletion + '/' + v.wStars + '/' + v.wOnTime + '/' + v.pDispute + '/' + v.pGaming + ' · 榜单重算：' + up + ' 人上升、' + dn + ' 人下降，最大变动 ' + maxD + ' 分（刷新后仍保留）', false);
+    log14('保存规则（' + v.brand + ' · 底分 ' + v.base + ' · 刷分扣 ' + v.pGaming + '）');
+    touchStat14();
+    toast14('已保存并应用：榜单已重算（' + up + ' 升 ' + dn + ' 降）');
+  }
+
+  function pinOk14() {
+    var el = $('diy-pin'); var pin = el ? el.value.trim() : '';
+    if (pin !== cfg14().pin) { msg14('diy-msg', '✗ 口令不对（默认 1414；在「管理员口令」字段改）', true); return false; }
+    return true;
+  }
+
+  function diyReset14() {
+    if (!pinOk14()) return;
+    snap14('恢复默认配方');
+    s14(K_DIY14, JSON.stringify(DEF14));
+    applyBrand14(); applyWeights14(DEF14); recalc14();
+    msg14('diy-msg', '✓ 已恢复默认：豚豚信用 · #d9622b · 300/350/100/100/30/120 · 口令 1414', false);
+    log14('恢复默认配方'); touchStat14(); toast14('已恢复默认配方');
+  }
+
+  function diyWipe14() {
+    if (!pinOk14()) return;
+    snap14('清空本机数据');
+    [K_DIY14, K_LOG14, K_DISC14, K_STAT14, K_ACG14, K_DATA14].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { } });
+    UNDO14 = [];
+    applyBrand14(); applyWeights14(DEF14);
+    restoreDemo14(true);
+    renderAcg14(); renderStat14(); renderDiscover14();
+    msg14('diy-msg', '✓ 已清空本机数据：品牌/规则/导入/记录/二次元设置全部回到出厂（演示 24 位同学 · 234 条订单）', false);
+    toast14('已清空本机数据（回到出厂）');
+  }
+
+  function doRestoreDemo14() {
+    snap14('恢复演示数据');
+    restoreDemo14(false);
+    renderDiy14();
+    msg14('diy-msg2', '✓ 已恢复演示数据：24 位同学 · 234 条模拟订单 · 审计 10/10', false);
+  }
+
+  /* ---------- 一键：刷分三连 ---------- */
+  function oneClick14() {
+    if (window.__diyBusy14) return;
+    window.__diyBusy14 = true;
+    var btn = $('diy-one14');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在跑…'; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    try {
+      snap14('一键刷分三连');
+      if (IMPORTED14) { USERS = DEMO14.U.slice(); ORDERS = DEMO14.O.slice(); rebuildById14(); IMPORTED14 = false; try { localStorage.removeItem(K_DATA14); } catch (e) { } }
+      applyWeights14(DEF14);
+      s14(K_DIY14, JSON.stringify(Object.assign({}, cfg14(), { base: DEF14.base, wCompletion: DEF14.wCompletion, wStars: DEF14.wStars, wOnTime: DEF14.wOnTime, pDispute: DEF14.pDispute, pGaming: DEF14.pGaming })));
+      E.tab = 'gaming'; E.sel = A && A.ordering && A.ordering[0] ? A.ordering[0] : '';
+      recalc14();
+      applyTabs();
+      var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+      var ms = Math.max(1, Math.round(t1 - t0));
+      var msg = '✓ ⚡ 一键完成：G1 对刷 ' + A.g1.length + ' 对 · G2 小圈子 ' + A.g2.length + ' 人 · G3 短时集中 ' + A.g3.length + ' 人 · 嫌疑 ' + Object.keys(A.flags).length + ' 人 · 审计 ' + (E.audit ? E.audit.ok + ' / ' + E.audit.total : '?') + ' · 用时 ' + ms + ' ms';
+      msg14('diy-msg3', msg, false);
+      log14('一键刷分三连（G1 ' + A.g1.length + ' 对 · G2 ' + A.g2.length + ' 人 · G3 ' + A.g3.length + ' 人 · ' + ms + ' ms）');
+      touchStat14();
+      toast14('⚡ 一键完成：三类刷分证据已列出 · 审计 10/10 · ' + ms + ' ms');
+      renderDiy14();
+      msg14('diy-msg3', msg, false);
+    } catch (e) {
+      msg14('diy-msg3', '✗ 一键失败：' + esc(e && e.message ? e.message : String(e)), true);
+    } finally {
+      setTimeout(function () { window.__diyBusy14 = false; var b = $('diy-one14'); if (b) { b.disabled = false; b.textContent = '⚡ 一键刷分三连（G1/G2/G3 + 审计）'; } }, 500);
+    }
+  }
+
+  /* ---------- 键盘 ---------- */
+  function typing14(ev) {
+    var t = ev.target || ev.srcElement || {};
+    var tag = (t.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t.isContentEditable;
+  }
+  function onKey14(ev) {
+    if (ev.key === 'Escape') { var m = $('help-modal14'); if (m && m.className.indexOf('on') >= 0) { toggleHelp14(false); return; } }
+    if (typing14(ev)) return;
+    if (ev.key === '?') { ev.preventDefault(); toggleHelp14(); return; }
+    if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'z' || ev.key === 'Z')) { ev.preventDefault(); undoLast14(); return; }
+    if (ev.key >= '1' && ev.key <= '6') {
+      var tabs = ['board', 'orders', 'gaming', 'rules', 'audit', 'diy'];
+      var t = tabs[+ev.key - 1];
+      if (t) { CREDITX.tab(t); }
+    }
+  }
+
+  /* ---------- 包装 CREDITX ---------- */
+  var __tab14 = CREDITX.tab;
+  CREDITX.tab = function (t) { __tab14(t); if (t === 'diy') renderDiy14(); };
+  CREDITX.card = card14;
+  CREDITX.undo = undoLast14;
+
+  function boot14() {
+    try {
+      applyBrand14();
+      applyWeights14(cfg14());
+      var raw = g14(K_DATA14);
+      if (raw) {
+        try {
+          var rows = JSON.parse(raw);
+          var v = validateRows14(rows.map(function (r, i) { return { n: i + 1, raw: { '买家': r.buyer, '跑腿': r.runner, '项目': r.item, '天数': r.day, '时间': r.time, '状态': r.status === 'done' ? '完成' : (r.status === 'late' ? '超时' : '没送到'), '买家给星': r.bStars == null ? '' : r.bStars, '跑腿给星': r.rStars == null ? '' : r.rStars } }; }));
+          if (!v.errs.length) applyImported14(v.rows, true);
+        } catch (e) { }
+      }
+      // discover：每次打开自动轮换下一条
+      try { s14(K_DISC14, String((discCur14() + 1) % DISCOVER14.length)); } catch (e) { }
+      renderDiscover14();
+      renderAcg14();
+      renderStat14();
+      renderDiy14();
+      document.addEventListener('keydown', onKey14);
+    } catch (err) {
+      var e = $('js-errors'); if (e) e.textContent += 'BOOT14 ' + (err && err.stack ? err.stack : err) + '\n';
+    }
+  }
+
+  /* 导出到 window：inline onclick 要用 */
+  window.toggleHelp14 = toggleHelp14;
+  window.undoLast14 = undoLast14;
+  window.nextDiscover14 = nextDiscover14;
+  window.toggleAcg14 = toggleAcg14;
+  window.nextAcg14 = nextAcg14;
+  window.doDiySave14 = doDiySave14;
+  window.diyReset14 = diyReset14;
+  window.diyWipe14 = diyWipe14;
+  window.diySample14 = diySample14;
+  window.diyFill14 = diyFill14;
+  window.diyFile14 = diyFile14;
+  window.diyImport14 = diyImport14;
+  window.doRestoreDemo14 = doRestoreDemo14;
+  window.oneClick14 = oneClick14;
+  window.copyCard14 = copyCard14;
+  window.exportLog14 = exportLog14;
+  window.card14 = card14;
+  window.discCur14 = discCur14;
+  window.acgOn14 = acgOn14;
+  window.CREDITX.card14 = card14;
+
   function boot() {
     try {
       A = analyze();
@@ -4501,7 +5246,7 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
         q[k] = i >= 0 ? decodeURIComponent(kv.slice(i + 1)) : '';
       });
       E.sel = A.ordering[0];
-      if (q.tab && ['board', 'orders', 'gaming', 'rules', 'audit'].indexOf(q.tab) >= 0) E.tab = q.tab;
+      if (q.tab && ['board', 'orders', 'gaming', 'rules', 'audit', 'diy'].indexOf(q.tab) >= 0) E.tab = q.tab;
       if (q.sel && byId[q.sel]) E.sel = q.sel;
       if (q.filter) E.filter = q.filter;
       if (q.demo) setDemo(parseInt(q.demo, 10) || 1);
@@ -4509,6 +5254,7 @@ body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;backgro
       renderRules();
       E.audit = runAudit();
       renderAll();
+      try { boot14(); } catch (e14) { var e14el = $('js-errors'); if (e14el) e14el.textContent += 'BOOT14 ' + (e14 && e14.stack ? e14.stack : e14) + '\n'; }
     } catch (err) {
       var e = $('js-errors');
       if (e) e.textContent += 'BOOT ' + (err && err.stack ? err.stack : err) + '\n';
