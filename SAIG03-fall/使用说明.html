@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG03 有人晕倒/跌倒识别 · 使用说明 · 一页使用说明</title>
+<link rel="icon" href="data:,"><style>
+:root{--pink:#ff7eb6;--purple:#a78bfa;--cyan:#67e8f9;--bg:#0b0f1c;--card:#131a2e;--text:#e8eefc;--muted:#93a4c4;--line:#27314d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1a45 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+.banner{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.banner svg{flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(255,126,182,.45))}
+.banner h1{font-size:24px;margin:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--pink);padding:6px 10px;background:rgba(255,126,182,.07);border-radius:0 8px 8px 0;margin:12px 0 20px}
+h2{font-size:19px;margin:30px 0 10px;padding-left:12px;border-left:5px solid var(--purple);}
+h3{font-size:16px;margin:20px 0 6px;color:#ffd1e6}
+h4{font-size:14px;margin:14px 0 4px;color:var(--cyan)}
+p,li{color:#dbe4f7}
+code{background:#1b2440;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px;color:#a5f3fc}
+pre{background:#0e1528;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto}
+pre code{border:0;background:transparent;padding:0}
+.tw{overflow-x:auto;margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:linear-gradient(90deg,rgba(167,139,250,.25),rgba(255,126,182,.18));color:#fff}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--cyan);background:rgba(103,232,249,.06);border-radius:0 8px 8px 0;color:#cfeeff}
+a{color:var(--cyan)}
+.foot{margin-top:36px;color:var(--muted);font-size:12px;border-top:1px dashed var(--line);padding-top:12px}
+@media (max-width:640px){.wrap{padding:18px 12px 40px}.banner h1{font-size:19px}table{font-size:12.5px}}
+</style></head><body><div class="wrap">
+<div class="banner"><svg width="64" height="64" viewBox="0 0 64 64" aria-label="小盾">
+<ellipse cx="32" cy="58" rx="18" ry="4" fill="rgba(255,126,182,.25)"/>
+<path d="M20 20c0-8 5-13 12-13s12 5 12 13z" fill="#a78bfa"/>
+<path d="M22 19h20v18a10 10 0 0 1-20 0z" fill="#ffd7e6"/>
+<path d="M18 19h28v5H18z" fill="#ff7eb6"/>
+<path d="M23 27c2 4 7 5 9 5s7-1 9-5" fill="none" stroke="#5b3a7a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="26" cy="35" r="2.4" fill="#2b1b47"/><circle cx="38" cy="35" r="2.4" fill="#2b1b47"/>
+<circle cx="26.8" cy="34.2" r=".8" fill="#fff"/><circle cx="38.8" cy="34.2" r=".8" fill="#fff"/>
+<path d="M30 41c1.4 1.2 2.6 1.2 4 0" fill="none" stroke="#b2456e" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M32 7l3.2 5.6 6.2.9-4.5 4.3 1.1 6.2L32 21l-5.9 3 1.1-6.2-4.5-4.3 6.2-.9z" fill="#ffe066" stroke="#fff" stroke-width=".8"/>
+<path d="M14 30l5 3-5 3z" fill="#67e8f9"/><path d="M50 30l-5 3 5 3z" fill="#67e8f9"/>
+</svg><div><h1>SAIG03 有人晕倒/跌倒识别 · 使用说明</h1><p>SAIG 2026 · 一页使用说明 · 原创吉祥物「小盾」陪读</p></div></div>
+<div class="note">这份说明与同目录的 <code>一页使用说明.md</code> 内容一致；本页离线可看，无外链。</div>
+<blockquote><strong>下载包分卷说明（GitHub 单文件 100MB 上限）</strong>：<code>SAIG03-fall.zip</code> 是主包（约 91MB，含代码、样图、文档、截图、姿态模型与 CLIP 视觉模型）；<code>SAIG03-fall-clip-text.zip</code>（约 41MB）是补充包，只有 <code>models/clip/text_model_quantized.onnx</code>。把两个 zip <strong>解压到同一个文件夹</strong>（都解压到 <code>SAIG03-fall/</code>），再按下面的步骤启动即可；两个包合起来才是完整运行环境。</blockquote>
+<p><strong>一句话</strong>：本地离线、只处理图片的跌倒提示程序——同一摄像头点连续送图，疑似倒地持续超过设定阈值（默认 10 秒）才生成提示，附带截图、时间、摄像头位置，并交人工复核；不自动定性、不自动处置，不做人脸识别。</p>
+<h2>一、怎么打开（约 1 分钟）</h2>
+<ul>
+<li>环境：Windows 10/11 x64，Python 3.12（3.10+ 亦可），CPU ≥4 核、内存 ≥8GB、磁盘约 350MB；<strong>无需 GPU、无需联网</strong>。模型（ONNX，约 164MB）已随包。</li>
+<li>安装依赖（一次）：<code>python -m pip install -r requirements.txt</code></li>
+<li>启动：双击 <code>start.cmd</code>，或 <code>powershell -ExecutionPolicy Bypass -File run.ps1</code> → 浏览器打开 <code>http://127.0.0.1:8033/</code>。</li>
+<li>线上页面：本单依赖本地 Python 服务，GitHub Pages 放展示页与静态演示（<code>?demo=1..5</code> 场景与示例图切换）；完整换图推理与连续观测在提交包 <code>SAIG03-fall.zip</code> 内本地运行。</li>
+</ul>
+<h2>二、三步上手</h2>
+<ol>
+<li>左栏选“摄像头位置”（1F 大厅东侧 / 2F 走廊北段 / 后院入口 / 3F 电梯厅），确认持续阈值（默认 10 秒）。</li>
+<li>点示例图或“选择一张图片 / 拖拽”换图 → 点“开始连续观测”：先显示“疑似倒地 · 确认中”并倒计时，达到阈值后出现橙色提示单。</li>
+<li>看右侧“判断依据”和提示单（截图、时间、摄像头位置、持续秒数、置信度）→“复制提示文本”或“标记：已人工复核”。</li>
+</ol>
+<h2>三、5 分钟演示直达（照 <code>demo-script.md</code>）</h2>
+<ol>
+<li><code>http://127.0.0.1:8033/?demo=1</code> 待机 → 2 载入示例 <code>fall001.jpg</code>（倒地）→ 开始连续观测，倒计时到 10 秒触发提示（约 10.1 秒）。</li>
+<li>导师现场换图：换成蹲/坐/系鞋带等正常动作图（左栏 6 张示例或自己拍的照片）→ 连续观测不触发提示。</li>
+<li>改阈值到 3 秒再测一张倒地图，演示“阈值可配”；演示加速 2×/4× 只缩短等待，不改变推理。</li>
+<li>展示提示单的截图、时间、位置与“仅提示 · 待人工复核”，说明系统无自动派单/处置。</li>
+<li>收尾：留出集 170 张——召回 62/70=88.6%，正常动作误报 0/17，合并负样本 1/100。</li>
+</ol>
+<h2>四、自测</h2>
+<ul>
+<li>复测评测集：<code>python tools/evaluate.py</code> → 写 <code>eval/results.json</code> 与 <code>eval/report.md</code>（170 张；召回 62/70=88.6%；正常动作误报 0/17；单张 CPU 平均 104.1ms，P95 172.3ms）。</li>
+<li>接口自测：<code>GET /api/health</code> 返回 <code>{&quot;ok&quot;: true, &quot;model_loaded&quot;: true}</code>；<code>POST /api/analyze</code> 返回 <code>is_fall</code>、<code>confidence</code>、<code>annotated_url</code>。</li>
+</ul>
+<h2>五、边界与红线</h2>
+<ul>
+<li><strong>只处理图片</strong>：连续观测是把当前图片每 250ms 重复推理来演示时间逻辑，不接视频流/监控流；接真实图片流用 <code>/api/analyze</code> 送帧。</li>
+<li><strong>不做人脸识别、不做身份比对、不输出身份信息</strong>；结果只作提示、进人工复核，不自动定性、不自动处置。</li>
+<li><strong>素材</strong>：公开数据集（MIT DeZan/fall-detection、COCO128）与 Wikimedia Commons 公开图片（示例图同此）；未使用任何真实监控画面；逐张来源与许可证见 <code>eval/commons_manifest.json</code>、<code>samples/CREDITS.md</code>、<code>来源与许可.md</code>。</li>
+<li><strong>本地离线</strong>：服务只监听 127.0.0.1，页面无 CDN/外链/第三方接口；真实图片不上云端。</li>
+<li>模型：CLIP ViT-B/32 量化 ONNX（MIT 系）+ YOLOv8n-pose（AGPL-3.0，仅本地比赛演示）；限制见 <code>README.md</code>。</li>
+</ul>
+<h2>三分钟改成你自己的（DIY）</h2>
+<p>右上角「⚙ DIY 设置」（或按 D）→ 输入初始口令 <code>0303</code> 解锁；改完点「保存并应用」，刷新仍保留（只存在本机浏览器 localStorage，换电脑用「导出配置 JSON」带走）。</p>
+<div class="tw"><table><thead><tr><th>常改项</th><th>在哪里改</th><th>默认值</th><th>可以改成</th></tr></thead><tbody>
+<tr><td>单位名称</td><td>DIY → 单位名称</td><td>江岸区公安分局</td><td>你的单位名（≤30 字），顶部副标题即时预览</td></tr>
+<tr><td>系统名称</td><td>DIY → 系统名称</td><td>守夜</td><td>值守台名称（≤20 字）</td></tr>
+<tr><td>Logo 文字</td><td>DIY → Logo 文字</td><td>守</td><td>1–2 个字，左上角徽标即时预览</td></tr>
+<tr><td>主色</td><td>DIY → 主色</td><td>#39d0c3</td><td>任意颜色，按钮/高亮/进度条即时换色</td></tr>
+<tr><td>提示文案</td><td>DIY → 提示文案</td><td>提示：疑似有人倒地</td><td>≤30 字，横幅与提示单同步</td></tr>
+<tr><td>默认持续阈值</td><td>DIY → 默认持续阈值（或左栏阈值输入框）</td><td>10 秒</td><td>3–60 秒整数</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>换数据</strong>：DIY → 「下载样表 CSV」→ 按 <code>点位编号,点位名称,持续阈值</code> 填你自己的机位 → 「导入点位表」（CSV 或 JSON 均可）。逐行校验，报错写清第几行哪个字段，例如 <code>第 3 行 字段 持续阈值：需为 3–60 的整数（当前“abc”）</code>；校验失败不覆盖原点位，可随时「恢复默认」。</li>
+<li><strong>一键按钮</strong>：顶部「▶ 一键演示」（或按 E）——自动载入倒地示例、切到第一个点位、4× 加速跑完确认并出提示单，实测约 3–4 秒；失败后按钮变「点击重试」。</li>
+<li><strong>数据与口令</strong>：所有数据只在浏览器本机；DIY 抽屉里可「一键导出使用记录 CSV」「导出值守记录 CSV」「导出配置 JSON」「导入配置 JSON」「一键清空本机数据」，并可改管理员口令（4–12 位）。</li>
+</ul>
+<h2>五个别人没有的点</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>亮点</th><th>痛点 → 做法</th><th>怎么触发</th></tr></thead><tbody>
+<tr><td>1</td><td>一键演示</td><td>现场只有 5 分钟，换图+10 秒等待太慢 → 自动载入倒地示例、4× 加速，3–4 秒出完整提示单</td><td>点顶部「▶ 一键演示」或按 E</td></tr>
+<tr><td>2</td><td>点位表 DIY 与校验</td><td>每个单位机位编号/名称/阈值不同 → CSV/JSON 导入，逐行报错带行号与当前值，不覆盖原数据</td><td>DIY → 下载样表 / 导入点位表</td></tr>
+<tr><td>3</td><td>提示单闭环</td><td>提示看一眼就丢 → 复制提示文本（含“仅作提示、请人工复核”）、标记已人工复核，值守记录与使用记录可导出 CSV</td><td>提示单两个按钮 / DIY 导出</td></tr>
+<tr><td>4</td><td>今天的新发现 + 功能地图</td><td>功能藏在面板里没人知道 → 首屏轮换 6 条用法（记住看到第几条），按 ? 打开快捷键与功能地图，新按钮带「新」角标</td><td>首屏条「换一条 N」/ 按 ?</td></tr>
+<tr><td>5</td><td>值守徽章</td><td>重复值守没有反馈 → 本机统计连续值守天数、分析张数、提示次数，5 枚徽章，看得见自己的工作</td><td>按 ? 看「我的值守成就」</td></tr>
+</tbody></table></div>
+<h2>六、文件清单</h2>
+<ul>
+<li>程序：<code>app.py</code>、<code>fall_engine.py</code>、<code>vision_core.py</code>；页面：<code>index.html</code>、<code>styles.css</code>、<code>app.js</code>、<code>demo-data.js</code>；DIY 与五亮点：<code>diy.js</code>、<code>diy.css</code>、<code>hl.js</code>、<code>hl.css</code>；吉祥物与简洁模式：<code>acg.js</code>、<code>acg.css</code>；启动：<code>start.cmd</code>、<code>run.ps1</code>；依赖：<code>requirements.txt</code>。</li>
+<li>模型：<code>models/</code>（yolov8n-pose.onnx、clip/、fall_linear.json）；示例：<code>samples/</code>；评测：<code>eval/</code>（images、labels.csv、commons_manifest.json、results.json、report.md）；复测：<code>tools/evaluate.py</code>。</li>
+<li>截图：<code>screenshots/</code>（15 张，含桌面、390 宽手机、DIY、功能地图、小盾与简洁模式）；文档：<code>README.md</code>、<code>演示脚本</code>、<code>使用说明.html</code>、<code>一页使用说明.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
+</ul>
+<h2>二次元元素与简洁模式（二次返工 v2）</h2>
+<ul>
+<li><strong>4 处可见元素</strong>：① 右下角原创吉祥物「小盾」（SVG 自绘：头盔 + 星徽 + 腮红，不用任何知名 IP / 网络图片）；② 3 句气泡台词，点小盾换一句；③ 首屏「今天的新发现」条上的小盾贴纸与「新」角标；④ 右下角「🔥 小盾连签 N 天」徽章 + 首次访问 / 首次一键的成就提示条。</li>
+<li><strong>一键关</strong>：点右下角「🎀 简洁模式」，吉祥物、气泡、贴纸全部收起，只留文字功能；再点一次恢复。选择记在本机 localStorage（<code>saig_acg_simple</code>），刷新仍在。</li>
+<li><strong>不挡主流程</strong>：手机 390 宽时只保留小盾头像与连签徽章，气泡自动隐藏；所有按钮在二次元层之上可点。</li>
+<li>相关文件：<code>acg.js</code>、<code>acg.css</code>（与页面同目录，纯本地，无外链）；<code>app.py</code> 白名单已放行 <code>/acg.js</code>、<code>/acg.css</code>。</li>
+</ul>
+<div class="foot">SAIG 2026 参赛交付 · 本机离线 · 仅作提示需人工复核 · 小盾为本项目自绘原创形象</div>
+</div></body></html>

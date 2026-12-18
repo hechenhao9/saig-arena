@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG #03 有人晕倒、跌倒识别 · 展示页</title>
+<style>
+  :root{--bg:#0b1220;--panel:#111b2e;--line:#1f2d45;--text:#e6edf7;--muted:#8fa3bf;--accent:#4da3ff;--accent2:#3ddc97;--warn:#f5a524}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16325a 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#0f3b33 0,transparent 55%),var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;min-height:100vh;padding:32px 20px 60px;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px}
+  header h1{font-size:clamp(26px,4.5vw,40px);margin:14px 0 8px}
+  header .lead{margin:0 0 12px;color:#c9d6e8;font-size:15.5px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{background:var(--accent2);color:#0b1220;border-color:transparent;font-weight:600}
+  .notice{margin-top:18px;padding:14px 16px;border:1px solid #3a4d1a;background:#1a2408;border-radius:12px;font-size:14px;color:#e8e4c9}
+  .notice code{background:#0f1829;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px}
+  h2{font-size:20px;margin:34px 0 12px}
+  .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .cardbox{border:1px solid var(--line);border-radius:12px;background:#0f1829;padding:14px 18px}
+  .cardbox h3{margin:0 0 8px;font-size:16px}
+  .cardbox ul,.cardbox ol{margin:0;padding-left:20px;color:#c9d6e8;font-size:14px}
+  .cardbox li{margin:3px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#0f1829;color:#c9d6e8}
+  td{color:#c9d6e8}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
+  @media(max-width:720px){body{padding:20px 12px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="../">← SAIG 参赛作品站</a></nav>
+  <header>
+    <h1>#03 有人晕倒、跌倒识别</h1>
+    <p class="lead">上传一张图片或选示例 → 本机做 CLIP 语义 + 人体姿态几何双门控 → 倒地<b>持续超过设定秒数（默认 10 秒）</b>才提示，自动区分坐下 / 蹲下 / 系鞋带 / 拍照下蹲；每条提示带截图、时间、摄像头位置与置信度。<b>只作提示、须人工复核；全程离线，不做人脸识别。</b></p>
+    <div class="tagrow"><span class="tag ok">A · 80 分</span><span class="tag">本地 Python 服务（Python + ONNX Runtime）</span><span class="tag">CPU 可运行</span><span class="tag">离线 · 公开数据集</span><span class="tag">仅作提示 · 须人工复核</span></div>
+  </header>
+
+  <div class="notice">
+    <strong>本页是静态展示页。</strong> 本单是 Python 本地服务。本地运行：<a href="../downloads/SAIG03-fall.zip" download><strong>下载 SAIG03-fall.zip</strong></a>（主包，91MB）+ <a href="../downloads/SAIG03-fall-clip-text.zip" download><strong>下载 SAIG03-fall-clip-text.zip</strong></a>（补充包，41MB，模型文件）→ <strong>两个 zip 解压到同一个文件夹</strong> → 双击 <code>start.cmd</code>（或 <code>powershell -ExecutionPolicy Bypass -File run.ps1</code>）→ 浏览器打开 <code>http://127.0.0.1:8033/</code>。需要 Python 3.10+（实测 3.12）；端口被占：<code>run.ps1 -Port 8034</code>。<br><small>为什么分两个包：GitHub 单文件 100MB 上限，CLIP 的文本模型单独成包，解压后目录结构与主包一致。</small>
+  </div>
+  <div class="links"><a class="btn primary" href="../downloads/SAIG03-fall.zip" download>下载 SAIG03-fall.zip</a><a class="btn primary" href="../downloads/SAIG03-fall-clip-text.zip" download>下载 SAIG03-fall-clip-text.zip</a><a class="btn" href="使用说明.html">使用说明</a></div>
+
+  <h2>关键截图（11 张，点击看大图）</h2>
+  <div class="shotgrid">
+<a class="shot" href="screenshots/10-acg-mascot.png" target="_blank" rel="noopener"><img src="screenshots/10-acg-mascot.png" alt="二次元：小盾吉祥物 + 气泡台词 + 今日新发现 + 连签徽章 + 成就解锁提示" loading="lazy"><span>二次元 · 原创吉祥物「小盾」+ 3 句气泡台词 + 今日新发现条 + 「🔥 小盾连签 1 天」徽章</span></a>
+<a class="shot" href="screenshots/12-oneclick-result.png" target="_blank" rel="noopener"><img src="screenshots/12-oneclick-result.png" alt="一键演示结果" loading="lazy"><span>R3 · 点一次「▶ 一键演示」2675 ms 出结论：提示「疑似有人倒地」· 置信度 0.91 · 1 条记录</span></a>
+<a class="shot" href="screenshots/13-diy-panel.png" target="_blank" rel="noopener"><img src="screenshots/13-diy-panel.png" alt="DIY 面板" loading="lazy"><span>R1 · 口令 0303 进入 DIY：改单位名 / 标题 / 主色 / 持续秒数 / 点位，即时预览，刷新保留</span></a>
+<a class="shot" href="screenshots/11-acg-simple-mode.png" target="_blank" rel="noopener"><img src="screenshots/11-acg-simple-mode.png" alt="简洁模式" loading="lazy"><span>二次元可一键关：点「🎀 简洁模式」→ 吉祥物 / 气泡 / 贴纸收起，刷新仍记得</span></a>
+<a class="shot" href="screenshots/14-feature-map.png" target="_blank" rel="noopener"><img src="screenshots/14-feature-map.png" alt="功能地图与值守成就" loading="lazy"><span>R7 · 按 ? 打开功能地图（快捷键 + 值守成就徽章墙 + 今日新发现）</span></a>
+<a class="shot" href="screenshots/15-mobile.png" target="_blank" rel="noopener"><img src="screenshots/15-mobile.png" alt="手机 390 宽" loading="lazy"><span>手机 390 宽：无横向溢出，小盾只留头像与连签徽章</span></a>
+<a class="shot" href="screenshots/01-demo.png" target="_blank" rel="noopener"><img src="screenshots/01-demo.png" alt="01 · 示例：倒地" loading="lazy"><span>01 · 示例图分析：姿态骨架 + 检测框 + 右侧结论</span></a>
+<a class="shot" href="screenshots/02-demo.png" target="_blank" rel="noopener"><img src="screenshots/02-demo.png" alt="02 · 示例：坐姿（不提示）" loading="lazy"><span>02 · 坐姿样本：分清坐下，不提示</span></a>
+<a class="shot" href="screenshots/03-demo.png" target="_blank" rel="noopener"><img src="screenshots/03-demo.png" alt="03 · 示例：蹲下系鞋带" loading="lazy"><span>03 · 蹲下系鞋带：高相似正常动作被 CLIP 语义压掉</span></a>
+<a class="shot" href="screenshots/04-demo.png" target="_blank" rel="noopener"><img src="screenshots/04-demo.png" alt="04 · 示例：提示单" loading="lazy"><span>04 · 提示单：截图 + 时间 + 摄像头位置 + 持续秒数</span></a>
+<a class="shot" href="screenshots/05-demo.png" target="_blank" rel="noopener"><img src="screenshots/05-demo.png" alt="05 · 连续观测" loading="lazy"><span>05 · 连续观测：持续确认计时 + 值守记录</span></a>
+  </div>
+  <h2>它做什么 & 三步上手</h2>
+  <div class="two">
+    <div class="cardbox">
+      <h3>它做什么</h3>
+      <ul>
+        <li>单图 / 示例 / 连续帧：本机 ONNX 推理，输出躺地置信度、人体姿态骨架与检测框。</li>
+        <li>双门控：CLIP 线性头（阈值 0.40）+ CLIP 卧倒语义（阈值 0.25）+ 姿态几何，压掉坐下、蹲下、系鞋带、拍照下蹲。</li>
+        <li>持续确认：倒地超过设定秒数（默认 10 秒，可 3–60 秒调）才出提示；提示带截图、时间、摄像头位置、置信度、持续秒数。</li>
+      </ul>
+    </div>
+    <div class="cardbox">
+      <h3>三步上手</h3>
+      <ol>
+        <li>打开 <code>http://127.0.0.1:8033/</code>（或 <code>?demo=3</code> 直达演示）。</li>
+        <li>选左侧示例或上传本机 JPG/PNG（≤20MB，不落盘、不上传）。</li>
+        <li>看右侧结论与提示单：可复制提示文本、标记「已人工复核」，值守记录与使用记录在 DIY 里导出 CSV。</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>二次返工（2026-12-18 v2）：DIY 一键化 + 五亮点 + 二次元</h2>
+  <div class="cardbox">
+    <ul>
+      <li><strong>DIY 面板（R1）</strong>：顶栏「⚙ DIY 设置」或按 D → 口令默认 0303（可改）→ 改单位名 / 标题 / Logo 字 / 主色 / 提示语 / 持续秒数 / 点位表，即时预览；刷新保留（localStorage <code>saig03.diy.v1</code>）；随时「恢复默认」。</li>
+      <li><strong>换数据（R2）</strong>：DIY →「下载样表 CSV」→「导入点位表」（CSV / JSON，列 点位编号,点位名称,持续阈值）→ 逐行校验并报「第 N 行 字段 …」，不覆盖原数据；导入后顶栏点位与阈值立刻变。</li>
+      <li><strong>一键演示（R3）</strong>：顶栏「▶ 一键演示」或按 E → 自动载入倒地示例 + 加速 → <strong>2.67 秒</strong>出完整提示（按钮锁定防连点，可重试）。</li>
+      <li><strong>企业可用（R4）</strong>：口令可改；使用记录 / 提示记录可导出 CSV；一键清空本机数据；阈值 3–60 秒范围校验；手机 390 宽无溢出；刷新 / 空输入 / 断网不报错。</li>
+      <li><strong>五个别人没有的点（R7）</strong>：① 一键演示全链路 ② 点位表 DIY 与逐行校验 ③ 提示单闭环（复制提示文本 + 人工复核标记 + 可导出） ④ 今天的新发现 + 按 ? 功能地图 ⑤ 值守徽章（连签天数 / 分析张数 / 提示次数）。</li>
+      <li><strong>二次元</strong>：原创吉祥物「小盾」（SVG 自绘，头盔 + 星徽 + 腮红）、3 句气泡台词（点小盾换一句）、今日新发现条贴纸与「新」角标、连签徽章与成就提示条；右下角「🎀 简洁模式」一键全部收起并记住。</li>
+    </ul>
+    <p style="color:#8fa3bf;font-size:13px;margin:8px 0 0">实测 11/11 通过、0 JS 报错，明细见 <a href="验收自查.md">验收自查.md</a>「二次返工（2026-12-18 v2）」一节。</p>
+  </div>
+
+  <h2>实测（CDP 自动跑，本机 127.0.0.1:8033）</h2>
+  <table>
+    <tr><th>项目</th><th>实测结果</th></tr>
+    <tr><td>一键演示</td><td>2675 ms 出结论「提示：疑似有人倒地」，置信度 0.91，提示记录 1 条，按钮显示「已完成 2.55s」</td></tr>
+    <tr><td>DIY 口令与刷新保留</td><td>口令 0303 解锁；diyTitle 改「摔倒哨兵」立即显示在顶栏；刷新后仍在；「恢复默认」回「守夜」</td></tr>
+    <tr><td>今日新发现轮换</td><td>点「换一条」文案切换（6 条轮换，localStorage 记索引）</td></tr>
+    <tr><td>简洁模式</td><td>html.acg-simple + localStorage <code>saig_acg_simple=true</code>，再点恢复</td></tr>
+    <tr><td>手机 390 宽</td><td>scrollWidth = 390，无横向溢出，0 JS 报错</td></tr>
+  </table>
+
+  <h2>边界与红线</h2>
+  <div class="cardbox">
+    <ul>
+      <li>只做姿态与事件提示，<strong>不做人脸识别、不输出身份信息</strong>；系统不自动定性、不自动处置，提示一律进入人工复核。</li>
+      <li>只用公开数据集与公开模型（COCO128、Wikimedia Commons、Xenova CLIP / YOLO ONNX），不使用任何真实监控图。</li>
+      <li>图片只在内存里分析，不上传任何云端；使用记录只存本机。</li>
+    </ul>
+  </div>
+
+  <h2>文档</h2>
+  <div class="links"><a class="btn" href="使用说明.html">使用说明</a><a class="btn" href="一页使用说明.md">一页使用说明.md</a><a class="btn" href="验收自查.md">验收自查.md</a><a class="btn" href="来源与许可.md">来源与许可.md</a></div>
+  <footer>
+    本页为静态展示页（GitHub Pages）。程序本体、模型与示例在 zip 内；所有图片与结果只在本机处理，不上传云端；提示仅供人工复核。
+  </footer>
+</div>
+</body>
+</html>
