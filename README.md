@@ -1,6 +1,6 @@
 # SAIG 参赛作品站 · 34 单导航
 
-> 站点：<https://hechenhao9.github.io/saig-arena/> ｜ 已上线 **25/34** ｜ 生成时间 2026-12-18 15:01
+> 站点：<https://hechenhao9.github.io/saig-arena/> ｜ 已上线 **26/34** ｜ 生成时间 2026-12-18 15:38
 
 每题一个独立目录 `SAIG<序号>-<短名>/`，按题目序号 **01 → 34** 升序排列。每个目录都有：可运行入口 `index.html`、`使用说明.html`、`一页使用说明.md`、`screenshots/`（≥5 张关键截图）；整包在 `downloads/SAIG<序号>-<短名>.zip`。
 
@@ -13,7 +13,7 @@
 | 03 | 有人晕倒、跌倒识别 | 未上线 | [zip](https://hechenhao9.github.io/saig-arena/downloads/SAIG03-fall.zip) | 待上线 |
 | 04 | 打架斗殴（激烈肢体冲突）识别 | 未上线 | 缺 zip | 待上线 |
 | 05 | 异常聚集识别 | 未上线 | 缺 zip | 待上线 |
-| 06 | 管制刀具类物品识别 | 未上线 | 缺 zip | 待上线 |
+| 06 | 管制刀具类物品识别 | [打开](https://hechenhao9.github.io/saig-arena/SAIG06-knife/) | zip 145.8MB（超 GitHub 上限，见提交包） | 本地服务：解压 → `run.ps1` → 127.0.0.1:8022 |
 | 07 | 人与物图片轨迹溯源（跨摄像头） | [打开](https://hechenhao9.github.io/saig-arena/SAIG07-track/) | [zip](https://hechenhao9.github.io/saig-arena/downloads/SAIG07-track.zip) | 本地服务：解压 → `run.ps1` → 按提示打开 127.0.0.1 地址 |
 | 08 | 特殊装束与遮面提示 | 未上线 | 缺 zip | 待上线 |
 | 09 | 用一句话查抓拍图片 | [打开](https://hechenhao9.github.io/saig-arena/SAIG09-query/) | [zip](https://hechenhao9.github.io/saig-arena/downloads/SAIG09-query.zip) | 本地服务：解压 → `run.ps1` → 按提示打开 127.0.0.1 地址 |

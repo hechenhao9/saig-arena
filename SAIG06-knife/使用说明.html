@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#06 管制刀具类物品识别（提示版）· 使用说明</title>
+<style>
+:root{--bg:#0b1220;--card:#111b2e;--line:#24344f;--text:#e6eefb;--muted:#9fb0c8;--accent:#3b82f6;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:6px 0}
+.lead{font-size:15px;color:#dce8fa}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.b{font-size:12px;border:1px solid var(--line);background:#0f1a2e;padding:3px 10px;border-radius:999px;color:#cfe0f7}
+.redline{background:#2a1215;border:1px solid #6b2b31;color:#ffd7d7;border-radius:10px;padding:10px 14px;font-size:13px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:22px;color:#fff}
+.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#0f1a2e;color:#cfe0f7}
+code{background:#0a1424;border:1px solid #1d2c46;border-radius:5px;padding:1px 5px;font-size:12.5px;color:#bcd8ff}
+pre{background:#0a1424;border:1px solid #1d2c46;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13px;color:#cfe4ff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:15px}
+.card .k{font-size:12px;color:var(--muted)}
+ol,ul{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:10px 0}
+figure{margin:0;background:#0a1424;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:12px;color:var(--muted);padding:8px 10px}
+.foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+a{color:#8ab8ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>#06 管制刀具类物品识别（提示版）· 使用说明</h1>
+<p class="lead">把一张图片拖进本机页面，≤1 秒给出「疑似刀具」提示框 + 置信度 + 局部放大图；值班员逐条确认或排除后一键导出整包。<b>本机离线运行，只作提示、须人工复核，不做人脸识别、不输出身份信息。</b></p>
+<div class="badges"><span class="b">发单方：江岸区公安分局</span><span class="b">验收席：T01 公共安全视觉 AI</span><span class="b">分值：A·80</span><span class="b">本地服务：Windows + Python 3.12 + CPU，无需 GPU</span></div>
+<div class="redline">红线：不做人脸识别 / 身份比对 / 不输出身份信息 · 所有结果只作提示、进入人工复核、不自动定性处置 · 本机离线运行，图片不上传第三方云端 · 不使用任何真实监控图片</div>
+
+<h2>一分钟看关键数字</h2>
+<div class="stats">
+  <div class="stat"><b>88.2%</b><span>道具刀具（合成街景·手持露出）图级召回 15/17（目标 ≥80%）</span></div>
+  <div class="stat"><b>2.5%</b><span>常见长条物图级误报 3/121（目标 ≤5%）</span></div>
+  <div class="stat"><b>62 ms</b><span>单张处理均值，P95 141 ms（目标 ≤1 秒，纯 CPU）</span></div>
+  <div class="stat"><b>25.33 MB</b><span>YOLO11n 单类权重 + CLIP 复核 148.6 MB · 纯 CPU</span></div>
+</div>
+<p class="k" style="font-size:12px;color:#9fb0c8">上表数字由 <code>python eval_final.py --conf 0.15 --clip 0.15 --out eval_final.json</code> 实测（YOLO11n + CLIP 语义复核）。全量验证集 53 张正样本图级召回 58.5%（31/53，含 COCO 餐盘小刀 16/36，小目标漏检为已知局限，见《一页使用说明.md》第 4 节）。</p>
+
+<h2>怎么打开（10 秒）</h2>
+<pre>cd 订单\SAIG06-knife
+powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1   # 或双击 start.cmd
+# 浏览器打开 http://127.0.0.1:8022/</pre>
+<p>首次依赖：<code>python -m pip install -r requirements.txt</code>（ultralytics / pillow / numpy）；模型权重已随包，无需联网。默认仅监听 127.0.0.1；同网段手机测试可 <code>python app.py --port 8022 --host 0.0.0.0</code>。</p>
+
+<h2>三分钟改成你自己的（DIY）</h2>
+<p>不用改一行代码，右上角「DIY 设置」面板 + 页面里的导入入口就能换成自己单位的数据与品牌，刷新后仍保留。</p>
+<table>
+<tr><th>要改什么</th><th>在哪改（步骤）</th><th>边界与校验</th></tr>
+<tr><td>单位名 / 系统名 / 主色 / 横幅文案</td><td>右上「DIY 设置」→ 修改，页面立即变化；刷新保留</td><td>单位名/系统名 ≤30 字，横幅 ≤80 字；主色须为 #RRGGBB，非法回退默认蓝</td></tr>
+<tr><td>默认阈值</td><td>DIY 面板滑块 0.05–0.90（步长 0.05）</td><td>超范围钳制；改后新上传图用新阈值；当前图可在左列滑块随时重算</td></tr>
+<tr><td>管理员 PIN</td><td>DIY 面板输入新 PIN（最多 8 位）</td><td>清空使用记录必须输入正确 PIN，默认 1234</td></tr>
+<tr><td>换数据：导入复核台账（CSV / TSV / JSON）</td><td>DIY 设置 →「下载样表」→ 用 Excel 填好另存 CSV(UTF-8) →「选择文件导入」</td><td>列：时间,动作,文件,说明；最多 500 行；哪一行哪个字段错逐条列出；<b>校验失败不覆盖旧台账</b>；成功后整表替换并在「查看使用记录」中显示</td></tr>
+<tr><td>恢复默认</td><td>DIY 设置 →「恢复默认」</td><td>一次性还原单位名/系统名/主色/文案/阈值/PIN</td></tr>
+<tr><td>清除导入台账</td><td>DIY 设置 →「清除导入台账」</td><td>只清导入台账，不动本机使用记录</td></tr>
+</table>
+<p>所有设置只存在本机浏览器 localStorage（键 <code>saig06.diy.v1</code> / <code>saig06.ledger.v1</code>）；本机使用记录在 <code>data/records.jsonl</code>，可导出 CSV，清空需 PIN。</p>
+
+<h2>三步上手</h2>
+<ol>
+<li>左列点「一键演示（4 张样例）」，或把图片拖进页面 / 点「点此选图」/ Ctrl+V 粘贴 → 中间画布出现标注框，右列出现提示卡片。</li>
+<li>点卡片里的局部放大图看大图；点「确认提示」或「排除误报」（键盘 1 / 2，J/K 切换，Ctrl+Z 撤销）。</li>
+<li>右下「一键导出整包（报告+图+记录 ZIP）」；或「查看使用记录」「导出记录 CSV」。</li>
+</ol>
+
+<h2>五个别人没有的点</h2>
+<div class="card"><h3>1 · 置信度分层双区提示</h3><p class="k">痛点：值班员被低置信垃圾候选刷屏，误报超 5%｜触发：上传任意图，看中列「已拦下的低置信候选」；拖阈值滑块立即重算</p><p>≥阈值且 CLIP 语义复核 P(刀)≥0.15 的候选进入提示列表（带放大图与复核按钮）；低置信或语义复核未通过（更像雨伞/长面包/折扇等）的候选收在下区并写明原因，不刷屏、不生成放大图。实现：<code>core.py</code> 的 <code>Engine.detect</code>（suppressed / suppressed_total / clip）/ <code>clip_verify.py</code> 与 <code>index.html</code> 的 <code>renderDetections()</code>、<code>renderSuppressed()</code>。</p></div>
+<div class="card"><h3>2 · 放大复核卡 + 一键复核/撤销 + 全键盘</h3><p class="k">痛点：小目标看不清、复核点鼠标慢｜触发：点放大图；按 1/2，Ctrl+Z</p><p>每条提示带外扩 28% 的放大裁切图，点击看大图；复核状态（待人工复核 / 已人工确认 / 已排除误报）可撤销、可统计。实现：<code>core.py _crop()</code>、<code>index.html openZoom()/setReview()/undoReview()</code>；快捷键 J/K、1、2、Ctrl+Z、R、?、Esc、Ctrl+V。</p></div>
+<div class="card"><h3>3 · 一键导出整包 ZIP</h3><p class="k">痛点：交接下一班要凑报告、标注图、记录三样｜触发：点右下「一键导出整包」</p><p>自动下载 ZIP：<code>report.json</code>（本图检测+复核）+ <code>annotated.png</code>（标注图）+ <code>records.csv/json</code>（使用记录）+ <code>说明.txt</code>。实现：<code>index.html buildReport()/buildAnnotatedPng()</code> + <code>app.py /api/zip</code>。</p></div>
+<div class="card"><h3>4 · 今天的新发现 + 功能地图 + 成就连续天数</h3><p class="k">痛点：新用户不知道有哪些能力、用完就忘｜触发：打开即见首屏；按 <code>?</code></p><p>8 条用法提示按日轮换（可点「换一条」）；<code>?</code> 打开功能地图与快捷键；复核达到 10 条、连续 3 天、首次导出等成就 toast 提示并在统计区点亮。</p></div>
+<div class="card"><h3>5 · DIY 面板 + 换数据导入复核台账</h3><p class="k">痛点：换单位/换台账就要改代码；Excel 台账导错一行就覆盖旧数据｜触发：右上「DIY 设置」；「下载样表」→「选择文件导入」</p><p>单位名、系统名、主色、横幅、默认阈值、PIN 即时生效并跨刷新保留；导入台账支持 CSV/TSV/JSON，行级报错、失败不覆盖旧数据、成功整表替换。实测：<code>tools/ledger_test.mjs</code> L1–L6 全过。</p></div>
+
+<h2>五张关键截图（全部真跑）</h2>
+<div class="shots">
+<figure><img src="screenshots/01-home.png" alt="首屏"><figcaption>01 首屏：红线横幅、今天的新发现、上传/样例/阈值、提示结果区</figcaption></figure>
+<figure><img src="screenshots/02-result.png" alt="检测结果"><figcaption>02 样例检测：置信度徽章 + 局部放大图 + 人工复核按钮 + 已拦下候选</figcaption></figure>
+<figure><img src="screenshots/03-zoom.png" alt="局部放大"><figcaption>03 局部放大弹窗：点卡片裁切图看大图</figcaption></figure>
+<figure><img src="screenshots/06-diy.png" alt="DIY 设置"><figcaption>06 DIY 设置：改单位名/系统名/主色/文案/阈值/PIN，换数据导入台账</figcaption></figure>
+<figure><img src="screenshots/08-mobile.png" alt="手机 390 宽"><figcaption>08 手机 390 宽：单列自适应，无横向溢出</figcaption></figure>
+</div>
+
+<h2>可控核对数字（复现）</h2>
+<ul>
+<li>召回 / 误报：<code>python eval_final.py --conf 0.15 --clip 0.15 --out eval_final.json</code> → 合成街景 15/17（88.2%）、COCO 16/36（44.4%）、合并 31/53（58.5%）；框级 23/72（31.9%）；全量负样本 121 张误报 3 张（2.5%：雨伞 0/24、折扇 0/19、长面包 1/7、香蕉 0/15、球棒 0/17、网球拍 0/15、冲浪板 0/14、热狗 2/10）。</li>
+<li>耗时：同一命令输出 latency_ms（均值 62.1 ms / P95 140.7 ms / 最大 215.9 ms，纯 CPU，含解码 + YOLO 推理 + CLIP 复核 + 裁切）。</li>
+<li>功能：<code>python tools/selftest.py --api</code> → RESULT: PASS；<code>node tools/ui_test.mjs</code> → ALL PASS（T1–T12）；<code>node tools/ledger_test.mjs</code> → RESULT: PASS（L1–L6）。</li>
+</ul>
+<p>详见同目录《一页使用说明.md》《验收自查.md》《来源与许可.md》《demo-script.md》。</p>
+
+<h2>边界与红线</h2>
+<ul>
+<li>不做人脸识别、不做身份比对、不输出任何身份信息；代码与接口无相关字段。</li>
+<li>识别结果只作提示，必须人工复核；页面不写“已定性 / 已处置”，导出报告固定带 notice 与 redline。</li>
+<li>本机离线运行：服务仅监听 127.0.0.1，页面无任何外部链接请求；图片只在本机内存与浏览器处理。</li>
+<li>数据来源：Simuletic 合成图（CC BY 4.0）+ COCO val2017（CC BY 4.0）；不使用真实监控图，不收集个人信息。</li>
+</ul>
+<div class="foot">#06 管制刀具类物品识别（提示版）· 模型 YOLO11n（Ultralytics，AGPL-3.0）· 数据 Simuletic / COCO CC BY 4.0 · 交付包内含 <code>index.html</code>、<code>app.py</code>、<code>core.py</code>、<code>models/knife_best.pt</code>、<code>samples/</code>、<code>screenshots/</code></div>
+</div>
+</body>
+</html>

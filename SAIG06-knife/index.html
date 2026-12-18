@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG06 · 管制刀具类物品识别（提示版）</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111b2e; --line:#1f2d45; --text:#e6edf7; --muted:#8fa3bf;
+    --accent:#4da3ff; --accent2:#3ddc97; --warn:#f5b84d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, #16325a 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #0f3b33 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.75;padding:40px 20px 60px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px}
+  .top a{color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 8px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{color:#0b1220;background:var(--accent2);border-color:transparent;font-weight:600}
+  .tag.warn{color:#1d1505;background:var(--warn);border-color:transparent;font-weight:600}
+  .notice{background:#1a2338;border:1px solid #2c3f60;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .notice strong{color:#cfe4ff}
+  .panel{background:linear-gradient(180deg,#121d31,#0f1829);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  h2{font-size:20px;margin:0 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  code{background:#0a1322;border:1px solid #223a59;border-radius:5px;padding:1px 6px;font-size:13px;
+    font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#0e1a2e;color:#b9cdea}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+  .kpi{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;color:#fff}
+  .kpi span{font-size:12.5px;color:var(--muted)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;
+    text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  a.btn{display:inline-block;padding:9px 14px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.8}
+  @media (max-width:640px){body{padding:24px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="使用说明.html">一页使用说明（网页版）</a> · <a href="一页使用说明.md" download>下载 Markdown</a> · <a href="README.md">README</a></span>
+  </div>
+
+  <h1>#06 管制刀具类物品识别（提示版）</h1>
+  <p class="sub">江岸区公安分局 · T01 公共安全视觉 AI · A · 80 分 · 拖一张图片进本机页面，≤1 秒给出「疑似刀具」提示框 + 置信度 + 局部放大图；YOLO11n 找候选、CLIP 语义复核拦掉雨伞/自拍杆/长面包/折扇等长条物；只作提示、必须人工复核，不做人脸识别、不输出身份信息。</p>
+
+  <div class="tagrow">
+    <span class="tag warn">本地 Python 服务 · 静态站仅展示</span>
+    <span class="tag ok">CPU 离线 · 62 ms/张</span>
+    <span class="tag">道具刀召回 88.2%</span>
+    <span class="tag">长条物误报 2.5%</span>
+    <span class="tag">只作提示 · 人工复核</span>
+  </div>
+
+  <div class="notice">
+    <strong>本单需要本地运行（Python 3.12，CPU，无需 GPU/联网）：</strong>静态站放的是展示页与运行截图。可运行程序在提交包 <code>提交包\SAIG06-knife.zip</code>（145.8 MB，含模型权重，超 GitHub 单文件上限故未放站点下载）；解压后 <code>python -m pip install -r requirements.txt</code> → <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code>（或双击 <code>start.cmd</code>）→ 浏览器打开 <code>http://127.0.0.1:8022/</code>。默认只监听 127.0.0.1，图片本机处理。
+  </div>
+
+  <div class="panel">
+    <h2>实测数字（本机 CPU · 公开数据集，非真实监控）</h2>
+    <div class="kpis">
+      <div class="kpi"><b>88.2% · 15/17</b><span>道具刀具图级召回（合成街景·手持露出）</span></div>
+      <div class="kpi"><b>2.5% · 3/121</b><span>常见长条物图级误报（门槛 ≤5%）</span></div>
+      <div class="kpi"><b>62.1 ms</b><span>单张端到端均值（P95 140.7 · 最大 215.9 · 门槛 ≤1s）</span></div>
+      <div class="kpi"><b>25.33 MB</b><span>YOLO11n 单类权重（另 CLIP 量化 ONNX 148.6 MB）</span></div>
+    </div>
+    <table>
+      <tr><th>项</th><th>实测</th><th>怎么测的</th></tr>
+      <tr><td>道具刀具召回（≥80%）</td><td><strong>88.2%（15/17）</strong>，合成街景图级、IoU≥0.3</td><td><code>python eval_final.py --conf 0.15 --clip 0.15</code> → <code>eval_final.json</code> <code>pos.by_source.sim</code></td></tr>
+      <tr><td>常见长条物误报（≤5%）</td><td><strong>2.5%（3/121）</strong>：雨伞 0/24、折扇 0/19、长面包 1/7、热狗 2/10，香蕉/球棒/球拍/冲浪板均 0</td><td>同上 <code>neg.by_group</code>（COCO val 95 + Wikimedia 26）</td></tr>
+      <tr><td>披露：COCO 餐盘小刀</td><td>44.4%（16/36）；合并 53 张正图整体 58.5%（31/53）</td><td>同上 <code>pos.by_source.coco</code>；小目标漏检是已知局限</td></tr>
+      <tr><td>单张耗时（≤1 秒）</td><td>均值 62.1 ms / P50 58.8 / P95 140.7 / 最大 215.9 ms（含解码 + 检测 + CLIP 复核 + 裁切）</td><td><code>eval_final.json</code> <code>latency_ms</code></td></tr>
+      <tr><td>界面与功能</td><td><code>ui_test.mjs</code> ALL PASS（T1–T12：首屏 / 卡片+放大图 / 弹窗 / 确认排除撤销 / 阈值重算 / 雨伞 0 提示 / 一键演示 / 帮助 / DIY 刷新保留 / 坏文件 / 整包 ZIP 1.59MB / 390 宽）</td><td><code>_ui_test_report.txt</code></td></tr>
+      <tr><td>接口与样例</td><td><code>selftest.py --api</code> PASS：6 样例全对、坏图受控、/api/zip 是 zip；用时 min55 / mean65 / max80 ms</td><td><code>_selftest_report.txt</code></td></tr>
+      <tr><td>换数据导入台账</td><td><code>ledger_test.mjs</code> PASS（L1–L6：缺字段/缺表头行级报错不覆盖旧台账、CSV/JSON 导入、刷新保留、清除）</td><td><code>tools/ledger_test_report.txt</code></td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:13.5px">数据：Simuletic cctv-knife-detection-dataset（AI 合成 CCTV 风格，CC BY 4.0）、COCO val2017（CC BY 4.0）、Wikimedia Commons 长面包/折扇（仅本地误报自测与训练）。样本内自测，不代表真实监控画面泛化。</p>
+  </div>
+
+  <div class="panel">
+    <h2>三步上手</h2>
+    <ol>
+      <li>左列点「一键演示（4 张样例）」或拖图/选图/Ctrl+V 粘贴 → 中间画布出现标注框，右列出现提示卡片（置信度徽章 + 局部放大图）。</li>
+      <li>点放大图看大图；按 <code>1</code> 确认提示 / <code>2</code> 排除误报，<code>Ctrl+Z</code> 撤销，<code>J/K</code> 切换卡片。</li>
+      <li>「一键导出整包（报告+图+记录 ZIP）」；或「查看使用记录」「导出记录 CSV」；右上「DIY 设置」改单位/主色/阈值或导入复核台账。</li>
+    </ol>
+    <h3>5 分钟演示顺序（照 <code>demo-script.md</code>）</h3>
+    <p>红线首屏 → 一键演示 4 张（2 张刀图给出提示、雨伞/香蕉 0 提示）→ 放大图 + 确认/排除/撤销 → 导师换图 → 导出整包 → 阈值滑块/已拦下候选 → DIY 改单位主色刷新保留 → 记录 CSV。</p>
+  </div>
+
+  <div class="panel">
+    <h2>五个别人没有的点</h2>
+    <table>
+      <tr><th>#</th><th>亮点</th><th>触发（≤2 步）</th><th>实测证据</th></tr>
+      <tr><td>1</td><td>置信度分层双区提示 + CLIP 语义复核（截下的候选写明原因，可拖阈值即时重算）</td><td>上传任意图 → 看「已拦下的候选」/拖滑块</td><td>一键演示雨伞、香蕉 0 提示；误报 2.5%（3/121）</td></tr>
+      <tr><td>2</td><td>放大复核卡 + 一键复核/撤销 + 全键盘（J/K、1/2、Ctrl+Z、R、?、Esc、Ctrl+V）</td><td>点放大图；按 1/2 复核</td><td>ui_test T3/T4 PASS；截图 03-zoom</td></tr>
+      <tr><td>3</td><td>一键导出整包 ZIP：报告 + 标注图 + 使用记录 + 说明</td><td>点「一键导出整包」</td><td>T11：1,593,242 B，PK 头；截图 07-pack</td></tr>
+      <tr><td>4</td><td>今天的新发现（8 条轮换）+ 功能地图（?）+ 成就连签</td><td>打开即见；按 ?</td><td>T8 轮换可换一条；截图 06-diy 首屏条</td></tr>
+      <tr><td>5</td><td>DIY 面板 + 换数据导入复核台账（CSV/TSV/JSON 行级校验不覆盖旧台账）</td><td>右上 DIY 设置</td><td>ui_test T9/T9b 刷新保留+恢复默认；ledger_test L1–L6 PASS</td></tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>5 张关键截图（真实运行画面）</h2>
+    <div class="shots">
+      <a class="shot" href="screenshots/01-home.png" target="_blank" rel="noopener">
+        <img src="screenshots/01-home.png" alt="01 首屏" loading="lazy">
+        <span>01 · 首屏：红线横幅、今天的新发现、上传区、6 个样例、阈值与统计、DIY 设置入口</span>
+      </a>
+      <a class="shot" href="screenshots/02-result.png" target="_blank" rel="noopener">
+        <img src="screenshots/02-result.png" alt="02 识别结果" loading="lazy">
+        <span>02 · 合成街景手持长刀：2 条提示卡，置信度徽章 69% / 19% + 局部放大图 + 确认/排除</span>
+      </a>
+      <a class="shot" href="screenshots/03-zoom.png" target="_blank" rel="noopener">
+        <img src="screenshots/03-zoom.png" alt="03 放大弹窗" loading="lazy">
+        <span>03 · 局部放大弹窗：点开看大图，Esc 关闭</span>
+      </a>
+      <a class="shot" href="screenshots/06-diy.png" target="_blank" rel="noopener">
+        <img src="screenshots/06-diy.png" alt="04 DIY 面板" loading="lazy">
+        <span>04 · DIY 设置：改单位名 / 系统名 / 主色 / 横幅 / 默认阈值，导入复核台账，即时生效刷新保留</span>
+      </a>
+      <a class="shot" href="screenshots/08-mobile.png" target="_blank" rel="noopener">
+        <img src="screenshots/08-mobile.png" alt="05 手机 390 宽" loading="lazy">
+        <span>05 · 手机 390 宽单列适配：无横向滚动，样例与按钮可达</span>
+      </a>
+    </div>
+    <div class="btnrow">
+      <a class="btn" href="screenshots/04-review.png" target="_blank" rel="noopener">04 复核与撤销</a>
+      <a class="btn" href="screenshots/05-onekey.png" target="_blank" rel="noopener">05 一键演示</a>
+      <a class="btn" href="screenshots/07-pack.png" target="_blank" rel="noopener">07 导出整包</a>
+      <a class="btn" href="demo-script.md">演示脚本 demo-script.md</a>
+      <a class="btn" href="来源与许可.md">来源与许可</a>
+      <a class="btn" href="验收自查.md">验收自查</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>红线（页面常驻 + 代码注释 + 验收自评）</h2>
+    <ul>
+      <li>不做人脸识别 / 身份比对 / 不输出身份信息；</li>
+      <li>所有结果只作提示，必须人工复核，不自动定性、不自动处置；</li>
+      <li>本机离线运行，图片不上传第三方云端；</li>
+      <li>不使用任何真实监控图片（Simuletic 为 AI 合成 CCTV 风格图，COCO 为公开生活照片）。</li>
+    </ul>
+    <p style="color:var(--muted);font-size:13.5px">许可证：YOLO11n 权重微调自 Ultralytics（AGPL-3.0）；CLIP 权重 OpenAI（MIT）；onnxruntime（MIT）；tokenizers（Apache-2.0）；Simuletic 数据 CC BY 4.0；COCO CC BY 4.0；Wikimedia Commons 仅自测训练。详见 <a href="来源与许可.md" style="color:var(--accent)">来源与许可.md</a>。</p>
+  </div>
+
+  <footer>
+    作品站：<a href="../" style="color:var(--accent)">hechenhao9.github.io/saig-arena</a> · 本页为静态展示，运行需在本地启动 Python 服务（端口 8022）· 2026-12-18
+  </footer>
+</div>
+</body>
+</html>
