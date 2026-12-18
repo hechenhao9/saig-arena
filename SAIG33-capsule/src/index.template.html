@@ -56,6 +56,12 @@
           <span><b>1</b> 张可写入 NFC 的卡片</span>
           <span>本人确认后才保存</span>
         </div>
+        <div class="oracle-daily" id="oracleDaily" role="status">
+          <span class="od-tag">🔮 今日时空签</span>
+          <span class="od-text" id="oracleDailyText">小印每天替你抽一支签。</span>
+          <span class="od-poem" id="oracleDailyPoem" hidden></span>
+          <button class="linklike" type="button" id="oracleDailyDraw">看今天的签 →</button>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="hero-watermark">信</span>
@@ -119,13 +125,30 @@
           </div>
           <div class="chat-sub" id="chatSub">点“开始写信”即计时 · 封存时停止 · 目标 3 分钟内</div>
           <div class="chat-progress" aria-hidden="true"><i id="chatBar"></i></div>
+          <div class="oracle-mana" id="oracleMana" title="每答一句正文，灵力 +25%">
+            <span class="om-label">🔮 灵力</span>
+            <span class="om-bar"><i id="oracleManaFill"></i></span>
+            <span id="oracleManaTxt">0%</span>
+            <em>答一句 +25%</em>
+          </div>
         </div>
         <div class="chat-body">
           <div class="chat-meta"><span id="chatStepNo">第 1 / 5 句</span><span>·</span><span id="chatTag">此刻</span></div>
+          <div class="oracle-line" id="oracleLine" data-mood="normal">
+            <div class="oracle-ava" id="oracleAva" aria-hidden="true"></div>
+            <div class="oracle-bubble">
+              <div class="oracle-name"><b>小印</b><span>· 时空占卜师</span><em id="oracleMood" aria-hidden="true">✦</em></div>
+              <p id="oracleSay">…</p>
+            </div>
+          </div>
           <h2 class="q-title" id="chatQuestion">此刻的你，正在忙什么？</h2>
           <p class="q-hint" id="chatHint"></p>
           <p class="q-why" id="chatWhy"></p>
           <div class="q-example" id="chatExBox"><b>示例（只是示例，不会替你填）</b><span id="chatEx"></span></div>
+          <div class="oracle-seeds" id="oracleSeeds">
+            <div class="seeds-head"><span>小印递来四句签语——点一句填进去，还能改成你自己的话</span><em id="oracleSeedsNote"></em></div>
+            <div class="seed-list" id="oracleSeedsList"></div>
+          </div>
           <div class="chat-input-row">
             <input class="chat-input" id="chatInput" type="text" autocomplete="off" maxlength="120" placeholder="用你自己的话写一句……" aria-label="你的回答">
             <button class="btn btn-primary" id="chatNext" type="button">下一句 →</button>
@@ -166,6 +189,14 @@
         <div class="lp-note">正文只来自你的五句回答（可跳过）；称呼、落款提示与日期是这封信的固定格式。点每行右侧的“改这句”可以回去重写。</div>
       </article>
       <div class="review-side">
+        <div class="side-block oracle-block" id="oracleBlock">
+          <h3>🔮 小印的解签 <span class="ob-sub">· 由你刚写的四句话算出来</span></h3>
+          <div class="oracle-teaser" id="oracleTeaser">
+            <p id="oracleTeaserText">五句话已经写完。摇一支时空签，看看十年后的你会是哪一种人。</p>
+            <button class="btn btn-primary btn-sm" type="button" id="btnOracleOpen">摇一支时空签 →</button>
+          </div>
+          <div class="oracle-mini" id="oracleMini" hidden></div>
+        </div>
         <div class="side-block">
           <h3>给这张卡片选一幅画</h3>
           <div class="themes" id="themePicker"></div>
@@ -222,6 +253,7 @@
         <div class="result-main">
           <h2 class="res-title" id="resTitle">写给十年后的自己</h2>
           <div class="res-meta" id="resMeta"></div>
+          <div class="oracle-result" id="oracleResult" hidden></div>
           <div class="res-sealed" id="resSealedCover" hidden>
             <div class="rs-lock" aria-hidden="true">封</div>
             <h3 id="resSealedTitle">这封信，要等到 2036 年 12 月 18 日才启封。</h3>
@@ -482,6 +514,59 @@
   </div>
 </div>
 
+<!-- 小印的时空人格签（翻牌 + 复盘依据） -->
+<div class="ovl oracle-ovl" id="oracleModal" hidden>
+  <div class="ovl-card oracle-card" role="dialog" aria-modal="true" aria-label="小印的解签">
+    <div class="ovl-head">
+      <h2>🔮 小印的解签</h2>
+      <button class="ovl-x" type="button" id="oracleClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="ovl-body oracle-body">
+      <div class="oracle-stage">
+        <button class="sign-flip" type="button" id="signFlip" aria-label="翻开时空签">
+          <span class="sign-inner">
+            <span class="sign-face sign-front">
+              <span class="sf-top">MARK 印 · 时空签</span>
+              <span class="sf-glyph" id="sfGlyph">?</span>
+              <span class="sf-title">时 空 签</span>
+              <span class="sf-sub">摇一摇 · 点一下翻开</span>
+              <span class="sf-seal">小印</span>
+            </span>
+            <span class="sign-face sign-back">
+              <span class="sb-top">TIME ORACLE · 时空人格签</span>
+              <span class="sb-glyph" id="sbGlyph">星</span>
+              <span class="sb-name" id="sbName">星野守夜人</span>
+              <span class="sb-code" id="sbCode">STAR-KEEPER</span>
+              <span class="sb-essence" id="sbEssence">在黑夜里替未来点灯的人</span>
+              <span class="sb-foot">小印 封 · 仅供娱乐</span>
+            </span>
+          </span>
+        </button>
+        <div class="sign-tip" id="oracleFlipTip">摇一摇 —— 点一下签面</div>
+      </div>
+      <div class="oracle-info" id="oracleInfo" hidden>
+        <div class="oi-head"><b id="oracleHeadline">你的时空人格签</b><span class="oi-hint">用你自己的话算出来的</span></div>
+        <div class="oi-poem" id="oraclePoem"></div>
+        <p class="oi-read" id="oracleRead"></p>
+        <div class="oi-tags" id="oracleKeys"></div>
+        <p class="oi-ten" id="oracleTen"></p>
+        <p class="oi-bonus" id="oracleBonus" hidden></p>
+        <div class="oracle-more" id="oracleMore" hidden>
+          <h4>你的五维星盘 <small>由词表命中算得，下面每一条都能点开复核</small></h4>
+          <div class="radar-wrap"><canvas id="oracleRadar" width="640" height="640" aria-label="五维星盘"></canvas></div>
+          <ul class="dim-list" id="oracleDims"></ul>
+          <details class="basis" id="oracleBasis"><summary>怎么算的？看每一条依据（可复核）</summary><div id="oracleBasisBody"></div></details>
+        </div>
+        <div class="oi-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="btnSignPng">下载签卡 PNG</button>
+          <button class="btn btn-line btn-sm" type="button" id="btnSignTheme" hidden>用这支签的画当卡面 →</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnOracleUse">收进这封信</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
 <script>/*__INLINE_VENDOR__*/</script>
@@ -489,6 +574,7 @@
 <script>/*__INLINE_CARD__*/</script>
 <script>/*__INLINE_CRYPTO__*/</script>
 <script>/*__INLINE_APP__*/</script>
+<script>/*__INLINE_ORACLE__*/</script>
 <script>/*__INLINE_EXT__*/</script>
 </body>
 </html>

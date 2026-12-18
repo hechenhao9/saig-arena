@@ -156,6 +156,8 @@
     if (c) c.textContent = (inp.value || '').length + ' / ' + st.max;
   }
 
+  function oracleHook(name) { try { if (window.CapsuleOracle && typeof window.CapsuleOracle[name] === 'function') window.CapsuleOracle[name](); } catch (e) {} }
+
   function renderChat() {
     var step = Math.min(S.step, 4); S.step = step;
     var st = C.STEPS[step]; var s = S.replaySample ? C.getSample(S.replaySample) : null;
@@ -183,6 +185,7 @@
     } else banner.hidden = true;
     renderSideLetter();
     updateTimerLabels();
+    oracleHook('onChat');
   }
 
   function acceptAnswer(skip) {
@@ -238,6 +241,7 @@
     byId('sealErr').textContent = '';
     updateSealState();
     showView('review');
+    oracleHook('onReview');
   }
 
   function updateSealState() {
@@ -363,6 +367,7 @@
     if (canShare) setupNfc(url); else byId('nfcPanel').hidden = true;
     byId('linkError').hidden = true; byId('resultContent').hidden = false;
     updateTimerLabels();
+    oracleHook('onResult');
   }
 
   function openSampleResult(id) {
@@ -655,8 +660,11 @@
     version: '1.1.0',
     refresh: refreshAll,
     log: function (kind, detail) { logEvent(kind, detail); },
+    answers: function () { return S.answers || {}; },
+    resultAnswers: function () { return (S.result && S.result.capsule) ? (S.result.capsule.answers || null) : null; },
+    setTheme: function (id) { if (!C.themeById(id)) return false; S.theme = id; if (S.view === 'review') showReview(); return true; },
     state: function () {
-      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
+      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, sample: !!S.replaySample, save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
     }
   };
 

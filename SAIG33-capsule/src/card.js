@@ -325,11 +325,177 @@
     return { width: W, height: H, scale: scale, quoteSize: fit.size, quoteLines: fit.lines.length, quoteBottom: qBottom, dividerY: dividerY };
   }
 
+
+  /* 时空人格签：canvas 逻辑尺寸 900×1260；data = { res, createdAt, sign, sample }；opts.scale 放大导出 */
+  function drawSignCard(canvas, data, opts) {
+    data = data || {}; opts = opts || {};
+    var res = data.res || {}; var t = res.type || {};
+    var scale = opts.scale || 1;
+    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
+    var c = canvas.getContext('2d');
+    c.setTransform(scale, 0, 0, scale, 0, 0);
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    var pal = palOf(t.theme);
+    var rnd = mulberry32(hashSeed([t.code, data.sign, data.createdAt, res.sig].join('|')));
+
+    /* 背景 */
+    var g = c.createLinearGradient(0, 0, W * 0.3, H);
+    g.addColorStop(0, pal.bg[0]); g.addColorStop(0.55, pal.bg[1]); g.addColorStop(1, pal.bg[2]);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var hex = pal.bg[0].replace('#', '');
+    var lum = parseInt(hex.slice(0, 2), 16) * 0.299 + parseInt(hex.slice(2, 4), 16) * 0.587 + parseInt(hex.slice(4, 6), 16) * 0.114;
+    var dark = lum < 128;
+    c.save();
+    if (dark) {
+      for (var i = 0; i < 130; i++) {
+        var sx = rnd() * W, sy = rnd() * 780, sr = 0.5 + rnd() * 1.6;
+        c.globalAlpha = 0.12 + rnd() * 0.55; c.fillStyle = i % 9 === 0 ? pal.accent : '#ffffff';
+        c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill();
+      }
+    } else {
+      c.strokeStyle = pal.accent; c.lineWidth = 2;
+      for (var k = 0; k < 4; k++) { c.globalAlpha = 0.12; c.beginPath(); c.arc(760, 200, 140 + k * 74, Math.PI * 0.82, Math.PI * 1.92); c.stroke(); }
+    }
+    c.restore();
+
+    /* 顶部 */
+    c.save();
+    c.fillStyle = pal.ink; c.globalAlpha = 0.86; c.font = sans(600, 20);
+    spaced(c, 'MARK 印 · 时空人格签', 78, 98, 2.2);
+    c.font = sans(500, 20); c.globalAlpha = 0.7; c.textAlign = 'right';
+    c.fillText(data.createdAt || '', 822, 98);
+    c.textAlign = 'left'; c.globalAlpha = 0.28; c.strokeStyle = pal.ink; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(78, 126); c.lineTo(822, 126); c.stroke();
+    c.restore();
+
+    /* 签心：双环 + 大字 */
+    var cx = 450, cy = 258, R0 = 88;
+    c.save();
+    c.strokeStyle = pal.accent; c.fillStyle = pal.accent;
+    c.globalAlpha = 0.5; c.lineWidth = 1.6; c.setLineDash([3, 9]);
+    c.beginPath(); c.arc(cx, cy, R0 + 18, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    c.globalAlpha = 0.1; c.beginPath(); c.arc(cx, cy, R0, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = 0.85; c.lineWidth = 2.6;
+    c.beginPath(); c.arc(cx, cy, R0, 0, Math.PI * 2); c.stroke();
+    for (var m = 0; m < 5; m++) {
+      var ma = -Math.PI / 2 + m * 2 * Math.PI / 5;
+      c.beginPath(); c.moveTo(cx + Math.cos(ma) * (R0 + 8), cy + Math.sin(ma) * (R0 + 8));
+      c.lineTo(cx + Math.cos(ma) * (R0 + 17), cy + Math.sin(ma) * (R0 + 17)); c.stroke();
+    }
+    c.globalAlpha = 0.95; c.fillStyle = dark ? pal.accent : pal.accent;
+    c.font = serif(900, 102); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(t.glyph || '?', cx, cy + 5);
+    c.restore();
+
+    /* 小印封 */
+    c.save();
+    c.translate(cx + 92, cy + 66); c.rotate(-0.12);
+    c.fillStyle = pal.seal; c.globalAlpha = 0.94;
+    roundRect(c, -19, -27, 38, 54, 7); c.fill();
+    c.globalAlpha = 1; c.fillStyle = '#fdf6e7'; c.font = serif(900, 18); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('小', 0, -9); c.fillText('印', 0, 12);
+    c.restore();
+
+    /* 名字 / 代号 / 一句话 */
+    c.save();
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    var name = t.name || '';
+    var nSize = fitSign(c, name, 700, 78);
+    c.fillStyle = pal.ink; c.font = serif(900, nSize);
+    c.fillText(name, cx, 452);
+    var code = t.code || '';
+    c.fillStyle = pal.accent; c.font = sans(700, 20);
+    var cw = 0, ci;
+    for (ci = 0; ci < code.length; ci++) cw += c.measureText(code[ci]).width + 6;
+    cw -= 6;
+    spaced(c, code, cx - cw / 2, 496, 6);
+
+    c.fillStyle = pal.ink; c.globalAlpha = 0.86; c.font = serif(500, 27);
+    var essLines = wrapLines(c, t.essence || '', 640).slice(0, 2);
+    var elh = 40, ey = 548;
+    essLines.forEach(function (ln, i) { c.fillText(ln, cx, ey + i * elh); });
+
+    c.restore();
+
+    /* 分隔花饰 */
+    var ornY = 548 + (Math.max(essLines.length, 1) - 1) * elh + 30;
+    c.save();
+    c.strokeStyle = pal.accent; c.fillStyle = pal.accent; c.globalAlpha = 0.55; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(150, ornY); c.lineTo(420, ornY); c.stroke();
+    c.beginPath(); c.moveTo(480, ornY); c.lineTo(750, ornY); c.stroke();
+    c.globalAlpha = 0.9;
+    c.beginPath(); c.moveTo(450, ornY - 9); c.lineTo(459, ornY); c.lineTo(450, ornY + 9); c.lineTo(441, ornY); c.closePath(); c.fill();
+    c.restore();
+
+    /* 签诗四行 */
+    c.save();
+    c.textAlign = 'center'; c.fillStyle = pal.ink; c.font = serif(500, 29);
+    var poem = (t.poem || []).slice(0, 4);
+    var plh = 46, py = ornY + 56;
+    poem.forEach(function (ln, i) { c.fillText(ln, cx, py + i * plh); });
+    c.restore();
+
+    /* 五维命盘 */
+    var dims = res.dims || [];
+    var radarCy = py + (Math.max(poem.length, 1) - 1) * plh + 196;
+    if (dims.length === 5) {
+      var R = 84, n = 5, i2;
+      var pt = function (i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v, radarCy + Math.sin(a) * R * v]; };
+      c.save();
+      c.strokeStyle = pal.ink; c.lineWidth = 1.2;
+      for (var ring = 4; ring >= 1; ring--) {
+        c.globalAlpha = 0.16; c.beginPath();
+        for (i2 = 0; i2 < n; i2++) { var q = pt(i2, ring / 4); i2 ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }
+        c.closePath(); c.stroke();
+      }
+      for (i2 = 0; i2 < n; i2++) { var e = pt(i2, 1); c.globalAlpha = 0.16; c.beginPath(); c.moveTo(cx, radarCy); c.lineTo(e[0], e[1]); c.stroke(); }
+      c.beginPath();
+      dims.forEach(function (d, i) { var p = pt(i, Math.max(0.18, Math.min(1, d.value / 100))); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); });
+      c.closePath();
+      c.globalAlpha = 0.24; c.fillStyle = pal.accent; c.fill();
+      c.globalAlpha = 0.95; c.strokeStyle = pal.accent; c.lineWidth = 3; c.stroke();
+      dims.forEach(function (d, i) {
+        var p = pt(i, Math.max(0.18, Math.min(1, d.value / 100)));
+        c.beginPath(); c.arc(p[0], p[1], 4.2, 0, Math.PI * 2); c.fillStyle = pal.accent; c.fill();
+      });
+      // 轴标签：字 + 分值
+      dims.forEach(function (d, i) {
+        var a = -Math.PI / 2 + i * 2 * Math.PI / n, cosv = Math.cos(a), sinv = Math.sin(a);
+        var lx = cx + cosv * (R + 34), ly = radarCy + sinv * (R + 34);
+        c.textAlign = cosv > 0.3 ? 'left' : (cosv < -0.3 ? 'right' : 'center');
+        var dy = cosv > 0.3 || cosv < -0.3 ? 0 : (sinv < 0 ? -22 : 10);
+        c.globalAlpha = 0.96; c.fillStyle = pal.ink; c.font = serif(700, 25);
+        c.fillText(String(d.full || d.label || '').charAt(0), lx, ly + dy);
+        c.globalAlpha = 0.9; c.fillStyle = pal.accent; c.font = sans(700, 16);
+        c.fillText(String(d.value), lx, ly + dy + 20);
+      });
+      c.restore();
+    }
+
+    /* 页脚 */
+    c.save();
+    c.globalAlpha = 0.24; c.strokeStyle = pal.ink; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(78, 1200 - 54); c.lineTo(822, 1200 - 54); c.stroke();
+    c.globalAlpha = 0.68; c.fillStyle = pal.ink; c.font = sans(500, 18);
+    var sign = data.sign || '此刻的我';
+    while (sign.length > 3 && c.measureText('落款　' + sign).width > 430) sign = sign.slice(0, -1);
+    if (sign !== (data.sign || '此刻的我')) sign += '…';
+    c.fillText('落款　' + sign, 80, 1178);
+    c.font = sans(600, 18); c.textAlign = 'right';
+    if (data.sample) { c.fillStyle = pal.accent; c.fillText('示例 · 虚构演示', 822, 1178); }
+    else { c.globalAlpha = 0.62; c.fillStyle = pal.ink; c.fillText('小印 封 · 仅供娱乐', 822, 1178); }
+    c.restore();
+
+    drawBorder(c, pal);
+    return { width: W, height: H, scale: scale, theme: t.theme || 'stars', name: t.name || '', radarCy: radarCy, poemBottom: py + (Math.max(poem.length, 1) - 1) * plh };
+  }
+
   function cardDataURL(data, opts) {
     var cv = document.createElement('canvas');
     drawCard(cv, data, opts || {});
     return cv.toDataURL('image/png');
   }
 
-  return { W: W, H: H, PALETTES: PALETTES, drawCard: drawCard, cardDataURL: cardDataURL, wrapLines: wrapLines, palOf: palOf };
+  return { W: W, H: H, PALETTES: PALETTES, drawCard: drawCard, drawSignCard: drawSignCard, cardDataURL: cardDataURL, wrapLines: wrapLines, palOf: palOf };
 });

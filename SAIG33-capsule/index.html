@@ -444,6 +444,265 @@ a{color:inherit}
 }
 </style>
 <style>
+/* Mark印 · 时间胶囊 — oracle.css（小印占卜师层：人格签 / 签语 / 今日签）
+   只增不改：所有选择器以 oracle / seed / sign / om- / oi- / or- 开头，不碰原样式。 */
+:root{
+  --or:#5b4b9a; --or2:#8f6fd0; --or3:#c9a6ff; --or-ink:#2a2440; --or-night:#1b1736; --or-night2:#2c2358;
+  --or-bubble:#fffdf6;
+}
+html.oracle-modal-open{overflow:hidden}
+html.oracle-modal-open #animeDock{opacity:0;pointer-events:none}
+
+/* ---------- 首页：今日时空签 ---------- */
+.oracle-daily{
+  margin:18px 0 4px;padding:11px 14px;border-radius:14px;
+  background:linear-gradient(92deg,rgba(91,75,154,.09),rgba(224,180,110,.12));
+  border:1px solid rgba(91,75,154,.22);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--or-ink);
+  position:relative;overflow:hidden;
+}
+.oracle-daily::after{content:"✦";position:absolute;right:8px;top:-14px;font-size:56px;color:rgba(143,111,208,.10);pointer-events:none}
+.oracle-daily .od-tag{flex:none;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));border-radius:999px;padding:3px 10px;font-size:11.5px;letter-spacing:.03em}
+.oracle-daily .od-text{font-family:var(--serif);font-weight:700;color:#3c2f78}
+.oracle-daily .od-poem{flex-basis:100%;font-family:var(--serif);font-size:12.5px;line-height:1.7;color:#5f5480;white-space:pre-line;padding-left:2px}
+.oracle-daily .od-poem em{font-style:normal;color:var(--gold);font-family:var(--sans);font-size:11.5px}
+.oracle-daily .linklike{margin-left:auto;color:var(--or);text-decoration-color:rgba(91,75,154,.4);white-space:nowrap}
+.oracle-daily .linklike:hover{color:var(--or-night);text-decoration-color:var(--or-night)}
+
+/* ---------- 写信页：灵力 / 小印对话 / 签语种子 ---------- */
+.oracle-mana{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.oracle-mana .om-label{flex:none;font-weight:700;color:var(--or)}
+.oracle-mana .om-bar{flex:1;max-width:260px;height:6px;border-radius:999px;background:rgba(91,75,154,.14);overflow:hidden}
+.oracle-mana .om-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--or2),var(--gold2));transition:width .55s cubic-bezier(.2,.7,.3,1)}
+.oracle-mana #oracleManaTxt{flex:none;min-width:34px;font-variant-numeric:tabular-nums;font-weight:700;color:#3c2f78}
+.oracle-mana em{flex:none;font-style:normal;opacity:.65;margin-left:auto;white-space:nowrap}
+
+.oracle-line{display:flex;gap:11px;align-items:flex-start;margin:2px 0 14px}
+.oracle-ava{
+  flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;position:relative;
+  background:radial-gradient(circle at 35% 25%,#4a3c86,#221a44 72%);
+  box-shadow:0 6px 16px rgba(43,30,90,.28),inset 0 0 0 2px rgba(224,180,110,.6);
+  transition:transform .25s;
+}
+.oracle-ava svg{display:block;width:100%;height:100%}
+.oracle-ava::after{content:"";position:absolute;right:6px;top:5px;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px #ffd676;animation:oracleTwinkle 2.4s ease-in-out infinite}
+.oracle-bubble{
+  position:relative;flex:1;min-width:0;padding:9px 13px 11px;border-radius:4px 15px 15px 15px;
+  background:linear-gradient(180deg,#fffdf6,#f7f1fb);
+  border:1px solid rgba(91,75,154,.24);
+  box-shadow:0 4px 14px rgba(43,30,90,.07);
+}
+.oracle-bubble::before{content:"";position:absolute;left:-7px;top:12px;width:12px;height:12px;background:#fffdf6;border-left:1px solid rgba(91,75,154,.24);border-bottom:1px solid rgba(91,75,154,.24);transform:rotate(45deg);border-radius:0 0 0 3px}
+.oracle-name{display:flex;align-items:center;gap:6px;margin-bottom:2px;font-size:11px;color:#6a5a9a;letter-spacing:.04em}
+.oracle-name b{font-family:var(--serif);font-size:13.5px;color:#3c2f78;letter-spacing:.02em}
+.oracle-name em{margin-left:auto;font-style:normal;font-size:13px;color:var(--gold);transition:transform .25s}
+#oracleSay{margin:0;font-family:var(--serif);font-size:14px;line-height:1.72;color:var(--or-ink);min-height:1.72em;word-break:break-word}
+.oracle-line[data-mood="happy"] .oracle-bubble{background:linear-gradient(180deg,#fffdf6,#fff3f1);border-color:rgba(190,110,120,.28)}
+.oracle-line[data-mood="think"] .oracle-bubble{background:linear-gradient(180deg,#fbfbff,#eef0fb);border-color:rgba(91,110,154,.28)}
+.oracle-line[data-mood="mystery"] .oracle-bubble{background:linear-gradient(180deg,#fbf8ff,#efe7ff);border-color:rgba(120,90,190,.34)}
+.oracle-line.pop .oracle-ava{animation:oraclePop .45s cubic-bezier(.2,1.4,.3,1)}
+.oracle-line.pop .oracle-bubble{animation:oracleBubble .32s ease-out}
+@keyframes oraclePop{0%{transform:scale(.86) rotate(-6deg)}60%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes oracleBubble{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
+@keyframes oracleTwinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+.oracle-seeds{margin:10px 0 12px}
+.oracle-seeds .seeds-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px;font-size:11.5px;color:#6a5a9a}
+.oracle-seeds .seeds-head em{font-style:normal;color:var(--muted);white-space:nowrap}
+.oracle-seeds .seed-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.seed-chip{
+  display:flex;align-items:flex-start;gap:8px;text-align:left;width:100%;
+  background:rgba(255,253,246,.82);border:1px solid rgba(91,75,154,.2);border-radius:11px;
+  padding:8px 10px;font:inherit;font-size:12.6px;line-height:1.55;color:var(--or-ink);cursor:pointer;
+  transition:border-color .16s,background .16s,box-shadow .16s,transform .16s;
+}
+.seed-chip b{flex:none;font-family:var(--serif);font-weight:900;color:var(--or2);line-height:1.6}
+.seed-chip:hover{border-color:rgba(91,75,154,.6);background:#fff;box-shadow:0 4px 12px rgba(91,75,154,.12);transform:translateY(-1px)}
+.seed-chip:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+.seed-chip.used{border-color:var(--or2);background:linear-gradient(180deg,#fff,#f3edff)}
+.seed-chip.used b::after{content:" ✓"}
+
+/* ---------- 审核页：解签入口 ---------- */
+.oracle-block{border-color:rgba(91,75,154,.32);background:linear-gradient(180deg,var(--card),#f6f0fb)}
+.oracle-block h3{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.oracle-block .ob-sub{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted)}
+.oracle-teaser p{margin:0 0 11px;font-size:13px;line-height:1.7;color:var(--or-ink)}
+.oracle-teaser .btn{width:100%}
+.oracle-mini .om-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.oracle-mini .om-glyph{
+  flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:24px;color:#fff;
+  background:radial-gradient(circle at 35% 28%,var(--or2),var(--or-night) 78%);
+  box-shadow:0 6px 14px rgba(43,30,90,.3),inset 0 0 0 2px rgba(224,180,110,.55);
+}
+.oracle-mini .om-id{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.oracle-mini .om-name{font-family:var(--serif);font-size:19px;color:#2c2360}
+.oracle-mini .om-code{font-size:10.5px;letter-spacing:.14em;color:var(--or2);font-weight:700}
+.oracle-mini .om-ess{font-size:12px;color:var(--muted);margin-top:2px}
+.oracle-mini .om-poem{margin:0 0 9px;font-family:var(--serif);font-size:13.5px;line-height:1.85;color:var(--or-ink);padding-left:11px;border-left:2px solid rgba(143,111,208,.45)}
+.oracle-mini .om-keys{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:11.5px;color:var(--or)}
+.oracle-mini .om-keys span{background:rgba(91,75,154,.09);border-radius:999px;padding:2px 9px}
+.oracle-mini .om-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.oracle-mini .om-acts .linklike{font-size:12px;color:var(--or)}
+
+/* ---------- 结果页：解签小条 ---------- */
+.oracle-result{
+  margin:14px 0 4px;padding:13px 15px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(91,75,154,.08),rgba(224,180,110,.1));
+  border:1px solid rgba(91,75,154,.24);
+}
+.oracle-result .or-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.oracle-result .or-tag{font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--or),var(--or2));border-radius:999px;padding:2px 9px;letter-spacing:.02em}
+.oracle-result .or-name{font-family:var(--serif);font-size:17px;color:#2c2360}
+.oracle-result .or-code{font-size:10.5px;letter-spacing:.13em;color:var(--or2);font-weight:700}
+.oracle-result .or-ess{margin:0 0 4px;font-size:12.5px;color:var(--muted)}
+.oracle-result .or-line{margin:0 0 6px;font-family:var(--serif);font-size:13.5px;color:var(--or-ink)}
+.oracle-result .linklike{font-size:12px;color:var(--or)}
+
+/* ---------- 解签弹层 ---------- */
+.oracle-ovl{padding-top:4vh}
+.oracle-card{max-width:980px;border-color:rgba(91,75,154,.3);background:linear-gradient(180deg,#fdf9f1,#f8f3fb)}
+.oracle-card .ovl-head h2{color:#2c2360}
+.oracle-body{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start;padding-top:6px}
+.oracle-stage{position:sticky;top:12px}
+.sign-flip{
+  display:block;width:100%;aspect-ratio:3/4.2;padding:0;border:0;background:none;cursor:pointer;
+  perspective:1400px;-webkit-tap-highlight-color:transparent;
+}
+.sign-flip:focus-visible{outline:2px solid var(--or2);outline-offset:6px;border-radius:18px}
+.sign-flip:disabled{cursor:default}
+.sign-inner{
+  position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.25,.8,.3,1);
+  filter:drop-shadow(0 16px 28px rgba(30,22,70,.28));
+}
+.sign-flip.flipped .sign-inner{transform:rotateY(180deg)}
+.sign-face{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  padding:22px 18px;text-align:center;
+}
+.sign-front{
+  color:#f6efdf;background:
+    radial-gradient(circle at 18% 14%,rgba(201,166,255,.35),transparent 42%),
+    radial-gradient(circle at 82% 86%,rgba(224,180,110,.28),transparent 46%),
+    linear-gradient(165deg,#2b2258,#17132f 62%,#221a44);
+  box-shadow:inset 0 0 0 1px rgba(224,180,110,.6),inset 0 0 0 8px rgba(224,180,110,.1);
+}
+.sign-front::before,.sign-back::before{content:"";position:absolute;inset:10px;border-radius:12px;border:1px solid rgba(224,180,110,.45);pointer-events:none}
+.sign-front::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(1.5px 1.5px at 22% 18%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 74% 24%,#ffe9a8 60%,transparent 62%),radial-gradient(1.5px 1.5px at 64% 12%,#fff 60%,transparent 62%),radial-gradient(1px 1px at 30% 78%,#ffe9a8 60%,transparent 62%),radial-gradient(1.5px 1.5px at 82% 70%,#fff 60%,transparent 62%);
+  background-size:100% 100%;
+}
+.sign-front .sf-top{position:absolute;top:22px;left:0;right:0;font-size:10.5px;letter-spacing:.2em;color:rgba(246,239,223,.72);z-index:1}
+.sign-front .sf-glyph{
+  width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:54px;font-weight:900;color:#ffe9a8;
+  border:1px solid rgba(224,180,110,.65);background:radial-gradient(circle at 35% 30%,rgba(143,111,208,.5),rgba(23,19,47,.6));
+  box-shadow:0 0 36px rgba(201,166,255,.35),inset 0 0 20px rgba(201,166,255,.25);z-index:1;
+  animation:oracleGlyph 3.2s ease-in-out infinite;
+}
+.sign-front .sf-title{margin-top:20px;font-family:var(--serif);font-size:24px;font-weight:900;letter-spacing:.24em;z-index:1}
+.sign-front .sf-sub{margin-top:8px;font-size:11px;letter-spacing:.12em;color:rgba(246,239,223,.68);z-index:1}
+.sign-front .sf-seal{
+  position:absolute;right:22px;bottom:22px;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  background:var(--seal);color:#fdf6e7;font-family:var(--serif);font-size:12px;font-weight:900;line-height:1.05;writing-mode:vertical-rl;
+  box-shadow:inset 0 0 0 1px rgba(255,246,231,.4);z-index:1;
+}
+.sign-back{
+  transform:rotateY(180deg);color:var(--or-ink);
+  background:radial-gradient(circle at 20% 10%,rgba(201,166,255,.24),transparent 45%),linear-gradient(180deg,#fffdf6,#f1ebfa);
+  box-shadow:inset 0 0 0 1px rgba(91,75,154,.45);
+}
+.sign-back .sb-top{position:absolute;top:22px;left:0;right:0;font-size:10px;letter-spacing:.18em;color:var(--or2);z-index:1;font-weight:700}
+.sign-back .sb-glyph{
+  width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:46px;font-weight:900;color:#fff;
+  background:radial-gradient(circle at 35% 28%,var(--or2),var(--or-night) 78%);
+  box-shadow:0 8px 18px rgba(43,30,90,.28),inset 0 0 0 2px rgba(224,180,110,.55);z-index:1;
+}
+.sign-back .sb-name{margin-top:18px;font-family:var(--serif);font-size:27px;font-weight:900;color:#2c2360;letter-spacing:.06em;z-index:1}
+.sign-back .sb-code{margin-top:5px;font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--or2);z-index:1}
+.sign-back .sb-essence{margin-top:14px;font-family:var(--serif);font-size:14px;line-height:1.7;color:#4a4170;max-width:220px;z-index:1}
+.sign-back .sb-foot{position:absolute;bottom:24px;left:0;right:0;font-size:10.5px;letter-spacing:.14em;color:var(--muted);z-index:1}
+.sign-tip{margin-top:10px;text-align:center;font-size:12px;color:var(--or);letter-spacing:.06em}
+.sign-flip:not(.flipped):hover .sign-inner{transform:rotateY(-8deg) rotateX(3deg) translateY(-3px)}
+.sign-flip:not(:disabled):not(.flipped){animation:oracleShake 2.8s ease-in-out infinite}
+@keyframes oracleGlyph{0%,100%{box-shadow:0 0 28px rgba(201,166,255,.28),inset 0 0 18px rgba(201,166,255,.2)}50%{box-shadow:0 0 46px rgba(201,166,255,.55),inset 0 0 22px rgba(201,166,255,.35)}}
+@keyframes oracleShake{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-1.6deg)}92%{transform:rotate(1.4deg)}95%{transform:rotate(-1deg)}}
+
+.oracle-info{min-width:0}
+.oracle-info .oi-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.oracle-info .oi-head b{font-family:var(--serif);font-size:22px;color:#2c2360}
+.oracle-info .oi-hint{font-size:11.5px;color:var(--muted)}
+.oracle-info .oi-poem{font-family:var(--serif);font-size:16px;line-height:1.95;color:var(--or-ink);white-space:pre-line;padding:12px 16px;border-left:3px solid var(--or2);background:rgba(255,255,255,.55);border-radius:0 12px 12px 0;margin-bottom:12px}
+.oracle-info .oi-read{margin:0 0 10px;font-size:14px;line-height:1.8;color:#3a3358}
+.oracle-info .oi-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.oracle-info .oi-tags span{font-size:12px;color:var(--or);background:rgba(91,75,154,.09);border-radius:999px;padding:3px 11px}
+.oracle-info .oi-ten{margin:0 0 6px;font-size:13px;line-height:1.75;color:#4a4170}
+.oracle-info .oi-bonus{margin:8px 0 0;padding:9px 12px;border-radius:11px;font-size:13px;line-height:1.7;color:#6a4a10;background:linear-gradient(92deg,rgba(224,180,110,.2),rgba(224,180,110,.08));border:1px dashed rgba(181,122,44,.45)}
+.oracle-more{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(91,75,154,.28)}
+.oracle-more h4{margin:0 0 6px;font-size:13.5px;color:#2c2360;font-family:var(--serif)}
+.oracle-more h4 small{font-family:var(--sans);font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}
+.radar-wrap{display:flex;justify-content:center;padding:4px 0 6px}
+.radar-wrap canvas{width:100%;max-width:300px;height:auto;display:block}
+.dim-list{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.dim-list li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3a3358}
+.dim-list b{flex:none;width:74px;font-weight:600}
+.dim-list .dbar{flex:1;height:6px;border-radius:999px;background:rgba(91,75,154,.13);overflow:hidden}
+.dim-list .dbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--or2),var(--gold2))}
+.dim-list em{flex:none;width:28px;text-align:right;font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;color:var(--or)}
+.basis{margin:0 0 12px;font-size:12.5px}
+.basis summary{cursor:pointer;color:var(--or);font-weight:600;padding:4px 0;user-select:none}
+.basis summary:hover{color:var(--or-night)}
+.basis>div{margin-top:8px;padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.6);border:1px solid rgba(91,75,154,.16);line-height:1.7;color:#4a4170}
+.basis>div p{margin:0 0 8px}
+.basis-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.basis-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:5px 0;border-bottom:1px dashed rgba(91,75,154,.15);font-size:12px}
+.basis-list li:last-child{border-bottom:0}
+.basis-list b{flex:none;color:var(--or);font-weight:700}
+.basis-list span{flex:none;color:#2c2360;font-family:var(--serif)}
+.basis-list em{flex-basis:100%;font-style:normal;color:var(--muted);font-size:11.5px;line-height:1.6}
+.oi-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.oi-actions .btn{flex:none}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width:860px){
+  .oracle-body{grid-template-columns:1fr;gap:18px}
+  .oracle-stage{position:static;max-width:236px;margin:0 auto;width:100%}
+  .oracle-card{max-width:560px}
+  .oracle-info .oi-head b{font-size:19px}
+  .oracle-info .oi-poem{font-size:14.5px;padding:10px 13px}
+  .oracle-card .ovl-head h2{font-size:19px}
+  .sign-back .sb-name{font-size:23px}
+  .sign-back .sb-glyph{width:78px;height:78px;font-size:38px}
+  .sign-front .sf-glyph{width:88px;height:88px;font-size:44px}
+  .sign-front .sf-title{font-size:20px}
+}
+@media (max-width:600px){
+  .oracle-seeds{margin:8px 0 8px}
+  .oracle-seeds .seeds-head{margin-bottom:5px;font-size:11px}
+  .oracle-seeds .seed-list{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .oracle-seeds .seed-chip{flex:0 0 82%;scroll-snap-align:start;padding:7px 10px;font-size:12.2px}
+  .oracle-line{gap:8px;margin-bottom:10px}
+  .oracle-line .oracle-ava{width:44px;height:44px}
+  .oracle-bubble{padding:7px 10px 8px}
+  #oracleSay{font-size:12.8px;line-height:1.6;min-height:0}
+  .oracle-name{margin-bottom:1px;font-size:10.5px}
+  .oracle-name b{font-size:12.5px}
+  .oracle-mana em{display:none}
+  .oracle-daily{padding:10px 12px}
+  .oracle-daily .linklike{margin-left:0}
+  .dim-list{grid-template-columns:1fr}
+  .oracle-card{padding:14px 14px 18px}
+  .oracle-ovl{padding:1vh 8px 4vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .sign-inner{transition:none}
+  .sign-flip:not(:disabled):not(.flipped),.sign-front .sf-glyph,.oracle-ava::after,.oracle-line.pop .oracle-ava,.oracle-line.pop .oracle-bubble{animation:none}
+}
+
 /* T06 二次元增强层 · 原创自绘（无任何既有 IP） · 可一键关：右下角「🍃 简洁模式」 */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#ff9ec4,#c8a2ff,#8fe3ff,#ffd166);z-index:99998;pointer-events:none}
 html[data-anime="off"] body::before{display:none}
@@ -522,6 +781,12 @@ html[data-anime="off"] .anime-sticker{display:none}
           <span><b>1</b> 张可写入 NFC 的卡片</span>
           <span>本人确认后才保存</span>
         </div>
+        <div class="oracle-daily" id="oracleDaily" role="status">
+          <span class="od-tag">🔮 今日时空签</span>
+          <span class="od-text" id="oracleDailyText">小印每天替你抽一支签。</span>
+          <span class="od-poem" id="oracleDailyPoem" hidden></span>
+          <button class="linklike" type="button" id="oracleDailyDraw">看今天的签 →</button>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="hero-watermark">信</span>
@@ -585,13 +850,30 @@ html[data-anime="off"] .anime-sticker{display:none}
           </div>
           <div class="chat-sub" id="chatSub">点“开始写信”即计时 · 封存时停止 · 目标 3 分钟内</div>
           <div class="chat-progress" aria-hidden="true"><i id="chatBar"></i></div>
+          <div class="oracle-mana" id="oracleMana" title="每答一句正文，灵力 +25%">
+            <span class="om-label">🔮 灵力</span>
+            <span class="om-bar"><i id="oracleManaFill"></i></span>
+            <span id="oracleManaTxt">0%</span>
+            <em>答一句 +25%</em>
+          </div>
         </div>
         <div class="chat-body">
           <div class="chat-meta"><span id="chatStepNo">第 1 / 5 句</span><span>·</span><span id="chatTag">此刻</span></div>
+          <div class="oracle-line" id="oracleLine" data-mood="normal">
+            <div class="oracle-ava" id="oracleAva" aria-hidden="true"></div>
+            <div class="oracle-bubble">
+              <div class="oracle-name"><b>小印</b><span>· 时空占卜师</span><em id="oracleMood" aria-hidden="true">✦</em></div>
+              <p id="oracleSay">…</p>
+            </div>
+          </div>
           <h2 class="q-title" id="chatQuestion">此刻的你，正在忙什么？</h2>
           <p class="q-hint" id="chatHint"></p>
           <p class="q-why" id="chatWhy"></p>
           <div class="q-example" id="chatExBox"><b>示例（只是示例，不会替你填）</b><span id="chatEx"></span></div>
+          <div class="oracle-seeds" id="oracleSeeds">
+            <div class="seeds-head"><span>小印递来四句签语——点一句填进去，还能改成你自己的话</span><em id="oracleSeedsNote"></em></div>
+            <div class="seed-list" id="oracleSeedsList"></div>
+          </div>
           <div class="chat-input-row">
             <input class="chat-input" id="chatInput" type="text" autocomplete="off" maxlength="120" placeholder="用你自己的话写一句……" aria-label="你的回答">
             <button class="btn btn-primary" id="chatNext" type="button">下一句 →</button>
@@ -632,6 +914,14 @@ html[data-anime="off"] .anime-sticker{display:none}
         <div class="lp-note">正文只来自你的五句回答（可跳过）；称呼、落款提示与日期是这封信的固定格式。点每行右侧的“改这句”可以回去重写。</div>
       </article>
       <div class="review-side">
+        <div class="side-block oracle-block" id="oracleBlock">
+          <h3>🔮 小印的解签 <span class="ob-sub">· 由你刚写的四句话算出来</span></h3>
+          <div class="oracle-teaser" id="oracleTeaser">
+            <p id="oracleTeaserText">五句话已经写完。摇一支时空签，看看十年后的你会是哪一种人。</p>
+            <button class="btn btn-primary btn-sm" type="button" id="btnOracleOpen">摇一支时空签 →</button>
+          </div>
+          <div class="oracle-mini" id="oracleMini" hidden></div>
+        </div>
         <div class="side-block">
           <h3>给这张卡片选一幅画</h3>
           <div class="themes" id="themePicker"></div>
@@ -688,6 +978,7 @@ html[data-anime="off"] .anime-sticker{display:none}
         <div class="result-main">
           <h2 class="res-title" id="resTitle">写给十年后的自己</h2>
           <div class="res-meta" id="resMeta"></div>
+          <div class="oracle-result" id="oracleResult" hidden></div>
           <div class="res-sealed" id="resSealedCover" hidden>
             <div class="rs-lock" aria-hidden="true">封</div>
             <h3 id="resSealedTitle">这封信，要等到 2036 年 12 月 18 日才启封。</h3>
@@ -944,6 +1235,59 @@ html[data-anime="off"] .anime-sticker{display:none}
     <div class="ovl-body">
       <ul class="map-list" id="mapList"></ul>
       <p class="ovl-p">按 <kbd>?</kbd> 随时打开这张地图，按 <kbd>Esc</kbd> 关闭。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 小印的时空人格签（翻牌 + 复盘依据） -->
+<div class="ovl oracle-ovl" id="oracleModal" hidden>
+  <div class="ovl-card oracle-card" role="dialog" aria-modal="true" aria-label="小印的解签">
+    <div class="ovl-head">
+      <h2>🔮 小印的解签</h2>
+      <button class="ovl-x" type="button" id="oracleClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="ovl-body oracle-body">
+      <div class="oracle-stage">
+        <button class="sign-flip" type="button" id="signFlip" aria-label="翻开时空签">
+          <span class="sign-inner">
+            <span class="sign-face sign-front">
+              <span class="sf-top">MARK 印 · 时空签</span>
+              <span class="sf-glyph" id="sfGlyph">?</span>
+              <span class="sf-title">时 空 签</span>
+              <span class="sf-sub">摇一摇 · 点一下翻开</span>
+              <span class="sf-seal">小印</span>
+            </span>
+            <span class="sign-face sign-back">
+              <span class="sb-top">TIME ORACLE · 时空人格签</span>
+              <span class="sb-glyph" id="sbGlyph">星</span>
+              <span class="sb-name" id="sbName">星野守夜人</span>
+              <span class="sb-code" id="sbCode">STAR-KEEPER</span>
+              <span class="sb-essence" id="sbEssence">在黑夜里替未来点灯的人</span>
+              <span class="sb-foot">小印 封 · 仅供娱乐</span>
+            </span>
+          </span>
+        </button>
+        <div class="sign-tip" id="oracleFlipTip">摇一摇 —— 点一下签面</div>
+      </div>
+      <div class="oracle-info" id="oracleInfo" hidden>
+        <div class="oi-head"><b id="oracleHeadline">你的时空人格签</b><span class="oi-hint">用你自己的话算出来的</span></div>
+        <div class="oi-poem" id="oraclePoem"></div>
+        <p class="oi-read" id="oracleRead"></p>
+        <div class="oi-tags" id="oracleKeys"></div>
+        <p class="oi-ten" id="oracleTen"></p>
+        <p class="oi-bonus" id="oracleBonus" hidden></p>
+        <div class="oracle-more" id="oracleMore" hidden>
+          <h4>你的五维星盘 <small>由词表命中算得，下面每一条都能点开复核</small></h4>
+          <div class="radar-wrap"><canvas id="oracleRadar" width="640" height="640" aria-label="五维星盘"></canvas></div>
+          <ul class="dim-list" id="oracleDims"></ul>
+          <details class="basis" id="oracleBasis"><summary>怎么算的？看每一条依据（可复核）</summary><div id="oracleBasisBody"></div></details>
+        </div>
+        <div class="oi-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="btnSignPng">下载签卡 PNG</button>
+          <button class="btn btn-line btn-sm" type="button" id="btnSignTheme" hidden>用这支签的画当卡面 →</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnOracleUse">收进这封信</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1527,13 +1871,179 @@ Minimum version required to store current data is: `+i+`.
     return { width: W, height: H, scale: scale, quoteSize: fit.size, quoteLines: fit.lines.length, quoteBottom: qBottom, dividerY: dividerY };
   }
 
+
+  /* 时空人格签：canvas 逻辑尺寸 900×1260；data = { res, createdAt, sign, sample }；opts.scale 放大导出 */
+  function drawSignCard(canvas, data, opts) {
+    data = data || {}; opts = opts || {};
+    var res = data.res || {}; var t = res.type || {};
+    var scale = opts.scale || 1;
+    canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
+    var c = canvas.getContext('2d');
+    c.setTransform(scale, 0, 0, scale, 0, 0);
+    c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    var pal = palOf(t.theme);
+    var rnd = mulberry32(hashSeed([t.code, data.sign, data.createdAt, res.sig].join('|')));
+
+    /* 背景 */
+    var g = c.createLinearGradient(0, 0, W * 0.3, H);
+    g.addColorStop(0, pal.bg[0]); g.addColorStop(0.55, pal.bg[1]); g.addColorStop(1, pal.bg[2]);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var hex = pal.bg[0].replace('#', '');
+    var lum = parseInt(hex.slice(0, 2), 16) * 0.299 + parseInt(hex.slice(2, 4), 16) * 0.587 + parseInt(hex.slice(4, 6), 16) * 0.114;
+    var dark = lum < 128;
+    c.save();
+    if (dark) {
+      for (var i = 0; i < 130; i++) {
+        var sx = rnd() * W, sy = rnd() * 780, sr = 0.5 + rnd() * 1.6;
+        c.globalAlpha = 0.12 + rnd() * 0.55; c.fillStyle = i % 9 === 0 ? pal.accent : '#ffffff';
+        c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill();
+      }
+    } else {
+      c.strokeStyle = pal.accent; c.lineWidth = 2;
+      for (var k = 0; k < 4; k++) { c.globalAlpha = 0.12; c.beginPath(); c.arc(760, 200, 140 + k * 74, Math.PI * 0.82, Math.PI * 1.92); c.stroke(); }
+    }
+    c.restore();
+
+    /* 顶部 */
+    c.save();
+    c.fillStyle = pal.ink; c.globalAlpha = 0.86; c.font = sans(600, 20);
+    spaced(c, 'MARK 印 · 时空人格签', 78, 98, 2.2);
+    c.font = sans(500, 20); c.globalAlpha = 0.7; c.textAlign = 'right';
+    c.fillText(data.createdAt || '', 822, 98);
+    c.textAlign = 'left'; c.globalAlpha = 0.28; c.strokeStyle = pal.ink; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(78, 126); c.lineTo(822, 126); c.stroke();
+    c.restore();
+
+    /* 签心：双环 + 大字 */
+    var cx = 450, cy = 258, R0 = 88;
+    c.save();
+    c.strokeStyle = pal.accent; c.fillStyle = pal.accent;
+    c.globalAlpha = 0.5; c.lineWidth = 1.6; c.setLineDash([3, 9]);
+    c.beginPath(); c.arc(cx, cy, R0 + 18, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    c.globalAlpha = 0.1; c.beginPath(); c.arc(cx, cy, R0, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = 0.85; c.lineWidth = 2.6;
+    c.beginPath(); c.arc(cx, cy, R0, 0, Math.PI * 2); c.stroke();
+    for (var m = 0; m < 5; m++) {
+      var ma = -Math.PI / 2 + m * 2 * Math.PI / 5;
+      c.beginPath(); c.moveTo(cx + Math.cos(ma) * (R0 + 8), cy + Math.sin(ma) * (R0 + 8));
+      c.lineTo(cx + Math.cos(ma) * (R0 + 17), cy + Math.sin(ma) * (R0 + 17)); c.stroke();
+    }
+    c.globalAlpha = 0.95; c.fillStyle = dark ? pal.accent : pal.accent;
+    c.font = serif(900, 102); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(t.glyph || '?', cx, cy + 5);
+    c.restore();
+
+    /* 小印封 */
+    c.save();
+    c.translate(cx + 92, cy + 66); c.rotate(-0.12);
+    c.fillStyle = pal.seal; c.globalAlpha = 0.94;
+    roundRect(c, -19, -27, 38, 54, 7); c.fill();
+    c.globalAlpha = 1; c.fillStyle = '#fdf6e7'; c.font = serif(900, 18); c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('小', 0, -9); c.fillText('印', 0, 12);
+    c.restore();
+
+    /* 名字 / 代号 / 一句话 */
+    c.save();
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    var name = t.name || '';
+    var nSize = fitSign(c, name, 700, 78);
+    c.fillStyle = pal.ink; c.font = serif(900, nSize);
+    c.fillText(name, cx, 452);
+    var code = t.code || '';
+    c.fillStyle = pal.accent; c.font = sans(700, 20);
+    var cw = 0, ci;
+    for (ci = 0; ci < code.length; ci++) cw += c.measureText(code[ci]).width + 6;
+    cw -= 6;
+    spaced(c, code, cx - cw / 2, 496, 6);
+
+    c.fillStyle = pal.ink; c.globalAlpha = 0.86; c.font = serif(500, 27);
+    var essLines = wrapLines(c, t.essence || '', 640).slice(0, 2);
+    var elh = 40, ey = 548;
+    essLines.forEach(function (ln, i) { c.fillText(ln, cx, ey + i * elh); });
+
+    c.restore();
+
+    /* 分隔花饰 */
+    var ornY = 548 + (Math.max(essLines.length, 1) - 1) * elh + 30;
+    c.save();
+    c.strokeStyle = pal.accent; c.fillStyle = pal.accent; c.globalAlpha = 0.55; c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(150, ornY); c.lineTo(420, ornY); c.stroke();
+    c.beginPath(); c.moveTo(480, ornY); c.lineTo(750, ornY); c.stroke();
+    c.globalAlpha = 0.9;
+    c.beginPath(); c.moveTo(450, ornY - 9); c.lineTo(459, ornY); c.lineTo(450, ornY + 9); c.lineTo(441, ornY); c.closePath(); c.fill();
+    c.restore();
+
+    /* 签诗四行 */
+    c.save();
+    c.textAlign = 'center'; c.fillStyle = pal.ink; c.font = serif(500, 29);
+    var poem = (t.poem || []).slice(0, 4);
+    var plh = 46, py = ornY + 56;
+    poem.forEach(function (ln, i) { c.fillText(ln, cx, py + i * plh); });
+    c.restore();
+
+    /* 五维命盘 */
+    var dims = res.dims || [];
+    var radarCy = py + (Math.max(poem.length, 1) - 1) * plh + 196;
+    if (dims.length === 5) {
+      var R = 84, n = 5, i2;
+      var pt = function (i, v) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v, radarCy + Math.sin(a) * R * v]; };
+      c.save();
+      c.strokeStyle = pal.ink; c.lineWidth = 1.2;
+      for (var ring = 4; ring >= 1; ring--) {
+        c.globalAlpha = 0.16; c.beginPath();
+        for (i2 = 0; i2 < n; i2++) { var q = pt(i2, ring / 4); i2 ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }
+        c.closePath(); c.stroke();
+      }
+      for (i2 = 0; i2 < n; i2++) { var e = pt(i2, 1); c.globalAlpha = 0.16; c.beginPath(); c.moveTo(cx, radarCy); c.lineTo(e[0], e[1]); c.stroke(); }
+      c.beginPath();
+      dims.forEach(function (d, i) { var p = pt(i, Math.max(0.18, Math.min(1, d.value / 100))); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); });
+      c.closePath();
+      c.globalAlpha = 0.24; c.fillStyle = pal.accent; c.fill();
+      c.globalAlpha = 0.95; c.strokeStyle = pal.accent; c.lineWidth = 3; c.stroke();
+      dims.forEach(function (d, i) {
+        var p = pt(i, Math.max(0.18, Math.min(1, d.value / 100)));
+        c.beginPath(); c.arc(p[0], p[1], 4.2, 0, Math.PI * 2); c.fillStyle = pal.accent; c.fill();
+      });
+      // 轴标签：字 + 分值
+      dims.forEach(function (d, i) {
+        var a = -Math.PI / 2 + i * 2 * Math.PI / n, cosv = Math.cos(a), sinv = Math.sin(a);
+        var lx = cx + cosv * (R + 34), ly = radarCy + sinv * (R + 34);
+        c.textAlign = cosv > 0.3 ? 'left' : (cosv < -0.3 ? 'right' : 'center');
+        var dy = cosv > 0.3 || cosv < -0.3 ? 0 : (sinv < 0 ? -22 : 10);
+        c.globalAlpha = 0.96; c.fillStyle = pal.ink; c.font = serif(700, 25);
+        c.fillText(String(d.full || d.label || '').charAt(0), lx, ly + dy);
+        c.globalAlpha = 0.9; c.fillStyle = pal.accent; c.font = sans(700, 16);
+        c.fillText(String(d.value), lx, ly + dy + 20);
+      });
+      c.restore();
+    }
+
+    /* 页脚 */
+    c.save();
+    c.globalAlpha = 0.24; c.strokeStyle = pal.ink; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(78, 1200 - 54); c.lineTo(822, 1200 - 54); c.stroke();
+    c.globalAlpha = 0.68; c.fillStyle = pal.ink; c.font = sans(500, 18);
+    var sign = data.sign || '此刻的我';
+    while (sign.length > 3 && c.measureText('落款　' + sign).width > 430) sign = sign.slice(0, -1);
+    if (sign !== (data.sign || '此刻的我')) sign += '…';
+    c.fillText('落款　' + sign, 80, 1178);
+    c.font = sans(600, 18); c.textAlign = 'right';
+    if (data.sample) { c.fillStyle = pal.accent; c.fillText('示例 · 虚构演示', 822, 1178); }
+    else { c.globalAlpha = 0.62; c.fillStyle = pal.ink; c.fillText('小印 封 · 仅供娱乐', 822, 1178); }
+    c.restore();
+
+    drawBorder(c, pal);
+    return { width: W, height: H, scale: scale, theme: t.theme || 'stars', name: t.name || '', radarCy: radarCy, poemBottom: py + (Math.max(poem.length, 1) - 1) * plh };
+  }
+
   function cardDataURL(data, opts) {
     var cv = document.createElement('canvas');
     drawCard(cv, data, opts || {});
     return cv.toDataURL('image/png');
   }
 
-  return { W: W, H: H, PALETTES: PALETTES, drawCard: drawCard, cardDataURL: cardDataURL, wrapLines: wrapLines, palOf: palOf };
+  return { W: W, H: H, PALETTES: PALETTES, drawCard: drawCard, drawSignCard: drawSignCard, cardDataURL: cardDataURL, wrapLines: wrapLines, palOf: palOf };
 });
 </script>
 <script>/* Mark印 时间胶囊 · crypto.js — WebCrypto AES-GCM 256（UMD: window.CapsuleCrypto / module.exports） */
@@ -1772,6 +2282,8 @@ Minimum version required to store current data is: `+i+`.
     if (c) c.textContent = (inp.value || '').length + ' / ' + st.max;
   }
 
+  function oracleHook(name) { try { if (window.CapsuleOracle && typeof window.CapsuleOracle[name] === 'function') window.CapsuleOracle[name](); } catch (e) {} }
+
   function renderChat() {
     var step = Math.min(S.step, 4); S.step = step;
     var st = C.STEPS[step]; var s = S.replaySample ? C.getSample(S.replaySample) : null;
@@ -1799,6 +2311,7 @@ Minimum version required to store current data is: `+i+`.
     } else banner.hidden = true;
     renderSideLetter();
     updateTimerLabels();
+    oracleHook('onChat');
   }
 
   function acceptAnswer(skip) {
@@ -1854,6 +2367,7 @@ Minimum version required to store current data is: `+i+`.
     byId('sealErr').textContent = '';
     updateSealState();
     showView('review');
+    oracleHook('onReview');
   }
 
   function updateSealState() {
@@ -1979,6 +2493,7 @@ Minimum version required to store current data is: `+i+`.
     if (canShare) setupNfc(url); else byId('nfcPanel').hidden = true;
     byId('linkError').hidden = true; byId('resultContent').hidden = false;
     updateTimerLabels();
+    oracleHook('onResult');
   }
 
   function openSampleResult(id) {
@@ -2271,13 +2786,665 @@ Minimum version required to store current data is: `+i+`.
     version: '1.1.0',
     refresh: refreshAll,
     log: function (kind, detail) { logEvent(kind, detail); },
+    answers: function () { return S.answers || {}; },
+    resultAnswers: function () { return (S.result && S.result.capsule) ? (S.result.capsule.answers || null) : null; },
+    setTheme: function (id) { if (!C.themeById(id)) return false; S.theme = id; if (S.view === 'review') showReview(); return true; },
     state: function () {
-      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
+      return { view: S.view, active: S.active, step: S.step, theme: S.theme, elapsed: currentElapsed(), server: S.server, hasResult: !!S.result, sample: !!S.replaySample, save: S.save ? { mode: S.save.mode, id: S.save.id, url: S.save.url || '' } : null, logs: S.logs.length };
     }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+</script>
+<script>/* 小印的时空占卜 · SAIG33-capsule
+   离线、可复算的人格签：不联网、不调用模型。
+   所有“解签”都来自本文件的词表与固定规则，页面上每条依据都能点开复核。
+   纯逻辑（analyze / react / dailySign）可在 Node 里单独运行，见 test-oracle.mjs。 */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.CapsuleOracle = api;
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this), function () {
+  'use strict';
+
+  var hasDoc = (typeof document !== 'undefined' && typeof window !== 'undefined');
+  var CORE = ['now', 'memory', 'question', 'wish'];
+  var STEP_LABEL = { now: '第一签·此刻', memory: '第二签·记忆', question: '第三签·想问的', wish: '第四签·想说的', sign: '第五签·落款' };
+
+  /* ============================ 五维与五型 ============================ */
+  var DIM_DEFS = [
+    { id: 'star', label: '星', sub: '想象', full: '星 · 想象' },
+    { id: 'tide', label: '潮', sub: '感受', full: '潮 · 感受' },
+    { id: 'light', label: '光', sub: '期许', full: '光 · 期许' },
+    { id: 'stone', label: '山', sub: '笃定', full: '山 · 笃定' },
+    { id: 'field', label: '野', sub: '自由', full: '野 · 自由' }
+  ];
+  var DIM_BY_ID = {};
+  DIM_DEFS.forEach(function (d) { DIM_BY_ID[d.id] = d; });
+  var TYPE_ORDER = ['star', 'tide', 'light', 'stone', 'field'];
+
+  var TYPE_DEFS = [
+    {
+      id: 'star', theme: 'stars', glyph: '星', name: '星野守夜人', code: 'STAR-KEEPER',
+      essence: '在黑夜里替未来点灯的人',
+      poem: ['你把问题放得很高，', '高到只有星星听得见。', '十年后若还睡不着，', '就抬头，那颗星没走。'],
+      read: '你是那种会把问题想得更远的人：别人看今天，你会先抬头看天。想得多并不等于想不开。签里提醒你——把想到的那一步，今天就走一小格，星星才接得住你。',
+      keys: ['夜', '远方', '设想'],
+      ten: '十年后的你，大概还保留着抬头看天的习惯。',
+      bonus: '满签 · 小印多送一句：想得远不是毛病，记得把想到的那一步，今天就走一小格。',
+      lucky: ['夜蓝', '睡前', '一张便签']
+    },
+    {
+      id: 'tide', theme: 'sea', glyph: '潮', name: '深海潜航员', code: 'DEEP DIVER',
+      essence: '把每一件小事都游到底的人',
+      poem: ['你把小事藏得很深，', '像潮水把月亮记在心里。', '总有一天会有个人，', '读懂你沉默里的温度。'],
+      read: '你走路的样子很轻，却把每一件小事都记得很清楚。别人以为你好说话，其实你只是把在意藏得深。签里说：你记得别人，也留一格记得自己。',
+      keys: ['记得', '温度', '心软'],
+      ten: '十年后的你，还会因为一句旧话忽然安静下来。',
+      bonus: '满签 · 小印多送一句：你记得别人，也留一格记得自己。',
+      lucky: ['海松绿', '傍晚', '一只旧杯子']
+    },
+    {
+      id: 'light', theme: 'dawn', glyph: '光', name: '晨光织梦者', code: 'DAWN WEAVER',
+      essence: '相信明天会有好事发生的人',
+      poem: ['你总把明天想得比今天亮，', '所以今天走慢一点也无妨。', '等风从东边来，', '你会认出自己的光。'],
+      read: '你习惯先替明天点灯，再回头照亮今天。等得久一点你也不怕，因为你是真的相信好事会发生。签里说：你替明天织了那么多光，今天也分一点给自己。',
+      keys: ['期待', '愿望', '相信'],
+      ten: '十年后的你，应该还是先笑再说“没事”的那种人。',
+      bonus: '满签 · 小印多送一句：你替明天织了那么多光，今天也分一点给自己。',
+      lucky: ['杏橙', '清晨', '窗边的一束光']
+    },
+    {
+      id: 'stone', theme: 'mountain', glyph: '山', name: '山岚行路人', code: 'TRAIL WALKER',
+      essence: '一步一步把远方走出声的人',
+      poem: ['你不急着到山顶，', '只把脚下的路走稳。', '十年之后回头看，', '每一步都算数。'],
+      read: '你不喊口号，也不太爱解释，手上做着什么，心就落在哪里。走得慢一点没关系。你的签里写的是：每一步都算数。',
+      keys: ['手头', '踏实', '稳住'],
+      ten: '十年后的你，大概还是那个先做事再说话的人。',
+      bonus: '满签 · 小印多送一句：山不奖励走得快的人，奖励一直走的人——你已经在走了。',
+      lucky: ['岩灰', '午后', '一双走旧的鞋']
+    },
+    {
+      id: 'field', theme: 'field', glyph: '野', name: '麦浪追风人', code: 'WIND CHASER',
+      essence: '把日子过成风的人',
+      poem: ['你不太喜欢被谁点名，', '更爱把自己交给风。', '别怕走远，', '麦浪会替你认路。'],
+      read: '你不太喜欢被谁点名，一闻到风的味道就想出发。别人说你漂，其实你只是不肯把日子过成同一天。签里说：风不欠你一个目的地，可你欠自己一次出发。',
+      keys: ['出发', '自由', '心气'],
+      ten: '十年后的你，应该还是说走就走、但记得带伞的人。',
+      bonus: '满签 · 小印多送一句：风不欠你一个目的地，可你欠自己一次出发。',
+      lucky: ['麦金', '起风的下午', '一张车票']
+    },
+    {
+      id: 'blank', theme: 'stars', glyph: '白', name: '留白旅人', code: 'BLANK TRAVELER',
+      essence: '什么都没写，也是一种回答',
+      poem: ['你把这封信留成了空白，', '像雪地，还没落下第一行。', '不必急着填满，', '想写的哪天，再来。'],
+      read: '你把这封信留成了空白，像雪地还没落下第一行。不必急着填满——想写的哪天，再来。小印会替你留着笔。',
+      keys: ['留白', '雪地', '慢慢来'],
+      ten: '十年后的你，也许会庆幸这一天没有替当时的自己乱写。',
+      bonus: '',
+      lucky: ['雪白', '现在', '一支笔']
+    }
+  ];
+  var TYPE_BY_ID = {};
+  TYPE_DEFS.forEach(function (t) { TYPE_BY_ID[t.id] = t; });
+
+  /* ============================ 词表（权重 1–3） ============================ */
+  var LEX = {
+    star: [['星空', 2], ['星星', 2], ['星', 1], ['银河', 3], ['宇宙', 2], ['夜空', 2], ['夜', 1], ['失眠', 1], ['梦', 2], ['想象', 2], ['如果', 2], ['会不会', 1], ['有一天', 2], ['天空', 1], ['云', 1], ['月亮', 2], ['平行世界', 3], ['好奇', 2], ['童话', 2], ['漫画', 1], ['光年', 2], ['窗外', 1], ['为什么', 1], ['也许', 1], ['望着', 1], ['问题', 1], ['屋顶', 2], ['晚上', 1], ['凌晨', 1]],
+    tide: [['记得', 3], ['记住', 2], ['想起', 2], ['想念', 3], ['舍不得', 3], ['怀念', 2], ['味道', 2], ['好吃', 1], ['香', 1], ['妈妈', 2], ['爸爸', 2], ['爸妈', 2], ['奶奶', 2], ['爷爷', 2], ['外婆', 2], ['外公', 2], ['阿姨', 2], ['回家', 2], ['家', 1], ['朋友', 2], ['猫', 2], ['狗', 2], ['哭', 2], ['眼泪', 3], ['笑', 1], ['喜欢', 2], ['爱', 2], ['拥抱', 2], ['温度', 2], ['小时候', 3], ['那年', 2], ['傍晚', 2], ['巷子', 2], ['楼下', 1], ['声音', 1], ['下雨', 1], ['雨', 1], ['委屈', 2], ['谢谢', 1], ['陪我', 2], ['饭', 1], ['晚饭', 2], ['吃饭', 2], ['冰棍', 1], ['开心', 2], ['高兴', 2], ['难过', 2], ['累', 2], ['停下来', 1], ['闺女', 2], ['儿子', 2], ['孩子', 1], ['那天', 2], ['心', 1]],
+    light: [['希望', 3], ['期待', 3], ['相信', 2], ['想要', 2], ['以后', 2], ['未来', 3], ['明天', 2], ['一定', 2], ['愿望', 3], ['愿', 2], ['祝福', 2], ['加油', 2], ['成为', 2], ['长大', 2], ['梦想', 2], ['打算', 2], ['计划', 1], ['准备', 1], ['等', 1], ['好消息', 3], ['光', 1], ['太阳', 1], ['早晨', 1], ['早上', 1], ['开始', 1], ['憧憬', 3], ['盼', 3], ['生活', 1]],
+    stone: [['正在', 1], ['完成', 3], ['做完', 2], ['工作', 2], ['上班', 2], ['加班', 2], ['考试', 2], ['学习', 2], ['写', 1], ['读', 1], ['跑步', 2], ['锻炼', 2], ['一步一步', 2], ['一步步', 2], ['坚持', 3], ['今天', 1], ['现在', 1], ['此刻', 2], ['赶', 2], ['忙', 2], ['攒', 2], ['存', 1], ['认真', 2], ['踏实', 2], ['早起', 1], ['早睡', 2], ['收摊', 2], ['做饭', 1], ['简历', 2], ['努力', 2], ['路上', 1], ['别急', 1]],
+    field: [['旅行', 3], ['出发', 3], ['远方', 3], ['海', 2], ['自由', 3], ['一个人', 2], ['世界', 2], ['去看', 2], ['走', 1], ['逃离', 2], ['辞职', 2], ['冒险', 3], ['闯', 2], ['外面', 1], ['流浪', 2], ['机票', 2], ['草原', 2], ['沙漠', 2], ['出国', 2], ['风', 1], ['探索', 2], ['试试', 1], ['山', 1], ['山顶', 2], ['出门', 1], ['远门', 2], ['换个', 1], ['陌生', 2], ['很远', 1], ['看海', 2], ['第一次', 1]]
+  };
+
+  /* ============================ 签语种子（四选一，可改） ============================ */
+  var SEEDS = {
+    now: [
+      { t: '此刻，我正在赶一件想完成的事。' },
+      { t: '此刻，我刚停下来，忽然很想念一个很久没见的人。' },
+      { t: '此刻，我在等一个好消息，心里已经先高兴起来了。' },
+      { t: '此刻，我望着窗外，脑子里跑着一整个宇宙。' }
+    ],
+    memory: [
+      { t: '我想记住妈妈在厨房叫我的那一声。' },
+      { t: '我想记住那年夏天，和朋友在楼下分一根冰棍。' },
+      { t: '我想记住第一次一个人出远门，车窗外的风。' },
+      { t: '我想记住小时候躺在屋顶上，数星星的那个晚上。' }
+    ],
+    question: [
+      { t: '十年后的你，过上你想要的生活了吗？' },
+      { t: '十年后的你，还会记得今天这间屋子和窗外的风吗？' },
+      { t: '十年后的你，还在为同一个问题失眠吗？' },
+      { t: '十年后的你，敢不敢一个人去很远的地方？' }
+    ],
+    wish: [
+      { t: '别急，一步一步来，你已经在路上了。' },
+      { t: '先平安，再开心，记得好好吃饭。' },
+      { t: '愿你仍有梦，仍敢相信明天。' },
+      { t: '去看看海吧，别把自己困在原地。' }
+    ],
+    sign: [
+      { t: '此刻的我' },
+      { t: '一个还没想好名字的人' },
+      { t: '还在路上的人' },
+      { t: '十年后的你的老朋友' }
+    ]
+  };
+
+  /* ============================ 小印的台词 ============================ */
+  var INTRO = {
+    now: '第一签 · 此刻。别想太久——此刻你手边正在发生什么，就写什么。',
+    memory: '第二签 · 记忆。有一件很小的事，你希望十年后的自己还记得。',
+    question: '第三签 · 想问的。把最想问他的那句话，直接问出来。',
+    wish: '第四签 · 想说的。说一句最想让十年后的他记得的话。',
+    sign: '最后一签 · 落款。留个名字，或者一个你愿意认领的称呼。'
+  };
+  var NEUTRAL = {
+    now: ['嗯，我听见了。此刻的你，就是这个样子。', '好，这一笔我收下了。', '我知道了。现在，我们把这一页翻过去。'],
+    memory: ['嗯……刚才有一秒，我也跟着安静了。', '记住这件小事，是有原因的。', '好，这一格我会替你压平放好。'],
+    question: ['好问题。我把它原样留给十年后的你。', '嗯，这句我替你折好，放在信封最里面。', '我把这个问题念了一遍——十年后的他听见了。'],
+    wish: ['我听见了。这句会撑你很久。', '好，我替你朝着十年后念了一遍。', '这一句，就是信的骨头。'],
+    skip: ['留白也是回答。这一格我先替你空着。', '嗯，不想写就不写。空着也成立。']
+  };
+  var RULES = [
+    { re: /猫|狗/, expr: 'happy', lines: ['喵——它是不是又在你脚边转了一圈？', '猫和狗都记得谁对它好。你也是那种人。', '嗯，会照顾小生命的人，心都软。'] },
+    { re: /妈妈|爸爸|爸妈|奶奶|爷爷|外婆|外公|闺女|儿子|老妈|老爸/, expr: 'happy', lines: ['家人这两个字，我一听就放轻了声音。', '嗯……被谁这样叫过，是很难忘的。', '家人啊，是最不好写、也最不会忘的那一签。'] },
+    { re: /吃|饭|面|奶茶|火锅|冰棍|糖|水果|晚饭|雪糕/, expr: 'happy', lines: ['说到吃的，签筒都轻轻响了一下。', '记住这个味道——十年后的你可能正需要它。', '嗯，热的东西最能把人留住。'] },
+    { re: /考试|学习|作业|论文|工作|加班|简历|面试|项目|生意|上班|做题|汇报/, expr: 'think', lines: ['嗯，手头的事，我先不催你。', '忙的时候还愿意写这封信，已经很难得。', '这一签，我闻到了墨水和熬夜的味道。'] },
+    { re: /海|旅行|出发|远方|草原|机票|外面|山顶|沙漠/, expr: 'happy', lines: ['风从很远的地方吹过来了。', '你一写到这些，句子都变轻了。', '好，我把这阵风替你收进签筒。'] },
+    { re: /夜|星|梦|月亮|失眠|睡不着|宇宙/, expr: 'mystery', lines: ['嘘——夜里说的话，星星都会记下。', '嗯，我听见有一点很轻的叹息。', '这一签很安静，像凌晨三点的窗。'] },
+    { re: /爱|喜欢|朋友|想念|记得|舍不得|拥抱/, expr: 'happy', lines: ['嗯，这一句有温度。', '被人惦记着，是很好的签。', '我听见你声音软了一下。'] },
+    { re: /累|难过|哭|委屈|害怕|压力|焦虑|撑不住/, expr: 'think', lines: ['嗯……先别急着好起来。', '这句话很重，我替你放轻一点拿。', '辛苦的人，也值得被自己记得。'] },
+    { re: /希望|以后|未来|愿望|愿|成为|想要|梦想/, expr: 'normal', lines: ['嗯，未来这两个字，从你嘴里说出来是真的。', '好，这一句我替十年后的你收好。', '有愿望的人，签会亮一点。'] }
+  ];
+  var DAILY_DO = [
+    '宜：把想说的话写下来；忌：替十年后的自己着急。',
+    '宜：早点睡；忌：在夜里翻旧账。',
+    '宜：出门走一段路；忌：把答案交给别人。',
+    '宜：吃一顿热饭；忌：把“来得及”当成必须。',
+    '宜：给一个人发消息；忌：假装没事。',
+    '宜：把桌角收干净；忌：同时开五件事。',
+    '宜：抬头看看天；忌：反复读三年前的聊天记录。'
+  ];
+  var MOOD_ICON = { normal: '✦', think: '…', happy: '♪', mystery: '☾' };
+
+  /* ============================ 纯逻辑 ============================ */
+  function hashStr(s) {
+    var h = 2166136261; s = String(s == null ? '' : s);
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function pick(arr, seed) { return arr[hashStr(seed) % arr.length]; }
+  function normText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function normalize(answers) {
+    var a = answers || {}, out = {};
+    CORE.concat(['sign']).forEach(function (k) { out[k] = normText(a[k]); });
+    return out;
+  }
+  function signature(answers) {
+    var a = normalize(answers);
+    return CORE.map(function (k) { return a[k]; }).join('\u0001');
+  }
+  function clampDim(v) { return Math.max(18, Math.min(100, v)); }
+  function snippetAround(text, word) {
+    var i = text.indexOf(word); if (i < 0) return text.slice(0, 26);
+    var s = Math.max(0, i - 9), e = Math.min(text.length, i + word.length + 9);
+    return (s > 0 ? '…' : '') + text.slice(s, e) + (e < text.length ? '…' : '');
+  }
+
+  /* 核心：由四句原话算出五维与一型。纯函数，同样的话永远得到同样的签。 */
+  function analyze(answers) {
+    var a = normalize(answers);
+    var filled = CORE.filter(function (k) { return a[k]; }).length;
+    var raw = { star: 0, tide: 0, light: 0, stone: 0, field: 0 };
+    var evidence = [];
+    CORE.forEach(function (step) {
+      var text = a[step]; if (!text) return;
+      DIM_DEFS.forEach(function (d) {
+        LEX[d.id].forEach(function (pair) {
+          var w = pair[0], wt = pair[1];
+          if (text.indexOf(w) >= 0) {
+            raw[d.id] += wt;
+            evidence.push({ dim: d.id, word: w, w: wt, step: step, snippet: snippetAround(text, w) });
+          }
+        });
+      });
+    });
+    var values = {};
+    var mode, typeId;
+    if (filled === 0) {
+      mode = 'blank'; typeId = 'blank';
+      DIM_DEFS.forEach(function (d) { values[d.id] = 18; });
+    } else if (evidence.length === 0) {
+      /* 没命中一个词：按这段话的指纹展开五维——仍是确定性的、可复核的 */
+      mode = 'hash';
+      var sig0 = signature(a), h = hashStr('fingerprint|' + sig0);
+      DIM_DEFS.forEach(function (d, i) { values[d.id] = 34 + ((h >>> (i * 4)) % 56); });
+      typeId = TYPE_ORDER[0];
+      var best = -1;
+      TYPE_ORDER.forEach(function (id) { if (values[id] > best) { best = values[id]; typeId = id; } });
+    } else {
+      mode = 'lex';
+      DIM_DEFS.forEach(function (d) { values[d.id] = clampDim(30 + raw[d.id] * 7); });
+      typeId = TYPE_ORDER[0];
+      var top = -1;
+      TYPE_ORDER.forEach(function (id) { if (values[id] > top) { top = values[id]; typeId = id; } });
+    }
+    var dims = DIM_DEFS.map(function (d) {
+      return { id: d.id, label: d.label, sub: d.sub, full: d.full, value: values[d.id], raw: raw[d.id] || 0 };
+    });
+    evidence.sort(function (x, y) { return (y.w - x.w) || (CORE.indexOf(x.step) - CORE.indexOf(y.step)); });
+    return {
+      sig: signature(a), filled: filled, full: filled === 4, mode: mode,
+      dims: dims, type: TYPE_BY_ID[typeId], top: typeId,
+      evidence: evidence, totalHits: evidence.length
+    };
+  }
+
+  /* 小印对每一句的接话：先问“这句话里有什么”，再固定地挑一句（同一句话永远同一句回应）。 */
+  function react(step, text) {
+    text = String(text || '');
+    for (var i = 0; i < RULES.length; i++) {
+      if (RULES[i].re.test(text)) return { line: pick(RULES[i].lines, step + '|' + text), expr: RULES[i].expr, rule: i };
+    }
+    var pool = NEUTRAL[step] || NEUTRAL.now;
+    return { line: pick(pool, step + '|' + text), expr: 'normal', rule: -1 };
+  }
+
+  /* 今日时空签：按日期算，同一天同一签 */
+  function dailySign(iso) {
+    iso = String(iso || '');
+    var h = hashStr('daily|' + iso);
+    var id = TYPE_ORDER[h % TYPE_ORDER.length];
+    return { iso: iso, type: TYPE_BY_ID[id], doLine: DAILY_DO[(h >>> 8) % DAILY_DO.length] };
+  }
+
+  function dimFull(id) { return (DIM_BY_ID[id] || { full: id }).full; }
+
+  /* ============================ 浏览器界面层 ============================ */
+  var UI = { inited: false, lastStep: -1, curStepId: '', revealed: false, revealSig: '', modalRes: null, modalFrom: 'review', sayTimer: null, sayToken: 0, daily: null, dailyIso: '', dailyRevealed: false };
+
+  var AVA_SVG = '<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    '<path d="M36 3 L56 26 Q36 21 16 26 Z" fill="#5b3f9e"/>' +
+    '<path d="M9 27 Q36 19 63 27 Q36 34 9 27 Z" fill="#7152bd"/>' +
+    '<circle cx="36" cy="7" r="3.2" fill="#ffd166"/>' +
+    '<ellipse cx="36" cy="42" rx="19" ry="17" fill="#fff2f5" stroke="#eed3da" stroke-width="1.1"/>' +
+    '<path d="M17 41 Q19 25 36 25 Q53 25 55 41 Q48 31 37 32 Q25 31 17 41 Z" fill="#ffb3c7"/>' +
+    '<ellipse class="o-eye" cx="29" cy="43" rx="3.4" ry="4.2" fill="#3b2a4a"/>' +
+    '<ellipse class="o-eye" cx="43" cy="43" rx="3.4" ry="4.2" fill="#3b2a4a"/>' +
+    '<circle cx="30.3" cy="41.4" r="1.25" fill="#fff"/><circle cx="44.3" cy="41.4" r="1.25" fill="#fff"/>' +
+    '<ellipse cx="24" cy="49" rx="3" ry="1.6" fill="#ff9fb6" opacity=".55"/><ellipse cx="48" cy="49" rx="3" ry="1.6" fill="#ff9fb6" opacity=".55"/>' +
+    '<path class="o-mouth" d="M32.5 50 Q36 53 39.5 50" fill="none" stroke="#a05a6e" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M58 30 l1.5 3.2 3.5 .5 -2.5 2.5 .6 3.5 -3.1 -1.6 -3.1 1.6 .6 -3.5 -2.5 -2.5 3.5 -.5Z" fill="#ffd166"/>' +
+    '</svg>';
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function setText(id, text) { var el = byId(id); if (el) el.textContent = text; }
+  function logEvent(kind, detail) { try { if (window.SAIG33 && window.SAIG33.log) window.SAIG33.log(kind, detail || ''); } catch (e) {} }
+
+  /* ---------- 小印说话（打字机） ---------- */
+  function say(text, mood) {
+    var el = byId('oracleSay'); if (!el) return;
+    var line = byId('oracleLine');
+    mood = mood || 'normal';
+    if (line) { line.setAttribute('data-mood', mood); line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop'); }
+    var mEl = byId('oracleMood'); if (mEl) mEl.textContent = MOOD_ICON[mood] || MOOD_ICON.normal;
+    el.setAttribute('data-line', text);
+    var token = ++UI.sayToken;
+    var reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    if (reduce || text.length > 90) { el.textContent = text; return; }
+    el.textContent = '';
+    var i = 0;
+    (function tick() {
+      if (token !== UI.sayToken) return;
+      i++; el.textContent = text.slice(0, i);
+      if (i < text.length) setTimeout(tick, 20);
+    })();
+  }
+
+  /* ---------- 写信页：灵力条 / 签语种子 ---------- */
+  function renderMana(ans) {
+    var n = 0; CORE.forEach(function (k) { if (String(ans[k] || '').trim()) n++; });
+    var pct = n * 25;
+    var fill = byId('oracleManaFill'); if (fill) fill.style.width = pct + '%';
+    var txt = byId('oracleManaTxt'); if (txt) txt.textContent = pct + '%';
+    var row = byId('oracleMana'); if (row) { row.setAttribute('data-pct', String(pct)); row.classList.toggle('full', pct === 100); }
+  }
+  function syncSeed(current) {
+    var list = byId('oracleSeedsList'); if (!list) return;
+    var cur = String(current || '').trim();
+    var anyOn = false;
+    Array.prototype.forEach.call(list.querySelectorAll('.seed-chip'), function (b) {
+      var i = Number(b.getAttribute('data-seed')); var seed = (SEEDS[UI.curStepId] || [])[i];
+      var on = !!seed && seed.t === cur;
+      if (on) anyOn = true;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var note = byId('oracleSeedsNote');
+    if (note) note.textContent = cur && !anyOn ? '✍ 这句是你自己的话' : (anyOn ? '✎ 借你一句开头，不合意就改' : '');
+  }
+  function renderSeeds(id, current) {
+    UI.curStepId = id;
+    var box = byId('oracleSeeds'), list = byId('oracleSeedsList');
+    var seeds = SEEDS[id] || [];
+    if (!box || !list) return;
+    box.hidden = !seeds.length;
+    list.innerHTML = seeds.map(function (s, i) {
+      return '<button type="button" class="seed-chip" data-seed="' + i + '" aria-pressed="false"><b>' + '甲乙丙丁'.charAt(i) + '</b><span>' + esc(s.t) + '</span></button>';
+    }).join('');
+    syncSeed(current);
+  }
+  function onSeedClick(ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.seed-chip') : null;
+    if (!b || !UI.curStepId) return;
+    var seed = (SEEDS[UI.curStepId] || [])[Number(b.getAttribute('data-seed'))];
+    var inp = byId('chatInput'); if (!inp || !seed) return;
+    inp.value = seed.t;
+    try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    try { inp.focus(); inp.setSelectionRange(seed.t.length, seed.t.length); } catch (e) {}
+    syncSeed(seed.t);
+    var line = byId('oracleLine');
+    if (line) { line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop'); }
+  }
+
+  /* ---------- 写信页：每答一句，小印接一句 ---------- */
+  function onChat() {
+    if (!hasDoc) return; ensureInit();
+    var S = window.SAIG33, C = window.CapsuleCore; if (!S || !C) return;
+    var st = S.state(); var step = Math.max(0, Math.min(4, st.step | 0));
+    var sid = C.STEPS[step].id;
+    var ans = S.answers() || {};
+    var prevJust = (UI.lastStep >= 0 && step === UI.lastStep + 1);
+    UI.lastStep = step;
+    var exBox = byId('chatExBox'); if (exBox) exBox.hidden = true;
+    renderSeeds(sid, ans[sid] || '');
+    renderMana(ans);
+    var intro = INTRO[sid] || '';
+    clearTimeout(UI.sayTimer);
+    if (prevJust) {
+      var pid = C.STEPS[step - 1].id; var pt = String(ans[pid] || '').trim();
+      var r = pt ? react(pid, pt) : { line: pick(NEUTRAL.skip, pid + '|'), expr: 'think' };
+      say(r.line, r.expr);
+      UI.sayTimer = setTimeout(function () {
+        var cur = S.state(); if (cur.view === 'chat' && (cur.step | 0) === step) say(intro, step === 4 ? 'happy' : 'normal');
+      }, 2300);
+    } else {
+      say(intro, step === 4 ? 'happy' : 'normal');
+    }
+  }
+
+  /* ---------- 审核页：解签入口 + 已翻开的签 ---------- */
+  function miniHTML(res) {
+    var t = res.type;
+    var curTheme = (window.SAIG33 && window.SAIG33.state) ? window.SAIG33.state().theme : '';
+    return '<div class="om-top"><span class="om-glyph">' + esc(t.glyph) + '</span><div class="om-id"><b class="om-name">' + esc(t.name) + '</b><span class="om-code">' + esc(t.code) + '</span><span class="om-ess">' + esc(t.essence) + '</span></div></div>' +
+      '<p class="om-poem">' + esc(t.poem[0]) + '<br>' + esc(t.poem[1]) + '</p>' +
+      '<p class="om-keys">' + t.keys.map(function (k) { return '<span>#' + esc(k) + '</span>'; }).join('') + '</p>' +
+      '<div class="om-acts"><button class="btn btn-line btn-sm" type="button" id="btnOracleReopen">重看签面与推演依据 →</button>' +
+      (curTheme && curTheme !== t.theme ? '<button class="linklike" type="button" id="btnMiniTheme">用这支签的画当卡面 →</button>' : '') + '</div>';
+  }
+  function onReview() {
+    if (!hasDoc) return; ensureInit();
+    var S = window.SAIG33; if (!S) return;
+    var block = byId('oracleBlock'); if (!block) return;
+    var a = S.answers() || {}; var sig = signature(a);
+    if (UI.revealed && UI.revealSig !== sig) UI.revealed = false;
+    var teaser = byId('oracleTeaser'), mini = byId('oracleMini');
+    if (!teaser || !mini) return;
+    if (!UI.revealed) {
+      teaser.hidden = false; mini.hidden = true;
+      var filled = CORE.filter(function (k) { return String(a[k] || '').trim(); }).length;
+      var tEl = byId('oracleTeaserText');
+      if (tEl) tEl.textContent = filled === 0
+        ? '四句都留白了也没关系——小印会给你一支「留白签」。'
+        : (filled < 4 ? '还差 ' + (4 - filled) + ' 句就能摇一支完整的签；现在也可以先摇。' : '五句已经写完。摇一支时空签，看看十年后的你，是哪一种人。');
+      return;
+    }
+    var res = analyze(a); UI.modalRes = res;
+    teaser.hidden = true; mini.hidden = false;
+    mini.innerHTML = miniHTML(res);
+    var btn = byId('btnOracleReopen'); if (btn) btn.onclick = function () { openSign({ reveal: true, from: 'review' }); };
+    var tb = byId('btnMiniTheme'); if (tb) tb.onclick = function () { useTheme(res.type.theme); };
+  }
+
+  /* ---------- 结果页：解签小条 ---------- */
+  function onResult() {
+    if (!hasDoc) return; ensureInit();
+    var S = window.SAIG33; if (!S) return;
+    var box = byId('oracleResult'); if (!box) return;
+    var a = S.resultAnswers ? S.resultAnswers() : null; if (!a) a = S.answers() || {};
+    var res = analyze(a); var t = res.type;
+    box.hidden = false;
+    box.innerHTML = '<div class="or-head"><span class="or-tag">🔮 小印的解签</span><b class="or-name">' + esc(t.name) + '</b><span class="or-code">' + esc(t.code) + '</span></div>' +
+      '<p class="or-ess">' + esc(t.essence) + '</p>' +
+      '<p class="or-line">「' + esc(t.poem[0]) + '」</p>' +
+      '<button class="linklike" type="button" id="orResultOpen">重看签面与推演依据 →</button>';
+    var btn = byId('orResultOpen'); if (btn) btn.onclick = function () { openSign({ reveal: true, from: 'result' }); };
+  }
+
+  /* ---------- 开签 / 翻签 ---------- */
+  function fillSign(res) {
+    var t = res.type;
+    setText('sfGlyph', '?'); setText('sbGlyph', t.glyph); setText('sbName', t.name); setText('sbCode', t.code); setText('sbEssence', t.essence);
+    setText('oracleHeadline', t.name + ' · ' + t.code);
+    setText('oraclePoem', t.poem.join('\n'));
+    setText('oracleRead', t.read);
+    var keys = byId('oracleKeys'); if (keys) keys.innerHTML = t.keys.map(function (k) { return '<span>#' + esc(k) + '</span>'; }).join('');
+    setText('oracleTen', '十年后：' + t.ten);
+    var bonus = byId('oracleBonus'); if (bonus) { bonus.hidden = !res.full; bonus.textContent = res.full ? t.bonus : ''; }
+    var dims = byId('oracleDims');
+    if (dims) dims.innerHTML = res.dims.map(function (d) { return '<li><b>' + esc(d.full) + '</b><span class="dbar"><i style="width:' + d.value + '%"></i></span><em>' + d.value + '</em></li>'; }).join('');
+    var basis = byId('oracleBasisBody'); if (basis) basis.innerHTML = basisHTML(res);
+    var tb = byId('btnSignTheme');
+    if (tb) {
+      var view = window.SAIG33.state().view;
+      tb.hidden = !(view === 'review' && window.SAIG33.state().theme !== t.theme);
+      tb.disabled = false;
+      tb.textContent = '用这支签的画当卡面 →';
+    }
+  }
+  function basisHTML(res) {
+    if (res.mode === 'blank') return '<p>四句都留白了，所以小印没有算任何一维——这支签只属于“还没写”的你。</p>';
+    if (res.mode === 'hash') return '<p>你写的字没有命中词表里的词，小印改用你这段话的“指纹”抽签：同一段话，永远得到同一支签；五维数值也由这串指纹展开。纯本地计算，换个词就会变。</p>';
+    var html = '<p>词表命中 ' + res.totalHits + ' 处；每处按权重加分，五维 = 30 + 权重×7（封顶 100）。分最高的一维，就是你的签。</p>';
+    if (res.evidence.length) {
+      html += '<ul class="basis-list">' + res.evidence.slice(0, 16).map(function (ev) {
+        return '<li><b>' + esc(dimFull(ev.dim)) + ' +' + ev.w + '</b><span>「' + esc(ev.word) + '」</span><em>' + esc(STEP_LABEL[ev.step] || '') + '：' + esc(ev.snippet) + '</em></li>';
+      }).join('') + '</ul>';
+      if (res.evidence.length > 16) html += '<p>其余 ' + (res.evidence.length - 16) + ' 处已计入，这里只展示权重最高的 16 条。</p>';
+    }
+    return html;
+  }
+  function drawRadar(res) {
+    var cv = byId('oracleRadar'); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'); var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2 + 8, R = Math.min(W, H) * 0.34;
+    ctx.clearRect(0, 0, W, H);
+    var ang = function (i) { return -Math.PI / 2 + i * 2 * Math.PI / 5; };
+    var ring, i, x, y, r;
+    for (ring = 1; ring <= 4; ring++) {
+      ctx.beginPath();
+      for (i = 0; i < 5; i++) { r = R * ring / 4; x = cx + Math.cos(ang(i)) * r; y = cy + Math.sin(ang(i)) * r; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+      ctx.closePath();
+      ctx.strokeStyle = ring === 4 ? 'rgba(123,92,196,.55)' : 'rgba(123,92,196,.18)'; ctx.lineWidth = ring === 4 ? 3 : 2; ctx.stroke();
+    }
+    for (i = 0; i < 5; i++) {
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang(i)) * R, cy + Math.sin(ang(i)) * R);
+      ctx.strokeStyle = 'rgba(123,92,196,.22)'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.beginPath();
+    res.dims.forEach(function (d, k) { var rr = R * Math.max(0, Math.min(100, d.value)) / 100; var px = cx + Math.cos(ang(k)) * rr, py = cy + Math.sin(ang(k)) * rr; if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(123,92,196,.26)'; ctx.fill();
+    ctx.strokeStyle = '#7b5cc4'; ctx.lineWidth = 5; ctx.join = 'round'; ctx.stroke();
+    res.dims.forEach(function (d, k) {
+      var rr = R * Math.max(0, Math.min(100, d.value)) / 100;
+      ctx.beginPath(); ctx.arc(cx + Math.cos(ang(k)) * rr, cy + Math.sin(ang(k)) * rr, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#7b5cc4'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke();
+    });
+    ctx.font = '700 34px "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.textBaseline = 'middle';
+    res.dims.forEach(function (d, k) {
+      var lx = cx + Math.cos(ang(k)) * (R + 50), ly = cy + Math.sin(ang(k)) * (R + 44);
+      var ca = Math.cos(ang(k));
+      ctx.textAlign = Math.abs(ca) < 0.15 ? 'center' : (ca > 0 ? 'left' : 'right');
+      ctx.fillStyle = '#4a3a6b';
+      ctx.fillText(d.label + ' ' + d.value, lx, ly);
+    });
+  }
+  function revealInfo(res) {
+    var info = byId('oracleInfo'); if (info) info.hidden = false;
+    var more = byId('oracleMore'); if (more) more.hidden = false;
+    var tip = byId('oracleFlipTip'); if (tip) tip.hidden = true;
+    var flip = byId('signFlip'); if (flip) { flip.disabled = true; flip.setAttribute('aria-label', '时空签已翻开'); }
+    drawRadar(res);
+    UI.revealed = true; UI.revealSig = res.sig;
+    logEvent('翻开时空签', res.type.name + ' · ' + res.type.code);
+    try { if (window.SAIG33.state().view === 'review') onReview(); } catch (e) {}
+  }
+  function flipSign() {
+    var flip = byId('signFlip'); if (!flip || flip.classList.contains('flipped')) return;
+    var res = UI.modalRes; if (!res) return;
+    flip.classList.add('flipped'); flip.disabled = true;
+    var tip = byId('oracleFlipTip'); if (tip) tip.textContent = '……';
+    logEvent('摇签', '翻开');
+    setTimeout(function () {
+      var m = byId('oracleModal'); if (!m || m.hidden) return;
+      revealInfo(res);
+    }, 640);
+  }
+  function openSign(opts) {
+    opts = opts || {};
+    if (!hasDoc) return; ensureInit();
+    var S = window.SAIG33; if (!S) return;
+    var from = opts.from || (S.state().view === 'result' ? 'result' : 'review');
+    var a = (from === 'result' && S.resultAnswers) ? (S.resultAnswers() || S.answers() || {}) : (S.answers() || {});
+    var res = analyze(a);
+    UI.modalRes = res; UI.modalFrom = from;
+    fillSign(res);
+    var modal = byId('oracleModal'); if (!modal) return;
+    modal.hidden = false;
+    document.documentElement.classList.add('oracle-modal-open');
+    var flip = byId('signFlip');
+    if (flip) { flip.classList.remove('flipped'); flip.disabled = false; flip.setAttribute('aria-label', '翻开时空签'); }
+    var info = byId('oracleInfo'); if (info) info.hidden = true;
+    var more = byId('oracleMore'); if (more) more.hidden = true;
+    var tip = byId('oracleFlipTip'); if (tip) { tip.hidden = false; tip.textContent = '摇一摇 —— 点一下签面'; }
+    if (opts.reveal) {
+      if (flip) { flip.classList.add('flipped'); flip.disabled = true; }
+      revealInfo(res);
+    } else {
+      logEvent('开签筒', '已写 ' + res.filled + ' / 4 句');
+      try { if (flip) flip.focus(); } catch (e) {}
+    }
+    modal.scrollTop = 0;
+  }
+  function closeSign() {
+    var modal = byId('oracleModal'); if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('oracle-modal-open');
+    try { if (window.SAIG33 && window.SAIG33.state().view === 'review') onReview(); } catch (e) {}
+  }
+  function useTheme(id) {
+    var S = window.SAIG33; if (!S || !S.setTheme) return;
+    if (!S.setTheme(id)) return;
+    var tb = byId('btnSignTheme'); if (tb) { tb.textContent = '已换成这支签的画 ✓'; tb.disabled = true; tb.hidden = false; }
+    var mb = byId('btnMiniTheme'); if (mb) mb.hidden = true;
+    logEvent('换卡面', id);
+  }
+  function downloadSignPng() {
+    var res = UI.modalRes; if (!res) return;
+    var D = window.CapsuleCard; if (!D || !D.drawSignCard) return;
+    var S = window.SAIG33;
+    var a = (UI.modalFrom === 'result' && S.resultAnswers) ? (S.resultAnswers() || {}) : (S.answers() || {});
+    var created = (window.CapsuleCore && window.CapsuleCore.todayISO) ? window.CapsuleCore.todayISO() : '';
+    var cv = document.createElement('canvas');
+    var data = { res: res, createdAt: created, sign: normText(a.sign) || '此刻的我', sample: !!(S.state && S.state().sample) };
+    try { D.drawSignCard(cv, data, { scale: 2 }); } catch (e) { return; }
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      window.__lastSignBlob = blob;
+      var name = '时空人格签-' + res.type.name + '-' + String(created).replace(/-/g, '') + '.png';
+      var link = document.createElement('a'); var u = URL.createObjectURL(blob); link.href = u; link.download = name;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(u); } catch (e) {} }, 2000);
+      logEvent('下载签卡', res.type.name + ' · ' + res.type.code + ' · 1800×2520');
+    }, 'image/png');
+  }
+
+  /* ---------- 首页：今日时空签 ---------- */
+  function paintDaily() {
+    var d = UI.daily; if (!d) return;
+    var txt = byId('oracleDailyText'), btn = byId('oracleDailyDraw'), poem = byId('oracleDailyPoem');
+    if (!txt) return;
+    if (!UI.dailyRevealed) {
+      txt.textContent = '小印每天替你抽一支签——同一天、同一台设备，签不变。';
+      if (btn) btn.textContent = '看今天的签 →';
+      if (poem) poem.hidden = true;
+    } else {
+      txt.innerHTML = '今天是 <b>' + esc(d.type.name) + '</b>——' + esc(d.type.essence) + '。' + esc(d.doLine);
+      if (btn) btn.hidden = true;
+      if (poem) { poem.hidden = false; poem.textContent = '「' + d.type.poem[0] + '」「' + d.type.poem[1] + '」'; }
+    }
+  }
+  function renderDaily() {
+    if (!byId('oracleDaily')) return;
+    var iso = (window.CapsuleCore && window.CapsuleCore.todayISO) ? window.CapsuleCore.todayISO() : '';
+    UI.daily = dailySign(iso); UI.dailyIso = iso;
+    var today = ''; try { today = localStorage.getItem('saig33.oracle.daily') || ''; } catch (e) {}
+    UI.dailyRevealed = !!iso && today === iso;
+    paintDaily();
+  }
+
+  /* ---------- 绑定（幂等，可在任意入口首次调用） ---------- */
+  function ensureInit() {
+    if (!hasDoc || UI.inited) return;
+    if (!document.body) return;
+    UI.inited = true;
+    var on = function (id, fn) { var el = byId(id); if (el) el.addEventListener('click', fn); };
+    on('signFlip', flipSign);
+    on('oracleClose', closeSign);
+    on('btnOracleOpen', function () { openSign({ reveal: false, from: 'review' }); });
+    on('btnOracleReopen', function () { openSign({ reveal: true, from: 'review' }); });
+    on('btnSignPng', downloadSignPng);
+    on('btnSignTheme', function () { useTheme(UI.modalRes ? UI.modalRes.type.theme : ''); });
+    on('btnOracleUse', closeSign);
+    on('oracleDailyDraw', function () {
+      if (UI.dailyRevealed || !UI.daily) return;
+      UI.dailyRevealed = true;
+      try { localStorage.setItem('saig33.oracle.daily', UI.dailyIso); } catch (e) {}
+      paintDaily();
+      logEvent('今日时空签', UI.daily.type.name);
+    });
+    var list = byId('oracleSeedsList'); if (list) list.addEventListener('click', onSeedClick);
+    var modal = byId('oracleModal'); if (modal) modal.addEventListener('click', function (ev) { if (ev.target === modal) closeSign(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' || ev.key === 'Esc') { var m = byId('oracleModal'); if (m && !m.hidden) closeSign(); }
+    });
+    var ava = byId('oracleAva'); if (ava) ava.innerHTML = AVA_SVG;
+    renderDaily();
+  }
+
+  function initDom() {
+    var run = function () { try { ensureInit(); } catch (e) { if (window.console) console.error('[oracle] init', e); } };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  }
+
+  var api = {
+    version: '1.0.0',
+    DIM_DEFS: DIM_DEFS, TYPES: TYPE_BY_ID, TYPE_ORDER: TYPE_ORDER, SEEDS: SEEDS, DAILY_DO: DAILY_DO,
+    analyze: analyze, react: react, dailySign: dailySign, hashStr: hashStr, signature: signature, normalize: normalize
+  };
+  if (hasDoc) {
+    api.onChat = onChat; api.onReview = onReview; api.onResult = onResult;
+    api.openSign = openSign; api.closeSign = closeSign; api.dailySignNow = function () { return UI.daily; };
+    try { initDom(); } catch (e) { if (window.console) console.error('[oracle] boot', e); }
+  }
+  return api;
+});
 </script>
 <script>/* Mark印 · 时间胶囊 — ext.js（T06 二次返工：R1 DIY / R2 批量导入 / R3 一键整包 / R7 发现·地图；纯本机，无外部依赖） */
 (function () {

@@ -15,6 +15,7 @@ const parts = [
   ['CARD', 'src/card.js'],
   ['CRYPTO', 'src/crypto.js'],
   ['APP', 'src/app.js'],
+  ['ORACLE', 'src/oracle.js'],
   ['EXT', 'src/ext.js']
 ];
 
@@ -35,7 +36,7 @@ if (left) { console.error('还有未替换占位符: ' + left.join(',')); proces
 // 注意：app.js 内部也可能含 '</head>' / '</body>' 字符串，只改文档最后出现的那一处
 {
   const hi = out.lastIndexOf('</head>');
-  out = out.slice(0, hi) + '<style>\n' + read('src/anime.css') + '\n</style>\n' + out.slice(hi);
+  out = out.slice(0, hi) + '<style>\n' + read('src/oracle.css') + '\n' + read('src/anime.css') + '\n</style>\n' + out.slice(hi);
   const bi = out.lastIndexOf('</body>');
   out = out.slice(0, bi) + '<script>\n' + read('src/anime.js') + '\n</script>\n' + out.slice(bi);
 }
