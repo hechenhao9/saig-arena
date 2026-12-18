@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-18T03:21:32.963Z",
+  "pass": 25,
+  "fail": 0,
+  "skip": 0,
+  "report": [
+    {
+      "file": "C:\\Users\\heche\\Documents\\deepseek-harness\\aigc-arena\\团队\\scenarios\\SAIG30-core.json",
+      "name": "SAIG30 独立验收 core：空输入→三句上线→问答→离线#shop重开→乙/丙抽取→夸大拦截→样例库→质检台→说明",
+      "pass": 25,
+      "fail": 0,
+      "skip": 0,
+      "failures": [],
+      "evals": [
+        {
+          "i": 2,
+          "value": "{\"title\":\"一句话开店 · 三句话，开一间能回答问题的市集小店\",\"view\":[\"view-editor\"],\"chips\":5,\"gcards\":5,\"state\":\"等待输入\",\"btnOff\":false,\"badge\":\"本地运行 · 数据不出机\"}"
+        },
+        {
+          "i": 6,
+          "value": "[\"先写三句话，或者从下面选一个样例填进去\"]"
+        },
+        {
+          "i": 13,
+          "value": "{\"state\":\"可以上线了\",\"live\":\"\",\"mini\":[\"帆布托特包\\n¥89/个\",\"零钱包\\n¥39/个\"],\"ad\":\"✓\\n无夸大体检通过。没有发现极限词、功效词或无法证实的承诺。\"}"
+        },
+        {
+          "i": 17,
+          "value": "{\"who\":\"甲\",\"title\":\"陈阿姨手工布包。\",\"sub\":\"摊主 陈阿姨\\n手作 · 2 款\\n市集东口第二摊\",\"online\":\"上线成功 · 三句话到上线 00:00 · 本机离线地址\",\"tags\":\"刚刚上线\\n手作小物\\n已配置店铺智能体\\n可扫码分享\",\"prods\":[\"01\\n帆布托特包\\n¥\\n89\\n/ 个\\n摊主没写更多说明，我不替摊主编。\",\"02\\n零钱包\\n¥\\n39\\n/ 个\\n摊主没写更多说明，我不替摊主编。\"],\"info\":\"出摊时间\\n每周六、日 10:00–18:00\\n摊位位置\\n市集东口第二摊\\n联系方式\\n电话 13800001234\",\"share\":\"file:///C:/Users/heche/Documents/deepseek-harness/aigc-arena/%E8%AE%A2%E5%8D%95/SAIG30-shop/index.html#shop=z1.H4sIAAAAAAAACm2RzU7CUBCFX6U567u4BZX2vkrThRKNC6NGiTExJljE8FPEqhFRXBliVQy6UC6Kmvgo0rnQFa9gigmpP8uZb85kzpktbEDoDMsQCOuF8PSdrnxVLFOnSTJHbh4MK3EGhgwEVLEcvDa0j46W0FTrDQxpCKTXZhcyYFiCAEknPN8LZIOql4NWK3h2lVcCw2KkblfJ8yl_18_uqFpT07ng_DN7pBuC82hmDQJg2ITA4Phx2L7Q9KTBOed6IjkVgQ0I_GzNQVg2wyqEZYHkHsmcKp4Oit2xCcNkCOQNGGAzC-H5U3j4MCbJGLEZ1iEsqIJH1duJ51HPpYYfvuyHL7th3Rl22t_mqHISj2rUiyzSQSWujQ_0sw7Y79s0w9QonwtkNpA3o547OU1LxsC3dJIbeb6qNVXtOpAlquwMnC4V7lX9LCrzd1HZ8P99wKjn_g00Wm4zzENwhtkMhJ4yU9MzU9yY1hPm9hdbqM-0JAIAAA\",\"shareNote\":\"当前是离线文件模式：链接把整间店（三句话）压缩后放在 # 后面，同一台电脑打开即用；手机扫码请用 run.ps1 启动本机服务后重新上线。\",\"qrlen\":17614,\"greet\":\"你好，我是「陈阿姨手工布包」的小店智能体。我只照着摊主写的三句话回答：价格、位置、出摊时间都可以问我；没写到的，我会直说“没写到”。\"}"
+        },
+        {
+          "i": 27,
+          "value": "{\"text\":\"帆布托特包 ¥89/个。\",\"basis\":\"依据 · 第 2 句\",\"count\":\"1 次问答\"}"
+        },
+        {
+          "i": 31,
+          "value": "{\"text\":\"摊主的三句话里没有写支持哪种付款方式，我不乱猜。可以到现场问摊主；联系方式：电话 13800001234。\",\"basis\":\"三句话里没写到 · 不编造\",\"count\":\"2 次问答\"}"
+        },
+        {
+          "i": 35,
+          "value": "{\"text\":\"出摊时间：每周六、日 10:00–18:00。\",\"basis\":\"依据 · 第 3 句\",\"count\":\"3 次问答\"}"
+        },
+        {
+          "i": 36,
+          "value": "file:///C:/Users/heche/Documents/deepseek-harness/aigc-arena/%E8%AE%A2%E5%8D%95/SAIG30-shop/index.html#shop=z1.H4sIAAAAAAAACm2RzU7CUBCFX6U567u4BZX2vkrThRKNC6NGiTExJljE8FPEqhFRXBliVQy6UC6Kmvgo0rnQFa9gigmpP8uZb85kzpktbEDoDMsQCOuF8PSdrnxVLFOnSTJHbh4MK3EGhgwEVLEcvDa0j46W0FTrDQxpCKTXZhcyYFiCAEknPN8LZIOql4NWK3h2lVcCw2KkblfJ8yl_18_uqFpT07ng_DN7pBuC82hmDQJg2ITA4Phx2L7Q9KTBOed6IjkVgQ0I_GzNQVg2wyqEZYHkHsmcKp4Oit2xCcNkCOQNGGAzC-H5U3j4MCbJGLEZ1iEsqIJH1duJ51HPpYYfvuyHL7th3Rl22t_mqHISj2rUiyzSQSWujQ_0sw7Y79s0w9QonwtkNpA3o547OU1LxsC3dJIbeb6qNVXtOpAlquwMnC4V7lX9LCrzd1HZ8P99wKjn_g00Wm4zzENwhtkMhJ4yU9MzU9yY1hPm9hdbqM-0JAIAAA"
+        },
+        {
+          "i": 37,
+          "value": "navigating"
+        },
+        {
+          "i": 40,
+          "value": "{\"afterReopen\":true,\"title\":\"陈阿姨手工布包。\",\"online\":\"上线成功 · 三句话到上线 00:00 · 本机离线地址\",\"tags\":\"刚刚上线\\n手作小物\\n已配置店铺智能体\\n可扫码分享\"}"
+        },
+        {
+          "i": 49,
+          "value": "{\"who\":\"乙\",\"title\":\"老周修表。\",\"prods\":[\"01\\n换电池\\n¥\\n20\\n摊主没写更多说明，我不替摊主编。\",\"02\\n洗表带\\n¥\\n15\\n摊主没写更多说明，我不替摊主编。\"],\"info\":\"出摊时间\\n10:00–18:00\\n摊位位置\\n市集东口第二摊\\n联系方式\\n电话 13800005678\"}"
+        },
+        {
+          "i": 54,
+          "value": "{\"text\":\"出摊时间：10:00–18:00。另：周一休息。\",\"basis\":\"依据 · 第 3 句\",\"count\":\"1 次问答\"}"
+        },
+        {
+          "i": 62,
+          "value": "{\"who\":\"丙\",\"title\":\"阿柚手冲咖啡。\",\"prods\":[\"01\\n耶加雪菲\\n¥\\n28\\n/ 杯\\n摊主没写更多说明，我不替摊主编。\",\"02\\n拿铁\\n¥\\n25\\n/ 杯\\n摊主没写更多说明，我不替摊主编。\"],\"info\":\"出摊时间\\n每周六、日 09:00–17:00\\n摊位位置\\n市集南门\\n联系方式\\n微信 ayout_coffee\"}"
+        },
+        {
+          "i": 66,
+          "value": "{\"text\":\"出摊时间：每周六、日 09:00–17:00。\",\"basis\":\"依据 · 第 3 句\",\"count\":\"1 次问答\"}"
+        },
+        {
+          "i": 72,
+          "value": "{\"state\":\"有 2 处要改\",\"ad\":\"!\\n先改一下这些词：\\n“第一” · 绝对化/无法证实\\n“治疗” · 功效宣称\"}"
+        },
+        {
+          "i": 74,
+          "value": "{\"open\":true,\"mtitle\":\"这 2 处说法会夸大，先改再上线\",\"view\":[\"view-editor\"],\"mbody\":\"红线：商品描述不夸大。下面这些词没有凭证支撑，请按提示改掉原句，再点上线。\\n\\n1. “第一” 绝对化/无法证实\\n原句附近：5 元一个，全城第一好吃，还能治疗咳\\n改法：删掉无法举证的排名或承诺，只留可以当场核对的事实。\\n2. “治疗” 功效宣称\\n原句附近：城第一好吃，还能治疗咳嗽。 / 市集A区\\n改法：普通食品/小商品不写功效，删掉这类词。\"}"
+        },
+        {
+          "i": 81,
+          "value": "{\"cards\":5,\"names\":[\"小满手冲\",\"阿梅藕粉\",\"木木旧书\",\"花屿小铺\",\"阿川皮作\"],\"hasFiction\":true}"
+        },
+        {
+          "i": 86,
+          "value": "{\"title\":\"小满手冲。\",\"tags\":\"虚构演示样例\\n咖啡饮品\\n已配置店铺智能体\\n可扫码分享\",\"online\":\"样例演示 · 这是一个虚构店铺，直接体验顾客视角\"}"
+        },
+        {
+          "i": 89,
+          "value": "{\"qaitems\":20,\"score\":\"20/20\",\"rate\":\"五个样例 · 20 题自检通过率\\n\\n同一套 20 题（10 高频口语 / 4 同义错别字 / 4 表外 / 2 转人工），逐条真跑本地规则引擎。\\n\\n小满手冲\\n20 / 20\\n阿梅藕粉\\n20 / 20\\n木木旧书\\n20 / 20\\n花屿小铺\\n20 / 20\\n阿川皮作\\n20 / 20\\n\\n5 家合计 100 / 100 题全过。逐题明细见下方（可切换店铺）。\",\"ad\":\"通过\\n无夸大体检\\n\\n检查三类词：绝对化/无法证实 claims、功效宣称、无法核实的顾客评价。命中即阻止上线。\\n\\n✓\\n「小满手冲」没有发现夸大表述。所有商品描述都来自摊主三句话，没有额外添油加醋。\",\"kind\":\"虚构演示样例 · 咖啡饮品\"}"
+        },
+        {
+          "i": 94,
+          "value": "{\"hasRuleEngine\":true,\"hasFiction\":true,\"hasOffline\":true}"
+        }
+      ],
+      "skippedShots": 4
+    }
+  ]
+}

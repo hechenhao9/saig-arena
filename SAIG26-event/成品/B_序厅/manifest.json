@@ -1,0 +1,74 @@
+{
+ "order": "SAIG26",
+ "scenario": "B",
+ "venue": {
+  "key": "B",
+  "name": "序厅",
+  "W": 15000,
+  "H": 9000,
+  "door": {
+   "x": 6500,
+   "w": 1500,
+   "side": "南侧"
+  }
+ },
+ "req": {
+  "name": "春日新品品鉴沙龙",
+  "type": "新品品鉴沙龙",
+  "people": 60,
+  "budget": 30000,
+  "style": "green",
+  "note": "以品鉴与交流为主，配茶歇和洽谈；氛围轻松亲切，动线尽量简短。"
+ },
+ "meta": {
+  "people": 60,
+  "big": false,
+  "perRow": 15,
+  "rows": 4,
+  "seats": 60,
+  "stageW": 3600,
+  "stageD": 2400,
+  "stageX": 5700,
+  "stageY": 700,
+  "seatsX": 3800,
+  "seatsY": 4600,
+  "seatsW": 7500,
+  "seatsD": 3200,
+  "stageBottom": 3300,
+  "aisle": 1300,
+  "style": "green"
+ },
+ "audit": {
+  "total": 14,
+  "inBounds": 14,
+  "out": 0,
+  "overlaps": 0,
+  "doorBlocked": 0,
+  "aisle": 1300,
+  "ok": true
+ },
+ "bom": {
+  "count": 16,
+  "areaTotal": 34.96,
+  "qtyTotal": 72
+ },
+ "quote": {
+  "subtotalCents": 1394560,
+  "taxCents": 83674,
+  "totalCents": 1478234,
+  "upper": "壹万肆仟柒佰捌拾贰元叁角肆分",
+  "taxRate": 6,
+  "count": 16
+ },
+ "points": 14,
+ "ms": 0.1,
+ "files": [
+  "方案书.html",
+  "点位图.svg",
+  "效果图.png",
+  "物料清单.csv",
+  "报价单.csv",
+  "方案摘要.txt"
+ ],
+ "note": "演示数据 · 自拟场地 / 价格表 / 需求；效果图为示意（非实景）"
+}

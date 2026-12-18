@@ -1,0 +1,74 @@
+{
+ "order": "SAIG26",
+ "scenario": "A",
+ "venue": {
+  "key": "A",
+  "name": "云栖厅",
+  "W": 24000,
+  "H": 16000,
+  "door": {
+   "x": 11000,
+   "w": 2000,
+   "side": "南侧"
+  }
+ },
+ "req": {
+  "name": "2026 春日品牌发布会",
+  "type": "品牌发布会",
+  "people": 200,
+  "budget": 80000,
+  "style": "red",
+  "note": "需要主舞台、签到、产品展示与洽谈区；下午 14:00 开始，请预留媒体拍摄位。"
+ },
+ "meta": {
+  "people": 200,
+  "big": true,
+  "perRow": 30,
+  "rows": 7,
+  "seats": 200,
+  "stageW": 6000,
+  "stageD": 3600,
+  "stageX": 9000,
+  "stageY": 900,
+  "seatsX": 4500,
+  "seatsY": 6700,
+  "seatsW": 15000,
+  "seatsD": 5600,
+  "stageBottom": 5400,
+  "aisle": 1300,
+  "style": "red"
+ },
+ "audit": {
+  "total": 15,
+  "inBounds": 15,
+  "out": 0,
+  "overlaps": 0,
+  "doorBlocked": 0,
+  "aisle": 1300,
+  "ok": true
+ },
+ "bom": {
+  "count": 17,
+  "areaTotal": 79.62,
+  "qtyTotal": 213
+ },
+ "quote": {
+  "subtotalCents": 2711560,
+  "taxCents": 162694,
+  "totalCents": 2874254,
+  "upper": "贰万捌仟柒佰肆拾贰元伍角肆分",
+  "taxRate": 6,
+  "count": 17
+ },
+ "points": 15,
+ "ms": 0.2,
+ "files": [
+  "方案书.html",
+  "点位图.svg",
+  "效果图.png",
+  "物料清单.csv",
+  "报价单.csv",
+  "方案摘要.txt"
+ ],
+ "note": "演示数据 · 自拟场地 / 价格表 / 需求；效果图为示意（非实景）"
+}

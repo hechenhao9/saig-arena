@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>一句话开店 · 三句话，开一间能回答问题的市集小店</title>
+<meta name="description" content="黎黄陂路市集摊主三句话开店：自动生成店铺页与商品卡，配只依据三句话回答的店铺智能体，支持扫码分享与可打印摊位立牌。单文件离线可用。">
+<style>
+/*__INLINE_CSS__*/
+</style>
+</head>
+<body data-theme="general">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#editor" aria-label="一句话开店">
+      <span class="seal">摊</span>
+      <span>
+        <span class="brand-name">一句话开店</span><br>
+        <span class="brand-sub">OPC 市集 · 黎黄陂路</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <button type="button" data-view="editor" aria-current="page">开一间店</button>
+      <button type="button" data-view="shop">我的店铺</button>
+      <button type="button" data-view="gallery">样例库</button>
+      <button type="button" data-view="qa">质检台</button>
+      <button type="button" data-view="guide">使用说明</button>
+    </nav>
+    <div class="top-meta">
+      <div class="timer-pill" id="timerPill" title="第一次输入自动开始计时，点击“生成店铺页并上线”停止">
+        <span class="dot"></span><span id="timerText">00:00</span>
+      </div>
+      <span class="badge-demo">本地运行 · 数据不出机</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════ 视图 1 · 编辑器 ══════════ -->
+  <section class="view active" id="view-editor">
+    <div class="wrap">
+      <div class="editor-head">
+        <div>
+          <p class="kicker">STEP 01 · 说三句话</p>
+          <h1>三句话，开一间能回答问题的店。</h1>
+          <p class="lead">照平常说话就行：你是谁、卖什么多少钱、几点在哪怎么联系。下面实时拆成店铺页，第一次输入开始计时，点上线停止——目标 10 分钟以内。</p>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <div class="editor-left">
+          <div class="card sentence-card">
+            <label class="sent-label" for="s1"><span class="flow-num">1</span>我是谁，在哪摆摊<span class="en">SHOP NAME</span></label>
+            <p class="sent-hint">说清自己叫什么、摆的什么摊、摊叫什么名字。</p>
+            <textarea class="sentence-input" id="s1" rows="2" maxlength="300" placeholder="例：我叫小满，在黎黄陂路市集摆一个手冲咖啡摊，摊名叫小满手冲。"></textarea>
+            <div class="sentence-foot"><span></span><span id="c1">0 / 300</span></div>
+          </div>
+          <div class="card sentence-card">
+            <label class="sent-label" for="s2"><span class="flow-num">2</span>卖什么，多少钱，有什么实在的特点<span class="en">MENU &amp; FACTS</span></label>
+            <p class="sent-hint">商品和单价用顿号隔开；做法、口味、规格、优惠直接跟在后面说。</p>
+            <textarea class="sentence-input" id="s2" rows="3" maxlength="300" placeholder="例：卖茉莉浅烘18元一杯、桂花中烘20元一杯；茉莉浅烘是浅烘，有茉莉花香；都现点现做；自带杯减2元。"></textarea>
+            <div class="sentence-foot"><span></span><span id="c2">0 / 300</span></div>
+          </div>
+          <div class="card sentence-card">
+            <label class="sent-label" for="s3"><span class="flow-num">3</span>周几、几点、在哪、怎么联系<span class="en">WHERE &amp; WHEN</span></label>
+            <p class="sent-hint">出摊时间、摊位位置、联系方式、能不能留货，都写在这句里。</p>
+            <textarea class="sentence-input" id="s3" rows="2" maxlength="300" placeholder="例：每周六周日在黎黄陂路市集B区7号摊，下午1点到7点，微信号 xiaoman_coffee，可以微信预留。"></textarea>
+            <div class="sentence-foot"><span></span><span id="c3">0 / 300</span></div>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" class="btn accent" id="btnPublish">生成店铺页并上线 <span class="arr">→</span></button>
+            <button type="button" class="btn ghost" id="btnClear">清空重写</button>
+            <span class="muted" style="font-size:12.5px">生成后可直接扫码分享、打印摊位立牌</span>
+          </div>
+
+          <details class="sample-pick" id="samplePick">
+            <summary>没想好？用 5 个虚构样例中的一句练练手（点一下就填进输入框）</summary>
+            <div class="sample-chips" id="sampleChips"></div>
+          </details>
+
+          <p class="muted" style="font-size:12px;margin-top:16px;line-height:1.7">红线：商品描述不夸大。出现“最”“第一”“100%”“治疗”这类词会被拦下并告诉你改哪一句。你写的内容只留在这台电脑（localStorage / 本机服务），不上传任何服务器，也不收集手机号。</p>
+        </div>
+
+        <div class="preview-col">
+          <div class="card build-card">
+            <div class="build-head"><h3>正在搭的店</h3><span class="tag line" id="buildState">等待输入</span></div>
+            <div class="preview-empty" id="previewEmpty">
+              <svg class="stall-ill" viewBox="0 0 240 130" fill="none" aria-hidden="true">
+                <path d="M20 48h200l-12-26H32z" fill="#f3ddd2" stroke="#9c3b2a" stroke-width="2.5"/>
+                <path d="M54 48v14M90 48v14M126 48v14M162 48v14M198 48v14" stroke="#9c3b2a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M34 74h172v36H34z" fill="#fffbf2" stroke="#1f1a15" stroke-width="2.5"/>
+                <path d="M46 84h60M46 94h40" stroke="#8e8273" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="168" cy="92" r="15" fill="none" stroke="#1f1a15" stroke-width="2.5"/>
+                <path d="M160 92h16M168 84v16" stroke="#1f1a15" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M28 110v12M212 110v12" stroke="#1f1a15" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <p>在左边写第一句，这里会实时拆出<br>店名、商品、价格、出摊时间与联系方式。</p>
+            </div>
+            <div id="previewLive" style="display:none">
+              <ul class="checklist" id="checklist"></ul>
+              <div class="mini-products" id="miniProducts"></div>
+              <div class="ad-box ok" id="adBoxPre"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 视图 2 · 店铺页 ══════════ -->
+  <section class="view" id="view-shop">
+    <div class="wrap">
+      <div class="shop-top">
+        <div>
+          <p class="kicker" style="margin-bottom:0">STEP 02 · 店铺页</p>
+          <div class="online-strip" id="onlineStrip"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn ghost sm" id="btnEditAgain">重新编辑三句话</button>
+          <button type="button" class="btn ghost sm" id="btnCopyLink2">复制店铺链接</button>
+        </div>
+      </div>
+
+      <div class="shop-hero" id="shopHero" data-glyph="摊">
+        <div class="shop-hero-top" id="shopTags"></div>
+        <h1 class="shop-title" id="shopTitle"></h1>
+        <div class="shop-sub" id="shopSub"></div>
+        <div class="shop-deco">
+          <div class="price-ribbon" id="shopRibbon"></div>
+          <div class="stamp" id="shopStamp">市集<br>小摊</div>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <div class="shop-main">
+          <div class="section-title"><span class="idx">01</span><h2>摊上有什么</h2><span class="rule"></span><span class="more" id="prodCount"></span></div>
+          <div class="products" id="shopProducts"></div>
+          <div id="noticeWrap"></div>
+          <div class="section-title" style="margin-top:24px"><span class="idx">02</span><h2>什么时候 · 去哪找</h2><span class="rule"></span></div>
+          <div class="info-grid" id="shopInfo"></div>
+        </div>
+
+        <aside class="chat-col">
+          <div class="agent-card">
+            <div class="agent-head">
+              <div class="agent-avatar">店</div>
+              <div>
+                <div class="t">小店智能体</div>
+                <div class="s"><span class="led"></span>在线 · 只依据摊主的三句话回答</div>
+              </div>
+            </div>
+            <div class="agent-rule">
+              <span>§</span><span>我只照摊主写的说。三句话里没写到的，我会直说“没写到”，并给你摊主联系方式或现场询问建议；不编评价、不猜口味、不替摊主承诺。</span>
+            </div>
+            <div class="agent-msgs" id="chatMsgs" aria-live="polite"></div>
+            <div class="suggest" id="chatSuggest"></div>
+            <form class="chat-inputbar" id="chatForm" autocomplete="off">
+              <input id="chatInput" type="text" maxlength="120" placeholder="问问价格、时间、位置、能不能留……" aria-label="向小店智能体提问">
+              <button type="submit" class="send-btn" aria-label="发送">发送</button>
+            </form>
+            <div class="chat-foot"><span>每条回答带依据 · 可展开原句</span><span id="chatCount">0 次问答</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="share-band" id="shareBand">
+        <div class="share-grid">
+          <div>
+            <p class="kicker">SHARE · 扫码带走</p>
+            <h2>贴在摊桌上，客人扫码就能问。</h2>
+            <p class="lead" id="shareHint">贴在摊桌上，客人扫码就能打开店铺、直接问智能体。</p>
+            <div class="share-url-row">
+              <div class="share-url"><span id="shareUrl">（尚未发布）</span></div>
+              <button type="button" class="btn sm" id="btnCopyShare">复制链接</button>
+              <button type="button" class="btn ghost sm" id="btnPoster">下载摊位立牌 PNG</button>
+            </div>
+            <div class="share-note" id="shareNote"></div>
+          </div>
+          <div class="qr-tile">
+            <canvas id="qrCanvas" width="296" height="296" aria-label="店铺二维码"></canvas>
+            <div class="cap">扫码看店铺<br>问智能体</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 视图 3 · 样例库 ══════════ -->
+  <section class="view" id="view-gallery">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="kicker">5 SAMPLES · 虚构演示</p>
+          <h1>五个摊主，五种市集生意</h1>
+          <p class="lead">素材方未提供真实摊主，这里按黎黄陂路市集场景虚构了 5 位：手冲咖啡、藕粉小吃、二手书、小盆栽、手工皮具。每位都有完整三句话、店铺页和 20 题自检。全部标注“虚构演示”，不是真实商家信息。</p>
+        </div>
+        <button type="button" class="btn ghost sm" id="btnGalleryNew">自己开一间 →</button>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 视图 4 · 质检台 ══════════ -->
+  <section class="view" id="view-qa">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="kicker">QA · 当场可验</p>
+          <h1>质检台</h1>
+          <p class="lead">三块可当场复跑：无夸大体检、20 题问答自检（10 高频口语 / 4 同义错别字 / 4 表外必须说“没写到”并给联系方式 / 2 条转人工）、使用记录。</p>
+        </div>
+      </div>
+      <div class="sel-row">
+        <span class="muted" style="font-size:13px">查看店铺</span>
+        <select class="sel" id="qaShopSelect" aria-label="选择要检查的店铺"></select>
+        <span class="tag line" id="qaShopKind"></span>
+      </div>
+      <div class="qa-grid">
+        <div class="card qa-card" id="qaAdCard"></div>
+        <div class="card qa-card" id="qaRateCard"></div>
+      </div>
+      <div class="card qa-card" style="margin-bottom:20px">
+        <h3>20 题问答自检 <span class="muted" id="qaShopLabel2" style="font-weight:500;font-size:13px"></span> <span class="tag" id="qaScoreTag" style="margin-left:auto">—</span></h3>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 8px">逐题真跑本地规则引擎，不是写死的示例。表外问题（刷卡、发票、宠物、停车）必须回答“没写到”并给联系方式；转人工必须给出摊主联系方式或现场指引。</p>
+        <div class="bar-mini"><i id="qaBar" style="width:0%"></i></div>
+        <div id="qaList" style="margin-top:12px"></div>
+      </div>
+      <div class="card qa-card" style="margin-bottom:56px">
+        <h3>使用记录 <span class="tag line" id="logSource" style="margin-left:auto">本机 localStorage</span></h3>
+        <p class="muted" style="font-size:12.5px;margin:6px 0 10px">每次上线、每句提问、每次打开样例都留一条时间戳，赛后能证明真的有人用。启动 run.ps1 后同一份记录也会写进 data/events.jsonl。</p>
+        <div id="logWrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 视图 5 · 使用说明 ══════════ -->
+  <section class="view" id="view-guide">
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <p class="kicker">GUIDE · 5 分钟上手</p>
+          <h1>交付说明</h1>
+          <p class="lead">这是一个单文件离线网页工具：摊主说三句话 → 自动出店铺页与商品卡 → 配店铺智能体 → 扫码分享。全部在浏览器本地运行，不依赖外部接口、不收集手机号。</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="card guide-card">
+          <div class="gno">01</div>
+          <h3>说三句，点上线</h3>
+          <p>第一句店名与身份，第二句卖什么多少钱，第三句周几几点在哪怎么联系。第一次输入自动计时，点“生成店铺页并上线”停止；目标 10 分钟内。</p>
+        </div>
+        <div class="card guide-card">
+          <div class="gno">02</div>
+          <h3>体检不过不让上</h3>
+          <p>“最、第一、100%、治疗”这类绝对化或功效词会被拦下，并指出原句附近与改法。商品描述只取自摊主原话，不添油加醋。</p>
+        </div>
+        <div class="card guide-card">
+          <div class="gno">03</div>
+          <h3>扫码，问智能体</h3>
+          <p>店铺页自带二维码与可下载的摊位立牌 PNG。智能体每条回答都标“依据 · 第 N 句”，表外问题回答“没写到”并给联系方式。</p>
+        </div>
+      </div>
+      <div class="card guide-list" style="margin-bottom:18px">
+        <h3>怎么运行</h3>
+        <ul>
+          <li><b>方式 A（离线、最快）</b>：直接双击 <code>index.html</code>，浏览器打开即用，全部功能可用，数据在本机 localStorage。</li>
+          <li><b>方式 B（要手机扫码）</b>：在 Windows 双击 <code>run.ps1</code>（或 <code>start.cmd</code>），按窗口提示的地址打开，例如 <code>http://192.168.x.x:8765/</code>。上线后生成 <code>/s/店铺号</code> 短链，同一 Wi-Fi 的手机扫码即可打开。</li>
+          <li>手机上打不开时，先确认手机和电脑在同一个 Wi-Fi、Windows 防火墙允许 Node/Python 的 8765 端口（首次运行会弹窗）。</li>
+        </ul>
+      </div>
+      <div class="card guide-list" style="margin-bottom:18px">
+        <h3>哪些地方可以自己改</h3>
+        <ul>
+          <li>三句原文：本页在浏览器里直接重建店铺页，改完再点上线即可，不用改代码。</li>
+          <li>商品与价格识别规则：<code>src/engine.js</code> 顶部的 <code>CAT_RULES</code>（分类）、<code>PRICE_RE</code>（价格）与 5 个样例 <code>RAW_SAMPLES</code>。</li>
+          <li>夸大词表：<code>src/engine.js</code> 的 <code>AD_RULES</code>；视觉配色：<code>src/styles.css</code> 顶部的 CSS 变量与 <code>body[data-theme]</code>。改完执行 <code>node build.mjs</code> 重新生成单文件 <code>index.html</code>。</li>
+        </ul>
+      </div>
+      <div class="card guide-list" style="margin-bottom:56px">
+        <h3>边界与实话</h3>
+        <ul>
+          <li>智能体是<b>本地规则引擎</b>，不是大模型：只依据三句话回答，回答准确、可核验、零网络费用；但不会闲聊，也不会替摊主推荐“哪个好吃”。</li>
+          <li>三句话里没写的信息（能否刷卡、停车、发票、口味评价）一律回答“没写到”，并给联系方式或现场询问建议，不编造。</li>
+          <li>二维码分享：手机扫码需要本机服务（方式 B）生成局域网短链；纯离线文件模式下二维码记录的是本机文件链接，只适合同一台电脑演示。</li>
+          <li>不收集手机号、微信等个人信息；摊主主动写进第三句的联系方式仅用于店铺页展示。</li>
+          <li>5 个样例摊主与店铺信息均为<b>虚构演示</b>，不代表真实商家。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>一句话开店 · SAIG T06 数命 SPU 社区席 · 黎黄陂路市集</span>
+    <span>单文件离线运行 · 无外部请求 · 虚构样例与演示数据已标注</span>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">先改这些词</h3>
+    <div id="modalBody"></div>
+    <div class="m-actions"><button type="button" class="btn accent" id="modalClose">知道了，回去改</button></div>
+  </div>
+</div>
+
+<script>
+/*__INLINE_QR__*/
+</script>
+<script>
+/*__INLINE_ENGINE__*/
+</script>
+<script>
+/*__INLINE_APP__*/
+</script>
+</body>
+</html>
