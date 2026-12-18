@@ -55,6 +55,20 @@
   a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
   footer{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.8}
   @media (max-width:640px){body{padding:24px 14px 40px}}
+  .dlbox{margin:18px 0 6px;padding:16px 18px;border:1px solid #2b5a7a;border-radius:14px;background:linear-gradient(180deg,#10223a,#0d1828);color:#e6f1ff}
+  .dlbox-h{font-size:18px;font-weight:800;letter-spacing:.2px}
+  .dlbox-p{margin:6px 0 12px;font-size:13.5px;line-height:1.7;color:#b9cfe4}
+  .dltiles{display:flex;flex-wrap:wrap;gap:10px}
+  .dltile{flex:1 1 200px;min-width:180px;display:block;padding:12px 14px;border:1px solid #2f6f9e;border-radius:12px;background:#12304d;color:#eaf5ff;text-decoration:none}
+  .dltile:hover{background:#184066}
+  .dltile b{display:block;font-size:15px}
+  .dltile span{display:block;margin-top:3px;font-size:12px;color:#9fc3e0}
+  .dlbox-meta{margin:12px 0 0;font-size:13px;line-height:1.8;color:#b9cfe4}
+  .dlbox-meta a{color:#7cc4ff}
+  .dlbox details{margin-top:10px;font-size:13px;color:#a9c4dc}
+  .dlbox details summary{cursor:pointer}
+  .dlbox details ul{margin:8px 0 0;padding-left:20px;line-height:1.8}
+  .dlbox code{background:#0f1829;border:1px solid #24405e;border-radius:4px;padding:1px 6px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -75,9 +89,23 @@
     <span class="tag">演示数据 · 程序合成插画</span>
   </div>
 
-  <div class="notice">
-    <strong>本单需要本地运行（Python 3.12，无 GPU）：</strong>静态站放的是展示页与运行截图。可运行程序在提交包 <code>SAIG09-query.zip</code> 内：解压后首次执行 <code>python tools\fetch_models.py</code>（约 760 MB 权重，ZIP 不含）→ <code>powershell -ExecutionPolicy Bypass -File run.ps1</code>（或双击 <code>start.cmd</code>）→ 浏览器打开 <code>http://127.0.0.1:8019/</code>。依赖：<code>torch</code>、<code>ultralytics</code>、<code>cn-clip==1.6.0</code>（用 <code>--no-deps</code> 装，详见 <a href="使用说明.html">一页使用说明</a>）。
-  </div>
+  <section class="dlbox" id="download">
+    <div class="dlbox-h">直接下载 · 选你的系统，双击就能用</div>
+    <p class="dlbox-p">点一个按钮下载 <b>启动文件（约 3 KB）</b> → 双击它：会自动取完整包（<b>15.4 MB</b>）并打开浏览器。需要 Python 3.10+；<b>首次启动会自动装依赖（torch / ultralytics / cn-clip 等）并下载约 760 MB 模型权重（只下一次）</b>，请耐心等待几分钟。</p>
+    <div class="dltiles">
+      <a class="dltile" href="../downloads/launchers/SAIG09-query-win.bat" download><b>Windows 版</b><span>下载 .bat → 双击</span></a>
+      <a class="dltile" href="../downloads/launchers/SAIG09-query-mac.zip" download><b>macOS 版</b><span>下载 .zip → 解压后双击 start.command</span></a>
+      <a class="dltile" href="../downloads/launchers/SAIG09-query-linux.tar.gz" download><b>Linux 版</b><span>下载 .tar.gz → 解压后运行 start.sh</span></a>
+    </div>
+    <p class="dlbox-meta">也可以直接下完整包：<a href="https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG09-query.zip" download>SAIG09-query.zip（15.4 MB）</a><br>打开后地址 <code>http://127.0.0.1:8019/</code> · 只监听本机（127.0.0.1）· 模型权重首次运行时由 <code>tools/fetch_models.py</code> 自动下载</p>
+    <details><summary>手动启动 / 换端口</summary>
+      <ul>
+        <li>Windows 手动：解压完整包后，先 <code>python -m pip install -r requirements.txt</code> 和 <code>python -m pip install --no-deps cn-clip==1.6.0</code>，再 <code>python tools\fetch_models.py</code>（约 760 MB），最后 <code>py app.py --port 8019</code>。</li>
+        <li>macOS / Linux 手动：在目录里执行 <code>python3 app.py --port 8019</code>（依赖与模型同上）。</li>
+        <li>换端口：把上面的数字换成别的（如 <code>8100</code>），浏览器也打开对应端口。</li>
+      </ul>
+    </details>
+  </section>
 
   <div class="panel">
     <h2>实测数字（合成演示数据 · 本机 CPU）</h2>
@@ -169,7 +197,7 @@
 
   <footer>
     SAIG #09 · 用一句话查抓拍图片 · 江岸区公安分局 · 演示数据全部为程序合成插画，不含任何真实监控画面或个人身份信息。<br>
-    运行需要本地 Python 3.12（Windows 10/11，CPU 即可）。提交口径：可运行包 + 一页说明 + 5 张关键截图。
+    运行需要本地 Python 3.10+（Windows / macOS / Linux，CPU 即可）。提交口径：可运行包 + 一页说明 + 5 张关键截图。
   </footer>
 </div>
 </body>

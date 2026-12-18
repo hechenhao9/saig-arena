@@ -7,6 +7,9 @@ set "PORT=8002"
 set "ZIPURL=https://github.com/hechenhao9/saig-arena/releases/download/desktop-20261218/SAIG02-traffic.zip"
 set "IMPORTS=flask, ultralytics, torch"
 set "AUTOOPEN=0"
+set "PRECHECK="
+set "PRECMD="
+set "EXTRAPIP="
 
 rem ---------- 1. 找应用目录（本文件旁 / 下载文件夹） ----------
 set "APPDIR="
@@ -49,6 +52,23 @@ if not "%IMPORTS%"=="" (
     %PY% -m pip install -r requirements.txt
     if errorlevel 1 goto :pipfail
   )
+)
+
+rem ---------- 4b. 额外pip 与首次模型下载 ----------
+if not "%EXTRAPIP%"=="" (
+  %PY% -c "import cn_clip" >nul 2>nul
+  if errorlevel 1 (
+    echo.
+    echo   首次运行：正在安装中文 CLIP 依赖 cn-clip ...
+    echo.
+    %PY% -m pip install %EXTRAPIP%
+  )
+)
+if not "%PRECHECK%"=="" if not exist "%PRECHECK%" (
+  echo.
+  echo   首次运行：正在下载模型权重（约 760 MB，只下一次，请耐心等待）...
+  echo.
+  %PY% %PRECMD%
 )
 
 rem ---------- 5. 启动 ----------
