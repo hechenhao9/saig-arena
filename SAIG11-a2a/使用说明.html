@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#11 豚豚帮我找人带饭：A2A 互助单全流程 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  p{margin:8px 0}
+  .lead{background:#eef4ff;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fafcfe}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./?demo=9">打开演示（完成态）</a> · <a href="./?demo=13">拒单退款</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#11 豚豚帮我找人带饭：A2A 互助单全流程 · 一页使用说明</h1>
+
+<p class="lead"><strong>一句话</strong>：小满对豚豚「团团」说一句话 → 拆任务卡 → 按协议发给附近 6 只在线豚豚 → 对方按主人预设规则先筛、再问主人 → 双方确认价格/时间/地点 → 送餐 → 放款 → 互评。24 位虚构同学、虚拟积分 PIG（单笔 ≤50）、不接真实支付；单文件、无外链，<code>file://</code> 直接打开。</p>
+<h2>一、怎么打开</h2>
+<ul><li>环境：Edge / Chrome 桌面版；无需安装、无需联网、没有后端。</li><li>双击 <code>index.html</code>；顶栏常驻「演示数据 · 24 位虚构同学」「虚拟积分 PIG · 单笔 ≤50」「不接真实支付」「协议 1.0」。</li><li>推荐 1440×900；手机以 390×844 视口验收（实测单列、无横向溢出）。</li></ul>
+<h2>二、怎么用（3 步）</h2>
+<ol><li>底部输入框说一句话 → 发送；或点「▶ 用示例句开始（一步步确认）」。</li><li>每次花钱 / 接单 / 见面 / 公开位置，右侧「主人确认台」点 <strong>同意</strong> 或 <strong>拒绝</strong>；「主人确认台账」按时间记 7 条。</li><li>看协议：「协议报文」分页逐条看 32 条消息 / 14 种类型 / 7 条 owner.consent / 3 条 settlement，可「导出 wire-jsonl」；「审计与自检」一键跑 10 项；「重置演示」可重来。</li></ol>
+<h2>三、5 分钟演示直达</h2>
+<ul><li>地址后加 <code>?demo=N</code>：1 草稿·待冻结｜2 预筛·待接单确认｜3 议价 7 分｜4 送餐确认｜5 取餐确认｜6 位置确认｜7 送达·待放款｜8 互评｜9 完成｜10 协议报文｜11 名册｜12 审计自检｜13 拒单·取消退款｜14 拒放款·争议冻结。</li><li>主线：示例句开始 → 逐次「同意」（或演示一次「拒绝」）→ 走到互评 / 完成；展示主人确认台账 7 条。</li><li>审计自检 10 项（含单笔 50 上限、隐私字段 0 命中、账本守恒 90、≥20 同学、≥3 豚豚在线）。</li><li>收尾：全部虚构数据、虚拟积分、脚本化规则话术，不接真实支付。</li></ul>
+<h2>四、可核对数字</h2>
+<ul><li><code>python protocol/validate.py wire/happy.jsonl</code> → OK: 32 messages, 14 types, 7 owner.consent, 3 settlement</li><li><code>python protocol/schema_check.py</code> → 31 份全 OK；<code>python protocol/conformance_test.py</code> → RESULT: PASS 13/13</li><li><code>python protocol/mock_peer.py --agent agent:chen/xiaoyou --inbox wire/happy.jsonl --owner approve --out wire/mock_peer_replies.jsonl</code> → 9 条回复</li><li>截图 15 张（14×1440×900 + 1×390×844）；实测输出在 <code>verification/</code>（15 份）</li><li>独立 QA：100/100（复核通过，2026-12-18；<code>团队\验收\SAIG11-复核记录.md</code>）</li></ul>
+<h2>五、可改位置（都在 index.html 内）</h2>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>24 位同学 / 6 只在线豚豚 / 主人 / 菜 / 示例句</td><td><code>CLASSMATES</code>、<code>AGENTS</code>、<code>OWNERS</code>、<code>DISHES</code>、<code>EXAMPLE</code></td></tr>
+<tr><td>单笔 50 上限</td><td><code>feeCap()</code></td></tr>
+<tr><td>初始余额 / 模拟时钟 11:44</td><td><code>initEngine()</code></td></tr>
+<tr><td>一句话 → 四格拆解</td><td><code>parseSentence()</code></td></tr>
+<tr><td>协议规格与校验</td><td><code>protocol/pig-a2a-v1.md</code>、<code>protocol/pig-a2a-v1.schema.json</code></td></tr>
+</table>
+<h2>六、边界与红线</h2>
+<ul><li>全部虚构：同学只以「称呼 + 楼栋 + 空闲时间 + 性格」出现，无手机号/学号/宿舍号/课表；位置只公开到楼栋 + 公共取餐点。</li><li>支付是虚拟积分 PIG 的记账（冻结 → 放款/退回），没有任何真实支付入口；时间为模拟时钟（11:44 → 12:00，16 分钟）。</li><li>6 只在线豚豚是<strong>脚本化规则与话术</strong>，不是 6 个真实大模型；「别人接进来」走协议文档 + <code>mock_peer.py</code>，不是在线联机；微信内置浏览器未测。</li></ul>
+<h2>七、文件清单</h2>
+<ul><li>入口：<code>index.html</code>；<code>screenshots/</code>（15 张）；<code>protocol/</code>（规格、schema、校验器、模拟对端、一致性测试、26 个样例）；<code>wire/</code>（5 份 JSONL）；<code>verification/</code>（10 份实测输出）；<code>tools/</code>。</li><li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li></ul>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01_一句话拆卡_待冻结确认.png"><img src="screenshots/01_一句话拆卡_待冻结确认.png" alt="01 · 一句话拆卡：小满不想下楼 → 拆成互助单，冻结前必须主人确认"></a><figcaption>01 · 一句话拆卡：小满不想下楼 → 拆成互助单，冻结前必须主人确认</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03_议价7积分_待加价确认.png"><img src="screenshots/03_议价7积分_待加价确认.png" alt="03 · 议价 7 积分超 5 分上限，E_FEE_LIMIT 拦下并等主人确认加价"></a><figcaption>03 · 议价 7 积分超 5 分上限，E_FEE_LIMIT 拦下并等主人确认加价</figcaption></figure>
+    <figure class="shot"><a href="screenshots/07_送达_待放款确认.png"><img src="screenshots/07_送达_待放款确认.png" alt="07 · 送达：放款前由主人确认，钱始终在虚拟托管池"></a><figcaption>07 · 送达：放款前由主人确认，钱始终在虚拟托管池</figcaption></figure>
+    <figure class="shot"><a href="screenshots/10_协议报文_32条.png"><img src="screenshots/10_协议报文_32条.png" alt="10 · 协议报文 32 条：happy 全流程可导出 JSONL"></a><figcaption>10 · 协议报文 32 条：happy 全流程可导出 JSONL</figcaption></figure>
+    <figure class="shot"><a href="screenshots/13_主人拒单_取消退款.png"><img src="screenshots/13_主人拒单_取消退款.png" alt="13 · 主人拒单 / 取消：整单取消并全额退回虚拟积分"></a><figcaption>13 · 主人拒单 / 取消：整单取消并全额退回虚拟积分</figcaption></figure>
+  </div>
+
+  <footer>SAIG #11 · 豚豚帮我找人带饭：A2A 互助单全流程 · 24 位虚构同学 / 虚拟积分 PIG / 不接真实支付。</footer>
+</div>
+</body>
+</html>
