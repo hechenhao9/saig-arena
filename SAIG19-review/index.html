@@ -60,13 +60,15 @@
     <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压提交包 <code>SAIG19-review.zip</code> → 在该目录执行 <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code>（等价 <code>python app.py --port 8028</code>）→ 浏览器打开 <code>http://127.0.0.1:8028/</code>。需要 Python 3.10+（实测 3.12），只用标准库，不联网。重置演示数据：<code>python app.py --reset</code>（回到 50 条 / 已发出 3 / 未读 1）；端口被占：<code>run.ps1 -Port 8029</code>。手机用同一局域网地址访问。
   </div>
 
-  <h2>关键截图（5 张，点击看大图）</h2>
+  <h2>关键截图（7 张，点击看大图）</h2>
   <div class="shotgrid">
 <a class="shot" href="screenshots/01-inbox-overview.png" target="_blank" rel="noopener"><img src="screenshots/01-inbox-overview.png" alt="01 · 店主工作台总览" loading="lazy"><span>01 · 店主工作台总览：六格统计 50 / 20 / 10 / 20 / 47 / 3 + 红色差评提醒条 + 判定依据（顾客X50 命中 4 词合计 −7.8）</span></a>
 <a class="shot" href="screenshots/02-bad-detail-draft.png" target="_blank" rel="noopener"><img src="screenshots/02-bad-detail-draft.png" alt="02 · 差评详情" loading="lazy"><span>02 · 差评详情：判定依据（少送 −2.5 / 没人回 −1.8 / 太差 −2 → −7.1）+ 100 字左右的回复草稿 + 四项自检全绿</span></a>
 <a class="shot" href="screenshots/03-confirm-dialog.png" target="_blank" rel="noopener"><img src="screenshots/03-confirm-dialog.png" alt="03 · 「确认发出这条回复？」弹窗" loading="lazy"><span>03 · 「确认发出这条回复？」弹窗：回复全文 + 「确认后不能修改，也不会重复发送」</span></a>
 <a class="shot" href="screenshots/04-sent-state.png" target="_blank" rel="noopener"><img src="screenshots/04-sent-state.png" alt="04 · 确认之后" loading="lazy"><span>04 · 确认之后：草稿待确认 46 / 已发出 4，绿条「已由店主确认发出 · 店主确认」，已发内容锁定</span></a>
 <a class="shot" href="screenshots/06-alert-banner.png" target="_blank" rel="noopener"><img src="screenshots/06-alert-banner.png" alt="05 · 新差评实时提醒（SSE）" loading="lazy"><span>05 · 新差评实时提醒（SSE）：不刷新即弹出（2 条未读，顾客M52 等了一个小时、汤也洒了），实测 28 ms</span></a>
+<a class="shot" href="screenshots/20-acg-home.png" target="_blank" rel="noopener"><img src="screenshots/20-acg-home.png" alt="06 · 二次元元素（原创吉祥物「面面崽」）" loading="lazy"><span>06 · 二次元元素（原创吉祥物「面面崽」）：首屏 ACG 条台词气泡 + 元气值 3 / ✦ 回信学徒 Lv.2 徽章 + 「简洁模式」一键收起</span></a>
+<a class="shot" href="screenshots/21-acg-empty.png" target="_blank" rel="noopener"><img src="screenshots/21-acg-empty.png" alt="07 · 清空后的空状态" loading="lazy"><span>07 · 清空后的空状态：面面崽 + 气泡「点左边一条评价，我陪你逐条看依据、改草稿～」</span></a>
   </div>
 
   <div class="two">
@@ -80,6 +82,7 @@
         <li><strong>店主确认才发出</strong>：点「确认发出…」只弹窗，弹窗里看全文再点「确认发出」才记录；接口缺 <code>confirmed:true</code> → 400 <code>confirmation_required</code>；重发 → 409 <code>already_sent</code>；已发锁定不能改</li>
         <li><strong>隐私</strong>：原文展示前脱敏（手机号、长数字、门牌地址、微信 QQ 号）；发送前再做一次 PII 检查，命中 → 400 <code>pii_detected</code></li>
         <li><strong>发送记录</strong>：谁在什么时候确认发的、原文与回复全文都在（<code>data.json</code> 持久化，<code>/api/send-log</code>）</li>
+        <li><strong>二次元元素（可一键收起）</strong>：原创拉面碗吉祥物「面面崽」+ 台词气泡 + 「元气值 / 回信学徒 Lv.N」徽章（随已发出条数升级）；清空空状态也有它；右上「简洁模式」全部收起并记住（<code>localStorage</code>）</li>
       </ul>
     </div>
     <div class="cardbox">
@@ -109,6 +112,8 @@
     <div class="kpi"><b>400 / 409</b><span>无确认即 400 <code>confirmation_required</code>；重发 409 <code>already_sent</code></span></div>
     <div class="kpi"><b>56 / 56</b><span>后端接口与规则自测（verify.py）</span></div>
     <div class="kpi"><b>28 / 28</b><span>真实 Chrome E2E（pageErrors=0，390×844 无溢出）</span></div>
+    <div class="kpi"><b>26 / 26</b><span>DIY / 一键 / 企业可用 E2E（改名主色刷新仍在、CSV 导入 90 ms、一键演示 94 ms）</span></div>
+    <div class="kpi"><b>9 / 9</b><span>二次元元素 E2E（面面崽换台词、元气值、简洁模式、手机 390 无溢出）</span></div>
   </div>
   <div class="cardbox">
     <table>

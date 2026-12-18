@@ -45,14 +45,22 @@ powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1          # 默认 80
 - 50 条模拟评价与 20 条推送池：`app.py` 的 `SEED_REVIEWS` / `SIM_POOL`（也可以直接改 `data.json` 后 `--reset` 恢复）。
 - 阈值：`classify()` 里 `1.6` / `-1.6`；草稿字数上限 `300`、接口上限 `400`。
 
-## 自测（四条，逐条可跑）
+## 自测（六条，逐条可跑）
 
 | 命令（在 `订单\SAIG19-review` 下） | 期望输出 |
 |---|---|
 | `python tests\test_classifier.py` | 种子 50/50、评测 40/40、另写 30/30、留出 29/30（**96.7%**）→ `CLASSIFIER TEST PASSED` |
 | `python tests\verify.py` | **56/56 PASSED**（金额/确认门/隐私/SSE/权限/静态） |
 | `node tests\cdp-e2e.mjs` | **28/28 PASSED**，`pageErrors=0`，重出 9 张截图（1440×900 ×8 + 390×844 ×1） |
+| `node tests\diy-e2e.mjs` | **26/26 PASSED**，`pageErrors=0`，重出 10–14 截图 |
+| `node tests\acg-e2e.mjs` | **9/9 PASSED**，`pageErrors=0`，重出 20–23 截图 |
 | `python app.py --reset`（或 `run.ps1 -Reset`） | 回到 50 条 / 已发出 3 / 未读提醒 1 的初始状态 |
+
+## 二次元元素（可选，一键收起）
+
+- 首屏「今日新发现」下方有原创拉面碗吉祥物「面面崽」（手写 SVG，无现成 IP、无网络图）：点它换台词；旁边是「元气值 / 回信学徒 Lv.N」徽章（= 已发出条数）；清空数据后右栏空状态也有面面崽气泡；「今日新发现」条带迷你碗崽头像。
+- 点右上 **简洁模式** 一键收起全部二次元元素（`localStorage['taoxianju.acg.off']`，刷新仍记住）；再点恢复。
+- 自测：`node tests\acg-e2e.mjs` → 9/9 PASSED；截图 `screenshots/20–23-acg-*.png`。
 
 ## 限制（如实说）
 
@@ -71,7 +79,7 @@ assets\app.css        页面样式
 assets\app.js         页面逻辑（筛选、草稿、确认弹窗、提醒、SSE）
 assets\common.js      工具（请求、SSE 连接、toast、转义、金额）
 assets\fonts\         本地字体（Noto Sans SC / Noto Serif SC，OFL）
-screenshots\          9 张真实运行截图
+screenshots\          18 张真实运行截图（01–09 核心、10–14 DIY、20–23 二次元）
 tests\                自测脚本、三套标注集 + 留出集、报告 JSON
 规格.md / 检查标准.md / 验收自查.md / demo-script.md / 来源与许可.md / 交付说明.md
 ```

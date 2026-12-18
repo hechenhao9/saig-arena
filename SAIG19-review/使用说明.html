@@ -63,29 +63,66 @@
 <tr><td><code>?demo=8</code></td><td>已发出列表</td><td>已发文字锁定，不能再改或重发</td></tr>
 </table>
 <p>演示顺序与台词见 <code>demo-script.md</code>。</p>
-<h2>四、实测数字（可复跑）</h2>
+<h2>四、三分钟改成你自己的（DIY）</h2>
+<p>点顶栏「DIY 设置」（或按键盘 <code>d</code>）打开面板：改一处即时预览，点「保存设置」写进本机 <code>data.json</code>，<strong>刷新后还在</strong>，全程不改代码。</p>
+<table>
+<tr><th>想改什么</th><th>面板第几节</th><th>默认值</th><th>可改成 / 范围</th></tr>
+<tr><td>店名、副标题、徽标文字</td><td>1 · 品牌与文案</td><td>陶仙居鱼籽炸酱面 / 外卖评价回复助手 · 演示版 / 留空（小碗图标）</td><td>店名 1–30 字，副标题 ≤40 字，徽标文字 ≤2 字</td></tr>
+<tr><td>主色</td><td>1 · 主色（色块或输入框）</td><td><code>#c2452a</code></td><td>任意 <code>#RRGGBB</code>；按钮、标签、提醒条跟着变</td></tr>
+<tr><td>页面上的数据说明</td><td>1 · 数据说明</td><td>演示数据 · 50 条评价均为模拟生成…</td><td>≤120 字，显示在页脚与右上「演示数据」标签</td></tr>
+<tr><td>分类阈值</td><td>2 · 分类阈值</td><td>好评 1.6 / 差评 −1.6</td><td>好评 0.3–5.0、差评 −5.0–−0.3、差评&lt;好评；保存后全部评价按新线重算，已发草稿不动</td></tr>
+<tr><td>换成你的评价</td><td>3 · 换数据</td><td>50 条模拟评价</td><td>选 <code>.csv</code>/<code>.json</code> → 选「追加」或「替换全部」→「导入文件」；一次 ≤1000 条、≤1.5 MB；先点「下载 CSV 样表」照填（表头 <code>作者,星级,评价内容</code>，可加 <code>预期分类</code>）；报错会说到「第几行哪个字段」，原数据不动</td></tr>
+<tr><td>口令、清空、恢复默认</td><td>4 · 一键与导出 / 5 · 管理员口令</td><td>无口令</td><td>口令 4–8 位数字；设了之后改设置/导入/恢复默认/清空/一键演示都要先在「当前口令」填写；「恢复默认设置」只复位设置，「清空全部评价」保留设置与口令；数据只留本机，不上传</td></tr>
+<tr><td>一键按钮</td><td>顶栏「一键演示」（或按 <code>e</code>）</td><td>—</td><td>1 次点击：复位为 50 条模拟评价 + 推 1 条新差评并即时提醒；实测 94 ms；重复点不会叠加</td></tr>
+<tr><td>导出</td><td>4 · 「导出结果 CSV」「使用记录」</td><td>—</td><td>结果 CSV 10 列（编号,作者,星级,分类,规则得分,状态,来源,评价原文,回复文本,确认发出时间）；使用记录 CSV 4 列（时间,操作人,动作,说明）</td></tr>
+</table>
+<h2>五、五个别人没有的点</h2>
+<table>
+<tr><th>#</th><th>名字</th><th>谁什么痛点</th><th>怎么触发（≤2 步）</th><th>实现在哪</th><th>实测证据</th><th>为什么别人没有</th></tr>
+<tr><td>1</td><td>判定依据摊开给你看</td><td>店主不敢信黑盒分类，说不出「凭什么判差评」</td><td>点任意一条评价（1 步）→ 看「判定依据」：命中词 + 各自加减分 + 总分</td><td><code>app.py</code> <code>classify()</code>（hits）；<code>assets/app.js</code> <code>renderDetail()</code></td><td>截图 01：凉 −1.4、软塌塌 −1.6、放了多久 −2、太差 −2 → −7.8；改阈值后立即重算（diy-e2e D21）</td><td>默认答案只给「好评/差评」结论或调大模型，不给算式</td></tr>
+<tr><td>2</td><td>两段确认门 + 服务端硬拒</td><td>怕 AI 自己发出去、怕重发、怕回复泄露顾客电话</td><td>选一条 →「确认发出…」→ 弹窗里再点「确认发出」（2 步）</td><td><code>app.py</code> <code>/api/reviews/&lt;id&gt;/send</code>；<code>app.js</code> <code>onAskSend()</code> / <code>openConfirm()</code></td><td>无 <code>confirmed:true</code> → 400 <code>confirmation_required</code>；重发 → 409 <code>already_sent</code>；含手机号 → 400 <code>pii_detected</code>；截图 03/04</td><td>默认答案只有一个发送按钮，或只前端弹窗、后端不设门</td></tr>
+<tr><td>3</td><td>差评 28 ms 即时提醒</td><td>差评不马上处理，评分掉下去才看见</td><td>点「一键演示」/「推入一条模拟评价」（1 步）→ 顶部红条 + 标签页未读数立刻出现</td><td><code>app.py</code> <code>Broker</code>（text/event-stream）；<code>app.js</code> <code>connectSSE()</code> / <code>renderAlertBar()</code></td><td>SSE 实测 28 ms；截图 06（2 条未读，顾客M52）</td><td>默认答案是刷新页面或轮询，或有列表无提醒、无未读计数</td></tr>
+<tr><td>4</td><td>DIY 面板三分钟改成自己的店</td><td>换一家店要改代码，阈值不知在哪</td><td>顶栏「DIY 设置」（或按 <code>d</code>）→ 改 →「保存设置」（2 步），刷新还在</td><td><code>app.py</code> <code>PUT /api/diy</code> / <code>validate_diy()</code> / <code>apply_diy()</code>；<code>app.js</code> <code>openDiy()</code> / <code>applyDiyObj()</code></td><td>diy-e2e D04–D07、D21：改名+主色刷新仍在、导入 3 条 90 ms、恢复默认；截图 10/11/12</td><td>默认答案店名和阈值写死在代码里，客户自己改不了</td></tr>
+<tr><td>5</td><td>一键演示 + 今日新发现 + <code>?</code> 功能地图</td><td>演示前状态乱了要折腾；新功能没人发现</td><td>点顶栏「一键演示」或按 <code>e</code>（1 步）；「今日新发现」条「换一条」轮换 8 条；按 <code>?</code> 看快捷键地图</td><td><code>app.js</code> <code>runOneDemo()</code>、<code>renderDiscover()</code> / <code>initDiscover()</code>、<code>openHelpMap()</code></td><td>diy-e2e D10：94 ms 完成 51 条 + 未读；D19：轮换 8 条并记住第几条；D22 <code>?</code> 地图；D24 按 <code>4</code> 筛差评；截图 13</td><td>默认答案没有演示复位键、没有发现轮换、没有快捷键地图</td></tr>
+</table>
+<h2>六、实测数字（可复跑）</h2>
 <ul>
-<li>分类：<code>python tests\test_classifier.py</code> → 种子 50/50、评测 40/40、另写 30/30、留出 <strong>29/30 = 96.7%</strong>（<code>CLASSIFIER TEST PASSED</code>）。留出集首轮（调词前）<strong>24/30 = 80.0%</strong>，已原样写进报告。</li>
-<li>回复：<code>python tests\verify.py</code> → <strong>56/56 PASSED</strong>：50 条草稿四项自检全过；20 条差评草稿均含具体下一步（【申请售后】等）；26 条套话黑名单命中 0。</li>
+<li>分类：<code>python tests\\test_classifier.py</code> → 种子 50/50、评测 40/40、另写 30/30、留出 <strong>29/30 = 96.7%</strong>（<code>CLASSIFIER TEST PASSED</code>）。留出集首轮（调词前）<strong>24/30 = 80.0%</strong>，已原样写进报告。</li>
+<li>回复：<code>python tests\\verify.py</code> → <strong>56/56 PASSED</strong>：50 条草稿四项自检全过；20 条差评草稿均含具体下一步（【申请售后】等）；26 条套话黑名单命中 0。</li>
 <li>确认门与隐私：无 <code>confirmed:true</code> 调发送 → <strong>400 <code>confirmation_required</code></strong>；重发 → <strong>409 <code>already_sent</code></strong>；回复含手机号 → <strong>400 <code>pii_detected</code></strong>；差评 SSE 推送实测 <strong>28 ms</strong>。</li>
-<li>浏览器：<code>node tests\cdp-e2e.mjs</code> → <strong>28/28 PASSED</strong>，<code>pageErrors=0</code>，390×844 无横向溢出；同时重出 9 张真实运行截图。</li>
+<li>浏览器核心：<code>node tests\\cdp-e2e.mjs</code> → <strong>28/28 PASSED</strong>，<code>pageErrors=0</code>，390×844 无横向溢出；重出 01–09 截图。</li>
+<li>浏览器 DIY / 五亮点：<code>node tests\\diy-e2e.mjs</code> → <strong>26/26 PASSED</strong>，<code>pageErrors=0</code>：改名+主色刷新仍在、CSV 替换导入 3 条 90 ms、错行报「第 2 行 星级」、一键演示 94 ms、口令 403/200、清空与恢复默认、发现轮换 8 条、<code>?</code> 地图、手机 390×844；重出 10–14 截图。</li>
+<li>浏览器二次元元素：<code>node tests\acg-e2e.mjs</code> → <strong>9/9 PASSED</strong>，<code>pageErrors=0</code>：ACG 条可见、点吉祥物换台词、元气值=已发出、清空后空状态、简洁模式切换与刷新保留、手机 390 宽无溢出；重出 20–23 截图。</li>
 <li>重置：<code>python app.py --reset</code> → 50 条 / 已发出 3 / 未读 1。</li>
 </ul>
-<h2>五、边界与红线</h2>
+<h2>七、边界与红线</h2>
 <ul>
-<li>50 条评价全部是自拟的<strong>模拟评价</strong>（<code>source=模拟评价</code>、<code>author=顾客A01…</code>），不是真实顾客，不刷好评；页面顶栏常驻「演示数据 · 50 条模拟评价」。</li>
+<li>50 条评价全部是自拟的<strong>模拟评价</strong>（<code>source=模拟评价</code>、<code>author=顾客A01…</code>），不是真实顾客，不刷好评；页面顶栏常驻「演示数据 · 50 条模拟评价」（导入自己的数据后自动变为「本机数据 · N 条评价」）。</li>
 <li>「确认发出」只写本机 <code>data.json</code> 并留发送记录，<strong>不接任何外卖平台、不向任何人发送消息</strong>；要接平台需平台授权与店铺账号。</li>
 <li>不泄露顾客信息：列表只显示脱敏文本（138****1234 / 某小区遮挡）；发送接口对手机号、长数字、地址、微信 QQ 号再做一次检查。</li>
 <li>分类是词典 + 规则，不是大模型：反讽、方言、褒贬混写可能判错；详情里列出命中词和得分，<strong>分类不能手改，草稿可以改</strong>。</li>
 <li>单机单店主工作台，无登录与角色权限；多设备同时改草稿后写生效。</li>
 <li>地址、电话、营业时间订单未给，页面不展示、不编造。</li>
 </ul>
-<h2>六、文件清单</h2>
+<h2>八、二次元元素（原创吉祥物「面面崽」，2026-12-18 增补）</h2>
 <ul>
-<li>启动与程序：<code>run.ps1</code>、<code>app.py</code>（后端 + 词典 + 规则）、<code>index.html</code>、<code>assets/</code>（样式、脚本、本地字体）。</li>
-<li>数据：<code>data.json</code>（本机持久化，<code>--reset</code> 恢复）。</li>
-<li>自测：<code>tests/</code>（<code>test_classifier.py</code>、<code>verify.py</code>、<code>cdp-e2e.mjs</code>、四套标注集、三份报告 JSON）。</li>
-<li>截图：<code>screenshots/</code>（9 张真实运行截图）；演示脚本：<code>demo-script.md</code>。</li>
+<li><strong>原创不撞脸</strong>：吉祥物「面面崽」是手写的 SVG 拉面碗小人（碗身 + 笑脸 + 筷子 + 热气，见 <code>app.js</code> 的 <code>acgMiniSvg()</code> 与 <code>index.html</code> 的 <code>#acg-mascot</code>），不引用任何现成动漫形象、不用网络图片，纯本地。</li>
+<li><strong>≥3 处可见</strong>：</li>
+</ul>
+<p>  1. 首屏「今日新发现」下方 ACG 条 <code>#acg-bar</code>：碗崽吉祥物 <code>#acg-mascot</code>（点它或回车换一句台词，共 5 句）、对话气泡 <code>#acg-line</code>、名牌「面面崽 · 原创回复小助手」。</p>
+<p>  2. 元气值与等级徽章：<code>#acg-energy</code>（如「元气值 3」= 已发出条数）、<code>#acg-sticker</code>（如「✦ 回信学徒 Lv.2」），随确认发出条数升 Lv.1–Lv.5。</p>
+<p>  3. 「今日新发现」条左侧迷你碗崽头像 <code>.dv-face</code>；清空数据后右栏空状态 <code>.acg-empty</code>（碗崽 + 气泡「点左边一条评价，我陪你逐条看依据、改草稿～」）。</p>
+<p>  4. 一键「简洁模式」按钮 <code>#acg-toggle</code>（ACG 条右上）：点一下隐藏全部二次元元素（吉祥物、气泡、徽章、头像、空状态），按钮变「二次元模式」，刷新仍记住（<code>localStorage</code> 键 <code>taoxianju.acg.off</code>）；再点一下恢复。</p>
+<ul>
+<li><strong>不挡正事</strong>：主任务仍是 3 步（看评价 → 看依据/改草稿 → 确认发出）；ACG 条在主区之上只占 1 行；系统开了「减少动态效果」时动画自动停；手机 390 宽不横向溢出。</li>
+<li><strong>实测</strong>：<code>node tests\acg-e2e.mjs</code> → <strong>9/9 PASSED</strong>，<code>pageErrors=0</code>；截图 <code>screenshots/20-acg-home.png</code>、<code>21-acg-empty.png</code>、<code>22-acg-simple.png</code>、<code>23-acg-mobile-390.png</code>。</li>
+</ul>
+<h2>九、文件清单</h2>
+<ul>
+<li>启动与程序：<code>run.ps1</code>、<code>app.py</code>（后端 + 词典 + 规则 + DIY 接口）、<code>index.html</code>、<code>assets/</code>（样式、脚本、本地字体）。</li>
+<li>数据：<code>data.json</code>（本机持久化，含 DIY 设置与使用记录，<code>--reset</code> 恢复）。</li>
+<li>自测：<code>tests/</code>（<code>test_classifier.py</code>、<code>verify.py</code>、<code>cdp-e2e.mjs</code>、<code>diy-e2e.mjs</code>、<code>acg-e2e.mjs</code>、四套标注集、五份报告 JSON）。</li>
+<li>截图：<code>screenshots/</code>（18 张真实运行截图：01–09 核心、10–14 DIY/五亮点、20–23 二次元元素）；演示脚本：<code>demo-script.md</code>。</li>
 <li>文档：<code>README.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>、<code>交付说明.md</code>。</li>
 </ul>
   <footer>SAIG #19 · 陶仙居鱼籽炸酱面 · 外卖评价回复助手 · 演示数据（50 条模拟评价）· 确认发出只写本机记录</footer>
