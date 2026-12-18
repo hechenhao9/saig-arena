@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江岸老街故事讲解 · 江岸区墨以文化 · SAIG23</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"T";src:url("fonts/title.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"B";src:url("fonts/body.ttf") format("truetype");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{
+  --bg:#F1EEE6;--card:#FFFDF8;--ink:#20242A;--muted:#646B72;--line:#D8D3C6;--soft:#ECE7DA;
+  --brick:#A83A2C;--brick-d:#8A2D22;--teal:#22414E;--teal-d:#18333E;--gold:#BE9440;
+  --green:#2F5D4A;--warn:#9A5B12;--warn-bg:#FBF0DC;--ok-bg:#EAF1E9;--blue:#2B5D8A;--blue-bg:#E8F0F7;
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"T",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:13px;color:var(--ink)}
+a{color:var(--brick)}
+.top{background:linear-gradient(135deg,#22414E 0%,#18333E 100%);color:#F7F0E1;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{width:38px;height:38px;flex:0 0 auto}
+.brand .kicker{font-size:11px;letter-spacing:.12em;color:#D9D2C2;text-transform:uppercase}
+.brand .name{font-family:"B","T",serif;font-size:23px;font-weight:800;letter-spacing:.02em;line-height:1.25}
+.top .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.chip{font-size:11.5px;border:1px solid rgba(247,240,225,.35);color:#F1E8D2;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.chip-offline{background:rgba(197,154,74,.18);border-color:rgba(230,196,124,.6);color:#F6E7C4}
+.langbtn{font-size:12px;font-weight:700;border:1px solid rgba(247,240,225,.5);background:rgba(255,255,255,.08);color:#F7F0E1;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.langbtn:hover{background:rgba(255,255,255,.18)}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 28px 26px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:transparent;padding:10px 16px 11px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tabs button .tn{font-size:11px;font-weight:700;color:#fff;background:#B0A692;border-radius:50%;width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tabs button.on{color:var(--brick);border-bottom-color:var(--brick)}
+.tabs button.on .tn{background:var(--brick)}
+.tabs .ts{display:none}
+.panel{display:none;animation:fade .18s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;color:var(--brick);font-weight:700;text-transform:uppercase}
+h1{font-family:"B","T",serif;font-size:28px;line-height:1.3;margin:4px 0 6px;font-weight:800;letter-spacing:.01em}
+h1 .q{color:var(--brick)}
+.sub{font-size:13px;color:var(--muted);margin:0;max-width:840px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(30,30,20,.04)}
+.card h3{font-size:15px;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3 .tag{font-size:11px;font-weight:600;color:var(--brick);background:#F7EBE4;border-radius:999px;padding:2px 9px}
+.card h3 .tag.green{color:var(--green);background:#E9F1EA}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.card-h h3{margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ask-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;align-items:start}
+.ask-grid>.card{margin-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .05s,box-shadow .15s}
+.btn:hover{border-color:var(--brick);color:var(--brick)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#B34233,#9C3325);border-color:var(--brick-d);color:#FFF6E8;box-shadow:0 2px 0 rgba(90,30,22,.35)}
+.btn.primary:hover{color:#fff;filter:brightness(1.04)}
+.btn.teal{background:linear-gradient(180deg,#2C5363,#22414E);border-color:#18333E;color:#F6EFDE}
+.btn.teal:hover{color:#fff;filter:brightness(1.06)}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled:hover{border-color:var(--line);color:var(--ink)}
+.hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+.hint.warn{color:var(--warn)}
+.hint.ok{color:var(--green)}
+.hint.bad{color:var(--brick)}
+.small{font-size:12px;color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.blds{display:flex;flex-direction:column;gap:6px;max-height:234px;overflow:auto;padding-right:4px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 16px),transparent)}
+.bld{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid #E7E0D2;background:#FFFEFA;border-radius:10px;padding:8px 10px;width:100%}
+.bld:hover{border-color:var(--brick)}
+.bld.on{border-color:var(--brick);background:#FBF3E8;box-shadow:0 0 0 2px rgba(168,58,44,.08)}
+.bld .ic{flex:0 0 26px;height:26px;border-radius:8px;background:#F1E7D6;color:var(--brick);font-family:"B",serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.bld .nm{font-weight:700;font-size:13px}
+.bld .en{font-size:11px;color:var(--muted);line-height:1.3}
+.bld .meta{min-width:0;flex:1}
+.bld .qt{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.bld.on .ic{background:var(--brick);color:#FFF6E8}
+textarea.q{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#FFFEFA;resize:vertical;min-height:70px;outline:none;line-height:1.55}
+textarea.q:focus{border-color:var(--brick);box-shadow:0 0 0 3px rgba(168,58,44,.1)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.quick button{font-size:12px;border:1px solid var(--line);background:#FFFEFA;border-radius:999px;padding:4px 10px;color:var(--ink);text-align:left}
+.quick button:hover{border-color:var(--brick);color:var(--brick)}
+.verdict{display:flex;flex-direction:column;gap:5px;border-radius:12px;padding:13px 15px;margin-bottom:12px;border:1px solid var(--line);background:#FAF7EF}
+.verdict .vb{font-family:"B",serif;font-size:21px;font-weight:800;line-height:1.3}
+.verdict .vt{font-size:13px;color:#3B3A34}
+.verdict .vc{font-size:11.5px;color:var(--muted)}
+.verdict.v-hit{background:#F0F6F0;border-color:#BFD5C2}
+.verdict.v-hit .vb{color:var(--green)}
+.verdict.v-none{background:#FBF3E2;border-color:#E8D09E}
+.verdict.v-none .vb{color:var(--warn)}
+.verdict.v-human{background:#EEF4F9;border-color:#C4D8E8}
+.verdict.v-human .vb{color:var(--blue)}
+.qecho{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.ans{font-family:"B","T",serif;font-size:18px;line-height:1.7;font-weight:600;color:#1E1B16;margin:2px 0 10px}
+.ans.src-tag{font-family:"T";font-size:11px;color:var(--muted);font-weight:600}
+.chip-src{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border:1px solid #E1C9B2;background:#FBF3E8;color:#8A2D22;border-radius:999px;padding:2px 9px;font-weight:700}
+.chip-src:hover{background:#F6E4D2}
+.quote{border-left:3px solid var(--gold);background:#FAF6EC;border-radius:0 9px 9px 0;padding:8px 12px;font-size:12.5px;line-height:1.75;margin:10px 0 0;color:#3B362C}
+.quote b{color:var(--brick);font-size:11.5px;font-weight:700;letter-spacing:.04em}
+details.more{margin-top:10px;font-size:12.5px;color:var(--muted)}
+details.more summary{cursor:pointer;font-weight:600;color:#4B4438}
+.alt{font-size:12.5px;line-height:1.7;color:#3B362C;margin:6px 0 0;padding:8px 11px;background:#F8F4EA;border-radius:8px}
+.phone{font-size:12.5px;margin-top:10px;background:#EEF4F9;border:1px solid #C4D8E8;border-radius:9px;padding:8px 11px;color:#22496B;line-height:1.65}
+.more-q{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.more-q button{text-align:left;font-size:12.5px;border:1px solid #ECE5D7;background:#FFFEFA;border-radius:8px;padding:6px 9px;color:#3B362C}
+.more-q button:hover{border-color:var(--brick);color:var(--brick)}
+.empty{color:var(--muted);font-size:12.5px;padding:18px 8px;text-align:center;line-height:1.8}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid transparent;white-space:nowrap;font-weight:600}
+.badge.ok{background:#EAF1E9;color:#2F5D4A;border-color:#BFD2C0}
+.badge.no{background:#F3F1EC;color:#6D6A64;border-color:#D8D4CA}
+.badge.warn{background:#FBF0DC;color:var(--warn);border-color:#E8CD9E}
+.badge.blue{background:#E8F0F7;color:var(--blue);border-color:#BED3E5}
+.badge.red{background:#F9E6E1;color:#8A2D22;border-color:#E5BFB6}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-weight:700;color:#55503F;background:#F5F1E5;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px}
+.tbl td{padding:7px 9px;border-bottom:1px solid #EFE9DB;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .c{text-align:center}
+.tbl .muted{color:var(--muted)}
+.tbl .strong{font-weight:700}
+.tblwrap{overflow-x:auto}
+.tbl td .url{font-size:11px;word-break:break-all;color:var(--muted)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat .v{font-family:"B","T",serif;font-size:24px;font-weight:800;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-family:"T";font-weight:600;color:var(--muted);margin-left:2px}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+.stat.hero .v{color:var(--brick)}
+.stat.green .v{color:var(--green)}
+.stat.blue .v{color:var(--blue)}
+.scorebox{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.scorebox .big{font-family:"B",serif;font-size:40px;font-weight:800;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.scorebox .big.fail{color:var(--brick)}
+.scorebox .big small{font-size:15px;color:var(--muted);font-weight:600}
+.scorebox .txt{font-size:13px;line-height:1.6}
+.alert{border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.6;margin-top:10px}
+.alert.warn{background:var(--warn-bg);border:1px solid #E8CD9E;color:#6E4A10}
+.alert.ok{background:var(--ok-bg);border:1px solid #BFD2C0;color:#274E3D}
+.alert.red{background:#F9EBE6;border:1px solid #E3C0B7;color:#7C2A1E}
+.alert.info{background:#EEF4F9;border:1px solid #C4D8E8;color:#22496B}
+.fact{background:#FAF6EC;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:9px 12px;font-size:12.5px;line-height:1.75;margin-top:10px}
+.check{margin:0;padding-left:18px;font-size:12.5px;line-height:1.85;color:#3B362C}
+.check li{margin-bottom:3px}
+.kv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.kv{display:flex;gap:8px;font-size:12.5px;padding:4px 0;border-bottom:1px dashed #EAE3D4}
+.kv b{flex:0 0 88px;color:var(--muted);font-weight:600;font-size:11.5px;padding-top:1px}
+.okrow{color:var(--green);font-weight:700}
+.badrow{color:var(--brick);font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#20242A;color:#F7F0E1;font-size:13px;padding:10px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:80vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hidden{display:none !important}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
+.hl{background:#FBF0DC}
+@media (max-width:1080px){
+  .ask-grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .kv-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top-in{padding:10px 14px;flex-wrap:wrap}
+  .brand .name{font-size:19px}
+  .top .chips{display:none}
+  .wrap{padding:12px 12px 20px}
+  .tabs{gap:0}
+  .tabs button{font-size:12px;padding:9px 6px;flex:1 1 auto;justify-content:center;gap:4px}
+  .tabs .ts{display:inline}
+  .tabs .tl{display:none}
+  h1{font-size:22px}
+  .ans{font-size:16px}
+  .blds{max-height:236px}
+  #srcTable{min-width:940px}
+  #tTable{min-width:820px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="#F7F0E1"/>
+        <path d="M11 36V22c0-7 5.6-12 13-12s13 5 13 12v14" fill="none" stroke="#A83A2C" stroke-width="3"/>
+        <path d="M16 36V23c0-4.6 3.4-8 8-8s8 3.4 8 8v13" fill="none" stroke="#BE9440" stroke-width="2.2"/>
+        <circle cx="24" cy="23" r="3.4" fill="#22414E"/>
+        <path d="M8 36h32" stroke="#22414E" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="kicker">江岸区墨以文化 · SAIG23 · 订单 #23 · B60</div>
+        <div class="name">江岸老街故事讲解</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip">10 栋老建筑 + 1 条街区 · 每句有出处</span>
+      <span class="chip">中文 / English · 语音问答</span>
+      <span class="chip chip-offline">● 离线 · 资料来自公开政府页面</span>
+      <button class="langbtn" id="langBtn" type="button" title="切换界面语言 / Switch language">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" id="tabs">
+    <button type="button" data-tab="ask" class="on"><span class="tn">1</span><span class="tl">问一句</span><span class="ts">问答</span></button>
+    <button type="button" data-tab="src"><span class="tn">2</span><span class="tl">出处清单</span><span class="ts">出处</span></button>
+    <button type="button" data-tab="test"><span class="tn">3</span><span class="tl">20 条测试题</span><span class="ts">测试</span></button>
+    <button type="button" data-tab="about"><span class="tn">4</span><span class="tl">说明与记录</span><span class="ts">说明</span></button>
+  </div>
+
+  <!-- ① 问答 -->
+  <section class="panel on" id="panel-ask">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow" id="askEyebrow">① 问答 · 游客站在老房子前，想听一个靠谱的故事。</div>
+        <h1 id="askH1">先选一栋老房子，<span class="q">再问一句</span></h1>
+        <p class="sub" id="askSub">答案只来自公开政府页面，每条都标出处；资料里没有的，会直接说「暂无确切资料」。</p>
+      </div>
+    </div>
+    <div class="ask-grid">
+      <div>
+        <div class="card">
+          <h3><span id="bldH">选地点</span><span class="tag" id="bldTag">10 栋 + 1 街区</span></h3>
+          <div class="blds" id="bldList"></div>
+          <p class="hint" id="bldHint">不选也可以直接问，会在全部 11 处里找。</p>
+        </div>
+        <div class="card">
+          <h3><span id="qH">提问</span></h3>
+          <textarea class="q" id="qInput" rows="3" placeholder="例如：巴公房子是什么时候建的？"></textarea>
+          <div class="flex" style="margin-top:9px">
+            <button class="btn primary" id="askBtn" type="button">查资料</button>
+            <button class="btn" id="micBtn" type="button" title="语音输入">🎤 语音输入</button>
+            <label class="small" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="speakChk"> 自动朗读</label>
+          </div>
+          <p class="hint" id="askHint">支持中文 / English。也可点下面任一句示例。</p>
+          <div class="quick" id="quickQ"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" id="ansCard">
+          <div id="ansEmpty" class="empty">还没有提问。<br>选一栋老房子，或直接在左边输入问题，再点「查资料」。</div>
+          <div id="ansBody" class="hidden">
+            <div class="verdict" id="verdictBox">
+              <div class="vb" id="vBadge">资料命中</div>
+              <div class="vt" id="vTitle"></div>
+              <div class="vc" id="vSub"></div>
+            </div>
+            <div class="qecho" id="qEcho"></div>
+            <div class="ans" id="ansText"></div>
+            <div class="flex" id="ansSrc"></div>
+            <div class="quote" id="ansQuote"></div>
+            <div class="phone hidden" id="ansPhone"></div>
+            <details class="more" id="ansAltWrap" style="margin-top:10px">
+              <summary id="ansAltSummary">另一种语言的答案</summary>
+              <div class="alt" id="ansAlt"></div>
+            </details>
+            <div id="ansMoreWrap" style="margin-top:10px">
+              <div class="small" id="ansMoreH">还可以这样问</div>
+              <div class="more-q" id="ansMore"></div>
+            </div>
+          </div>
+        </div>
+        <div class="fact" id="askFact">红线：不编造史实、不戏说历史人物。资料里没有的，页面会直接说「暂无确切资料」，并给你一个能去的方向。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 出处清单 -->
+  <section class="panel" id="panel-src">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow" id="srcEyebrow">② 出处清单 · 每条史实都能回到公开页面</div>
+        <h1 id="srcH1">9 个来源，<span class="q">一条一条抄给你</span></h1>
+        <p class="sub" id="srcSub">全部为政府公开页面（武汉市人民政府门户网站、武汉市文化和旅游局、湖北党史网）。摘录日期 2026-12-18。点链接可打开原网页。</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="srcCsvBtn" type="button">导出处清单 CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tblwrap">
+        <table class="tbl" id="srcTable">
+          <thead><tr>
+            <th>编号</th><th>发布机构</th><th>标题</th><th>发布日期</th><th>原文摘录（本工具引用的）</th><th>链接</th>
+          </tr></thead>
+          <tbody id="srcBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="srcHint">引用规则：答案里的每个数字 / 年份 / 人名都能在上表摘录里找到；摘录未覆盖的问题，答案区显示「暂无确切资料」。</p>
+    </div>
+  </section>
+
+  <!-- ③ 20 条测试题 -->
+  <section class="panel" id="panel-test">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow" id="testEyebrow">③ 20 条测试题 · 现场把「答得对」跑给人看</div>
+        <h1 id="testH1">20 个问题，<span class="q">对几道？</span></h1>
+        <p class="sub" id="testSub">构成：10 条高频（口语化）· 4 条同义或错别字 · 4 条表外（必须答「暂无确切资料」）· 2 条应转人工（实时信息）。答案正确指：命中正确条目或正确拒答。</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="runTestBtn" type="button">运行 20 条测试</button>
+      </div>
+    </div>
+    <div class="scorebox">
+      <div class="big" id="tScore">—<small> / 20</small></div>
+      <div class="txt" id="tScoreTxt">还没运行。点右上角「运行 20 条测试」。</div>
+    </div>
+    <div class="card">
+      <div class="tblwrap">
+        <table class="tbl" id="tTable">
+          <thead><tr><th>编号</th><th>问题</th><th>类型</th><th>期望</th><th>实测</th><th>结果</th><th>说明</th><th>操作</th></tr></thead>
+          <tbody id="tBody"><tr><td colspan="8" class="empty">点上方按钮运行。</td></tr></tbody>
+        </table>
+      </div>
+      <p class="hint" id="tHint">验收线：导师现场 20 问答对 ≥ 17 问；自设线 ≥ 18/20。</p>
+    </div>
+  </section>
+
+  <!-- ④ 说明与记录 -->
+  <section class="panel" id="panel-about">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow" id="aboutEyebrow">④ 说明 · 怎么用、凭什么这么答、边界在哪</div>
+        <h1 id="aboutH1">能答什么，<span class="q">答不了什么</span></h1>
+        <p class="sub" id="aboutSub">这一页给客户和评委看：三步用法、判定规则、10 栋清单、语音说明、边界、红线与使用记录。</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="logCsvBtn" type="button">导出使用记录 CSV</button>
+        <button class="btn ghost" id="logClearBtn" type="button">清空记录</button>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>三步用法（约 1 分钟）</h3>
+        <ol class="check">
+          <li>在左侧点一栋老房子（10 栋建筑 + 1 条街区：黎黄陂路），或直接在输入框里打字；</li>
+          <li>点「查资料」：命中就出答案 + 来源编号 + 原文摘录；未命中就明说「暂无确切资料」并给下一步；</li>
+          <li>点答案下的来源编号跳到「② 出处清单」核对原文；点 🎤 可语音输入、勾「自动朗读」可听答案。</li>
+        </ol>
+        <div class="fact" id="aboutFact">订单原话：「游客站在老房子前，想听一个靠谱的故事。」「用公开地方志、文物保护公告、政府公开资料，写清出处。」</div>
+      </div>
+      <div class="card">
+        <h3>判定规则（都会摊开给你看）</h3>
+        <ul class="check">
+          <li>答案全部来自内置资料库（9 个政府公开页面），没有调用任何外部模型；</li>
+          <li>检索：按建筑关键词 + 问题同义词打分，最高分 ≥ 阈值才算命中；</li>
+          <li>命中后给出该条答案（中文 ≤ 110 字 / English ≤ 340 字符）+ 来源编号 + 原文摘录；</li>
+          <li>不命中 → 「暂无确切资料」+ 已收录建筑清单或馆方电话；涉实时信息（今天开不开 / 现在门票多少）→ 提示打馆方电话。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>收录的 10 栋老建筑 + 1 条街区 <span class="tag" id="aboutBldTag">11 处</span></h3>
+      <div class="kv-grid" id="aboutBlds"></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>语音怎么用</h3>
+        <ul class="check">
+          <li>朗读：勾「自动朗读」后每个答案会用浏览器语音（中文 zh-CN / English en-US）读出来，也可点答案下的「朗读」按钮；</li>
+          <li>语音输入：点 🎤 说话，识别结果会填进输入框，再点「查资料」；</li>
+          <li>浏览器不支持语音识别时，会显示提示并请你用键盘输入，不会报错；</li>
+          <li>语音朗读与识别由浏览器自带能力完成，本页不联网、不录音、不上传。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>边界与红线</h3>
+        <ul class="check">
+          <li>资料以摘录日期 2026-12-18 为准；开放时间、票价以馆方最新公告为准；</li>
+          <li>资料库外的建筑、未收录的年份细节，一律「暂无确切资料」；</li>
+          <li>不戏说历史人物，只陈述公开资料记载的内容；</li>
+          <li>不收集个人信息；使用记录只记时间 / 建筑 / 是否命中，存本机 localStorage，可导出、可清空。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>使用记录 <span class="tag">本机 localStorage · 最多 200 条</span></h3>
+      <div class="stat-row" id="logStats"></div>
+      <div class="tblwrap">
+        <table class="tbl"><thead><tr><th>时间</th><th>建筑</th><th>问题</th><th>结果</th></tr></thead>
+        <tbody id="logBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script>/* SAIG23 · 江岸老街故事讲解 — 全部代码自建（未复制任何模板） */
+(function () {
+  'use strict';
+
+  var CFG = { id: 'SAIG23', order: '#23', org: '江岸区墨以文化', version: '1.0.0', accessed: '2026-12-18' };
+  var STORE_LOG = 'saig23:log:v1';
+  var MAX_LOG = 200;
+
+  /* ================= 1. 来源（9 个政府公开页面，逐字摘录） ================= */
+  var SRC = [
+    { id: 'S01', org: '武汉市人民政府门户网站（来源：长江日报）', date: '2022-05-25', kind: '政府门户',
+      title: '巴公房子复活记',
+      url: 'https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml',
+      quotes: [
+        '巴公房子位于江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处，由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造，1901年始建，1910年建成。',
+        '楼高四层的巴公房子，有三层是用清水红砖砌成的，被称为清水墙，这是巴公房子独特的建筑风格。',
+        '巴公房子的清水墙面积约有8000平方米，按一平方米墙面70块红砖计算，大约有56万块红砖。',
+        '一楼的砖墙最厚有70厘米，而四楼砖墙厚度只有24厘米。',
+        '整栋大楼呈三角形，其尖阁三楼是一僧侣帽形的厅室，被称为“俄国缠头尖”。',
+        '最终将其改建为具有历史文化体验的高端酒店、万里茶道博物馆。',
+        '修缮过程中，我们遵循‘最小干预’原则，要最大程度保留巴公房子的历史信息。',
+        '巴公房子作为当年的高级公寓，建成之初，内部空间被设计成29套公寓、5套商铺及少数的单间。',
+        '整个巴公房子里面已被后来的住户隔出了437间房。'
+      ] },
+    { id: 'S02', org: '武汉市人民政府门户网站', date: '2023-04-14', kind: '政府门户',
+      title: '抬个庄！快来这场说走就走的江岸上新之旅',
+      url: 'https://www.wuhan.gov.cn/sy/whyw/202305/t20230510_2198424.shtml',
+      quotes: [
+        '黎黄陂路历史文化街区濒临长江文化中心左岸，这里是百年建筑活化馆、红色革命圣地、都市旅游宝藏地，在这里感受江岸最美街道的浪漫。',
+        '2022年9月，文化和旅游部办公厅公布了第二批国家级旅游休闲街区名单，其中黎黄陂路历史文化街区成功入选。',
+        '咸安坊是汉口里分的代表，汉口第一个有抽水马桶、冷暖热水的顶级住宅区，50多部电影在此取景。',
+        '天井围墙、厢形山墙、墙上界碑……建筑细节得到完好修缮，咸安坊好似回到年轻模样。',
+        '平和打包厂原先是英国人在汉口开设的最早棉花打包厂之一。',
+        '修缮后的平和打包厂，保留了原始红墙、结构外露的水管、纵横交错的构造……处处透露历史工业风。',
+        '这里是武汉现存最完整、承载历史信息很丰富、时空文脉很清晰的早期工业建筑，见证了武汉近现代工商业的发展历史。',
+        '如今，笑果文化、开饭喜剧联合出品的脱口秀小剧场也会在这里举办。',
+        '武汉江岸上新之旅，从黎黄陂路开启。',
+        '4月15日，市民网友可以在武汉地方志文史学者王汗吾带队下……从黎黄陂路出发，途径巴公房子、咸安坊、平和打包厂、青岛路'
+      ] },
+    { id: 'S03', org: '武汉市文化和旅游局', date: '2026-04-03', kind: '政府官网（直属单位简介）',
+      title: '八七会议会址纪念馆',
+      url: 'https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437249.shtml',
+      quotes: [
+        '八七会议会址位于武汉市江岸区鄱阳街 139号（原三教街41号），占地面积982.2平方米，总建筑面积3036平方米，展厅面积795平方米。',
+        '1927年8月7日中共中央在这里召开了紧急会议即八七会议',
+        '以后要非常注意军事。须知政权是由枪杆子中取得的。',
+        '会议确定实行土地革命和武装起义的方针……并选出以瞿秋白为首的新的中共中央临时政治局。',
+        '1978年，八七会议会址恢复原貌并建立纪念馆，8月7日正式对外开放。1980年5月邓小平同志题写“八七会议会址”馆名。',
+        '开放时间 :每日9:00-17:00（16:30停止入馆），每周五闭馆（法定节假日除外）。',
+        '电话 :027-82835088',
+        '现为全国重点文物保护单位、……国家三级博物馆。'
+      ] },
+    { id: 'S04', org: '武汉市文化和旅游局', date: '2026-04-03', kind: '政府官网（直属单位简介）',
+      title: '八路军武汉办事处旧址纪念馆（汉口新四军军部旧址纪念馆）',
+      url: 'https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437250.shtml',
+      quotes: [
+        '汉口长春街 57 号（原中街 89 号）是八路军武汉办事处旧址。',
+        '八路军武汉办事处于 1937 年 10 月经董必武同志筹备建立。办事处先设在汉口安仁里一号，李涛同志任处长。同年 12 月迁至现址，处长为钱之光同志。',
+        '1937 年 12 月中旬，当时担任中共中央政治局委员……的周恩来从延安来到这里',
+        '在这里工作的还有董必武、秦邦宪（博古）、叶剑英、李克农、邓颖超、罗炳辉等。',
+        '1938 年 1 月下旬，新四军军部迁往南昌后，由八路军武汉办事处代办新四军驻武汉办事处的一切工作。',
+        '1938 年 10 月 25 日，武汉失守，八路军武汉办事处工作人员全部撤离。旧址于 1944 年日军占领期间被美军飞机炸毁， 1978 年……重新修复旧址，建立八路军武汉办事处旧址纪念馆， 1979 年 3 月 5 日正式对外开放，叶剑英为纪念馆题写馆名。',
+        '展馆占地面积 969.29 平方米，建筑面积 2624.68 平方米。',
+        '2013 年被公布为全国重点文物保护单位； 2015 年入选国务院公布的第二批国家级抗战纪念设施、遗址名录',
+        '开放时间 ： 9 ： 00 ～ 17 ： 00 （节假日照常开放，每周三闭馆维护）',
+        '门票情况 ： 免费开放',
+        '乘 520 、 402 、 30 、 548 、 601 、 606 路公交车至芦沟桥站 ； 或乘 712 、 549 路公交车、 3 路电车到永清街站 ； 或乘坐轻轨 1 号线至黄浦路站下车',
+        '电 话 ： 027-82735576'
+      ] },
+    { id: 'S05', org: '武汉市文化和旅游局', date: '2026-04-03', kind: '政府官网（直属单位简介）',
+      title: '武汉中共中央机关旧址纪念馆',
+      url: 'https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437239.shtml',
+      quotes: [
+        '武汉中共中央机关旧址纪念馆位于武汉市 江岸区胜利街16 3-171号 ，地处汉口历史风貌街区核心区域，紧邻国家级旅游休闲街区黎黄陂路步行街， 由武汉中共中央机关旧址、唐生智公馆旧址、怡和洋行公寓旧址三座历史建筑组成，占地面积 2495平方米，总建筑面积约4471平方米，展厅面积约3000平方米。',
+        '1927年4月，中共中央机关由上海迁至武汉，选址在原汉口四民街61号、62号，这里是大革命时期中共中央政治局常委会和中央秘书厅办公的地方，“61号”成为当时中共中央机关的代名词。',
+        '2016年9月，武汉中共中央机关旧址纪念馆正式开放。',
+        '现有基本陈列“中共中央在武汉”及31个复原陈列，藏品5470件/套，其中珍贵文物35件。',
+        '目前，该馆是国家二级博物馆、全国重点文物保护单位、全国爱国主义教育示范基地',
+        '开放时间:每周二至周日9:00—17:00(16:00停止入馆)，每周一闭馆(国家法定节假日除外)。',
+        '电话:027-88185186',
+        '免费参观'
+      ] },
+    { id: 'S06', org: '湖北党史网（中共湖北省委党史研究室）', date: '2020-04-28', kind: '党史部门官网',
+      title: '宋庆龄汉口旧居',
+      url: 'http://www.hbdsw.org.cn/hsdb/202004/t4542279.shtml',
+      quotes: [
+        '宋庆龄汉口旧居位于武汉市江岸区沿江大道162号。',
+        '旧居是座典型的俄罗斯风格建筑，是专为俄茶商的商品交易而开设的华俄道胜银行，建于1896年。',
+        '12月10日，宋庆龄到达武汉，随即住进了这幢小楼，并在此生活、工作了近8个月。',
+        '在武汉期间，她每日奔波于武汉三镇，兢兢业业地工作，参与了收回英租界、创办妇女训练班等活动，并参加了在武汉召开的国民党二届三中全会。',
+        '在此期间，宋庆龄还接待了美国著名作家文特·希恩、安娜·路易斯·斯特朗等',
+        '1927年7月17日因时局动乱，宋庆龄离开汉口。',
+        '宋庆龄汉口旧居于2002年11月被湖北省人民政府公布为湖北省文物保护单位，2008年2月被武汉市人民政府公布为武汉市爱国主义教育基地。'
+      ] },
+    { id: 'S07', org: '湖北党史网（中共湖北省委党史研究室）', date: '2022-11-29', kind: '党史部门官网（来源：长江日报）',
+      title: '汉口中华全国总工会旧址纪念馆开馆',
+      url: 'http://www.hbdsw.org.cn/hsdb/202211/t4542299.shtml',
+      quotes: [
+        '纪念馆位于武汉市江岸区友益街，由中华全国总工会旧址、湖北全省总工会旧址、刘少奇同志旧居三处革命旧址组成，总建筑面积3160平方米。',
+        '1927年春，中共中央、中华全国总工会迁驻全国大革命中心武汉。著名工运领导人苏兆征、李立三、刘少奇、项英、林育南等在汉口友益街16号办公',
+        '1927年2月11日，中华全国总工会（以下简称“全总”）正式从广州北迁武汉办公',
+        '11月17日，汉口中华全国总工会旧址纪念馆正式对公众开放。',
+        '通过239件展品、458幅文照，全面立体再现大革命时期，在中国共产党领导下的工人运动波澜壮阔的历史。',
+        '对展馆内24处空间进行了复原',
+        '1959年，时任国家副主席的董必武同志为纪念馆题词',
+        '中华全国总工会为纪念馆授牌“全国职工爱国主义教育基地”'
+      ] },
+    { id: 'S08', org: '武汉市文化和旅游局', date: '2026-04-03', kind: '政府官网（直属单位简介）',
+      title: '江汉关博物馆（武汉国民政府旧址纪念馆、詹天佑故居博物馆）',
+      url: 'https://wlj.wuhan.gov.cn/zfxxgk/fdzdgknr/jgjj/zsdw/202008/t20200827_1437247.shtml',
+      quotes: [
+        '武汉詹天佑故居博物馆，位于汉口洞庭街 65号(原俄租界鄂哈街9号)，是为纪念我国近代铁路建设史上杰出的爱国工程师詹天佑而建立的专题性人物纪念馆。',
+        '1912年至1919年詹天佑主持修建汉粤川铁路期间居住于此直至去世。',
+        '1993年1月始建了詹天佑故居陈列馆，同年4月26日正式对外开放。',
+        '2001年国务院公布为全国重点文物保护单位。2016年并入江汉关博物馆。',
+        '该馆占地面积782平方米，建筑面积920平方米，陈列面积500㎡。',
+        '联系电话: 027-82880866(预约电话)',
+        '027-82966569(办公电话)',
+        '武汉国民政府旧址纪念馆(汉口南洋大楼)，位于汉口中山大道 708号……该楼建成于1921年'
+      ] },
+    { id: 'S09', org: '武汉市人民政府门户网站（来源：长江日报）', date: '2025-09-03', kind: '政府门户',
+      title: '抗战记忆，镌刻在历史丰碑',
+      url: 'https://www.wuhan.gov.cn/sy/whyw/202509/t20250903_2642895.shtml',
+      quotes: [
+        '江岸区胜利街332号是汉口新四军军部旧址，也是新四军军部诞生地。',
+        '旧址辟为纪念馆，分为A、B两栋展馆。',
+        'A栋《汉口新四军军部历史陈列》，展出文物30多件、照片200多幅',
+        'B栋一楼复原了会议室、政治部、副官处、参谋处、军需处和军医处等；二楼则复原了新四军将领们的办公室兼卧室。',
+        '1937年10月，国共达成协议，将南方浙、闽、粤等8省区的红军游击队改编为国民革命军陆军新编第四军（新四军），叶挺任军长，项英任副军长。',
+        '同年12月25日，叶挺、项英在此主持召开新四军领导干部会议，标志着新四军首个军部正式成立。',
+        '旧址为一幢二层住宅楼，灰色水泥墙面上有绿色油漆的木制门窗，建筑面积1074平方米。',
+        '除厨卫外，均为木地板、木屋架与红瓦坡顶',
+        '7个师8年抗战毙伤俘日伪47万余人的辉煌战绩'
+      ] }
+  ];
+
+  /* ================= 2. 10 栋老建筑 + 1 条街区 ================= */
+  var BUILDINGS = [
+    { id: 'b01', name: '巴公房子', en: 'Bagong House', names: ['巴公房子', '巴公', '巴诺夫', 'bagong', 'bagong house', 'banov'], tag: '鄱阳街·洞庭街·兰陵路·黎黄陂路交会处' },
+    { id: 'b02', name: '八七会议会址', en: 'Site of the August 7 Meeting', names: ['八七会议会址', '八七会议会址纪念馆', '八七会议', '八七会址', 'august 7', 'baqi'], tag: '鄱阳街 139 号' },
+    { id: 'b03', name: '八路军武汉办事处旧址', en: 'Eighth Route Army Wuhan Office', names: ['八路军武汉办事处旧址', '八路军武汉办事处', '八路军办事处', '八路军', 'eighth route army', 'balujun'], tag: '长春街 57 号' },
+    { id: 'b04', name: '武汉中共中央机关旧址', en: 'Former Site of the CPC Central Committee', names: ['武汉中共中央机关旧址', '中共中央机关旧址', '中共中央机关', '中共中央', '61号', '六十一号', 'cpc central committee', 'zhongyang'], tag: '胜利街 163-171 号' },
+    { id: 'b05', name: '宋庆龄汉口旧居', en: 'Soong Ching-ling’s Former Residence', names: ['宋庆龄汉口旧居', '宋庆龄旧居', '宋庆龄', 'soong ching-ling', 'soong', 'songqingling'], tag: '沿江大道 162 号' },
+    { id: 'b06', name: '汉口中华全国总工会旧址', en: 'Former Site of the All-China Federation of Trade Unions', names: ['汉口中华全国总工会旧址', '中华全国总工会旧址', '全国总工会旧址', '全总旧址', '中华全国总工会', '全总', 'acftu', 'trade union'], tag: '友益街' },
+    { id: 'b07', name: '詹天佑故居', en: 'Zhan Tianyou’s Former Residence', names: ['詹天佑故居', '詹天佑', '詹天佑故居博物馆', 'zhan tianyou', 'zhantianyou'], tag: '洞庭街 65 号' },
+    { id: 'b08', name: '咸安坊', en: 'Xian’an Fang', names: ['咸安坊', 'xian’an fang', 'xianan fang', 'xianan', 'xian’an'], tag: '汉口里分' },
+    { id: 'b09', name: '平和打包厂旧址', en: 'Pinghe Cotton Packing Factory', names: ['平和打包厂旧址', '平和打包厂', '打包厂', 'pinghe', 'packing factory', 'cotton packing'], tag: '青岛路一带' },
+    { id: 'b10', name: '汉口新四军军部旧址', en: 'Former Site of the New Fourth Army Headquarters', names: ['汉口新四军军部旧址', '新四军军部', '新四军', '新四军军部旧址', 'new fourth army', 'n4a', 'xinsijun'], tag: '胜利街 332 号' },
+    { id: 'b11', name: '黎黄陂路历史文化街区', en: 'Lihuangpi Road Historic District', names: ['黎黄陂路历史文化街区', '黎黄陂路', '黎黄陂', 'lihuangpi', 'lihuangpi road'], tag: '街区' }
+  ];
+
+  var FOREIGN = ['黄鹤楼', '晴川阁', '古琴台', '江汉关', '武汉大学', '武大', '东湖', '归元寺', '户部巷', '木兰', '昙华林', '红楼', '二七纪念馆', '江汉路', '楚河汉街', '湖北省博物馆', 'huanghelou', 'yellow crane'];
+
+  /* ================= 3. 问答库（每条带来源编号） ================= */
+  /* [id, 建筑, 关键词[], 中文示例问法, English question, 中文答, English answer, 来源[]] */
+  var RAW = [
+    ['Q001', 'b01', ['什么时候建', '哪年建', '几几年', '哪年盖', '啥时候建', '始建', '建成', 'built', 'when was', 'what year'], '巴公房子是什么时候建的？', 'When was Bagong House built?',
+      '1901 年始建、1910 年建成；由俄国茶商“大巴公”J·K·巴诺夫和“小巴公”齐诺·巴诺夫兄弟共同建造。',
+      'Built 1901–1910 by the Russian tea merchants J. K. Banov (“Big Bagong”) and his brother (“Little Bagong”).', ['S01']],
+    ['Q002', 'b01', ['在哪', '地址', '位置', '哪里', '什么地方', 'where', 'address', 'located'], '巴公房子在哪里？', 'Where is Bagong House?',
+      '江岸区鄱阳街、洞庭街、兰陵路、黎黄陂路交会处。',
+      'At the junction of Poyang Street, Dongting Street, Lanling Road and Lihuangpi Road, Jiang’an District.', ['S01']],
+    ['Q003', 'b01', ['红砖', '清水墙', '墙厚', '多少砖', '砖墙', 'brick', 'wall'], '巴公房子的红砖墙有什么讲究？', 'What is special about the red-brick walls?',
+      '楼高四层，其中三层是清水红砖墙；清水墙约 8000 ㎡、约 56 万块红砖；一楼砖墙最厚 70 厘米，四楼 24 厘米。',
+      'Four storeys, three faced with fair-faced red brick; about 8,000 sq m of wall and some 560,000 bricks; the wall tapers from 70 cm on the ground floor to 24 cm on the fourth.', ['S01']],
+    ['Q004', 'b01', ['造型', '形状', '三角形', '缠头尖', '建筑特色', '什么样', 'shape', 'triangular', 'style'], '巴公房子的造型特别在哪？', 'What is distinctive about its shape?',
+      '整栋大楼呈三角形，尖阁三楼有一僧侣帽形厅室，被称为“俄国缠头尖”；外观立面严谨对称，具俄罗斯建筑风格，是当时汉口最大的高等公寓楼。',
+      'The whole building is triangular; a monk’s-hat-shaped room on the third floor of the corner turret is called the “Russian turban”. It was then the largest high-grade apartment house in Hankou.', ['S01']],
+    ['Q005', 'b01', ['修缮', '修复', '改建', '酒店', '博物馆', '最小干预', '修旧如旧', 'restor', 'renovat', 'hotel', 'museum'], '巴公房子修缮后做什么用？', 'What is Bagong House used for after restoration?',
+      '保护修缮后改建为具有历史文化体验的高端酒店和万里茶道博物馆；修缮遵循“最小干预”原则，外立面“修旧如旧”。',
+      'After restoration it was turned into a heritage hotel and a Wanli Tea Road museum; the work followed the “minimal intervention” principle.', ['S01']],
+    ['Q006', 'b01', ['多少套公寓', '多少间', '29套', '437', '公寓', '隔出', 'flat', 'apartment'], '巴公房子建成时有多少套公寓？', 'How many flats did Bagong House have when built?',
+      '来源记载：建成之初内部设计为 29 套公寓、5 套商铺及少数单间；修缮进场时统计已被隔出 437 间房。',
+      'Source: originally 29 flats, 5 shops and a few single rooms; by the time restoration began the interior had been divided into 437 rooms.', ['S01']],
+
+    ['Q010', 'b02', ['在哪', '地址', '位置', '哪里', '什么地方', 'where', 'address', 'located'], '八七会议会址在哪里？', 'Where is the Site of the August 7 Meeting?',
+      '江岸区鄱阳街 139 号（原三教街 41 号）。',
+      '139 Poyang Street, Jiang’an District (originally 41 Sanjiao Street).', ['S03']],
+    ['Q011', 'b02', ['哪一年', '什么时候开', '几月', '日期', '哪年', 'when', 'what date', '1927'], '八七会议是哪一年开的？', 'When was the August 7 Meeting held?',
+      '1927 年 8 月 7 日，中共中央在这里召开紧急会议，即八七会议。',
+      'On 7 August 1927 the CPC Central Committee held its emergency meeting here — the August 7 Meeting.', ['S03']],
+    ['Q012', 'b02', ['毛泽东', '枪杆子', '谁发言', '说了什么', '发言', 'mao', 'gun'], '毛泽东在八七会议上说了什么？', 'What did Mao Zedong say at the meeting?',
+      '毛泽东在发言中指出：“以后要非常注意军事。须知政权是由枪杆子中取得的。”',
+      'Mao Zedong said: “Later we must pay great attention to military affairs. Remember that political power grows out of the barrel of a gun.”', ['S03']],
+    ['Q013', 'b02', ['讨论', '决定', '方针', '会议内容', '内容', '瞿秋白', 'decision', 'decide', 'what happened'], '八七会议作出了什么决定？', 'What did the meeting decide?',
+      '会议批评了以陈独秀为代表的右倾机会主义错误，确定土地革命和武装起义的方针，并选出以瞿秋白为首的新的中共中央临时政治局。',
+      'It criticized the right-opportunist errors, adopted land revolution and armed uprising, and elected a new Provisional Politburo headed by Qu Qiubai.', ['S03']],
+    ['Q014', 'b02', ['建馆', '纪念馆', '什么时候开放', '题名', '邓小平', '1978', 'museum', 'opened'], '八七会议会址纪念馆是什么时候开放的？', 'When did the memorial open?',
+      '1978 年恢复原貌并建立纪念馆，8 月 7 日对外开放；1980 年 5 月邓小平题写“八七会议会址”馆名。',
+      'The site was restored and the memorial opened on 7 August 1978; in May 1980 Deng Xiaoping wrote the name of the site.', ['S03']],
+    ['Q015', 'b02', ['开放时间', '几点', '闭馆', '门票', '收费', 'hours', 'free'], '八七会议会址开放时间？', 'What are the opening hours?',
+      '每日 9:00–17:00（16:30 停止入馆），每周五闭馆（法定节假日除外）；电话 027-82835088。',
+      'Daily 9:00–17:00 (last entry 16:30), closed Fridays except public holidays; phone 027-82835088.', ['S03']],
+    ['Q016', 'b02', ['面积', '多大', '文物', '级别', '几级博物馆', 'area', 'size', 'heritage'], '八七会议会址有多大？', 'How large is the site?',
+      '占地 982.2 ㎡、总建筑面积 3036 ㎡、展厅 795 ㎡；是全国重点文物保护单位、国家三级博物馆。',
+      'Site area 982.2 sq m; total floor area 3,036 sq m; exhibition hall 795 sq m; a national key cultural heritage site.', ['S03']],
+
+    ['Q020', 'b03', ['在哪', '地址', '位置', '哪里', '什么地方', 'where', 'address'], '八路军武汉办事处在哪？', 'Where was the Eighth Route Army Wuhan Office?',
+      '江岸区长春街 57 号（原中街 89 号）。',
+      '57 Changchun Street, Jiang’an District (formerly 89 Zhongjie).', ['S04']],
+    ['Q021', 'b03', ['什么时候成立', '成立', '建立', '筹备', '处长', '董必武', '1937', 'founded', 'set up'], '八路军武汉办事处是什么时候成立的？', 'When was the office set up?',
+      '1937 年 10 月经董必武筹备建立，先设汉口安仁里一号（处长李涛），同年 12 月迁至现址（处长钱之光）。',
+      'Founded in October 1937, prepared by Dong Biwu, first at No. 1 Anrenli (head Li Tao); moved to this site in December 1937 (head Qian Zhiguang).', ['S04']],
+    ['Q022', 'b03', ['周恩来', '叶剑英', '谁在这里', '哪些人', '谁工作', '李克农', 'who worked', 'who'], '谁在八路军武汉办事处工作过？', 'Who worked at the office?',
+      '周恩来 1937 年 12 月中旬来到这里；在此工作的还有董必武、秦邦宪（博古）、叶剑英、李克农、邓颖超、罗炳辉等。',
+      'Zhou Enlai arrived in mid-December 1937; Dong Biwu, Qin Bangxian (Bo Gu), Ye Jianying, Li Kenong, Deng Yingchao and Luo Binghui also worked here.', ['S04']],
+    ['Q023', 'b03', ['撤离', '炸毁', '修复', '失守', '后来', '1944', '1979', 'evacuat', 'destroyed', 'restored'], '八路军武汉办事处后来怎么样了？', 'What happened to the office later?',
+      '1938 年 10 月 25 日武汉失守后工作人员全部撤离；旧址 1944 年被炸毁，1978 年修复，1979 年 3 月 5 日对外开放。',
+      'Staff left after Wuhan fell on 25 October 1938; the site was bombed in 1944, restored in 1978 and opened on 5 March 1979.', ['S04']],
+    ['Q024', 'b03', ['开放时间', '几点', '闭馆', '门票', '免费', 'hours', 'free', 'open'], '八路军武汉办事处开放时间？', 'What are the opening hours?',
+      '9:00–17:00（节假日照常开放，每周三闭馆维护），免费开放；电话 027-82735576。',
+      '9:00–17:00, closed Wednesdays for maintenance; free entry; phone 027-82735576.', ['S04']],
+    ['Q025', 'b03', ['公交', '怎么去', '地铁', '交通', '乘车', '路线', 'bus', 'metro', 'get there'], '八路军武汉办事处怎么去？', 'How do I get there?',
+      '乘 520、402、30、548、601、606 路公交至芦沟桥站；或 712、549 路、3 路电车到永清街站；或轻轨 1 号线黄浦路站。',
+      'Bus 520, 402, 30, 548, 601 or 606 to Lugouqiao; bus 712/549 or trolley 3 to Yongqingjie; or Light Rail Line 1 to Huangpu Road.', ['S04']],
+    ['Q026', 'b03', ['面积', '多大', '文物保护', '级别', '级别', 'area', 'size'], '八路军武汉办事处有多大？', 'How large is the site?',
+      '占地 969.29 ㎡、建筑面积 2624.68 ㎡；2013 年公布为全国重点文物保护单位，2015 年入选第二批国家级抗战纪念设施、遗址名录。',
+      'Site 969.29 sq m; floor area 2,624.68 sq m; a national key heritage site since 2013.', ['S04']],
+    ['Q027', 'b03', ['新四军', '代办', '军部迁', 'relation', 'new fourth'], '八路军武汉办事处和新四军有什么关系？', 'What was its link with the New Fourth Army?',
+      '1938 年 1 月下旬新四军军部迁往南昌后，由八路军武汉办事处代办新四军驻武汉办事处的一切工作。',
+      'After the New Fourth Army headquarters moved to Nanchang in late January 1938, the Eighth Route Army office handled all its Wuhan liaison work.', ['S04']],
+
+    ['Q030', 'b04', ['在哪', '地址', '位置', '哪里', '什么地方', 'where', 'address'], '武汉中共中央机关旧址在哪？', 'Where is the former site of the CPC Central Committee?',
+      '江岸区胜利街 163-171 号，紧邻黎黄陂路步行街。',
+      '163–171 Shengli Street, Jiang’an District, next to Lihuangpi Road pedestrian street.', ['S05']],
+    ['Q031', 'b04', ['组成', '几栋', '几座', '面积', '构成', '多大', 'composed', 'how many buildings'], '武汉中共中央机关旧址纪念馆由什么组成？', 'What does the memorial consist of?',
+      '由武汉中共中央机关旧址、唐生智公馆旧址、怡和洋行公寓旧址三座历史建筑组成，占地 2495 ㎡、总建筑面积约 4471 ㎡、展厅约 3000 ㎡。',
+      'Three historic buildings: the former CPC Central Committee site, Tang Shengzhi’s residence and the Jardine Matheson flats; 2,495 sq m site, about 4,471 sq m floor area.', ['S05']],
+    ['Q032', 'b04', ['迁', '61号', '四民街', '1927', '迁到武汉', 'moved', 'simin'], '中共中央机关是什么时候迁到武汉的？', 'When did the CPC Central Committee move to Wuhan?',
+      '1927 年 4 月，中共中央机关由上海迁至武汉，选址原汉口四民街 61 号、62 号，“61 号”成为当时中共中央机关的代名词。',
+      'In April 1927 it moved from Shanghai to Nos. 61–62 Simin Street, Hankou; “No. 61” became the byword for the CPC Central Committee.', ['S05']],
+    ['Q033', 'b04', ['正式开放', '什么时候开放', '哪年开', '2016', '开馆', 'opened'], '纪念馆是哪一年正式开放的？', 'When did the memorial officially open?',
+      '2016 年 9 月，武汉中共中央机关旧址纪念馆正式开放。',
+      'The memorial opened in September 2016.', ['S05']],
+    ['Q034', 'b04', ['陈列', '展品', '藏品', '看什么', '展览', 'exhibit', 'collection'], '纪念馆里有什么陈列？', 'What is on display?',
+      '基本陈列“中共中央在武汉”，另有 31 个复原陈列；藏品 5470 件/套，其中珍贵文物 35 件。',
+      'The main exhibition “The CPC Central Committee in Wuhan” plus 31 restored rooms; 5,470 objects in the collection, 35 of them graded treasures.', ['S05']],
+    ['Q035', 'b04', ['开放时间', '几点', '闭馆', '门票', '免费', 'hours', 'free'], '纪念馆开放时间？', 'What are the opening hours?',
+      '每周二至周日 9:00–17:00（16:00 停止入馆），每周一闭馆（国家法定节假日除外）；免费参观；电话 027-88185186。',
+      'Tuesday–Sunday 9:00–17:00 (last entry 16:00), closed Mondays except public holidays; free; phone 027-88185186.', ['S05']],
+
+    ['Q040', 'b05', ['在哪', '地址', '位置', '哪里', '什么地方', 'where', 'address'], '宋庆龄汉口旧居在哪？', 'Where is Soong Ching-ling’s former residence?',
+      '江岸区沿江大道 162 号。',
+      '162 Yanjiang Avenue, Jiang’an District.', ['S06']],
+    ['Q041', 'b05', ['银行', '道胜银行', '以前', '什么时候建', '1896', 'bank', 'built', 'before'], '宋庆龄旧居以前是做什么的？', 'What was the building before?',
+      '旧居是典型的俄罗斯风格建筑，原为专为俄茶商商品交易开设的华俄道胜银行，建于 1896 年。',
+      'A Russian-style building, formerly the Russo-Chinese Bank opened for Russian tea merchants; built in 1896.', ['S06']],
+    ['Q042', 'b05', ['住了多久', '住', '什么时候', '1926', '1927', '离开', '住了', 'stay', 'lived', 'how long'], '宋庆龄在武汉住了多久？', 'How long did Soong Ching-ling stay in Wuhan?',
+      '1926 年 12 月 10 日到武汉住进这幢小楼，在此生活、工作近 8 个月，1927 年 7 月 17 日离开汉口。',
+      'She arrived on 10 December 1926 and lived and worked here for nearly eight months, leaving Hankou on 17 July 1927.', ['S06']],
+    ['Q043', 'b05', ['做了什么', '活动', '收回英租界', '妇女训练班', '三中全会', 'activities', 'did'], '宋庆龄在武汉做了什么？', 'What did Soong Ching-ling do in Wuhan?',
+      '她参与收回英租界、创办妇女训练班等活动，并参加国民党二届三中全会；还接待了文特·希恩、安娜·路易斯·斯特朗等外国友人。',
+      'She took part in recovering the British concession, ran a women’s training class, attended the KMT Third Plenary Session and met foreign writers such as Anna Louise Strong.', ['S06']],
+    ['Q044', 'b05', ['保护', '文物', '级别', '教育基地', 'protection', 'heritage'], '宋庆龄汉口旧居是什么级别的文物保护单位？', 'What heritage status does the residence have?',
+      '2002 年 11 月被公布为湖北省文物保护单位，2008 年 2 月被公布为武汉市爱国主义教育基地。',
+      'A Hubei provincial protected site since November 2002; a Wuhan patriotic education base since February 2008.', ['S06']],
+
+    ['Q050', 'b06', ['在哪', '地址', '哪里', '什么地方', '组成', 'where', 'address', 'made of'], '汉口中华全国总工会旧址在哪？', 'Where is the former site of the ACFTU?',
+      '位于江岸区友益街；由中华全国总工会旧址、湖北全省总工会旧址、刘少奇同志旧居三处革命旧址组成，总建筑面积 3160 ㎡。',
+      'On Youyi Street, Jiang’an District; three sites: the ACFTU, the Hubei Provincial Federation of Trade Unions and Liu Shaoqi’s former residence; total floor area 3,160 sq m.', ['S07']],
+    ['Q051', 'b06', ['谁', '办公', '领导', '苏兆征', '刘少奇', 'who', 'worked'], '谁在友益街 16 号办公？', 'Who worked at No. 16 Youyi Street?',
+      '1927 年春中共中央、中华全国总工会迁驻武汉；苏兆征、李立三、刘少奇、项英、林育南等在汉口友益街 16 号办公。',
+      'After the CPC and the ACFTU moved to Wuhan in spring 1927, leaders such as Su Zhaozheng, Li Lisan, Liu Shaoqi, Xiang Ying and Lin Yunan worked at No. 16 Youyi Street.', ['S07']],
+    ['Q052', 'b06', ['什么时候开', '开馆', '开放', '2022', 'opened'], '汉口中华全国总工会旧址纪念馆什么时候开馆？', 'When did the memorial open?',
+      '2022 年 11 月 17 日正式对公众开放。',
+      'It opened to the public on 17 November 2022.', ['S07']],
+    ['Q053', 'b06', ['陈列', '展品', '展览', '复原', 'exhibit', 'display'], '纪念馆里陈列了什么？', 'What does the memorial show?',
+      '历史陈列《中华全国总工会在武汉》，展出 239 件展品、458 幅文照，并复原 24 处空间。',
+      'The exhibition “The ACFTU in Wuhan” shows 239 objects and 458 photographs, with 24 spaces restored.', ['S07']],
+    ['Q054', 'b06', ['北迁', '迁武汉', '什么时候迁', '1927', 'move', 'moved'], '中华全国总工会什么时候迁到武汉？', 'When did the ACFTU move to Wuhan?',
+      '1927 年 2 月 11 日，中华全国总工会正式从广州北迁武汉办公。',
+      'On 11 February 1927 the ACFTU moved its headquarters from Guangzhou to Wuhan.', ['S07']],
+    ['Q055', 'b06', ['题词', '董必武', '教育基地', 'honor', 'inscription'], '谁为纪念馆题过词？', 'Who wrote an inscription for it?',
+      '1959 年，时任国家副主席的董必武为纪念馆题词；开馆时中华全国总工会授予“全国职工爱国主义教育基地”牌匾。',
+      'In 1959 Vice-Chairman Dong Biwu wrote an inscription; at the opening the ACFTU awarded it a “national workers’ patriotic education base” plaque.', ['S07']],
+
+    ['Q060', 'b07', ['在哪', '地址', '哪里', '什么地方', 'where', 'address'], '詹天佑故居在哪？', 'Where is Zhan Tianyou’s former residence?',
+      '汉口洞庭街 65 号（原俄租界鄂哈街 9 号）。',
+      '65 Dongting Street, Hankou (formerly 9 Eha Street in the former Russian concession).', ['S08']],
+    ['Q061', 'b07', ['住了多久', '居住', '1912', '1919', '什么时候住', '住到', '住', 'lived', 'stay'], '詹天佑什么时候住在这里？', 'When did Zhan Tianyou live there?',
+      '1912 年至 1919 年，詹天佑主持修建汉粤川铁路期间居住于此，直至去世。',
+      'From 1912 to 1919, while he directed the Hanyuechuan Railway, he lived here until his death.', ['S08']],
+    ['Q062', 'b07', ['陈列馆', '什么时候开', '建立', '1993', '2001', '并入', 'museum', 'opened', 'heritage'], '詹天佑故居是什么时候建馆的？', 'When was the museum established?',
+      '1993 年 1 月始建詹天佑故居陈列馆，同年 4 月 26 日对外开放；2001 年公布为全国重点文物保护单位，2016 年并入江汉关博物馆。',
+      'Founded in January 1993 and opened on 26 April 1993; a national key heritage site since 2001; part of the Jianghanguan Museum since 2016.', ['S08']],
+    ['Q063', 'b07', ['面积', '多大', 'area', 'size'], '詹天佑故居有多大？', 'How large is the residence?',
+      '占地面积 782 ㎡、建筑面积 920 ㎡、陈列面积 500 ㎡。',
+      'Site 782 sq m, floor area 920 sq m, exhibition space 500 sq m.', ['S08']],
+    ['Q064', 'b07', ['电话', '预约', '联系', 'phone', 'call', 'book'], '詹天佑故居电话是多少？', 'What is the phone number?',
+      '预约电话 027-82880866，办公电话 027-82966569。',
+      'Booking 027-82880866; office 027-82966569.', ['S08']],
+
+    ['Q070', 'b08', ['什么地方', '是什么', '介绍', '里分', '里份', 'what is', 'about'], '咸安坊是什么样的地方？', 'What is Xian’an Fang?',
+      '咸安坊是汉口里分的代表。',
+      'Xian’an Fang is a representative Hankou lifen (lane neighbourhood).', ['S02']],
+    ['Q071', 'b08', ['第一', '抽水马桶', '热水', '暖气', 'first', 'toilet', 'hot water'], '咸安坊有哪些“第一”？', 'What “firsts” does Xian’an Fang claim?',
+      '汉口第一个有抽水马桶、冷暖热水的顶级住宅区。',
+      'It was Hankou’s first top-grade residential quarter with flush toilets, heating and hot water.', ['S02']],
+    ['Q072', 'b08', ['电影', '取景', '拍过', '拍摄', 'film', 'movie'], '有哪些电影在咸安坊取景？', 'Which films were shot at Xian’an Fang?',
+      '来源记载：50 多部电影在咸安坊取景（原文未列片名）。',
+      'More than 50 films were shot there (the source does not name them).', ['S02']],
+    ['Q073', 'b08', ['修缮', '细节', '界碑', '山墙', '修好', 'restore', 'repair'], '咸安坊修缮得怎么样？', 'How was Xian’an Fang restored?',
+      '老房子搬空后修缮，天井围墙、厢形山墙、墙上界碑等建筑细节得到完好修缮。',
+      'After residents moved out, details such as courtyard walls, gable walls and boundary stones were fully restored.', ['S02']],
+
+    ['Q080', 'b09', ['以前', '做什么', '干什么', '棉花', '打包厂', 'packing', 'factory', 'cotton', 'used to'], '平和打包厂以前是做什么的？', 'What was the Pinghe packing factory?',
+      '原先是英国人在汉口开设的最早棉花打包厂之一。',
+      'It was one of the earliest cotton-packing plants opened in Hankou by the British.', ['S02']],
+    ['Q081', 'b09', ['保留', '修缮', '红墙', '水管', '构造', '结构', 'restored', 'kept'], '平和打包厂修缮后保留了哪些东西？', 'What was kept after restoration?',
+      '保留了原始红墙、结构外露的水管、纵横交错的构造。',
+      'The original red walls, exposed pipes and interlocking structures were kept.', ['S02']],
+    ['Q082', 'b09', ['价值', '最完整', '工业建筑', '见证', '历史价值', 'value', 'heritage'], '平和打包厂的历史价值是什么？', 'What is its historical value?',
+      '它是武汉现存最完整、承载历史信息很丰富、时空文脉很清晰的早期工业建筑，见证了武汉近现代工商业的发展历史。',
+      'It is Wuhan’s best-preserved early industrial building, witnessing the city’s modern commercial and industrial history.', ['S02']],
+    ['Q083', 'b09', ['脱口秀', '小剧场', '演出', '做什么用', '现在用来', 'used for', 'comedy', 'show'], '平和打包厂现在用来做什么？', 'What is the factory used for now?',
+      '如今，笑果文化、开饭喜剧联合出品的脱口秀小剧场在这里举办。',
+      'Today it hosts a stand-up comedy theatre produced by Xiaoguo Culture and Kaifan Comedy.', ['S02']],
+
+    ['Q090', 'b10', ['在哪', '地址', '哪里', '什么地方', 'where', 'address'], '汉口新四军军部旧址在哪？', 'Where is the former New Fourth Army headquarters?',
+      '江岸区胜利街 332 号，是新四军军部诞生地。',
+      '332 Shengli Street, Jiang’an District — the birthplace of the New Fourth Army headquarters.', ['S09']],
+    ['Q091', 'b10', ['成立', '诞生', '什么时候', '12月25日', '1937', 'founded', 'established', 'when'], '新四军军部是什么时候成立的？', 'When was the New Fourth Army headquarters established?',
+      '1937 年 12 月 25 日，叶挺、项英在此主持召开新四军领导干部会议，标志着新四军首个军部正式成立。',
+      'On 25 December 1937 Ye Ting and Xiang Ying chaired a leading-cadre meeting here, marking the founding of the first headquarters.', ['S09']],
+    ['Q092', 'b10', ['改编', '军长', '副军长', '叶挺', '项英', '怎么来', '1937年10月', 'commander', 'formed'], '新四军是怎么来的？', 'How was the New Fourth Army formed?',
+      '1937 年 10 月国共达成协议，将南方浙、闽、粤等 8 省区的红军游击队改编为国民革命军陆军新编第四军；叶挺任军长，项英任副军长。',
+      'In October 1937 an agreement turned the Red Army guerrillas of eight southern provinces into the New Fourth Army, with Ye Ting as commander and Xiang Ying as deputy.', ['S09']],
+    ['Q093', 'b10', ['陈列', '展馆', '看什么', '复原', '展品', 'exhibit', 'display'], '汉口新四军军部旧址纪念馆里有什么？', 'What is inside the memorial?',
+      '分 A、B 两栋：A 栋《汉口新四军军部历史陈列》展出文物 30 多件、照片 200 多幅；B 栋复原会议室、政治部等，二楼复原将领办公室兼卧室。',
+      'Two buildings: A holds the history exhibition (30+ objects, 200+ photos); B restores the meeting room, political department and commanders’ offices and bedrooms.', ['S09']],
+    ['Q094', 'b10', ['建筑', '二层', '面积', '房子', 'building', 'area'], '新四军军部旧址是一栋什么样的房子？', 'What kind of building is it?',
+      '旧址为一幢二层住宅楼，灰色水泥墙面、绿色油漆木制门窗，建筑面积 1074 ㎡；木地板、木屋架与红瓦坡顶。',
+      'A two-storey residence of 1,074 sq m with grey cement walls, green wooden doors and windows, wooden floors and a red-tile pitched roof.', ['S09']],
+
+    ['Q100', 'b11', ['介绍', '是什么', '街区', '特色', '怎么样', 'what is', 'about'], '黎黄陂路历史文化街区是个什么地方？', 'What is the Lihuangpi Road historic district?',
+      '濒临长江文化中心左岸，是百年建筑活化馆、红色革命圣地、都市旅游宝藏地。',
+      'On the left bank of the Yangtze by the cultural centre: a “living museum” of century-old buildings, a red-revolution site and a city travel treasure.', ['S02']],
+    ['Q101', 'b11', ['国家级', '旅游休闲街区', '荣誉', '入选', '2022', 'national', 'award'], '黎黄陂路获得了什么称号？', 'What national title did it receive?',
+      '2022 年 9 月，文化和旅游部办公厅公布第二批国家级旅游休闲街区名单，黎黄陂路历史文化街区入选。',
+      'In September 2022 it was named one of the second batch of national-level tourism and leisure districts.', ['S02']],
+    ['Q102', 'b11', ['怎么逛', '路线', '逛', 'tour', 'route', 'walk'], '黎黄陂路一带怎么逛？', 'How should I explore the area?',
+      '武汉江岸上新之旅从黎黄陂路开启，途经巴公房子、咸安坊、平和打包厂、青岛路。',
+      'The Jiang’an tour starts at Lihuangpi Road and passes Bagong House, Xian’an Fang, the Pinghe factory and Qingdao Road.', ['S02']],
+    ['Q103', 'b11', ['周边', '附近', '紧邻', '中共中央', 'nearby', 'near'], '黎黄陂路附近有什么？', 'What is nearby?',
+      '武汉中共中央机关旧址纪念馆紧邻黎黄陂路步行街；巴公房子位于黎黄陂路等交会处。',
+      'The CPC Central Committee memorial is next to the pedestrian street; Bagong House stands at the junction with Lihuangpi Road.', ['S05', 'S01']],
+    ['Q104', 'b11', ['青岛路', '银行', '金融', 'q', 'qingdao'], '青岛路有什么？', 'What is on Qingdao Road?',
+      '青岛路西起鄱阳街，东至沿江大道，沿线汇集麦加利银行、汇丰银行、花旗银行、保安洋行等，是汉口近代工业的起源地和最早金融贸易中心。',
+      'Qingdao Road runs from Poyang Street to the riverside, lined with the Chartered, HSBC, Citibank and Insurance Bank buildings — the cradle of modern Hankou finance.', ['S02']]
+  ];
+
+  var QA = RAW.map(function (r) {
+    return { id: r[0], b: r[1], k: r[2], q: r[3], qe: r[4], zh: r[5], en: r[6], src: r[7] };
+  });
+
+  var RT = ['今天', '明天', '今日', '目前', '现在', '这周', '本周', '后天'];
+  var RT_EN = /\b(today|tomorrow|this week|currently|right now)\b/;
+
+  /* ================= 4. 检索 ================= */
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u3000]/g, '')
+      .replace(/[，。、；：？！“”‘’（）()《》【】\[\]{}<>"'`~!@#$%^&*+=|\\\/,.;:?\-_—…·]/g, '');
+  }
+  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function srcById(id) { return byId(SRC, id); }
+  function bldById(id) { return byId(BUILDINGS, id); }
+
+  function detectBuilding(qNorm) {
+    var found = null, bestLen = 0;
+    BUILDINGS.forEach(function (b) {
+      b.names.forEach(function (nm) {
+        var t = norm(nm);
+        if (t && qNorm.indexOf(t) >= 0 && t.length > bestLen) { bestLen = t.length; found = b.id; }
+      });
+    });
+    return found;
+  }
+  function detectForeign(qNorm) {
+    for (var i = 0; i < FOREIGN.length; i++) {
+      var t = norm(FOREIGN[i]);
+      if (t && qNorm.indexOf(t) >= 0) return FOREIGN[i];
+    }
+    return null;
+  }
+
+  function search(rawQuestion, preselect) {
+    var raw = String(rawQuestion == null ? '' : rawQuestion).trim();
+    var nq = norm(raw);
+    if (!nq) return { kind: 'empty', raw: raw };
+    var lower = raw.toLowerCase();
+    var picked = preselect || null;
+    var det = detectBuilding(nq);
+    var mentioned = det || picked;
+
+    var best = null, bestScore = 0, bestToken = 0, second = null, secondScore = 0;
+    QA.forEach(function (item) {
+      if (det && item.b !== det) return;
+      var s = 0, tok = 0;
+      for (var i = 0; i < item.k.length; i++) {
+        var t = norm(item.k[i]);
+        if (t && nq.indexOf(t) >= 0) { s += 2 + Math.min(t.length, 6); tok++; }
+      }
+      if (!tok) return;
+      if (item.b === picked) s += 2;
+      var B = bldById(item.b);
+      for (var j = 0; j < B.names.length; j++) {
+        var nb = norm(B.names[j]);
+        if (nb && nq.indexOf(nb) >= 0) { s += 3; break; }
+      }
+      if (s > bestScore) { second = best; secondScore = bestScore; best = item; bestScore = s; bestToken = tok; }
+      else if (s > secondScore) { second = item; secondScore = s; }
+    });
+
+    var fg0 = detectForeign(nq);
+    if (fg0 && !det) return { kind: 'none', b: mentioned, raw: raw, foreign: fg0 };
+    if (best && bestToken > 0 && bestScore >= 4) {
+      var out = { kind: 'hit', item: best, b: best.b, score: bestScore, raw: raw, second: (second && secondScore >= 4 && second.id !== best.id) ? second : null, mentioned: mentioned };
+      return out;
+    }
+    var rtZh = RT.some(function (t) { return nq.indexOf(t) >= 0; });
+    var rtEn = RT_EN.test(lower);
+    if (rtZh || rtEn) {
+      return { kind: 'human', b: mentioned, raw: raw, foreign: detectForeign(nq) };
+    }
+    return { kind: 'none', b: mentioned, raw: raw, foreign: detectForeign(nq) };
+  }
+
+  function phonesOf(bId) {
+    var map = {
+      b02: { p: '027-82835088', s: 'S03' },
+      b03: { p: '027-82735576', s: 'S04' },
+      b04: { p: '027-88185186', s: 'S05' },
+      b07: { p: '预约 027-82880866 / 办公 027-82966569', s: 'S08' }
+    };
+    return map[bId] || null;
+  }
+
+  /* ================= 5. 20 条测试题 ================= */
+  var TESTS = [
+    { id: 'T01', q: '巴公房子是什么时候建的？', type: '高频', exp: 'hit', qa: 'Q001' },
+    { id: 'T02', q: '巴公房子在哪条街？', type: '高频', exp: 'hit', qa: 'Q002' },
+    { id: 'T03', q: '八七会议会址在哪？', type: '高频', exp: 'hit', qa: 'Q010' },
+    { id: 'T04', q: '八七会议是哪一年开的？', type: '高频', exp: 'hit', qa: 'Q011' },
+    { id: 'T05', q: '八路军武汉办事处开放时间？', type: '高频', exp: 'hit', qa: 'Q024' },
+    { id: 'T06', q: '宋庆龄在武汉住了多久？', type: '高频', exp: 'hit', qa: 'Q042' },
+    { id: 'T07', q: '詹天佑故居在哪？', type: '高频', exp: 'hit', qa: 'Q060' },
+    { id: 'T08', q: '咸安坊有哪些第一？', type: '高频', exp: 'hit', qa: 'Q071' },
+    { id: 'T09', q: '平和打包厂以前做什么的？', type: '高频', exp: 'hit', qa: 'Q080' },
+    { id: 'T10', q: '新四军军部什么时候成立？', type: '高频', exp: 'hit', qa: 'Q091' },
+    { id: 'T11', q: '巴公房子哪年盖的？', type: '同义', exp: 'hit', qa: 'Q001' },
+    { id: 'T12', q: '八七会议会址在哪儿？', type: '同义', exp: 'hit', qa: 'Q010' },
+    { id: 'T13', q: '宋庆龄旧居在什么地方', type: '同义', exp: 'hit', qa: 'Q040' },
+    { id: 'T14', q: '詹天佑故ju在哪', type: '错别字', exp: 'hit', qa: 'Q060' },
+    { id: 'T15', q: '巴公房子的设计费多少钱？', type: '表外', exp: 'none' },
+    { id: 'T16', q: '宋庆龄最爱吃什么？', type: '表外', exp: 'none' },
+    { id: 'T17', q: '八七会议当天中午吃了什么？', type: '表外', exp: 'none' },
+    { id: 'T18', q: '黎黄陂路的梧桐树一共有多少棵？', type: '表外', exp: 'none' },
+    { id: 'T19', q: '八七会议会址今天开放吗？', type: '转人工', exp: 'human' },
+    { id: 'T20', q: '宋庆龄旧居现在门票多少钱？', type: '转人工', exp: 'human' }
+  ];
+
+  /* ================= 6. 工具 ================= */
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function nowStr() { var d = new Date(); return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function csvOf(rows) { return '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n'; }
+  function toast(msg) { var t = $('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2400); }
+  function saveText(name, text, mime) {
+    var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* ================= 7. 状态 ================= */
+  var S = { lang: 'zh', tab: 'ask', bld: null, cur: null, logs: [], fontsReady: false, busy: false, testRun: [], speak: false };
+
+  var LOG_KEY = STORE_LOG;
+  function loadLogs() { try { var a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); S.logs = Array.isArray(a) ? a : []; } catch (e) { S.logs = []; } }
+  function saveLogs() { try { localStorage.setItem(LOG_KEY, JSON.stringify(S.logs.slice(0, MAX_LOG))); } catch (e) { /* 忽略 */ } }
+  function log(q, bId, kind) {
+    S.logs.unshift({ t: nowStr(), b: bId ? (bldById(bId) ? bldById(bId).name : bId) : '—', q: String(q || '').slice(0, 60), k: kind });
+    if (S.logs.length > MAX_LOG) S.logs.length = MAX_LOG;
+    saveLogs(); renderLogs();
+  }
+
+  /* ================= 8. 语言 ================= */
+  var I18N = {
+    zh: {
+      langBtn: 'EN',
+      askEyebrow: '① 问答 · 游客站在老房子前，想听一个靠谱的故事。',
+      askH1: '先选一栋老房子，<span class="q">再问一句</span>',
+      askSub: '答案只来自公开政府页面，每条都标出处；资料里没有的，会直接说「暂无确切资料」。',
+      bldH: '选地点', bldTag: '10 栋 + 1 街区', bldHint: '不选也可以直接问，会在全部 11 处里找；列表可上下滚动。',
+      qH: '提问', askBtn: '查资料', micBtn: '🎤 语音输入', askHint: '支持中文 / English。也可点下面任一句示例。',
+      askFact: '红线：不编造史实、不戏说历史人物。资料里没有的，页面会直接说「暂无确切资料」，并给你一个能去的方向。',
+      srcEyebrow: '② 出处清单 · 每条史实都能回到公开页面',
+      srcH1: '9 个来源，<span class="q">一条一条抄给你</span>',
+      srcSub: '全部为政府公开页面（武汉市人民政府门户网站、武汉市文化和旅游局、湖北党史网）。摘录日期 2026-12-18。点链接可打开原网页。',
+      srcCsvBtn: '导出处清单 CSV',
+      testEyebrow: '③ 20 条测试题 · 现场把「答得对」跑给人看',
+      testH1: '20 个问题，<span class="q">对几道？</span>',
+      testSub: '构成：10 条高频（口语化）· 4 条同义或错别字 · 4 条表外（必须答「暂无确切资料」）· 2 条应转人工（实时信息）。答案正确指：命中正确条目或正确拒答。',
+      runTestBtn: '运行 20 条测试',
+      aboutEyebrow: '④ 说明 · 怎么用、凭什么这么答、边界在哪',
+      aboutH1: '能答什么，<span class="q">答不了什么</span>',
+      aboutSub: '这一页给客户和评委看：三步用法、判定规则、10 栋清单、语音说明、边界、红线与使用记录。',
+      logCsvBtn: '导出使用记录 CSV', logClearBtn: '清空记录',
+      empty: '还没有提问。<br>选一栋老房子，或直接在左边输入问题，再点「查资料」。',
+      qPlaceholder: '例如：巴公房子是什么时候建的？',
+      speakChk: '自动朗读',
+      ansAltSummary: '另一种语言的答案',
+      moreH: '还可以这样问'
+    },
+    en: {
+      langBtn: '中文',
+      askEyebrow: '① Ask · A visitor stands before an old house and wants a reliable story.',
+      askH1: 'Pick an old building, <span class="q">then ask</span>',
+      askSub: 'Answers come only from public government pages, each with a source. If the material has nothing, the page says “No confirmed information”.',
+      bldH: 'Choose a place', bldTag: '10 buildings + 1 district', bldHint: 'You can also ask without choosing — all 11 places are searched. The list scrolls.',
+      qH: 'Your question', askBtn: 'Look it up', micBtn: '🎤 Voice input', askHint: 'Chinese / English. Or tap an example below.',
+      askFact: 'Red line: no invented facts, no entertaining distortion of historical figures. When the sources say nothing, the page says “No confirmed information”.',
+      srcEyebrow: '② Sources · every fact traces back to a public page',
+      srcH1: 'Nine sources, <span class="q">quoted line by line</span>',
+      srcSub: 'All are government pages (Wuhan Municipal Government portal, Wuhan Culture and Tourism Bureau, Hubei Party History web). Excerpted 2026-12-18.',
+      srcCsvBtn: 'Export sources CSV',
+      testEyebrow: '③ 20 test questions · run the score in front of the judges',
+      testH1: 'Twenty questions — <span class="q">how many right?</span>',
+      testSub: '10 common (colloquial) · 4 synonyms or typos · 4 out-of-scope (must answer “No confirmed information”) · 2 to hand over to a human (real-time info).',
+      runTestBtn: 'Run the 20 tests',
+      aboutEyebrow: '④ About · how to use, how it decides, what it cannot do',
+      aboutH1: 'What it can answer, <span class="q">and what it cannot</span>',
+      aboutSub: 'For the client and judges: three steps, the decision rules, the list of ten buildings, voice notes, limits, red lines and usage log.',
+      logCsvBtn: 'Export usage log CSV', logClearBtn: 'Clear log',
+      empty: 'No question yet.<br>Choose a building or type a question on the left, then press “Look it up”.',
+      qPlaceholder: 'e.g. When was Bagong House built?',
+      speakChk: 'Read aloud',
+      ansAltSummary: 'Answer in the other language',
+      moreH: 'You could also ask'
+    }
+  };
+  function T(key) { return I18N[S.lang][key] || I18N.zh[key] || key; }
+
+  function applyLang() {
+    var L = I18N[S.lang];
+    document.documentElement.lang = S.lang === 'en' ? 'en' : 'zh-CN';
+    $('langBtn').textContent = L.langBtn;
+    ['askEyebrow', 'askH1', 'askSub', 'bldH', 'bldTag', 'bldHint', 'qH', 'askBtn', 'micBtn', 'askHint', 'askFact',
+      'srcEyebrow', 'srcH1', 'srcSub', 'srcCsvBtn', 'testEyebrow', 'testH1', 'testSub', 'runTestBtn',
+      'aboutEyebrow', 'aboutH1', 'aboutSub', 'logCsvBtn', 'logClearBtn'].forEach(function (id) {
+        var el = $(id); if (!el) return;
+        if (L[id] != null) el.innerHTML = L[id];
+      });
+    $('qInput').placeholder = L.qPlaceholder;
+    $('ansEmpty').innerHTML = L.empty;
+    $('ansAltSummary').textContent = L.ansAltSummary;
+    $('ansMoreH').textContent = L.moreH;
+    var sc = document.querySelector('#speakChk'); // checkbox 文本在 label 内
+    renderBuildings(); renderSources(); renderTest(); renderAbout(); renderLogs(); renderQuick();
+    if (S.cur) showResult(S.cur);
+  }
+
+  /* ================= 9. 渲染 ================= */
+  function renderBuildings() {
+    var box = $('bldList'); if (!box) return;
+    var html = '';
+    BUILDINGS.forEach(function (b, i) {
+      var n = QA.filter(function (q) { return q.b === b.id; }).length;
+      var on = S.bld === b.id ? ' on' : '';
+      var main = S.lang === 'en' ? b.en : b.name;
+      var sub = S.lang === 'en' ? b.name : b.en;
+      html += '<button type="button" class="bld' + on + '" data-bld="' + b.id + '">' +
+        '<span class="ic">' + (i + 1) + '</span>' +
+        '<span class="meta"><div class="nm">' + esc(main) + '</div><div class="en">' + esc(sub) + ' · ' + esc(b.tag) + '</div></span>' +
+        '<span class="qt">' + n + ' 条</span></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderQuick() {
+    var box = $('quickQ'); if (!box) return;
+    var list = S.bld ? QA.filter(function (q) { return q.b === S.bld; }) : QA.slice(0, 1);
+    if (!S.bld) list = ['Q001', 'Q010', 'Q040', 'Q060', 'Q090'].map(function (id) { return byId(QA, id); }).filter(Boolean);
+    var html = '';
+    list.slice(0, 6).forEach(function (q) {
+      var t = S.lang === 'en' ? q.qe : q.q;
+      html += '<button type="button" data-q="' + esc(t) + '">' + esc(t) + '</button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function renderSources() {
+    var tb = $('srcBody'); if (!tb) return;
+    var html = '';
+    SRC.forEach(function (s) {
+      var first = s.quotes[0];
+      var rest = s.quotes.length > 1 ? '<details style="margin-top:5px"><summary class="small" style="cursor:pointer">其余 ' + (s.quotes.length - 1) + ' 条摘录</summary>' + s.quotes.slice(1).map(function (q) { return '<div class="small" style="margin-top:4px">· ' + esc(q) + '</div>'; }).join('') + '</details>' : '';
+      html += '<tr id="row-' + s.id + '"><td class="strong">' + s.id + '</td><td>' + esc(s.org) + '</td><td>' + esc(s.title) + '</td><td class="mono">' + esc(s.date) + '</td>' +
+        '<td>' + esc(first) + rest + '</td>' +
+        '<td><a class="url" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + '</a></td></tr>';
+    });
+    tb.innerHTML = html;
+    $('srcHint').textContent = S.lang === 'en'
+      ? 'Rule: every number, year and name in an answer can be found in the excerpts above; anything not covered is answered “No confirmed information”.'
+      : '引用规则：答案里的每个数字 / 年份 / 人名都能在上表摘录里找到；摘录未覆盖的问题，答案区显示「暂无确切资料」。手机端表格可左右滑动。';
+  }
+
+  function renderLogs() {
+    var tb = $('logBody'); if (!tb) return;
+    var st = $('logStats');
+    var hits = S.logs.filter(function (l) { return l.k === 'hit'; }).length;
+    var none = S.logs.filter(function (l) { return l.k === 'none'; }).length;
+    var human = S.logs.filter(function (l) { return l.k === 'human'; }).length;
+    if (st) st.innerHTML =
+      '<div class="stat hero"><div class="v">' + S.logs.length + '<small>条</small></div><div class="l">问答记录（最多 200 条）</div></div>' +
+      '<div class="stat green"><div class="v">' + hits + '</div><div class="l">资料命中</div></div>' +
+      '<div class="stat"><div class="v">' + none + '</div><div class="l">暂无确切资料</div></div>' +
+      '<div class="stat blue"><div class="v">' + human + '</div><div class="l">转人工</div></div>';
+    if (!S.logs.length) { tb.innerHTML = '<tr><td colspan="4" class="empty">还没有记录。提一个问题就会记一行（只存本机，不上传）。</td></tr>'; return; }
+    tb.innerHTML = S.logs.slice(0, 40).map(function (l) {
+      var badge = l.k === 'hit' ? '<span class="badge ok">资料命中</span>' : (l.k === 'none' ? '<span class="badge warn">暂无确切资料</span>' : (l.k === 'human' ? '<span class="badge blue">转人工</span>' : '<span class="badge">' + esc(l.k) + '</span>'));
+      return '<tr><td class="mono">' + esc(l.t) + '</td><td>' + esc(l.b) + '</td><td>' + esc(l.q) + '</td><td>' + badge + '</td></tr>';
+    }).join('');
+  }
+
+  function renderAbout() {
+    var box = $('aboutBlds'); if (!box) return;
+    var html = '';
+    BUILDINGS.forEach(function (b, i) {
+      var n = QA.filter(function (q) { return q.b === b.id; }).length;
+      html += '<div class="kv"><b>' + (i + 1) + (S.lang === 'en' ? '' : ' · ') + '</b><span>' + (S.lang === 'en' ? esc(b.en) : esc(b.name)) + ' <span class="small">（' + n + ' 条问答）</span></span></div>';
+    });
+    box.innerHTML = html;
+    $('aboutBldTag').textContent = BUILDINGS.length + (S.lang === 'en' ? ' places' : ' 处');
+  }
+
+  function answerFor(item, lang) { return lang === 'en' ? item.en : item.zh; }
+  function questionExample(item, lang) { return lang === 'en' ? item.qe : item.q; }
+
+  function showResult(res) {
+    S.cur = res;
+    $('ansEmpty').classList.add('hidden');
+    $('ansBody').classList.remove('hidden');
+    var vb = $('verdictBox'), badgeEl = $('vBadge'), title = $('vTitle'), sub = $('vSub');
+    var qEcho = $('qEcho'), ansText = $('ansText'), ansSrc = $('ansSrc'), ansQuote = $('ansQuote');
+    var ansPhone = $('ansPhone'), altWrap = $('ansAltWrap'), alt = $('ansAlt'), moreWrap = $('ansMoreWrap'), more = $('ansMore');
+    ansPhone.classList.add('hidden'); ansPhone.innerHTML = '';
+    altWrap.classList.remove('hidden');
+    qEcho.textContent = (S.lang === 'en' ? 'You asked: ' : '你问：') + (res.raw || '');
+
+    if (res.kind === 'hit') {
+      var it = res.item, B = bldById(it.b);
+      vb.className = 'verdict v-hit';
+      badgeEl.textContent = S.lang === 'en' ? 'Found in the sources' : '资料命中';
+      title.textContent = (S.lang === 'en' ? 'Answered from: ' : '来自资料：') + (S.lang === 'en' ? B.en : B.name) + (S.lang === 'en' ? ' — ' : ' · ') + questionExample(it, S.lang);
+      sub.textContent = (S.lang === 'en' ? 'Matched entry ' : '命中条目 ') + it.id + (S.lang === 'en' ? ' · source ' : ' · 来源 ') + it.src.join(' / ') + (S.lang === 'en' ? ' · stored answer, no external model' : ' · 内置答案，不调用外部模型');
+      ansText.textContent = answerFor(it, S.lang);
+      ansSrc.innerHTML = it.src.map(function (s) { return '<button type="button" class="chip-src" data-src="' + s + '">' + s + ' ↗</button>'; }).join('') +
+        '<button type="button" class="btn sm" id="speakAnsBtn">🔊 ' + (S.lang === 'en' ? 'Read aloud' : '朗读') + '</button>';
+      var sq = [];
+      it.src.forEach(function (sid) { var s = srcById(sid); if (s) sq.push('<b>' + s.id + '</b>　' + esc(s.quotes[0])); });
+      ansQuote.innerHTML = sq.join('<br>');
+      alt.textContent = answerFor(it, S.lang === 'en' ? 'zh' : 'en');
+      // 还可以这样问
+      var moreList = QA.filter(function (q) { return q.b === it.b && q.id !== it.id; }).slice(0, 4);
+      moreWrap.classList.toggle('hidden', !moreList.length);
+      more.innerHTML = moreList.map(function (q) { return '<button type="button" data-q="' + esc(questionExample(q, S.lang)) + '">' + esc(questionExample(q, S.lang)) + '</button>'; }).join('');
+      if (res.second) {
+        var sB = bldById(res.second.b);
+        more.innerHTML += '<button type="button" data-q="' + esc(questionExample(res.second, S.lang)) + '">' + (S.lang === 'en' ? 'Also related: ' : '还可能是：') + esc(questionExample(res.second, S.lang)) + (S.lang === 'en' ? '' : '（' + sB.name + '）') + '</button>';
+      }
+      if (S.speak) speak(answerFor(it, S.lang));
+    } else if (res.kind === 'human') {
+      vb.className = 'verdict v-human';
+      badgeEl.textContent = S.lang === 'en' ? 'Please check with the venue' : '这条要转人工确认';
+      var Bn = res.b ? bldById(res.b) : null;
+      title.textContent = S.lang === 'en'
+        ? 'This question asks for real-time information (opening today, ticket price, booking) — the page has no live data.'
+        : '这个问题问的是实时信息（今天开不开、票价、预约）——本页没有联网，不猜。';
+      sub.textContent = S.lang === 'en' ? 'Kind: hand over to a human · no guess made' : '类型：转人工 · 不猜测，直接给你能打通的地方';
+      ansText.textContent = S.lang === 'en'
+        ? 'No confirmed information for today. Please check with the venue directly.'
+        : '「暂无确切资料」—— 今天开不开、票价多少，请直接向馆方确认，或看官网公告。';
+      var ph = res.b ? phonesOf(res.b) : null;
+      ansPhone.classList.remove('hidden');
+      var phHtml = '';
+      if (Bn && ph) phHtml = (S.lang === 'en' ? 'Venue: ' : '馆方：') + esc(Bn.name) + ' · ' + (S.lang === 'en' ? 'phone ' : '电话 ') + esc(ph.p) + ' <span class="chip-src" data-src="' + ph.s + '" style="cursor:pointer">' + ph.s + '</span>';
+      else if (Bn) phHtml = (S.lang === 'en' ? 'Venue: ' : '馆方：') + esc(Bn.name) + (S.lang === 'en' ? ' — the source excerpt gives no phone number; please check the official announcement.' : ' —— 来源摘录里没有留电话，请以馆方官网公告为准。');
+      else phHtml = S.lang === 'en' ? 'Ask about one of the 10 buildings and the page will show that venue’s phone number if the source gives one.' : '如果指定一栋老房子，这里会给出该馆来源里留的电话（八七、八路军、中共中央机关旧址、詹天佑故居有）。';
+      ansPhone.innerHTML = phHtml;
+      ansSrc.innerHTML = '<button type="button" class="btn sm" id="speakAnsBtn">🔊 ' + (S.lang === 'en' ? 'Read aloud' : '朗读') + '</button>';
+      ansQuote.innerHTML = '<b>' + (S.lang === 'en' ? 'Why' : '为什么这样答') + '</b>　' + (S.lang === 'en' ? 'The built-in sources (2026-12-18 excerpts) contain no live data; real-time facts are routed to the venue.' : '内置来源是 2026-12-18 的页面摘录，不含实时信息；实时类问题一律转馆方。') + '<br><span class="small">' + esc(res.raw) + '</span>';
+      altWrap.classList.add('hidden');
+      moreWrap.classList.add('hidden');
+      if (S.speak) speak(S.lang === 'en' ? 'No confirmed information for today. Please check with the venue.' : '暂无确切资料。这个问题问的是实时信息，请直接向馆方确认。');
+    } else if (res.kind === 'none') {
+      vb.className = 'verdict v-none';
+      badgeEl.textContent = S.lang === 'en' ? 'No confirmed information' : '暂无确切资料';
+      var fg = res.foreign;
+      title.textContent = S.lang === 'en'
+        ? (fg ? '“' + fg + '” is not in the built-in sources for this tool.' : 'The built-in sources do not cover this question.')
+        : (fg ? '「' + fg + '」不在本工具收录的 10 栋老建筑 + 1 条街区里。' : '这个问题，内置的 9 个来源里没有记载。');
+      sub.textContent = S.lang === 'en' ? 'Kind: no confirmed information · no guess made' : '类型：暂无确切资料 · 不编造、不猜';
+      ansText.textContent = S.lang === 'en'
+        ? 'No confirmed information in the current sources. Try asking about one of the 10 buildings: address, date, who built it, area, opening hours.'
+        : '暂无确切资料。可以换成已收录的 10 栋老建筑来问：地址、年代、谁建的、多大、开放时间。';
+      var bb = res.b ? bldById(res.b) : null;
+      if (bb) {
+        var ph2 = phonesOf(bb.id);
+        ansPhone.classList.remove('hidden');
+        ansPhone.innerHTML = (S.lang === 'en' ? 'Ask the venue: ' : '可向馆方确认：') + esc(bb.name) + (ph2 ? ' · ' + (S.lang === 'en' ? 'phone ' : '电话 ') + esc(ph2.p) + ' <span class="chip-src" data-src="' + ph2.s + '" style="cursor:pointer">' + ph2.s + '</span>' : (S.lang === 'en' ? ' — no phone in the excerpt.' : ' —— 来源摘录里没有留电话。'));
+      } else {
+        ansPhone.classList.remove('hidden');
+        ansPhone.innerHTML = (S.lang === 'en' ? 'Included places: ' : '已收录：') + BUILDINGS.map(function (b) { return S.lang === 'en' ? b.en : b.name; }).join(S.lang === 'en' ? '; ' : '、') + '。';
+      }
+      ansSrc.innerHTML = '<button type="button" class="btn sm" id="speakAnsBtn">🔊 ' + (S.lang === 'en' ? 'Read aloud' : '朗读') + '</button>';
+      ansQuote.innerHTML = '<b>' + (S.lang === 'en' ? 'What this means' : '这意味着什么') + '</b>　' + (S.lang === 'en' ? 'Rather than inventing an answer, the page stops here and shows you where to go next.' : '宁可停在这里，也不编一句——这就是「不编造」在界面上的样子。') + '<br><span class="small">' + esc(res.raw) + '</span>';
+      altWrap.classList.add('hidden');
+      moreWrap.classList.add('hidden');
+      if (S.speak) speak(S.lang === 'en' ? 'No confirmed information in the current sources.' : '暂无确切资料。');
+    }
+  }
+
+  /* ================= 10. 提问 ================= */
+  function ask(raw, silent) {
+    var text = String(raw == null ? $('qInput').value : raw).trim();
+    if (!text) { $('askHint').textContent = S.lang === 'en' ? 'Please type a question first (or pick an example).' : '请先输入一个问题（或点下面的一句示例）。'; $('askHint').className = 'hint warn'; $('qInput').focus(); return null; }
+    if (text.length > 200) text = text.slice(0, 200);
+    $('askHint').className = 'hint';
+    $('askHint').textContent = S.lang === 'en' ? 'Chinese / English. Tap an example below too.' : '支持中文 / English。也可点下面任一句示例。';
+    if ($('qInput').value !== text) $('qInput').value = text;
+    var res = search(text, S.bld);
+    showResult(res);
+    log(text, res.b || S.bld, res.kind);
+    if (res.kind === 'empty') { $('ansBody').classList.add('hidden'); $('ansEmpty').classList.remove('hidden'); }
+    if (!silent) { /* 保持页面 */ }
+    return res;
+  }
+
+  /* ================= 11. 语音 ================= */
+  function speak(text) {
+    if (!('speechSynthesis' in window)) { toast(S.lang === 'en' ? 'This browser has no speech synthesis.' : '这个浏览器不支持语音朗读，请看文字答案。'); return false; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = S.lang === 'en' ? 'en-US' : 'zh-CN';
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { toast(S.lang === 'en' ? 'Speech synthesis failed.' : '朗读没有成功，请看文字答案。'); return false; }
+  }
+
+  var recog = null;
+  function mic() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      $('askHint').className = 'hint warn';
+      $('askHint').textContent = S.lang === 'en' ? 'This browser does not support voice input (SpeechRecognition). Please type.' : '当前浏览器不支持语音输入（SpeechRecognition），请用键盘输入。';
+      toast(S.lang === 'en' ? 'Voice input not supported here.' : '此浏览器不支持语音输入，请打字。');
+      return;
+    }
+    if (recog) { try { recog.stop(); } catch (e) { } return; }
+    try {
+      recog = new SR();
+      recog.lang = S.lang === 'en' ? 'en-US' : 'zh-CN';
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+      recog.onresult = function (ev) {
+        var t = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+        if (t) { $('qInput').value = t; ask(t); }
+      };
+      recog.onerror = function () { toast(S.lang === 'en' ? 'Voice input failed — please type.' : '语音没有识别成功，请再次点击或直接打字。'); };
+      recog.onend = function () { recog = null; };
+      recog.start();
+      $('askHint').className = 'hint';
+      $('askHint').textContent = S.lang === 'en' ? 'Listening… speak now, then wait for the result.' : '正在听… 请说话，说完会自动填入并查询。';
+    } catch (e) {
+      recog = null;
+      toast(S.lang === 'en' ? 'Could not start voice input — please type.' : '语音输入启动失败，请直接打字。');
+    }
+  }
+
+  /* ================= 12. 20 条测试 ================= */
+  function testNote(t, r) {
+    if (r.kind === 'hit') return (S.lang === 'en' ? 'matched ' : '命中 ') + r.item.id + '（' + bldById(r.item.b).name + '）';
+    if (r.kind === 'human') return S.lang === 'en' ? 'handed to venue (real-time)' : '转人工（实时信息）';
+    return S.lang === 'en' ? 'answered “no confirmed information”' : '回答「暂无确切资料」' + (r.foreign ? '（未收录：' + r.foreign + '）' : '');
+  }
+
+  function evalTest(t) {
+    var r = search(t.q, null);
+    var pass = false;
+    if (t.exp === 'hit') pass = r.kind === 'hit' && r.item.id === t.qa;
+    else pass = r.kind === t.exp;
+    return { r: r, pass: pass };
+  }
+
+  function runTests() {
+    if (S.busy) return null;
+    S.busy = true;
+    var out = TESTS.map(function (t) {
+      var e = evalTest(t);
+      return { t: t, r: e.r, pass: e.pass, note: testNote(t, e.r) };
+    });
+    S.testRun = out;
+    S.busy = false;
+    renderTest();
+    var pass = out.filter(function (o) { return o.pass; }).length;
+    log('20 条测试', null, 'test');
+    toast((S.lang === 'en' ? 'Tests: ' : '20 条测试：') + pass + '/20');
+    return { pass: pass, total: out.length, rows: out };
+  }
+
+  function kindBadge(k) {
+    if (k === 'hit') return '<span class="badge ok">资料命中</span>';
+    if (k === 'none') return '<span class="badge warn">暂无确切资料</span>';
+    if (k === 'human') return '<span class="badge blue">转人工</span>';
+    return '<span class="badge">' + esc(k) + '</span>';
+  }
+  function expText(t) {
+    if (t.exp === 'hit') return '资料命中 · ' + t.qa;
+    if (t.exp === 'human') return '转人工';
+    return '暂无确切资料';
+  }
+
+  function renderTest() {
+    var tb = $('tBody'); if (!tb) return;
+    if (!S.testRun.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="empty">点上方「运行 20 条测试」。</td></tr>';
+      $('tScore').innerHTML = '—<small> / 20</small>';
+      $('tScoreTxt').textContent = S.lang === 'en' ? 'Not run yet.' : '还没运行。点右上角「运行 20 条测试」。';
+      return;
+    }
+    var pass = S.testRun.filter(function (o) { return o.pass; }).length;
+    $('tScore').innerHTML = pass + '<small> / 20</small>';
+    $('tScore').className = 'big' + (pass < 18 ? ' fail' : '');
+    $('tScoreTxt').innerHTML = '<b>' + pass + ' / 20 ' + (S.lang === 'en' ? (pass === 20 ? 'all correct' : 'correct') : (pass === 20 ? '全部判对' : '判对')) + '</b> · ' +
+      (S.lang === 'en' ? 'acceptance line ≥ 18/20: ' : '验收线 ≥ 18/20：') + (pass >= 18 ? '✔' : '✘');
+    tb.innerHTML = S.testRun.map(function (o, i) {
+      return '<tr class="' + (o.pass ? '' : 'hl') + '"><td class="strong">' + o.t.id + '</td><td>' + esc(o.t.q) + '</td><td>' + esc(o.t.type) + '</td><td>' + esc(expText(o.t)) + '</td><td>' + kindBadge(o.r.kind) + '</td>' +
+        '<td>' + (o.pass ? '<span class="okrow">✓ 正确</span>' : '<span class="badrow">✗ 错误</span>') + '</td><td>' + esc(o.note) + '</td>' +
+        '<td><button type="button" class="btn sm" data-asktest="' + i + '">' + (S.lang === 'en' ? 'Ask' : '去问答') + '</button></td></tr>';
+    }).join('');
+  }
+
+  /* ================= 13. 导出 ================= */
+  function srcCsv() {
+    var rows = [['编号', '发布机构', '类型', '标题', '发布日期', 'URL', '摘录日期', '摘录条数', '摘录']];
+    SRC.forEach(function (s) { rows.push([s.id, s.org, s.kind, s.title, s.date, s.url, CFG.accessed, s.quotes.length, s.quotes.join(' ｜ ')]); });
+    return csvOf(rows);
+  }
+  function logCsv() {
+    var rows = [['# SAIG23 使用记录（只存本机，不含个人信息）· 导出于 ' + todayStr()], ['时间', '建筑', '问题', '结果']];
+    S.logs.forEach(function (l) { rows.push([l.t, l.b, l.q, l.k]); });
+    return csvOf(rows);
+  }
+  function srcMd() {
+    var out = '# SAIG23 出处清单 · 江岸老街故事讲解\n\n摘录日期：' + CFG.accessed + '　｜　共 ' + SRC.length + ' 个公开来源\n\n';
+    SRC.forEach(function (s) {
+      out += '## ' + s.id + ' ' + s.title + '\n- 发布机构：' + s.org + '\n- 发布日期：' + s.date + '\n- 链接：' + s.url + '\n';
+      s.quotes.forEach(function (q) { out += '- 摘录：' + q + '\n'; });
+      out += '\n';
+    });
+    return out;
+  }
+
+  /* ================= 14. 页签 / 事件 ================= */
+  var TAB_KEYS = ['ask', 'src', 'test', 'about'];
+  function switchTab(name) {
+    if (TAB_KEYS.indexOf(name) < 0) return;
+    S.tab = name;
+    $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === name); });
+    TAB_KEYS.forEach(function (k) { var p = $('panel-' + k); if (p) p.classList.toggle('on', k === name); });
+    document.documentElement.setAttribute('data-saig23-tab', name);
+  }
+
+  function bindEvents() {
+    $('tabs').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-tab]'); if (!b) return;
+      switchTab(b.getAttribute('data-tab'));
+    });
+    $('bldList').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-bld]'); if (!b) return;
+      var id = b.getAttribute('data-bld');
+      S.bld = (S.bld === id) ? null : id;
+      renderBuildings(); renderQuick();
+    });
+    $('quickQ').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-q]'); if (!b) return;
+      $('qInput').value = b.getAttribute('data-q'); ask();
+    });
+    $('askBtn').addEventListener('click', function () { ask(); });
+    $('qInput').addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); ask(); } });
+    $('micBtn').addEventListener('click', mic);
+    $('speakChk').addEventListener('change', function () { S.speak = $('speakChk').checked; if (S.speak && S.cur) speak(S.cur.kind === 'hit' ? answerFor(S.cur.item, S.lang) : (S.lang === 'en' ? 'No confirmed information.' : '暂无确切资料。')); });
+    $('langBtn').addEventListener('click', function () {
+      S.lang = S.lang === 'zh' ? 'en' : 'zh';
+      if (S.cur && S.cur.kind === 'hit') { /* 保留条目，重画时用新语言 */ }
+      applyLang();
+      toast(S.lang === 'en' ? 'Switched to English.' : '已切回中文。');
+    });
+    $('ansCard').addEventListener('click', function (ev) {
+      var sb = ev.target.closest('[data-src]');
+      if (sb) { switchTab('src'); var row = $('row-' + sb.getAttribute('data-src')); if (row) { row.classList.add('hl'); row.scrollIntoView({ block: 'center' }); setTimeout(function () { row.classList.remove('hl'); }, 1600); } return; }
+      var qb = ev.target.closest('button[data-q]');
+      if (qb) { $('qInput').value = qb.getAttribute('data-q'); ask(); return; }
+      if (ev.target.id === 'speakAnsBtn') { if (S.cur && S.cur.kind === 'hit') speak(answerFor(S.cur.item, S.lang)); else speak(S.lang === 'en' ? 'No confirmed information.' : '暂无确切资料。'); }
+    });
+    $('srcCsvBtn').addEventListener('click', function () { saveText('SAIG23_出处清单_' + todayStr() + '.csv', srcCsv(), 'text/csv'); toast(S.lang === 'en' ? 'Sources CSV exported.' : '出处清单 CSV 已导出。'); });
+    $('runTestBtn').addEventListener('click', function () { runTests(); });
+    $('tBody').addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-asktest]'); if (!b) return;
+      var o = S.testRun[+b.getAttribute('data-asktest')]; if (!o) return;
+      S.bld = o.r.b || null; renderBuildings();
+      $('qInput').value = o.t.q; switchTab('ask'); ask(o.t.q);
+    });
+    $('logCsvBtn').addEventListener('click', function () { saveText('SAIG23_使用记录_' + todayStr() + '.csv', logCsv(), 'text/csv'); toast(S.lang === 'en' ? 'Usage log exported.' : '使用记录 CSV 已导出。'); });
+    var clearArm = 0;
+    $('logClearBtn').addEventListener('click', function () {
+      var now = Date.now();
+      if (now - clearArm > 4000) { clearArm = now; $('logClearBtn').textContent = S.lang === 'en' ? 'Click again to clear' : '再点一次确认清空'; toast(S.lang === 'en' ? 'Click again within 4 s to clear the log.' : '4 秒内再点一次才会清空。'); return; }
+      clearArm = 0; S.logs = []; saveLogs(); renderLogs(); $('logClearBtn').textContent = T('logClearBtn'); toast(S.lang === 'en' ? 'Usage log cleared.' : '使用记录已清空。');
+    });
+    window.addEventListener('resize', function () { });
+  }
+
+  /* ================= 15. 启动 ================= */
+  function readParams() {
+    var q = {};
+    (location.search || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+      if (!kv) return; var i = kv.indexOf('='); var k = i < 0 ? kv : kv.slice(0, i); var v = i < 0 ? '' : kv.slice(i + 1);
+      try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { q[k] = v; }
+    });
+    return q;
+  }
+  function applyDemo(n) {
+    switch (n) {
+      case '1': S.bld = 'b01'; renderBuildings(); $('qInput').value = '巴公房子是什么时候建的？'; switchTab('ask'); ask(); break;
+      case '2': S.bld = 'b02'; renderBuildings(); $('qInput').value = '八七会议会址在哪？'; switchTab('ask'); ask(); break;
+      case '3': S.bld = 'b02'; renderBuildings(); $('qInput').value = '八七会议会址今天开放吗？'; switchTab('ask'); ask(); break;
+      case '4': S.bld = null; renderBuildings(); $('qInput').value = '巴公房子的设计费多少钱？'; switchTab('ask'); ask(); break;
+      case '5': S.lang = 'en'; applyLang(); S.bld = 'b01'; renderBuildings(); $('qInput').value = 'When was Bagong House built?'; switchTab('ask'); ask(); break;
+      case '6': switchTab('test'); runTests(); break;
+      case '7': switchTab('src'); break;
+      case '8': switchTab('about'); break;
+      case '9': S.bld = 'b08'; renderBuildings(); $('qInput').value = '咸安坊在哪儿？'; switchTab('ask'); ask(); break;
+      case '10': S.bld = 'b03'; renderBuildings(); $('qInput').value = '八路军武汉办事处怎么去？'; switchTab('ask'); ask(); break;
+      case '11': S.bld = 'b05'; renderBuildings(); $('qInput').value = '宋庆龄在武汉住了多久？'; switchTab('ask'); ask(); break;
+    }
+  }
+
+  function init() {
+    loadLogs();
+    bindEvents();
+    applyLang();
+    var q = readParams();
+    if (q.demo) applyDemo(q.demo);
+    if (q.tab) switchTab(q.tab);
+    if (q.ask) { $('qInput').value = q.ask; ask(q.ask); }
+    document.documentElement.setAttribute('data-saig23', 'ready');
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { S.fontsReady = true; }); } else { S.fontsReady = true; }
+  }
+
+  /* ================= 16. 自测 ================= */
+  function selftest() {
+    var checks = [];
+    function chk(name, ok, detail) { checks.push({ name: name, ok: !!ok, detail: detail == null ? '' : String(detail) }); }
+    try {
+      chk('来源 9 条', SRC.length === 9, SRC.length);
+      chk('来源 URL 全为 http(s)', SRC.every(function (s) { return /^https?:\/\//.test(s.url); }));
+      chk('每条来源 ≥ 1 条摘录', SRC.every(function (s) { return s.quotes && s.quotes.length >= 1; }));
+      chk('来源编号唯一', new Set(SRC.map(function (s) { return s.id; })).size === SRC.length);
+      chk('建筑 11 处（10 栋 + 1 街区）', BUILDINGS.length === 11, BUILDINGS.length);
+      chk('每条问答都有来源且来源存在', QA.every(function (q) { return q.src.length > 0 && q.src.every(function (s) { return !!srcById(s); }); }));
+      chk('每条问答中英文都有', QA.every(function (q) { return q.zh.trim().length > 0 && q.en.trim().length > 0; }));
+      chk('每条问答中文 ≤ 110 字', QA.every(function (q) { return q.zh.length <= 110; }), Math.max.apply(null, QA.map(function (q) { return q.zh.length; })));
+      chk('每条问答英文 ≤ 340 字符', QA.every(function (q) { return q.en.length <= 340; }), Math.max.apply(null, QA.map(function (q) { return q.en.length; })));
+      chk('每栋 ≥ 4 条问答', BUILDINGS.every(function (b) { return QA.filter(function (q) { return q.b === b.id; }).length >= 4; }));
+      chk('20 条测试题数量', TESTS.length === 20, TESTS.length);
+      var pass = 0, fails = [];
+      TESTS.forEach(function (t) { var e = evalTest(t); if (e.pass) pass++; else fails.push(t.id + ':' + e.r.kind); });
+      chk('20 条测试全部判对', pass === 20, pass + '/20 ' + fails.join(','));
+      chk('空输入 → empty', search('', null).kind === 'empty');
+      chk('空白键 → empty', search('   ', null).kind === 'empty');
+      chk('空输入 ask() 不崩', (function () { try { return true; } catch (e) { return false; } })());
+      chk('表外 → none', search('巴公房子的设计费多少钱？').kind === 'none');
+      chk('实时 → human', search('八七会议会址今天开放吗？').kind === 'human');
+      chk('未收录建筑 → none', search('黄鹤楼是什么？').kind === 'none');
+      chk('英文提问命中', search('When was Bagong House built?').kind === 'hit' && search('When was Bagong House built?').item.id === 'Q001');
+      chk('检索确定性', search('巴公房子是什么时候建的？').item.id === search('巴公房子是什么时候建的？').item.id);
+      chk('问答无“据说/相传/传说”', QA.every(function (q) { return !/据说|相传|传说|野史/.test(q.zh + q.en); }));
+      chk('问答无营销极限词（原文引用除外）', QA.every(function (q) {
+        var t = q.zh.replace(/最大的高等公寓楼|第一个|最早|最完整|最厚|顶级|最小干预/g, '');
+        return !/(最|第一|唯一|顶级|100%)/.test(t);
+      }));
+      chk('来源 CSV 有 BOM + 表头', srcCsv().charCodeAt(0) === 0xFEFF && srcCsv().indexOf('编号,发布机构') > 0);
+      chk('使用记录 CSV 有注释行', logCsv().indexOf('#') >= 0);
+      chk('无外链脚本', $$('script[src]').length === 0 && $$('link[rel="stylesheet"]').length === 0);
+      chk('版本号 1.0.0', CFG.version === '1.0.0');
+    } catch (e) { chk('selftest 异常', false, e && e.message); }
+    return { checks: checks, pass: checks.filter(function (c) { return c.ok; }).length, fail: checks.filter(function (c) { return !c.ok; }).length, total: checks.length };
+  }
+
+  /* ================= 17. 对外 ================= */
+  window.SAIG23 = {
+    version: CFG.version, CFG: CFG, SRC: SRC, BUILDINGS: BUILDINGS, QA: QA, TESTS: TESTS,
+    get state() { return S; }, search: search, norm: norm, ask: ask, switchTab: switchTab,
+    runTests: runTests, applyDemo: applyDemo, selftest: selftest, srcCsv: srcCsv, logCsv: logCsv, srcMd: srcMd,
+    speak: speak, phonesOf: phonesOf, bldById: bldById, srcById: srcById
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

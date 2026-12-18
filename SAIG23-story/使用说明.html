@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="#23 江岸老街故事讲解智能体 —— 10 栋老建筑离线问答，每条史实带出处，中英双语 + 语音">
+<title>#23 江岸老街故事讲解智能体 · 一页使用说明</title>
+<style>
+  :root{--ink:#1b2a33;--muted:#5d6b6e;--line:#d9cdb8;--accent:#9e3424;--bg:#f2eadb;--paper:#fffdf7;--teal:#1c4b55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","Microsoft YaHei",serif;line-height:1.8}
+  .page{max-width:880px;margin:28px auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:34px 42px 30px;box-shadow:0 10px 30px rgba(64,45,20,.07)}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:25px;margin:6px 0 14px;line-height:1.45;letter-spacing:.3px}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line);color:var(--teal)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .lead{background:#f7ecd9;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f3ecdf;border:1px solid #e4d8bf;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f4ead7}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0;background:var(--paper)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#faf6ec}
+  .note{margin-top:18px;padding:12px 14px;border:1px dashed #d8c8a8;border-radius:8px;background:#fbf6ea;font-size:13.5px;color:var(--muted)}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">打开问答页</a> · <a href="?demo=1">巴公房子演示</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#23 江岸老街故事讲解智能体 · 一页使用说明</h1>
+
+<p class="lead"><strong>一句话</strong>：离线单文件网页——点一栋老房子、问一句，给一句有出处的中 / 英文答案；资料里没有的，明说「暂无确切资料」。</p>
+<h2>一、怎么打开</h2>
+<ul><li>双击 <code>index.html</code>（Chrome / Edge 均可，<code>file://</code> 直接运行，离线可用；<code>fonts/</code> 与 <code>index.html</code> 同目录）。</li><li>演示直达：<code>index.html?demo=1..11</code>（1 巴公房子年代 · 2 八七地址 · 3 转人工 · 4 暂无确切资料 · 5 英文 · 6 跑 20 题 · 7 出处清单 · 8 说明与记录 · 9 咸安坊 · 10 八路军交通 · 11 宋庆龄居住时长）；<code>?tab=ask|src|test|about</code> 切页签；<code>?ask=问题</code> 打开即问。</li><li>顶栏「中文 / EN」切换界面语言；手机 390 宽可用。</li></ul>
+<h2>二、怎么用（3 步）</h2>
+<ol><li>在「① 问一句」左栏点一栋老房子（10 栋建筑 + 1 条街区），或直接输入 / 语音提问，点「查资料」。</li><li>命中 → 一句结论 + 来源编号 + 原文摘录（点编号跳到「② 出处清单」并高亮该行）；没命中 →「暂无确切资料」+ 换问法或馆方电话。</li><li>「③ 20 条测试题」点「运行 20 条测试」当场看 20/20；「④ 说明与记录」看判定规则、边界红线与使用记录（可导出 CSV、清空）。</li></ol>
+<h2>三、5 分钟演示直达</h2>
+<ul><li>开场 <code>?demo=1</code>：巴公房子是什么时候建的？→「1901 年始建、1910 年建成……」，来源 S01，原文摘录可见。</li><li>出处 <code>?demo=7</code>：9 条来源表（机构 / 标题 / 发布日期 / 原文摘录 / 链接），点「导出处清单 CSV」。</li><li>不编造 <code>?demo=4</code>：「巴公房子的设计费多少钱？」→ 暂无确切资料；<code>?demo=3</code>：「八七会议会址今天开放吗？」→ 转人工 + 馆方电话 027-82835088。</li><li>测试 <code>?demo=6</code>：20/20 全对（10 高频 + 4 同义/错别字 + 4 表外 + 2 转人工）。</li><li>英文 <code>?demo=5</code>：English 界面 + 英文提问命中 Q001，原文摘录仍来自 S01。</li><li>收尾 <code>?demo=8</code>：说明三步用法、判定规则、11 处清单、语音、边界与红线。</li></ul>
+<h2>四、可核对数字</h2>
+<ul><li>来源 9 条（S01–S09）、79 条原文摘句；问答 61 条，全部挂来源；11 处每处 ≥4 条（巴公房子 6 / 八七会议会址 7 / 八路军武汉办事处旧址 8 / 武汉中共中央机关旧址 6 / 宋庆龄汉口旧居 5 / 汉口中华全国总工会旧址 6 / 詹天佑故居 5 / 咸安坊 4 / 平和打包厂旧址 4 / 汉口新四军军部旧址 5 / 黎黄陂路街区 5）。</li><li>20 条测试题 <strong>20/20</strong>；自测 <strong>26/26</strong>；真实交互 <strong>43/43</strong>；产物校验 <strong>36/36</strong>；离线 57 个请求全部本页资源、0 外部请求、0 console error。</li><li>截图 14 张（10 张 1440×900 + 4 张 390×844）；5 张关键：01 / 04 / 05 / 06 / 07。</li><li>语音：朗读 <code>speechSynthesis</code>、输入 <code>webkitSpeechRecognition</code>；不支持时给提示、不报错。</li></ul>
+<h2>五、可改位置</h2>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>来源、问答、测试题</td><td><code>scripts/src/app.js</code> 顶部 <code>SRC</code>、<code>RAW</code>、<code>TESTS</code>；改完 <code>node scripts/build.mjs</code> 重新生成 <code>index.html</code></td></tr>
+<tr><td>命中阈值（4 分）、转人工词、馆方电话</td><td><code>scripts/src/app.js</code> 的 <code>search()</code>、<code>RT</code> / <code>RT_EN</code>、<code>phonesOf()</code></td></tr>
+<tr><td>品牌名 / 版本号 / 摘录日期</td><td><code>scripts/src/app.js</code> 顶部 <code>CFG</code></td></tr>
+<tr><td>页面文案与样式</td><td><code>scripts/src/shell.html</code></td></tr>
+<tr><td>字体</td><td><code>fonts/title.ttf</code>（标题）、<code>fonts/body.ttf</code>（正文），保持文件名替换即可</td></tr>
+</table>
+<h2>六、边界与红线</h2>
+<ul><li>史实只来自 9 个政府公开页面（武汉市政府门户、武汉市文化和旅游局、湖北党史网），摘录日期 2026-12-18；每条答案带来源编号和原文引句。</li><li>资料库外的建筑 / 细节一律「暂无确切资料」；实时开放时间、票价等转人工给馆方电话，不猜。</li><li>不戏说历史人物；不使用真人照片（全部 SVG 自绘）；不收集个人信息。</li><li>使用记录只存在本机 <code>localStorage</code>（键 <code>saig23:log:v1</code>，最多 200 条），不上传；可导出、可清空。</li><li>语音能力取决于浏览器；微信内置浏览器未做真机验证。</li></ul>
+
+  <div class="note"><strong>在线演示说明：</strong>GitHub Pages 为纯静态托管，双击式离线用法不变；语音朗读 / 识别由浏览器自带能力完成，取决于当前浏览器与麦克风权限。9 个来源原链接在各馆官网，若页面更新以原网页为准。</div>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-ask-bagong.png"><img src="screenshots/01-ask-bagong.png" alt="01 · 问一句：巴公房子年代命中，答案带 S01 来源编号 + 原文摘录" loading="lazy"></a><figcaption>01 · 问一句：巴公房子年代命中，答案带 S01 来源编号 + 原文摘录</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03-ask-human.png"><img src="screenshots/03-ask-human.png" alt="02 · 不编造：实时问题转人工，给馆方电话 027-82835088（来源 S03）" loading="lazy"></a><figcaption>02 · 不编造：实时问题转人工，给馆方电话 027-82835088（来源 S03）</figcaption></figure>
+    <figure class="shot"><a href="screenshots/06-test-20.png"><img src="screenshots/06-test-20.png" alt="03 · 20 条测试题现场跑出 20/20（验收线 ≥18/20）" loading="lazy"></a><figcaption>03 · 20 条测试题现场跑出 20/20（验收线 ≥18/20）</figcaption></figure>
+    <figure class="shot"><a href="screenshots/07-sources.png"><img src="screenshots/07-sources.png" alt="04 · 出处清单：9 个政府公开来源，逐条原文摘录可展开、可导 CSV" loading="lazy"></a><figcaption>04 · 出处清单：9 个政府公开来源，逐条原文摘录可展开、可导 CSV</figcaption></figure>
+    <figure class="shot"><a href="screenshots/11-mobile-ask.png"><img src="screenshots/11-mobile-ask.png" alt="05 · 手机 390 宽：问答页单列排布，无横向溢出" loading="lazy"></a><figcaption>05 · 手机 390 宽：问答页单列排布，无横向溢出</figcaption></figure>
+  </div>
+
+  <footer>SAIG #23 · 江岸老街故事讲解智能体 · 江岸区墨以文化 · 资料为 9 个政府公开页面摘录（2026-12-18），来源与原文引句可在页内「② 出处清单」逐条核对</footer>
+</div>
+</body>
+</html>
