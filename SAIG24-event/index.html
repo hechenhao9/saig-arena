@@ -1,0 +1,2367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文化活动策划和报名助手 · 江岸区墨以文化 · SAIG24</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:"T";src:url("fonts/title.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"B";src:url("fonts/body.ttf") format("truetype");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{
+  --bg:#F3EEE2;--card:#FFFDF8;--ink:#231E18;--muted:#6D6253;--line:#DDD2BE;--soft:#F0E8D8;
+  --brick:#A83A2C;--brick-d:#8A2D22;--teal:#234651;--teal-d:#1A353E;--gold:#BE9440;
+  --green:#2F5D4A;--warn:#9A5B12;--warn-bg:#FBF0DC;--ok-bg:#EAF1E9;
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"T",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:13px;color:var(--ink)}
+a{color:var(--brick)}
+.top{background:linear-gradient(135deg,#25454F 0%,#1B333C 100%);color:#F7F0E1;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1440px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{width:38px;height:38px;flex:0 0 auto}
+.brand .kicker{font-size:11px;letter-spacing:.12em;color:#D9CFBA;text-transform:uppercase}
+.brand .name{font-family:"B","T",serif;font-size:23px;font-weight:800;letter-spacing:.02em;line-height:1.25}
+.top .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:11.5px;border:1px solid rgba(247,240,225,.35);color:#F1E8D2;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.chip-offline{background:rgba(197,154,74,.18);border-color:rgba(230,196,124,.6);color:#F6E7C4}
+.app{max-width:1440px;margin:0 auto;padding:18px 28px 26px;display:grid;grid-template-columns:322px minmax(0,1fr);gap:22px;align-items:start}
+.side{display:flex;flex-direction:column;gap:12px}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 10px;box-shadow:0 1px 2px rgba(40,30,20,.04)}
+.side-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}
+.side-h .n{width:20px;height:20px;border-radius:50%;background:var(--brick);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto}
+.side-h .hint-r{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+.input{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#FFFEFA;outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus{border-color:var(--brick);box-shadow:0 0 0 3px rgba(168,58,44,.12)}
+textarea.input{resize:vertical;line-height:1.6}
+.lbl{display:block;font-size:11.5px;color:var(--muted);margin-top:8px}
+.lbl .input{margin-top:3px;font-size:13px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 label{display:block;font-size:11.5px;color:var(--muted)}
+.grid2 .input{margin-top:3px;padding:6px 8px}
+.chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cbtn{font-size:12px;border:1px solid var(--line);background:#FFFEFA;color:var(--ink);border-radius:999px;padding:4px 11px}
+.cbtn:hover{border-color:var(--brick);color:var(--brick)}
+.cbtn.on{background:var(--brick);border-color:var(--brick);color:#fff}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#FFFEFA}
+.seg button{flex:1;border:0;background:transparent;padding:7px 6px;font-size:12.5px;color:var(--ink);white-space:nowrap}
+.seg button.on{background:var(--teal);color:#F6EFDE;font-weight:700}
+.seg3 button{padding:7px 4px;font-size:12px}
+.hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.hint.warn{color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .05s,box-shadow .15s}
+.btn:hover{border-color:var(--brick);color:var(--brick)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,#B34233,#9C3325);border-color:var(--brick-d);color:#FFF6E8;box-shadow:0 2px 0 rgba(90,30,22,.35)}
+.btn.primary:hover{color:#fff;filter:brightness(1.04)}
+.btn.primary[disabled]{opacity:.55;cursor:not-allowed}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:12px;color:var(--muted);background:#F8F3E8;border:1px dashed var(--line);border-radius:9px;padding:8px 11px}
+.status.ok{color:#2F5D4A;border-color:#B9CEBB;background:#F0F5EF}
+.side-note{font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
+.main{min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:transparent;padding:10px 14px 11px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.tabs button .tn{font-size:11px;font-weight:700;color:#fff;background:#B9AC95;border-radius:50%;width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tabs button.on{color:var(--brick);border-bottom-color:var(--brick)}
+.tabs button.on .tn{background:var(--brick)}
+.tabs .ts{display:none}
+.panel{display:none;animation:fade .18s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;color:var(--brick);font-weight:700;text-transform:uppercase}
+h1{font-family:"B","T",serif;font-size:28px;line-height:1.3;margin:4px 0 6px;font-weight:800;letter-spacing:.01em}
+h1 .q{color:var(--brick)}
+.sub{font-size:13px;color:var(--muted);margin:0;max-width:760px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(40,30,20,.04)}
+.card h3{font-size:15px;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h3 .tag{font-size:11px;font-weight:600;color:var(--brick);background:#F7EBE4;border-radius:999px;padding:2px 9px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.card-h h3{margin:0}
+.card-inner{background:#FAF6EC;border:1px dashed var(--line);border-radius:11px;padding:12px 14px}
+.card-inner h4{margin:0 0 8px;font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two>.card{margin-bottom:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chips-row.mt{margin-top:10px}
+.meta-chip{font-size:12px;background:#F6EFDF;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:#4A4033}
+.meta-chip b{color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;font-weight:700;color:#5D5243;background:#F7F1E4;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:12px}
+.tbl td{padding:7px 9px;border-bottom:1px solid #EFE7D8;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .c{text-align:center}
+.tbl .muted{color:var(--muted)}
+.tbl .strong{font-weight:700}
+.tbl tr.wait td{background:#FBF6EA}
+.tbl tr.hl td{background:#F4F8F3}
+.tbl input.cell{width:72px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:12.5px;text-align:right;background:#FFFEFA}
+.tbl input.cell.wide{width:100%;text-align:left}
+.tbl .del{color:var(--brick);background:none;border:0;font-size:12px;padding:2px 4px;text-decoration:underline}
+.tbl .mini{padding:3px 8px;font-size:11.5px;border-radius:6px;border:1px solid var(--line);background:#FFFEFA;color:var(--ink);white-space:nowrap;margin:1px 2px 1px 0}
+.tbl .mini:hover{border-color:var(--brick);color:var(--brick)}
+.tbl .mini.on{background:var(--green);border-color:var(--green);color:#fff}
+.tbl .mini.warn{border-color:#D9B37A;color:var(--warn);background:var(--warn-bg)}
+.badge{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid transparent;white-space:nowrap}
+.badge.ok{background:#EAF1E9;color:#2F5D4A;border-color:#BFD2C0}
+.badge.wait{background:#FBF0DC;color:var(--warn);border-color:#E8CD9E}
+.badge.walk{background:#E7EEF2;color:#234651;border-color:#B9CCD6}
+.badge.done{background:#234651;color:#F4EBD7;border-color:#234651}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat .v{font-family:"B","T",serif;font-size:24px;font-weight:800;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-family:"T";font-weight:600;color:var(--muted);margin-left:2px}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+.stat.hero .v{color:var(--brick)}
+.stat.green .v{color:var(--green)}
+.stat-row.flat{margin-bottom:0}
+.kv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+.kv{display:flex;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px dashed #EDE4D3}
+.kv b{flex:0 0 68px;color:var(--muted);font-weight:600;font-size:12px;padding-top:2px}
+.kv span{min-width:0}
+.kpi-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.kpi-list li{display:flex;gap:8px}
+.kpi-list li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--gold);margin-top:7px}
+.promo-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+.poster-wrap{background:#E9E1D0;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:300px}
+.poster-wrap img{width:100%;max-width:380px;height:auto;border-radius:6px;box-shadow:0 10px 26px rgba(50,35,20,.22);display:block}
+.poster-meta{font-size:11.5px;color:var(--muted);margin:9px 2px 10px;line-height:1.6}
+.copy{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"T",sans-serif;font-size:12.8px;line-height:1.75;background:#FAF6EC;border:1px solid #EFE6D4;border-radius:10px;padding:12px 13px;color:#2B241C}
+.copy-col .card{margin-bottom:14px}
+.note-card{background:#FBF7ED}
+.check{margin:0;padding-left:18px;font-size:12.5px;line-height:1.8;color:#3B3328}
+.check li{margin-bottom:3px}
+.checkline{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#3B3328;margin-top:10px;line-height:1.5}
+.checkline.small{font-size:12px;color:var(--muted);margin-top:0}
+.checkline input{margin-top:3px;flex:0 0 auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.form-grid label{font-size:11.5px;color:var(--muted);display:block}
+.form-grid .input{margin-top:3px}
+.form-grid .span2{grid-column:span 2}
+.form-grid.g3{grid-template-columns:repeat(3,1fr)}
+.form-grid.g3 .span3{grid-column:span 3}
+.form-row{display:flex;gap:8px;align-items:center}
+.form-row .input{flex:1;min-width:0}
+.signup-two{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.slot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{background:#FAF6EC;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.slot .t{font-family:"B",serif;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.slot .l{font-size:11.5px;color:var(--muted);margin-top:1px}
+.slot .d{font-size:11px;color:var(--brick);margin-top:4px}
+.remind-msg{margin:4px 0 0;font-size:12px;color:#3B3328;background:#FAF6EC;border:1px solid #EFE6D4;border-radius:8px;padding:8px 10px;white-space:pre-wrap;line-height:1.65;max-width:520px}
+details.msg summary{cursor:pointer;color:var(--brick);font-size:12px;user-select:none}
+details.msg[open] summary{margin-bottom:2px}
+.checkin-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #EFE7D8;border-radius:9px;margin-bottom:6px;background:#FFFEFA}
+.checkin-row.ck{background:#F1F6F0;border-color:#C4D6C4}
+.checkin-row .nm{font-weight:700;font-size:13px}
+.checkin-row .sub{font-size:11.5px;color:var(--muted)}
+.checkin-row .cnt{font-size:12px;margin-left:auto;color:var(--muted)}
+.checkin-row input{margin:0}
+.summary-sheet{background:#FFFDF8;padding:26px 30px;position:relative;overflow:hidden}
+.summary-sheet .sh-eyebrow{font-size:11px;letter-spacing:.16em;color:var(--brick);font-weight:700}
+.summary-sheet h2{font-family:"B",serif;font-size:26px;margin:4px 0 4px;line-height:1.3}
+.summary-sheet .sh-meta{font-size:12px;color:var(--muted)}
+.summary-sheet .sh-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 6px}
+.summary-sheet .sh-kpi{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#FAF6EC}
+.summary-sheet .sh-kpi .v{font-family:"B",serif;font-size:22px;font-weight:800;line-height:1.15}
+.summary-sheet .sh-kpi .l{font-size:11px;color:var(--muted)}
+.summary-sheet .sh-sec{margin-top:13px}
+.summary-sheet .sh-sec h4{font-size:12px;letter-spacing:.08em;color:var(--brick);margin:0 0 3px}
+.summary-sheet .sh-sec p{margin:0;font-size:13px;line-height:1.75}
+.summary-sheet .sh-foot{margin-top:16px;padding-top:9px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.summary-sheet .sh-seal{position:absolute;right:26px;top:22px;width:56px;height:56px;border:2px solid var(--brick);border-radius:8px;color:var(--brick);display:flex;align-items:center;justify-content:center;font-family:"B",serif;font-weight:800;font-size:19px;line-height:1;text-align:center;transform:rotate(2deg);opacity:.9}
+.empty-row{font-size:12.5px;color:var(--muted);padding:16px 8px;text-align:center}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.fact{background:#FAF6EC;border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:9px 12px;font-size:12.5px;line-height:1.75;margin-top:10px}
+.small{font-size:12px;color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#231E18;color:#F7F0E1;font-size:13px;padding:10px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:80vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#printRoot{display:none}
+@media print{
+  body{background:#fff}
+  body>*{display:none !important}
+  #printRoot{display:block !important;background:#fff;color:#111}
+  #printRoot h1{font-size:22px;margin:0 0 6px}
+  #printRoot h2{font-size:16px;margin:14px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}
+  #printRoot table{width:100%;border-collapse:collapse;font-size:10.5px;margin:4px 0 8px}
+  #printRoot th,#printRoot td{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}
+  #printRoot .pmeta{font-size:10.5px;color:#444;margin:0 0 8px}
+  #printRoot .summary-sheet{border:0;padding:0;box-shadow:none}
+  #printRoot .summary-sheet .sh-kpi{border:1px solid #999}
+  #printRoot .sh-seal{display:none}
+  #printRoot .sign-line{font-size:10.5px;color:#444;margin-top:10px}
+}
+@media (max-width:1080px){
+  .app{grid-template-columns:1fr;padding:14px 16px 22px;gap:14px}
+  .side{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .side .btn, .side .status, .side .side-note{grid-column:1 / -1}
+  .promo-grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .summary-sheet .sh-kpis{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .top-in{padding:10px 14px;flex-wrap:wrap}
+  .brand .name{font-size:19px}
+  .top .chips{display:none}
+  .app{padding:12px 12px 20px}
+  .side{grid-template-columns:1fr}
+  .tabs{gap:0}
+  .tabs button{font-size:12px;padding:9px 6px;flex:1 1 auto;justify-content:center;gap:4px}
+  .tabs .ts{display:inline}
+  .tabs .tl{display:none}
+  .tabs button .tn{width:16px;height:16px;font-size:10px}
+  h1{font-size:22px}
+  .card{padding:13px 13px}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .summary-sheet{padding:16px 14px}
+  .summary-sheet .sh-kpis{grid-template-columns:repeat(2,1fr)}
+  .slot-row{grid-template-columns:1fr}
+  .form-grid,.form-grid.g3{grid-template-columns:1fr}
+  .form-grid .span2,.form-grid.g3 .span3{grid-column:auto}
+  .kv-grid{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  .poster-wrap img{max-width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#F7F0E1"/><path d="M11 30 V19 a9 9 0 0 1 18 0 V30 Z" fill="#A83A2C"/><path d="M16 30 V21 a4 4 0 0 1 8 0 V30 Z" fill="#F7F0E1"/><path d="M19 30 V24 h2 V30 Z" fill="#234651"/><circle cx="20" cy="9.5" r="2.2" fill="#C59A4A"/></svg>
+      <div>
+        <div class="kicker">江岸区墨以文化 · SAIG24 · 订单 #24 · B60</div>
+        <div class="name">文化活动策划和报名助手</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip">输入主题 → 策划 · 文案 · 海报</span>
+      <span class="chip">报名 → 提醒 → 签到 → 小结</span>
+      <span class="chip chip-offline">● 离线 · 数据只存本机</span>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="side">
+    <div class="side-card">
+      <div class="side-h"><span class="n">1</span>活动主题<span class="hint-r">2–14 字</span></div>
+      <input class="input" id="themeInput" maxlength="20" autocomplete="off" aria-label="活动主题">
+      <div class="chips-row" id="themeChips">
+        <button class="cbtn" data-preset="walk" type="button">老街慢读会</button>
+        <button class="cbtn" data-preset="workshop" type="button">口述史小工坊</button>
+        <button class="cbtn" data-preset="talk" type="button">老街故事分享会</button>
+      </div>
+      <p class="hint" id="themeHint"></p>
+    </div>
+
+    <div class="side-card">
+      <div class="side-h"><span class="n">2</span>活动类型</div>
+      <div class="seg seg3" id="typeSeg">
+        <button data-type="walk" type="button">城市漫步</button>
+        <button data-type="workshop" type="button">口述史工作坊</button>
+        <button data-type="talk" type="button">分享会</button>
+      </div>
+      <p class="hint" id="typeHint"></p>
+    </div>
+
+    <div class="side-card">
+      <div class="side-h"><span class="n">3</span>时间 · 地点 · 名额</div>
+      <div class="grid2">
+        <label>日期<input class="input" id="dateInput" type="date" aria-label="活动日期"></label>
+        <label>开始<input class="input" id="timeInput" type="time" aria-label="开始时间"></label>
+        <label>时长（分钟）<input class="input" id="durInput" type="number" min="30" max="360" step="15" aria-label="时长分钟"></label>
+        <label>名额（人）<input class="input" id="capInput" type="number" min="2" max="200" aria-label="名额"></label>
+      </div>
+      <label class="lbl">地点<input class="input" id="venueInput" maxlength="30" aria-label="地点"></label>
+      <div class="grid2">
+        <label>费用（元/人）<input class="input" id="feeInput" type="number" min="0" max="999" aria-label="费用"></label>
+        <label>报名方式<input class="input" id="ctaInput" maxlength="28" aria-label="报名方式"></label>
+      </div>
+    </div>
+
+    <button class="btn primary" id="genBtn" type="button">生成策划 · 文案 · 海报</button>
+    <button class="btn" id="posterBtn" type="button">下载海报 PNG（1080×1440）</button>
+    <div class="status" id="status">正在加载…</div>
+    <div class="side-note">报名信息只用于本活动 · 只存本机，不上传<br>页面内活动、人名、手机号均为样例 / 演示数据</div>
+  </aside>
+
+  <section class="main">
+    <nav class="tabs" id="tabs" aria-label="页签">
+      <button type="button" data-tab="plan" class="on"><span class="tn">1</span><span class="tl">策划案</span><span class="ts">策划</span></button>
+      <button type="button" data-tab="promo"><span class="tn">2</span><span class="tl">文案与海报</span><span class="ts">海报</span></button>
+      <button type="button" data-tab="signup"><span class="tn">3</span><span class="tl">报名表</span><span class="ts">报名</span></button>
+      <button type="button" data-tab="remind"><span class="tn">4</span><span class="tl">提醒与签到</span><span class="ts">提醒</span></button>
+      <button type="button" data-tab="summary"><span class="tn">5</span><span class="tl">活动小结</span><span class="ts">小结</span></button>
+      <button type="button" data-tab="about"><span class="tn">6</span><span class="tl">说明与数据</span><span class="ts">说明</span></button>
+    </nav>
+
+    <!-- ① 策划案 -->
+    <section class="panel on" id="panel-plan">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">① 策划案 · 由左侧活动信息自动生成</div>
+          <h1 id="planTitle">「<span class="q">…</span>」活动策划案</h1>
+          <p class="sub" id="planLead"></p>
+          <div class="chips-row mt" id="planMeta"></div>
+        </div>
+        <div class="actions">
+          <button class="btn sm" id="copyPlanBtn" type="button">复制 Markdown</button>
+          <button class="btn sm" id="dlPlanBtn" type="button">下载 策划案.md</button>
+          <button class="btn sm" id="printPlanBtn" type="button">打印 / 存 PDF</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>活动概览</h3>
+        <div class="kv-grid" id="planOverview"></div>
+      </div>
+      <div class="card">
+        <h3>流程表 <span class="tag">分钟级 · 起止时刻自动算</span></h3>
+        <div id="planFlow"></div>
+      </div>
+      <div class="card">
+        <h3>筹备倒排 <span class="tag">日期按活动日自动倒推</span></h3>
+        <div id="planTasks"></div>
+      </div>
+      <div class="two">
+        <div class="card"><h3>人员分工</h3><div id="planRoles"></div></div>
+        <div class="card"><h3>物料清单 <span class="tag">数量随名额</span></h3><div id="planMaterials"></div></div>
+      </div>
+      <div class="card">
+        <h3>预算表 <span class="tag">示例单价 · 可改</span> <span id="budgetTotal" class="total" style="margin-left:auto;font-size:13px;color:var(--brick)"></span></h3>
+        <div id="budgetTable"></div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn sm" id="addBudgetBtn" type="button">+ 加一行</button>
+          <button class="btn sm ghost" id="resetBudgetBtn" type="button">恢复样例预算</button>
+          <span class="hint" style="margin:0">单价与数量可改，小计与合计实时算；预算为示例价，以实际采购为准。</span>
+        </div>
+      </div>
+      <div class="two">
+        <div class="card"><h3>风险与预案</h3><div id="planRisks"></div></div>
+        <div class="card"><h3>效果指标 <span class="tag">活动后对照</span></h3><div id="planIndicators"></div></div>
+      </div>
+    </section>
+
+    <!-- ② 文案与海报 -->
+    <section class="panel" id="panel-promo">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">② 宣传文案与海报 · 全部由活动信息生成</div>
+          <h1>一张海报，三段文案</h1>
+          <p class="sub">海报 1080×1440（3:4 朋友圈 / 小红书），缩到 25% 仍认得出主题、时间、地点；三段文案可直接复制发布。</p>
+        </div>
+      </div>
+      <div class="promo-grid">
+        <div class="card">
+          <div class="card-h">
+            <h3>活动海报</h3>
+            <div class="seg" id="paletteSeg" style="width:250px">
+              <button type="button" data-pal="paper" class="on">纸墨红</button>
+              <button type="button" data-pal="celadon">青瓷绿</button>
+              <button type="button" data-pal="night">暮蓝</button>
+            </div>
+          </div>
+          <div class="poster-wrap"><img id="posterImg" alt="活动海报预览"></div>
+          <div class="poster-meta" id="posterMeta"></div>
+          <div class="actions">
+            <button class="btn primary sm" id="dlPosterBtn" type="button">下载海报 PNG（1080×1440）</button>
+            <button class="btn sm" id="dlPoster2xBtn" type="button">下载 2×（2160×2880）</button>
+          </div>
+        </div>
+        <div class="copy-col">
+          <div class="card">
+            <div class="card-h"><h3>小红书文案</h3><button class="btn sm" data-copy="xhs" type="button">复制</button></div>
+            <pre class="copy" id="copyXhs"></pre>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>朋友圈文案</h3><button class="btn sm" data-copy="pyq" type="button">复制</button></div>
+            <pre class="copy" id="copyPyq"></pre>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>社群接龙</h3><button class="btn sm" data-copy="group" type="button">复制</button></div>
+            <pre class="copy" id="copyGroup"></pre>
+          </div>
+          <div class="card note-card">
+            <h3>发布前核对</h3>
+            <ul class="check">
+              <li>日期、时间、地点、名额、费用与左侧一致（改完信息点「生成」会一起刷新）。</li>
+              <li>小红书正文不含站外联系方式；报名走群内接龙 / 私信，由工作人员在本工具 ③ 代录。</li>
+              <li>海报已含「程序化排版生成」页脚；不放真实人物照片与未授权字体。</li>
+              <li>文案里没有极限词、没有承诺效果、没有编造往期评价。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 报名表 -->
+    <section class="panel" id="panel-signup">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">③ 报名表 · 只存本机 · 只用于本活动</div>
+          <h1>报名管理</h1>
+          <p class="sub">手机号默认脱敏；「仅用于本活动」同意声明必须勾选；满员自动进候补，不超卖。</p>
+        </div>
+        <div class="actions">
+          <button class="btn sm" id="dlSignupCsvBtn" type="button">导出报名表 CSV</button>
+          <button class="btn sm" id="printRosterBtn" type="button">打印签到表</button>
+        </div>
+      </div>
+      <div class="stat-row" id="signupStats"></div>
+      <div class="two signup-two">
+        <div class="card">
+          <h3>登记一条报名 <span class="tag">工作人员代录 / 现场</span></h3>
+          <div class="form-grid">
+            <label>姓名 *<input class="input" id="regName" maxlength="20" autocomplete="off"></label>
+            <label>手机号 *<input class="input" id="regPhone" maxlength="11" inputmode="numeric" autocomplete="off"></label>
+            <label>人数 *<input class="input" id="regCount" type="number" min="1" max="5" value="1"></label>
+            <label>备注（可选）<input class="input" id="regNote" maxlength="40" placeholder="如：需要无障碍 / 带 1 名儿童"></label>
+          </div>
+          <label class="checkline"><input type="checkbox" id="regConsent"> 我同意以上信息仅用于本活动报名与通知，不用于其他用途</label>
+          <div class="actions" style="margin-top:10px">
+            <button class="btn primary sm" id="regAddBtn" type="button">保存报名</button>
+            <span class="hint" id="regHint" style="margin:0"></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>隐私与使用范围（红线）</h3>
+          <ul class="check">
+            <li>报名信息仅用于本活动报名、提醒与签到，不共享、不营销、不用于其他活动。</li>
+            <li>只存本机浏览器 localStorage；无服务器、无上传、无第三方脚本。</li>
+            <li>列表手机号默认脱敏（138****0001），勾选才显示完整；导出 CSV 含完整号，仅供工作人员通知用。</li>
+            <li>活动结束后 30 天内到「⑥ 说明与数据」一键清空；导出文件请自行保管。</li>
+            <li>样例里的人名、手机号均为合成演示数据（138000000xx）。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h">
+          <h3>报名名单</h3>
+          <label class="checkline small"><input type="checkbox" id="showPhoneChk"> 显示完整手机号（仅本机）</label>
+        </div>
+        <div id="signupTable"></div>
+      </div>
+    </section>
+
+    <!-- ④ 提醒与签到 -->
+    <section class="panel" id="panel-remind">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">④ 提醒与签到 · 每位已报名者自动 3 个时点</div>
+          <h1>提醒队列与现场签到</h1>
+          <p class="sub">D-3 10:00 / D-1 10:00 / 开始前 2 小时；逐条可看文案、复制、标记已发；.ics 导入手机日历到点自动响。</p>
+        </div>
+        <div class="actions">
+          <button class="btn sm" id="dlIcsBtn" type="button">下载 .ics（3 个日历闹钟）</button>
+          <button class="btn sm" id="dlRemindCsvBtn" type="button">导出提醒清单 CSV</button>
+          <button class="btn sm" id="markAllBtn" type="button">全部标记已发</button>
+        </div>
+      </div>
+      <div class="card"><h3>提醒时点 <span class="tag">按开始时间自动算</span></h3><div class="slot-row" id="remindSlots"></div></div>
+      <div class="stat-row" id="remindStats"></div>
+      <div class="card">
+        <div class="card-h"><h3>提醒队列</h3><span class="hint" id="remindHint" style="margin:0"></span></div>
+        <div id="remindTable"></div>
+      </div>
+      <div class="card">
+        <div class="card-head card-h">
+          <h3>现场签到 <span class="tag">应到 / 实到 / 到场率 自动算</span></h3>
+          <div class="actions"><button class="btn sm" id="dlCheckinCsvBtn" type="button">导出签到表 CSV</button></div>
+        </div>
+        <div class="two">
+          <div id="checkinList"></div>
+          <div class="card-inner">
+            <h4>现场加录（未在报名表）</h4>
+            <div class="form-row">
+              <input class="input" id="walkName" maxlength="20" placeholder="姓名" autocomplete="off">
+              <input class="input" id="walkCount" type="number" min="1" max="5" value="1" style="max-width:74px" aria-label="人数">
+              <button class="btn sm" id="walkAddBtn" type="button">加录</button>
+            </div>
+            <p class="hint">现场加录计入应到人数，状态标「现场」，不进入提醒队列。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 活动小结 -->
+    <section class="panel" id="panel-summary">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">⑤ 活动小结 · 数字与报名/签到/预算同源</div>
+          <h1>一页活动小结</h1>
+          <p class="sub">报名、签到、预算、实际支出都来自本工具的同一份数据；补上满意度和 3 句话，就能打印成一页 A4。</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary sm" id="genSummaryBtn" type="button">生成 / 刷新小结</button>
+          <button class="btn sm" id="printSummaryBtn" type="button">打印 / 存 PDF</button>
+          <button class="btn sm" id="dlSummaryMdBtn" type="button">下载 小结.md</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>先填这 6 项 <span class="tag">默认值为样例 · 演示数据</span></h3>
+        <div class="form-grid g3">
+          <label>实际支出（元）<input class="input" id="sActual" type="number" min="0"></label>
+          <label>满意度均分（0–5）<input class="input" id="sScore" type="number" min="0" max="5" step="0.1"></label>
+          <label>满意度回收（份）<input class="input" id="sN" type="number" min="0"></label>
+          <label class="span3">一句话亮点<textarea class="input" id="sHighlight" rows="2"></textarea></label>
+          <label class="span3">做得不够 / 下次改<textarea class="input" id="sImprove" rows="2"></textarea></label>
+          <label class="span3">下一步<textarea class="input" id="sNext" rows="2"></textarea></label>
+        </div>
+      </div>
+      <div class="card summary-sheet" id="summarySheet"></div>
+    </section>
+
+    <!-- ⑥ 说明与数据 -->
+    <section class="panel" id="panel-about">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">⑥ 说明与数据 · 单文件离线工具</div>
+          <h1>怎么用、数据怎么管</h1>
+          <p class="sub">三分钟看懂：输入一个活动主题，左边生成策划、文案、海报，右边把报名、提醒、签到、小结串成一条线。</p>
+        </div>
+      </div>
+      <div class="stat-row" id="aboutStats"></div>
+      <div class="two">
+        <div class="card">
+          <h3>三步用法</h3>
+          <ol class="check">
+            <li><b>填信息</b>：左栏 ① 主题（或点一个预设）② 类型 ③ 日期/开始/时长/地点/名额/费用/报名方式。</li>
+            <li><b>出物料</b>：点「生成策划 · 文案 · 海报」→ ① 看策划案（流程/倒排/分工/物料/预算/风险/KPI）→ ② 下载海报、复制文案。</li>
+            <li><b>跑报名</b>：③ 代录或现场报名（必勾同意声明）→ ④ 看提醒队列、复制文案或下载 .ics、现场签到 → ⑤ 填两栏感受生成小结。</li>
+          </ol>
+          <div class="fact">样例活动「黎黄陂路·老街慢读会」（2026-12-27 周日 14:00–16:30，黎黄陂路历史风貌区街口，限额 20 人，免费）为演示数据；人名与手机号均为合成。</div>
+        </div>
+        <div class="card">
+          <h3>数据与隐私（红线：报名信息只用于本活动）</h3>
+          <ul class="check">
+            <li>报名/签到/提醒状态只写在<b>本机浏览器 localStorage</b>（键 <code>saig24:event:v1</code>）；页面无服务器、无接口、无外链脚本与字体，<b>0 个外部请求</b>。</li>
+            <li>采集项只有：姓名、手机号、人数、备注（可选）。不收集身份证、住址、人脸、支付信息。</li>
+            <li>提交前必须勾选「仅用于本活动报名与通知」；列表默认脱敏显示手机号。</li>
+            <li>导出的 CSV / 海报 / 小结只落在本机下载目录；请只发给活动工作人员，不要转群、不要用于其他活动。</li>
+            <li>活动结束后 30 天内到下方「清空本机数据」；换电脑/换浏览器不会同步。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h3>限制与假设（如实说明）</h3>
+          <ul class="check">
+            <li>不接短信 / 微信 / 邮件网关：提醒 = 复制文案人工发，或把 .ics 发给参与者导入手机日历（开始前 3 天 / 1 天 / 2 小时响）。</li>
+            <li>活动样例的时间、地点、物料价、志愿者补贴、满意度均为<b>样例假设</b>，不是真实成交价或真实评价。</li>
+            <li>地点「黎黄陂路历史风貌区街口」为集合点描述，具体集合旗帜位置请在活动前踩点确认。</li>
+            <li>不生成收款/退款流程（样例免费活动）；如收费，费用栏只作说明，收款请走另行渠道。</li>
+            <li>海报为 Canvas 程序化排版（非 AI 绘画、非实景照片）；字体 Noto Sans SC / Noto Serif SC（OFL 1.1）。</li>
+            <li>浏览器只测了 Edge（Chromium）；微信内置浏览器未实测。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>本机数据与使用记录</h3>
+          <div class="flex" style="margin-bottom:8px">
+            <button class="btn sm" id="logCsvBtn" type="button">导出使用记录 CSV</button>
+            <button class="btn sm" id="logClearBtn" type="button">清空使用记录</button>
+            <button class="btn sm" id="resetDemoBtn" type="button">重置为样例数据</button>
+            <button class="btn sm" id="clearAllBtn" type="button" style="border-color:#D9A79E;color:var(--brick)">清空本机数据</button>
+          </div>
+          <p class="hint" id="clearHint">「清空本机数据」会删除本机全部报名、签到、提醒、预算与小结数据，无法恢复；页面回到样例初始态。</p>
+          <div id="logTable"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================================
+ * SAIG24 · 文化活动策划和报名助手 · 订单 #24 · 江岸区墨以文化
+ * 单文件离线工具：输入主题 → 策划案 / 文案 / 海报 / 报名 / 提醒 / 签到 / 小结
+ * 全部图形由 Canvas 2D 程序化排版绘制；数据只存本机 localStorage。
+ * ========================================================================= */
+
+var APP = { id:'SAIG24', order:'#24', org:'江岸区墨以文化', version:'1.0.0' };
+var STORE_KEY = 'saig24:event:v1';
+var LOG_KEY = 'saig24:log:v1';
+var MAX_LOG = 200;
+var PHONE_RE = /^1[3-9]\d{9}$/;
+
+/* ---------------------------- 0. 活动类型与样例数据 ---------------------------- */
+
+var TYPES = {
+  walk: {
+    key:'walk', name:'城市漫步', role:'领队', date:'2026-12-27', time:'14:00', dur:150, cap:20,
+    theme:'黎黄陂路·老街慢读会', venue:'黎黄陂路历史风貌区街口', cta:'群内接龙报名，满额即止',
+    lead:'沿着黎黄陂路慢慢走，把沿街老建筑和街角故事讲透；志愿者按每 10 人 1 名配置，有固定集合点与雨天备选。',
+    audience:'能连续步行的市民与游客；未成年人须监护人陪同',
+    hook:'把一下午，交给江岸的一条老街',
+    hookShort:'沿街看老建筑，听街坊讲街角故事。',
+    points:['沿街老建筑外观讲解：山墙、连拱、里份门头，慢慢走','街角口述史小采集：学会 3 个提问，记在提问卡上','分享环节：听 3 位同行者讲他们刚听到的细节'],
+    tags:['#武汉周末去哪儿','#江岸','#黎黄陂路','#城市漫步','#老街故事','#口述史','#武汉同城']
+  },
+  workshop: {
+    key:'workshop', name:'口述史工作坊', role:'主讲', date:'2026-12-20', time:'14:00', dur:120, cap:12,
+    theme:'黎黄陂路·口述史小工坊', venue:'黎黄陂路社区活动室', cta:'群内接龙报名，限 12 人',
+    lead:'两小时学会「怎么问、怎么记、怎么不打扰」：先讲伦理，再两人一组示范，最后每人带回 3 张记录卡。场地小、物料按人头配，适合做成每月一次的小班。',
+    audience:'对老街与口述史感兴趣的市民、学生、社工',
+    hook:'两个小时，学会听一位街坊把故事讲完',
+    hookShort:'学 3 个提问，把一位街坊的故事记下来。',
+    points:['开场讲清口述史伦理：先征得同意，可随时退出','两人一组示范访谈，练 3 个不诱导的提问','带走 3 张口述史记录卡，能自己再采一次'],
+    tags:['#武汉周末去哪儿','#江岸','#黎黄陂路','#口述史','#工作坊','#老街故事','#武汉同城']
+  },
+  talk: {
+    key:'talk', name:'分享会', role:'主持人', date:'2026-12-26', time:'14:30', dur:90, cap:30,
+    theme:'黎黄陂路·老街故事分享会', venue:'江岸区文化馆二楼小厅', cta:'群内接龙报名，满额即止',
+    lead:'三段老街日常 + 一场圆桌：把「老建筑」讲成「人的日子」。一人主持、两人对谈，观众提问收尾，适合做季度性的同城聚会。',
+    audience:'对城市记忆与口述史感兴趣的市民',
+    hook:'老街的故事，不该只留在门牌号上',
+    hookShort:'三个人、三段故事，聊聊老街怎么被记住。',
+    points:['3 段老街日常故事：开店、搬家、门口的树','圆桌对谈：老街怎么被记住、怎么被讲好','观众提问 + 自由交流，认识同城同好'],
+    tags:['#武汉周末去哪儿','#江岸','#黎黄陂路','#分享会','#老街故事','#城市记忆','#武汉同城']
+  }
+};
+var TYPE_KEYS = ['walk','workshop','talk'];
+var WD = ['周日','周一','周二','周三','周四','周五','周六'];
+
+/* 流程骨架：w 为默认时长权重（默认时长下即成分钟数） */
+var FLOWS = {
+  walk: [
+    { w:15, t:'签到集合', d:'领取姓名贴与导览折页，志愿者核对报名编号，清点人数', who:'现场引导' },
+    { w:10, t:'开场 · 路线与安全', d:'领队讲路线、时长、如厕点与雨天备选，说明全程跟队', who:'领队' },
+    { w:60, t:'漫步 · 沿街老建筑', d:'沿街外观讲解：山墙、连拱、里份门头，只走公开街区', who:'领队' },
+    { w:30, t:'街角口述史采集', d:'2 个点位，每人用提问卡问 1 个问题并记录', who:'领队 + 记录' },
+    { w:20, t:'分享 · 听到的故事', d:'邀请 3 位参与者各说 1 个听到的细节', who:'领队' },
+    { w:15, t:'收尾 · 合影与反馈', d:'合影、填 1 分钟反馈、预告下期与清空数据提醒', who:'全体' }
+  ],
+  workshop: [
+    { w:15, t:'签到入场', d:'领取口述史提问卡、记录纸与姓名贴，按 2 人一组入座', who:'现场引导' },
+    { w:15, t:'开场 · 伦理与边界', d:'先征得同意、可随时退出、不打断不诱导、录音只用于本次记录', who:'主讲' },
+    { w:25, t:'示范访谈', d:'主讲与志愿者做 1 轮 10 分钟示范，拆解 3 个提问方式', who:'主讲' },
+    { w:30, t:'分组采集', d:'两人一组互相访谈：1 人问、1 人记，各 15 分钟', who:'全体' },
+    { w:20, t:'整理成卡', d:'把记录压成 3 张卡片：一句原话、一个细节、一个问题', who:'主讲' },
+    { w:15, t:'分享与收尾', d:'每组读 1 张卡，合影，说明记录卡归属与删除方式', who:'全体' }
+  ],
+  talk: [
+    { w:15, t:'签到入场', d:'领取反馈表，引导入座；志愿者核对报名编号', who:'现场引导' },
+    { w:10, t:'开场', d:'主持人介绍主办方、主题与今晚的 3 个问题', who:'主持人' },
+    { w:30, t:'主题分享', d:'3 段老街日常故事，每段后留 1 个过渡问题', who:'主持人 + 分享人' },
+    { w:20, t:'圆桌对谈', d:'老街怎么被记住、口述史怎么做、普通人能做什么', who:'主持人' },
+    { w:10, t:'观众提问', d:'开放 3–4 个问题，控制时长', who:'主持人' },
+    { w:5, t:'收尾', d:'合影、回收反馈表、预告下期与数据清空提醒', who:'全体' }
+  ]
+};
+
+/* 筹备倒排：off = 相对活动日的天数（0 = 活动日，正数 = 活动后） */
+var TASKS = {
+  walk: [
+    { off:-14, what:'定主题、目标与路线（主路线 + 2 个备选街角）', out:'一页活动定位 + 路线草图', who:'总协调' },
+    { off:-10, what:'实地踏勘：集合点、公厕、避雨点、台阶与无障碍', out:'踏勘表 + 备选室内点', who:'总协调 + 领队' },
+    { off:-7, what:'海报与 3 段文案定稿发布（小红书 / 朋友圈 / 社群）', out:'海报 PNG + 3 段文案', who:'宣传与报名' },
+    { off:-7, what:'开启报名（群接龙 + 本表代录），每天核对名额与候补', out:'报名表（编号 A001 起）', who:'宣传与报名' },
+    { off:-5, what:'物料下单 / 借扩音器；雨衣按天气决定', out:'物料清单逐项打钩', who:'总协调' },
+    { off:-3, what:'发 D-3 提醒（附集合点）；确认到场人数', out:'提醒队列 ① 全绿', who:'宣传与报名' },
+    { off:-2, what:'志愿者说明会（15 分钟）：路线、分工、应急', out:'分工表 + 电话树', who:'总协调' },
+    { off:-1, what:'发 D-1 提醒（明天见 + 带什么）；打印签到表', out:'提醒队列 ② + 签到表 1 份', who:'宣传与报名' },
+    { off:-1, what:'看天气：小雨发雨衣，大雨改期（备好改期通知）', out:'天气与改期决定', who:'总协调' },
+    { off:0, what:'提前 30 分钟到场布置；开始前 2 小时发提醒 ③', out:'手举牌、扩音器、急救包到位', who:'全体' },
+    { off:1, what:'发感谢 + 一页小结初稿；核对满意度', out:'小结草稿（本工具 ⑤）', who:'记录与小结' },
+    { off:3, what:'导出报名 / 签到 CSV 与小结 PDF 归档', out:'CSV + 小结 PDF', who:'总协调' },
+    { off:30, what:'清空本机报名信息（⑥ 一键清空）', out:'清空留档', who:'总协调' }
+  ],
+  workshop: [
+    { off:-14, what:'定主题、目标与招募对象；确认场地与桌椅', out:'一页活动定位 + 场地确认', who:'总协调' },
+    { off:-10, what:'踏勘场地：电源、茶歇区、洗手间、签到台', out:'场地布置草图', who:'总协调' },
+    { off:-8, what:'定稿提问卡与记录纸模板（打印样张试填 1 张）', out:'提问卡 / 记录纸终稿', who:'主讲' },
+    { off:-7, what:'海报与 3 段文案定稿发布；开启报名', out:'海报 PNG + 3 段文案 + 报名表', who:'宣传与报名' },
+    { off:-5, what:'物料下单：录音笔、记录纸、茶歇、姓名贴', out:'物料清单逐项打钩', who:'总协调' },
+    { off:-3, what:'发 D-3 提醒；确认到场人数与茶歇数量', out:'提醒队列 ① 全绿', who:'宣传与报名' },
+    { off:-2, what:'志愿者说明会（15 分钟）：分组、录音伦理、应急', out:'分工表 + 电话树', who:'总协调' },
+    { off:-1, what:'发 D-1 提醒；打印签到表、提问卡与记录纸', out:'提醒队列 ② + 物料包', who:'宣传与报名' },
+    { off:0, what:'提前 30 分钟布置；开始前 2 小时发提醒 ③', out:'座位、茶歇、录音笔到位', who:'全体' },
+    { off:1, what:'收齐记录卡（经本人同意才留存）、生成小结初稿', out:'小结草稿（本工具 ⑤）', who:'记录与小结' },
+    { off:3, what:'导出报名 / 签到 CSV 与小结 PDF 归档', out:'CSV + 小结 PDF', who:'总协调' },
+    { off:30, what:'清空本机报名信息（⑥ 一键清空）', out:'清空留档', who:'总协调' }
+  ],
+  talk: [
+    { off:-14, what:'定主题、3 个核心问题与分享人（以邀请确认为准）', out:'一页活动定位 + 对谈提纲', who:'总协调' },
+    { off:-10, what:'踏勘场地：舞台、投影、话筒、座位与无障碍', out:'场地布置草图', who:'总协调' },
+    { off:-7, what:'海报与 3 段文案定稿发布；开启报名', out:'海报 PNG + 3 段文案 + 报名表', who:'宣传与报名' },
+    { off:-5, what:'物料下单：桌卡、饮用水、反馈表、纪念品（样例）', out:'物料清单逐项打钩', who:'总协调' },
+    { off:-3, what:'发 D-3 提醒；与分享人核对流程与时长', out:'提醒队列 ① 全绿', who:'宣传与报名' },
+    { off:-2, what:'志愿者说明会（15 分钟）：签到、引导、递话筒、应急', out:'分工表 + 电话树', who:'总协调' },
+    { off:-1, what:'发 D-1 提醒；打印签到表、桌卡与反馈表', out:'提醒队列 ② + 物料包', who:'宣传与报名' },
+    { off:0, what:'提前 30 分钟布置与试投影；开始前 2 小时发提醒 ③', out:'投影、话筒、桌卡到位', who:'全体' },
+    { off:1, what:'汇总反馈表；生成一页小结', out:'小结草稿（本工具 ⑤）', who:'记录与小结' },
+    { off:3, what:'导出报名 / 签到 CSV 与小结 PDF 归档', out:'CSV + 小结 PDF', who:'总协调' },
+    { off:30, what:'清空本机报名信息（⑥ 一键清空）', out:'清空留档', who:'总协调' }
+  ]
+};
+
+/* 预算样例（示例价；kind: cap=名额, capx:N=名额×N, n:N=固定数量） */
+var BUDGET_DEF = {
+  walk: [
+    { name:'姓名贴（圆点不干胶）', price:0.5, kind:'cap' },
+    { name:'A5 导览折页（双面彩印）', price:1.5, kind:'cap' },
+    { name:'瓶装水 550ml', price:1.2, kind:'cap' },
+    { name:'便携扩音器租赁', price:30, kind:'n:1' },
+    { name:'集合点手举牌', price:15, kind:'n:2' },
+    { name:'志愿者补贴', price:30, kind:'n:3' },
+    { name:'急救包（补充装）', price:25, kind:'n:1' },
+    { name:'一次性雨衣（视天气）', price:2, kind:'cap' }
+  ],
+  workshop: [
+    { name:'口述史提问卡（A5 双面）', price:1.2, kind:'cap' },
+    { name:'A4 记录纸', price:0.3, kind:'capx:4' },
+    { name:'签字笔', price:1.5, kind:'cap' },
+    { name:'录音笔租赁', price:40, kind:'n:2' },
+    { name:'姓名贴（圆点不干胶）', price:0.5, kind:'cap' },
+    { name:'茶歇（茶包 + 小点心）', price:8, kind:'cap' },
+    { name:'主讲补贴（样例价）', price:150, kind:'n:1' },
+    { name:'志愿者补贴', price:30, kind:'n:2' },
+    { name:'急救包（补充装）', price:25, kind:'n:1' }
+  ],
+  talk: [
+    { name:'桌卡 / 指示牌', price:8, kind:'n:4' },
+    { name:'瓶装水 550ml', price:1.2, kind:'cap' },
+    { name:'投影遥控器电池', price:5, kind:'n:1' },
+    { name:'分享人纪念品（样例）', price:40, kind:'n:2' },
+    { name:'反馈表（纸质）', price:0.4, kind:'cap' },
+    { name:'志愿者补贴', price:30, kind:'n:3' },
+    { name:'摄影耗材', price:20, kind:'n:1' },
+    { name:'急救包（补充装）', price:25, kind:'n:1' }
+  ]
+};
+
+var PALETTES = {
+  paper:   { key:'paper', name:'纸墨红', bg:'#F4EAD7', paper:'#FFF8EA', ink:'#241F1A', muted:'#6A5B47', primary:'#A83A2C', primaryInk:'#FFF6E8', secondary:'#234651', gold:'#C29645', line:'#D8C7A6' },
+  celadon: { key:'celadon', name:'青瓷绿', bg:'#E8EFE3', paper:'#F8FBF1', ink:'#1F2B24', muted:'#56664F', primary:'#2F5D4A', primaryInk:'#F4F8EE', secondary:'#9E4A2E', gold:'#B8913F', line:'#BFCFB7' },
+  night:   { key:'night', name:'暮蓝', bg:'#1D3340', paper:'#27414F', ink:'#F5ECD6', muted:'#C4CCC5', primary:'#E0AF58', primaryInk:'#1D2A31', secondary:'#E7D6AE', gold:'#E0AF58', line:'#42606F' }
+};
+
+/* 报名样例（演示数据；手机号 138000000xx 为占位合成号） */
+function seedRegs(){
+  return [
+    { id:'A001', name:'陈予安', phone:'13800000001', count:1, note:'', status:'ok', checked:true, at:'12-15 09:12', checkedAt:'12-27 13:52' },
+    { id:'A002', name:'林知夏', phone:'13800000002', count:2, note:'带 1 名儿童', status:'ok', checked:true, at:'12-15 09:40', checkedAt:'12-27 13:55' },
+    { id:'A003', name:'周立新', phone:'13800000003', count:1, note:'', status:'ok', checked:true, at:'12-15 10:02', checkedAt:'12-27 13:58' },
+    { id:'A004', name:'何小满', phone:'13800000004', count:1, note:'会晚到 10 分钟', status:'ok', checked:true, at:'12-15 11:15', checkedAt:'12-27 14:04' },
+    { id:'A005', name:'宋雨桐', phone:'13800000005', count:1, note:'', status:'ok', checked:true, at:'12-16 08:30', checkedAt:'12-27 13:50' },
+    { id:'A006', name:'吴砚秋', phone:'13800000006', count:2, note:'', status:'ok', checked:true, at:'12-16 12:44', checkedAt:'12-27 13:56' },
+    { id:'A007', name:'郑一诺', phone:'13800000007', count:1, note:'', status:'ok', checked:false, at:'12-16 20:10', checkedAt:'' },
+    { id:'A008', name:'顾青禾', phone:'13800000008', count:1, note:'', status:'ok', checked:true, at:'12-17 09:05', checkedAt:'12-27 13:57' },
+    { id:'A009', name:'罗嘉树', phone:'13800000009', count:1, note:'', status:'ok', checked:true, at:'12-17 10:22', checkedAt:'12-27 14:01' },
+    { id:'A010', name:'白露', phone:'13800000010', count:1, note:'', status:'ok', checked:true, at:'12-17 18:36', checkedAt:'12-27 13:59' }
+  ];
+}
+function seedSent(){
+  var o = {};
+  for (var i = 1; i <= 8; i++) {
+    var id = 'A' + ('00' + i).slice(-3);
+    o[id + '|0'] = '12-24 10:05';
+    o[id + '|1'] = '12-26 10:04';
+  }
+  return o;
+}
+function defaultSummary(){
+  return {
+    actual:259, score:4.7, n:9,
+    highlight:'11 位到场者里有 4 位是第一次走进黎黄陂路的老里份；街角采集环节共收回 6 张手写提问卡。',
+    improve:'折页上的集合点示意图偏小，有两位参与者走过了路口；下次把集合点做成 A3 手举牌，并提前 10 分钟到场。',
+    next:'把街角提问卡整理成一份可复用的口述史采集卡，12 月内再办一场工作坊；活动结束 30 天内清空本机报名信息。'
+  };
+}
+function seedLogs(){
+  return [
+    { t:'12-16 09:10', action:'生成策划 · 文案 · 海报', detail:'样例「黎黄陂路·老街慢读会」· 城市漫步 · 2026-12-27' },
+    { t:'12-16 09:12', action:'下载海报 PNG', detail:'1080×1440 · 纸墨红' },
+    { t:'12-17 09:05', action:'新增报名', detail:'A008 顾青禾 · 1 人 · 已报名' },
+    { t:'12-24 10:05', action:'标记提醒已发', detail:'A001–A008 · D-3 提醒' },
+    { t:'12-26 10:04', action:'标记提醒已发', detail:'A001–A008 · D-1 提醒' },
+    { t:'12-27 14:02', action:'签到', detail:'A009 罗嘉树 · 1 人' },
+    { t:'12-27 16:40', action:'生成活动小结', detail:'到场率 91.7% · 满意度 4.7（9 份）' }
+  ];
+}
+
+/* ---------------------------- 1. 工具函数 ---------------------------- */
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function pad2(n){ n = Number(n) || 0; return (n < 10 ? '0' : '') + n; }
+function pad4(n){ n = Number(n) || 0; return ('000' + n).slice(-4); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function round2(n){ return Math.round((Number(n) || 0) * 100) / 100; }
+function money(n){ var v = round2(n); return '¥' + (Math.abs(v - Math.round(v)) < 0.005 ? String(Math.round(v)) : v.toFixed(2)); }
+function nowStr(){ var d = new Date(); return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function csvCell(v){ var s = String(v == null ? '' : v); if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"'; return s; }
+function csvOf(rows){ return '\uFEFF' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n') + '\r\n'; }
+
+/* 纯 UTC 日历运算（不依赖本机时区） */
+function parseYMD(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y:y, m:mo, d:d };
+}
+function parseHM(s){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  var h = +m[1], mi = +m[2];
+  if (h > 23 || mi > 59) return null;
+  return { h:h, mi:mi };
+}
+function wdOf(p){ return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+function addDaysParts(p, n){ var dt = new Date(Date.UTC(p.y, p.m - 1, p.d + n)); return { y:dt.getUTCFullYear(), m:dt.getUTCMonth() + 1, d:dt.getUTCDate() }; }
+function addMinParts(p, n){ var dt = new Date(Date.UTC(p.y, p.m - 1, p.d, p.h || 0, p.mi || 0, 0) + n * 60000); return { y:dt.getUTCFullYear(), m:dt.getUTCMonth() + 1, d:dt.getUTCDate(), h:dt.getUTCHours(), mi:dt.getUTCMinutes() }; }
+function hmOf(p){ return pad2(p.h) + ':' + pad2(p.mi); }
+function mdhmOf(p){ return pad2(p.m) + '-' + pad2(p.d) + ' ' + hmOf(p); }
+function mdOf(p){ return pad2(p.m) + '-' + pad2(p.d); }
+function sameDay(a, b){ return a.y === b.y && a.m === b.m && a.d === b.d; }
+function utcBasicOf(p){ /* 本地时间为 UTC+08:00 → UTC */ var dt = new Date(Date.UTC(p.y, p.m - 1, p.d, (p.h || 0) - 8, p.mi || 0)); return pad4(dt.getUTCFullYear()) + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate()) + 'T' + pad2(dt.getUTCHours()) + pad2(dt.getUTCMinutes()) + '00Z'; }
+function utcStampNow(){ var dt = new Date(); return pad4(dt.getUTCFullYear()) + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate()) + 'T' + pad2(dt.getUTCHours()) + pad2(dt.getUTCMinutes()) + pad2(dt.getUTCSeconds()) + 'Z'; }
+
+/* ---------------------------- 2. 领域逻辑 ---------------------------- */
+
+function presetInfo(type){
+  var t = TYPES[type] || TYPES.walk;
+  return { theme:t.theme, type:t.key, date:t.date, time:t.time, dur:t.dur, venue:t.venue, cap:t.cap, fee:'0', cta:t.cta, palette:'paper' };
+}
+function normalizeInfo(raw){
+  var info = clone(raw || {});
+  var type = TYPE_KEYS.indexOf(info.type) >= 0 ? info.type : 'walk';
+  var t = TYPES[type];
+  var d = parseYMD(info.date) || parseYMD(t.date);
+  var hm = parseHM(info.time) || parseHM(t.time);
+  var dur = Math.round(Number(info.dur));
+  if (!(dur >= 30 && dur <= 360)) dur = t.dur;
+  var cap = Math.round(Number(info.cap));
+  if (!(cap >= 2 && cap <= 200)) cap = t.cap;
+  var fee = Number(info.fee);
+  if (!(fee >= 0 && fee <= 999)) fee = 0;
+  var theme = String(info.theme == null ? '' : info.theme).trim();
+  if (theme.length < 2) theme = t.theme;
+  if (theme.length > 14) theme = theme.slice(0, 14);
+  var venue = String(info.venue == null ? '' : info.venue).trim() || t.venue;
+  if (venue.length > 30) venue = venue.slice(0, 30);
+  var cta = String(info.cta == null ? '' : info.cta).trim() || t.cta;
+  if (cta.length > 28) cta = cta.slice(0, 28);
+  var pal = PALETTES[info.palette] ? info.palette : 'paper';
+  return { theme:theme, type:type, date:pad4(d.y) + '-' + pad2(d.m) + '-' + pad2(d.d), time:hm.h + ':' + pad2(hm.mi), dur:dur, venue:venue, cap:cap, fee:String(fee), cta:cta, palette:pal };
+}
+function startParts(info){
+  var d = parseYMD(info.date) || parseYMD(TYPES[info.type].date);
+  var hm = parseHM(info.time) || parseHM(TYPES[info.type].time);
+  return { y:d.y, m:d.m, d:d.d, h:hm.h, mi:hm.mi };
+}
+function endParts(info){ return addMinParts(startParts(info), info.dur); }
+function dateLine(info){ var p = startParts(info); return p.y + '年' + p.m + '月' + p.d + '日 ' + WD[wdOf(p)]; }
+function dateShort(info){ var p = startParts(info); return p.m + '月' + p.d + '日 ' + WD[wdOf(p)]; }
+function dateDots(info){ var p = startParts(info); return p.y + '.' + pad2(p.m) + '.' + pad2(p.d) + ' ' + WD[wdOf(p)]; }
+function timeRange(info){
+  var s = startParts(info), e = endParts(info);
+  return hmOf(s) + '–' + hmOf(e) + (sameDay(s, e) ? '' : '（次日）');
+}
+function feeText(info){ var f = Number(info.fee) || 0; return f <= 0 ? '免费' : (f + ' 元/人'); }
+
+/* 流程：权重按 dur 精确缩放到整数分钟，合计 = dur */
+function flowFor(info){
+  var segs = FLOWS[info.type] || FLOWS.walk;
+  var total = segs.reduce(function(a, s){ return a + s.w; }, 0);
+  var D = info.dur;
+  var raw = segs.map(function(s){ return s.w * D / total; });
+  var mins = raw.map(function(x){ return Math.floor(x); });
+  var rem = D - mins.reduce(function(a, b){ return a + b; }, 0);
+  var order = raw.map(function(x, i){ return { i:i, f:x - Math.floor(x) }; }).sort(function(a, b){ return (b.f - a.f) || (a.i - b.i); });
+  for (var k = 0; k < rem; k++){ mins[order[k % order.length].i] += 1; }
+  var start = startParts(info), t0 = 0, out = [];
+  segs.forEach(function(s, i){
+    out.push({ i:i, t0:t0, t1:t0 + mins[i], dur:mins[i], from:hmOf(addMinParts(start, t0)), to:hmOf(addMinParts(start, t0 + mins[i])), title:s.t, desc:s.d, who:s.who });
+    t0 += mins[i];
+  });
+  return out;
+}
+function tasksFor(info){
+  var list = TASKS[info.type] || TASKS.walk;
+  var st = startParts(info);
+  return list.map(function(t){
+    var p = addDaysParts(st, t.off);
+    var tag = t.off === 0 ? '活动日' : (t.off > 0 ? ('T+' + t.off) : ('T' + t.off));
+    return { off:t.off, date:mdOf(p) + ' ' + WD[wdOf(p)], tag:tag, what:t.what, out:t.out, who:t.who };
+  });
+}
+function rolesFor(type, cap){
+  var t = TYPES[type] || TYPES.walk;
+  var vols = Math.max(2, Math.ceil(cap / 10));
+  var duty3 = type === 'talk' ? '主持分享与圆桌、控时、收集观众问题'
+            : type === 'workshop' ? '主讲口述史伦理与提问方法、带一轮示范访谈'
+            : '路线与讲解词、现场节奏、安全提示';
+  return [
+    { role:'总协调', n:'1', duty:'对外联络、场地与天气决策、预算签字、当天兜底' },
+    { role:'宣传与报名', n:'1', duty:'海报与 3 段文案发布、报名代录与核对、发送 3 次提醒、导出名单' },
+    { role:t.role, n:'1', duty:duty3 },
+    { role:'现场引导（志愿者）', n:String(vols), duty:'集合签到、路线分流、物料看管、急救联系（每 10 人至少 1 名）' },
+    { role:'记录与小结', n:'1', duty:'照片与文字记录、核对签到、当日出小结初稿' }
+  ];
+}
+function materialsFor(type, cap){
+  var rows = {
+    walk: [
+      ['姓名贴（圆点不干胶）', cap, '每人 1 张'],
+      ['A5 导览折页（双面彩印）', cap, '每人 1 份'],
+      ['瓶装水 550ml', cap, '每人 1 瓶'],
+      ['便携扩音器', 1, '领队用，提前一天充电'],
+      ['集合点手举牌', 2, '1 块用、1 块备'],
+      ['一次性雨衣', cap, '视天气启用'],
+      ['急救包', 1, '随身'],
+      ['签到表（打印）', 1, '含候补栏']
+    ],
+    workshop: [
+      ['口述史提问卡（A5 双面）', cap, '每人 1 份'],
+      ['A4 记录纸', cap * 4, '每人 4 张'],
+      ['签字笔', cap, '每人 1 支'],
+      ['录音笔', 2, '2 人 1 支轮换'],
+      ['姓名贴（圆点不干胶）', cap, '每人 1 张'],
+      ['茶歇（茶包 + 小点心）', cap, '每人 1 份'],
+      ['急救包', 1, '随身'],
+      ['签到表（打印）', 1, '含候补栏']
+    ],
+    talk: [
+      ['桌卡 / 指示牌', 4, '入口、签到台、分享区'],
+      ['瓶装水 550ml', cap, '每人 1 瓶'],
+      ['反馈表（纸质）', cap, '每人 1 份'],
+      ['分享人纪念品（样例）', 2, '以实际确认为准'],
+      ['投影遥控器电池', 1, '备用'],
+      ['急救包', 1, '随身'],
+      ['签到表（打印）', 1, '含候补栏']
+    ]
+  }[type] || [];
+  return rows.map(function(r){ return { name:r[0], qty:r[1], note:r[2] }; });
+}
+function risksFor(){
+  return [
+    ['下雨 / 高温', '活动前 24 小时看天气：小雨发雨衣或改室内；大雨 T-1 群公告改期并逐个提醒，改期文案在 ② 朋友圈文案基础上改日期即可。'],
+    ['报名不足（T-5 未到名额一半）', '二次发布 + 请街坊群转发；仍不足则合并场次或减小规模，不临时拉人凑数。'],
+    ['报名超额', '候补队列按登记顺序转正，系统不超卖；现场不临时加人，避免物料与安全风险。'],
+    ['现场安全 / 未成年人', '未成年人须监护人陪同；志愿者随身急救包；提前踩点最近医院与无障碍路线。'],
+    ['肖像与隐私', '拍照前口头告知，不愿入镜者贴标记；口述史录音前征得同意，可随时退出并删录音。'],
+    ['报名数据', '只用于本活动；导出的 CSV 只发工作人员；活动后 30 天内清空本机数据。']
+  ];
+}
+function indicatorsFor(info){
+  return [
+    '报名 ≥ ' + Math.ceil(info.cap * 0.9) + ' 人（名额的 90%）',
+    '到场率 ≥ 85%',
+    '满意度 ≥ 4.5 / 5（回收 ≥ 60%）',
+    '物料按时到位，实际支出 ≤ 预算',
+    'T-7 前完成 1 张海报 + 3 段文案发布',
+    '产出：1 页小结 + 不超过 12 张现场照片'
+  ];
+}
+
+/* 预算 */
+function qtyOfKind(kind, cap){
+  kind = String(kind || '');
+  if (kind === 'cap') return cap;
+  var m = /^capx:(\d+)$/.exec(kind); if (m) return cap * (+m[1]);
+  m = /^n:(\d+)$/.exec(kind); if (m) return +m[1];
+  return 1;
+}
+function defaultBudget(type, cap){
+  var def = BUDGET_DEF[type] || BUDGET_DEF.walk;
+  return def.map(function(b){ return { name:b.name, price:b.price, qty:qtyOfKind(b.kind, cap), kind:b.kind }; });
+}
+function budgetSum(budget){ return budget.reduce(function(a, b){ return a + (Number(b.price) || 0) * (Number(b.qty) || 0); }, 0); }
+
+/* 报名统计与校验 */
+function computeStats(regs, cap){
+  var s = { okOrders:0, okPersons:0, waitOrders:0, waitPersons:0, walkOrders:0, walkPersons:0, arrivedPersons:0, arrivedOrders:0, expected:0, rate:0, remaining:0 };
+  (regs || []).forEach(function(r){
+    var c = Number(r.count) || 0;
+    if (r.status === 'ok'){ s.okOrders++; s.okPersons += c; if (r.checked){ s.arrivedPersons += c; s.arrivedOrders++; } }
+    else if (r.status === 'wait'){ s.waitOrders++; s.waitPersons += c; }
+    else if (r.status === 'walk'){ s.walkOrders++; s.walkPersons += c; if (r.checked){ s.arrivedPersons += c; s.arrivedOrders++; } }
+  });
+  s.expected = s.okPersons + s.walkPersons;
+  s.rate = s.expected ? Math.round(s.arrivedPersons / s.expected * 1000) / 10 : 0;
+  s.remaining = Math.max(0, (Number(cap) || 0) - s.okPersons);
+  return s;
+}
+function phoneOk(p){ return PHONE_RE.test(String(p || '')); }
+function maskPhone(p){ p = String(p || ''); return p.length >= 7 ? p.slice(0, 3) + '****' + p.slice(-4) : p; }
+function validateReg(input, regs, cap){
+  regs = regs || [];
+  var name = String(input.name == null ? '' : input.name).trim();
+  if (!name) return { ok:false, error:'请填写姓名' };
+  if (name.length > 20) return { ok:false, error:'姓名不超过 20 个字' };
+  var phone = String(input.phone == null ? '' : input.phone).trim();
+  if (!phoneOk(phone)) return { ok:false, error:'手机号需为 11 位大陆手机号（1 开头，第二位 3–9）' };
+  var dup = regs.filter(function(r){ return r.phone === phone && (r.status === 'ok' || r.status === 'wait'); })[0];
+  if (dup) return { ok:false, error:'该手机号已在名单中（编号 ' + dup.id + '）' };
+  var cnt = Number(input.count);
+  if (!(cnt >= 1 && cnt <= 5 && Math.floor(cnt) === cnt)) return { ok:false, error:'人数填写 1–5 的整数' };
+  var note = String(input.note == null ? '' : input.note).trim();
+  if (note.length > 40) return { ok:false, error:'备注不超过 40 个字' };
+  if (!input.consent) return { ok:false, error:'请先勾选「信息仅用于本活动报名与通知」' };
+  var okPersons = regs.filter(function(r){ return r.status === 'ok'; }).reduce(function(a, r){ return a + (Number(r.count) || 0); }, 0);
+  var status = (okPersons + cnt <= (Number(cap) || 0)) ? 'ok' : 'wait';
+  return { ok:true, status:status };
+}
+function nextRegId(regs, prefix){
+  var max = 0, re = new RegExp('^' + prefix + '(\\d+)$');
+  (regs || []).forEach(function(r){ var m = re.exec(r.id || ''); if (m) max = Math.max(max, +m[1]); });
+  return prefix + ('000' + (max + 1)).slice(-3);
+}
+function canPromote(reg, regs, cap){
+  var okPersons = regs.filter(function(r){ return r.status === 'ok'; }).reduce(function(a, r){ return a + (Number(r.count) || 0); }, 0);
+  return okPersons + reg.count <= cap;
+}
+
+/* 提醒时点与文案 */
+function slotsFor(info){
+  var st = startParts(info);
+  var d3 = addDaysParts(st, -3), d1 = addDaysParts(st, -1);
+  var s0 = { y:d3.y, m:d3.m, d:d3.d, h:10, mi:0 };
+  var s1 = { y:d1.y, m:d1.m, d:d1.d, h:10, mi:0 };
+  var s2 = addMinParts(st, -120);
+  return [
+    { i:0, key:'D-3', label:'D-3 提醒', note:'报名确认与行前提示 · 10:00', parts:s0 },
+    { i:1, key:'D-1', label:'D-1 提醒', note:'明天见 · 带什么 · 10:00', parts:s1 },
+    { i:2, key:'D-0', label:'开始前 2 小时', note:'现在出发 · 签到编号', parts:s2 }
+  ];
+}
+function confirmText(reg, info){
+  return '【报名成功 · ' + info.theme + '】' + reg.name + '，' + reg.count + ' 人已登记 ' + dateLine(info) + ' ' + timeRange(info) + '「' + info.theme + '」，地点 ' + info.venue + '，报名编号 ' + reg.id + '。活动前 3 天、1 天和前 2 小时会提醒你；不能来请提前回复。信息仅用于本活动。— 江岸区墨以文化';
+}
+function reminderText(reg, i, info){
+  var dl = dateLine(info), tr = timeRange(info);
+  if (i === 0) return '【行前提醒 · ' + info.theme + '】' + reg.name + '，你好：你（' + reg.count + ' 人）已报名 ' + dl + ' ' + tr + ' 在' + info.venue + '举行的「' + info.theme + '」。报名编号 ' + reg.id + '。如临时不能来，请提前回复「不能来」，把名额让给候补的朋友。信息仅用于本活动通知。— 江岸区墨以文化';
+  if (i === 1) return '【明天见 · ' + info.theme + '】' + reg.name + '，提醒你：明天 ' + tr + ' 在' + info.venue + ' 集合，编号 ' + reg.id + '，同行 ' + reg.count + ' 人。建议提前 10 分钟到；带水、穿舒适的鞋。如遇大雨会在群里通知改期。信息仅用于本活动通知。';
+  return '【2 小时后见 · ' + info.theme + '】' + reg.name + '，' + tr + ' 在' + info.venue + ' 开始，现在出发刚好；签到时报编号 ' + reg.id + ' 或姓名，同行 ' + reg.count + ' 人。信息仅用于本活动通知。— 江岸区墨以文化';
+}
+
+/* 三段宣传文案 */
+function copyOf(info){
+  var t = TYPES[info.type] || TYPES.walk;
+  var pts = t.points;
+  var md = dateShort(info), tr = timeRange(info);
+  var fee = feeText(info);
+  var xhs = t.hook + '\n\n' + md + ' ' + tr + '，我们在' + info.venue + '见，做一场「' + info.theme + '」。\n' +
+    '① ' + pts[0] + '\n② ' + pts[1] + '\n③ ' + pts[2] + '\n\n' +
+    '名额 ' + info.cap + ' 人，' + fee + '；' + info.cta + '。\n' +
+    '主办：江岸区墨以文化。报名信息只用于本活动报名与通知。\n\n' + t.tags.join(' ');
+  var pyq = md + '，去' + info.venue + '做一件小事：「' + info.theme + '」。\n' +
+    tr + ' 开始，' + fee + '，' + info.cap + ' 个名额，' + info.cta + '。\n' +
+    t.hookShort + '\n下雨会提前在群里说改期。';
+  var group = '【' + info.theme + '｜' + md + ' ' + tr + '】\n' +
+    '地点：' + info.venue + '\n名额：' + info.cap + ' 人（' + fee + '）\n' + info.cta + '\n' +
+    '接龙示例：1. 姓名 + 人数（工作人员代录后回复编号）\n报名信息只用于本活动报名与通知。';
+  return { xhs:xhs, pyq:pyq, group:group };
+}
+
+/* 活动小结的可测数字与文本 */
+function summaryData(info, regs, budget, sum){
+  var st = computeStats(regs, info.cap);
+  var total = round2(budgetSum(budget));
+  var actual = round2(sum.actual);
+  var flow = flowFor(info);
+  var score = Number(sum.score), n = Number(sum.n) || 0;
+  return {
+    st:st, budgetTotal:total, actual:actual, balance:round2(total - actual),
+    score:(n > 0 ? (Math.round(score * 10) / 10) : 0), n:n, flowN:flow.length,
+    vols:Math.max(2, Math.ceil(info.cap / 10)), items:budget.length
+  };
+}
+
+/* ICS 日历（单个 VEVENT + 3 个 VALARM 闹钟） */
+function icsEsc(s){ return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); }
+function icsFold(line){
+  var enc = new TextEncoder(), out = '', cur = '', curBytes = 0, limit = 75;
+  for (var i = 0; i < line.length; i++){
+    var ch = line[i], b = enc.encode(ch).length;
+    if (curBytes + b > limit){ out += cur + '\r\n '; cur = ch; curBytes = 1; limit = 74; }
+    else { cur += ch; curBytes += b; }
+  }
+  return out + cur;
+}
+function icsHash(s){ var h = 0; for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h) % 100000; }
+function buildICS(info){
+  var st = startParts(info), en = endParts(info);
+  var uid = 'saig24-' + info.date.replace(/-/g, '') + '-' + icsHash(info.theme) + '@saig.local';
+  var desc = '「' + info.theme + '」\n' + dateLine(info) + ' ' + timeRange(info) + '\n地点：' + info.venue + '\n' + feeText(info) + ' · 限额 ' + info.cap + ' 人\n' + info.cta + '\n主办：江岸区墨以文化\n（日历闹钟：开始前 3 天 / 1 天 / 2 小时各响一次；报名信息仅用于本活动）';
+  var lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SAIG24//Event Planner//ZH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', 'UID:' + uid, 'DTSTAMP:' + utcStampNow(),
+    'DTSTART:' + utcBasicOf(st), 'DTEND:' + utcBasicOf(en),
+    'SUMMARY:' + icsEsc('「' + info.theme + '」活动'),
+    'LOCATION:' + icsEsc(info.venue),
+    'DESCRIPTION:' + icsEsc(desc)
+  ];
+  [['-P3D', '3 天后开始'], ['-P1D', '明天开始'], ['-PT2H', '2 小时后开始']].forEach(function(x){
+    lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:' + x[0], 'DESCRIPTION:' + icsEsc('「' + info.theme + '」' + x[1]), 'END:VALARM');
+  });
+  lines.push('END:VEVENT', 'END:VCALENDAR');
+  return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+
+/* 策划案 Markdown（与页面同源） */
+function planMarkdown(info, budget, regs, sum){
+  var t = TYPES[info.type] || TYPES.walk;
+  var flow = flowFor(info), tasks = tasksFor(info), roles = rolesFor(info.type, info.cap), mats = materialsFor(info.type, info.cap), risks = risksFor(), kpis = indicatorsFor(info);
+  var total = budgetSum(budget);
+  var L = [];
+  L.push('# 「' + info.theme + '」活动策划案');
+  L.push('');
+  L.push('> ' + APP.org + ' · ' + APP.id + ' · 订单 #24 · 样例/演示数据');
+  L.push('');
+  L.push('## 一、活动概览');
+  L.push('');
+  L.push('| 项目 | 内容 |');
+  L.push('|---|---|');
+  L.push('| 活动主题 | ' + info.theme + ' |');
+  L.push('| 活动类型 | ' + t.name + ' |');
+  L.push('| 时间 | ' + dateLine(info) + ' ' + timeRange(info) + '（' + info.dur + ' 分钟） |');
+  L.push('| 地点 | ' + info.venue + ' |');
+  L.push('| 名额 / 费用 | ' + info.cap + ' 人 / ' + feeText(info) + ' |');
+  L.push('| 报名方式 | ' + info.cta + ' |');
+  L.push('| 面向人群 | ' + t.audience + ' |');
+  L.push('| 主办 | ' + APP.org + ' |');
+  L.push('');
+  L.push(t.lead);
+  L.push('');
+  L.push('## 二、流程表（分钟级，合计 ' + info.dur + ' 分钟）');
+  L.push('');
+  L.push('| 时段 | 时长 | 环节 | 做什么 | 负责 |');
+  L.push('|---|---|---|---|---|');
+  flow.forEach(function(f){ L.push('| ' + f.from + '–' + f.to + ' | ' + f.dur + ' 分钟 | ' + f.title + ' | ' + f.desc + ' | ' + f.who + ' |'); });
+  L.push('');
+  L.push('## 三、筹备倒排');
+  L.push('');
+  L.push('| 日期 | 倒排 | 要做的事 | 产出 | 负责 |');
+  L.push('|---|---|---|---|---|');
+  tasks.forEach(function(x){ L.push('| ' + x.date + ' | ' + x.tag + ' | ' + x.what + ' | ' + x.out + ' | ' + x.who + ' |'); });
+  L.push('');
+  L.push('## 四、人员分工');
+  L.push('');
+  L.push('| 角色 | 人数 | 职责 |');
+  L.push('|---|---|---|');
+  roles.forEach(function(r){ L.push('| ' + r.role + ' | ' + r.n + ' | ' + r.duty + ' |'); });
+  L.push('');
+  L.push('## 五、物料清单');
+  L.push('');
+  L.push('| 物料 | 数量 | 说明 |');
+  L.push('|---|---|---|');
+  mats.forEach(function(m){ L.push('| ' + m.name + ' | ' + m.qty + ' | ' + m.note + ' |'); });
+  L.push('');
+  L.push('## 六、预算表（示例单价，合计 ' + money(total) + '）');
+  L.push('');
+  L.push('| 项目 | 单价（元） | 数量 | 小计（元） |');
+  L.push('|---|---|---|---|');
+  budget.forEach(function(b){ L.push('| ' + b.name + ' | ' + b.price + ' | ' + b.qty + ' | ' + round2(b.price * b.qty) + ' |'); });
+  L.push('| **合计** |  |  | **' + round2(total) + '** |');
+  L.push('');
+  L.push('## 七、风险与预案');
+  L.push('');
+  risks.forEach(function(r){ L.push('- **' + r[0] + '**：' + r[1]); });
+  L.push('');
+  L.push('## 八、效果指标（活动后对照）');
+  L.push('');
+  kpis.forEach(function(k){ L.push('- ' + k); });
+  L.push('');
+  L.push('## 九、数据与隐私');
+  L.push('');
+  L.push('- 报名信息仅用于本活动报名、提醒与签到，不共享、不营销。');
+  L.push('- 只存本机浏览器 localStorage；无服务器、无上传、无第三方脚本。');
+  L.push('- 报名表默认脱敏显示手机号；导出文件仅工作人员使用；活动后 30 天内清空。');
+  L.push('');
+  L.push('---');
+  L.push('生成时间：' + nowStr() + ' · 本文件由 ' + APP.id + ' 单文件离线工具生成');
+  return L.join('\n') + '\n';
+}
+
+/* ---------------------------- 3. 海报（Canvas 2D 程序化排版，1080×1440） ---------------------------- */
+
+function setFont(c, weight, size, fam){ c.font = weight + ' ' + size + 'px "' + fam + '", ' + (fam === 'B' ? 'serif' : 'sans-serif'); }
+function wrapText(c, text, maxW, noStart){
+  var lines = [], cur = '';
+  var ns = noStart || '，。、；：·）”！？';
+  text = String(text == null ? '' : text);
+  for (var i = 0; i < text.length; i++){
+    var ch = text[i];
+    if (ch === '\n'){ lines.push(cur); cur = ''; continue; }
+    var test = cur + ch;
+    if (cur && c.measureText(test).width > maxW && ns.indexOf(ch) < 0){ lines.push(cur); cur = ch; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function rrPath(c, x, y, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  c.beginPath();
+  c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
+  c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
+  c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r);
+  c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r);
+  c.closePath();
+}
+function fillRR(c, x, y, w, h, r, fill){ rrPath(c, x, y, w, h, r); c.fillStyle = fill; c.fill(); }
+function strokeRR(c, x, y, w, h, r, stroke, lw){ rrPath(c, x, y, w, h, r); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); }
+
+function renderPoster(info, scale){
+  scale = scale || 1;
+  var W = 1080, H = 1440, M = 72;
+  var cv = document.createElement('canvas');
+  cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+  var c = cv.getContext('2d');
+  c.scale(scale, scale);
+  var p = PALETTES[info.palette] || PALETTES.paper;
+  var t = TYPES[info.type] || TYPES.walk;
+  var range = timeRange(info);
+  var dl = dateDots(info);
+
+  /* 底色 + 细边框 */
+  c.fillStyle = p.bg; c.fillRect(0, 0, W, H);
+  c.strokeStyle = p.line; c.lineWidth = 2; c.strokeRect(26, 26, W - 52, H - 52);
+
+  /* 竖排大字水印「江岸」（低透明度，做纸面肌理） */
+  c.save();
+  c.globalAlpha = 0.07; c.fillStyle = p.ink; c.textAlign = 'center';
+  setFont(c, 900, 170, 'B');
+  c.fillText('江', W - 150, 420);
+  c.fillText('岸', W - 150, 610);
+  c.restore();
+
+  /* 右上小太阳 */
+  c.save();
+  c.fillStyle = p.gold; c.globalAlpha = 0.9;
+  c.beginPath(); c.arc(W - 104, 200, 24, 0, Math.PI * 2); c.fill();
+  c.globalAlpha = 0.4; c.strokeStyle = p.gold; c.lineWidth = 2;
+  c.beginPath(); c.arc(W - 104, 200, 36, 0, Math.PI * 2); c.stroke();
+  c.restore();
+
+  /* 左上拱门小图标 + 主办行 */
+  c.save();
+  c.strokeStyle = p.primary; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(M, 106); c.lineTo(M, 84); c.arc(M + 14, 84, 14, Math.PI, 0); c.lineTo(M + 28, 106); c.stroke();
+  c.fillStyle = p.gold; c.beginPath(); c.arc(M + 14, 76, 4.5, 0, Math.PI * 2); c.fill();
+  c.restore();
+  c.fillStyle = p.muted; setFont(c, 600, 25, 'T');
+  if ('letterSpacing' in c) c.letterSpacing = '3px';
+  c.fillText(APP.org + ' · ' + t.name, M + 42, 102);
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+
+  /* 右上类型标签 */
+  setFont(c, 700, 25, 'T');
+  var tw = c.measureText(t.name).width;
+  var cw = tw + 38, chh = 46, cx0 = W - M - cw, cy0 = 68;
+  fillRR(c, cx0, cy0, cw, chh, 23, p.primary);
+  c.fillStyle = p.primaryInk; c.textAlign = 'center';
+  c.fillText(t.name, cx0 + cw / 2, cy0 + 32);
+  c.textAlign = 'left';
+
+  /* 主标题：≤2 行，字号从 156 递减到 ≥92（画布宽 8% = 86.4px） */
+  var size = 156, lines = null;
+  for (; size >= 92; size -= 4){
+    setFont(c, 900, size, 'B');
+    var ls = null;
+    /* 优先在间隔号「·」处断行（如「黎黄陂路·」/「老街慢读会」），避免把词拆开 */
+    var dot = info.theme.indexOf('·');
+    if (dot > 0 && dot < info.theme.length - 1){
+      var a = info.theme.slice(0, dot + 1), b = info.theme.slice(dot + 1);
+      if (c.measureText(a).width <= W - 2 * M && c.measureText(b).width <= W - 2 * M) ls = [a, b];
+    }
+    if (!ls) ls = wrapText(c, info.theme, W - 2 * M);
+    if (ls.length <= 2){ lines = ls; break; }
+  }
+  if (!lines){ size = 92; setFont(c, 900, size, 'B'); lines = wrapText(c, info.theme, W - 2 * M).slice(0, 2); }
+  var y = 178;
+  var lh = Math.round(size * 1.14);
+  c.fillStyle = p.ink;
+  lines.forEach(function(ln, i){ c.fillText(ln, M, y + size * 0.86 + i * lh); });
+  var tlEnd = y + (lines.length - 1) * lh + size * 0.86;
+
+  /* 排版计算：三段之间按剩余空间均分间距（最多各 90px），底部固定 CTA 面板 */
+  setFont(c, 600, 38, 'T');
+  var vl = wrapText(c, info.venue, W - 2 * M - 46).slice(0, 2);
+  var y1b = tlEnd + 26;
+  var dateBb = y1b + 58, timeBb = dateBb + 124, venueBb = timeBb + 60;
+  var venueEndB = venueBb + (vl.length - 1) * 50;
+  var y2b = venueEndB + 24;
+  var hEndB = y2b + 210;
+  var extra = Math.max(0, 1064 - hEndB);
+  var g = Math.min(90, extra / 2);
+  var y1 = y1b + g, dateB = dateBb + g, timeB = timeBb + g, venueB = venueBb + g, y2 = y2b + 2 * g;
+
+  /* 金色短线 + 菱形 */
+  c.fillStyle = p.gold; c.fillRect(M, y1, 84, 6);
+  c.save(); c.translate(M + 104, y1 + 3); c.rotate(Math.PI / 4); c.fillRect(-5, -5, 10, 10); c.restore();
+
+  /* 日期行 */
+  c.fillStyle = p.secondary; setFont(c, 700, 40, 'T');
+  if ('letterSpacing' in c) c.letterSpacing = '2px';
+  c.fillText(dl, M, dateB);
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+
+  /* 时间大字 */
+  c.fillStyle = p.ink; setFont(c, 800, 112, 'B');
+  c.fillText(range, M, timeB);
+
+  /* 地点（带定位点） */
+  c.save();
+  c.strokeStyle = p.primary; c.lineWidth = 3;
+  c.beginPath(); c.arc(M + 12, venueB - 14, 10, 0, Math.PI * 2); c.stroke();
+  c.beginPath(); c.arc(M + 12, venueB - 14, 3.5, 0, Math.PI * 2); c.fillStyle = p.primary; c.fill();
+  c.restore();
+  c.fillStyle = p.muted; setFont(c, 600, 38, 'T');
+  vl.forEach(function(ln, i){ c.fillText(ln, M + 38, venueB + i * 50); });
+
+  /* 看点标题 + 分隔线 */
+  c.fillStyle = p.primary; setFont(c, 700, 24, 'T');
+  if ('letterSpacing' in c) c.letterSpacing = '4px';
+  c.fillText('看点', M, y2 + 24);
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+  c.strokeStyle = p.line; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(M + 78, y2 + 16); c.lineTo(W - M, y2 + 16); c.stroke();
+
+  /* 3 条看点 */
+  for (var i = 0; i < 3; i++){
+    var cy = y2 + 74 + i * 60;
+    c.fillStyle = p.primary;
+    c.beginPath(); c.arc(M + 18, cy, 16, 0, Math.PI * 2); c.fill();
+    c.fillStyle = p.primaryInk; setFont(c, 700, 21, 'T'); c.textAlign = 'center';
+    c.fillText(String(i + 1), M + 18, cy + 8);
+    c.textAlign = 'left';
+    var pt = t.points[i] || '';
+    var fs = 34;
+    setFont(c, 500, fs, 'T');
+    while (fs > 24 && c.measureText(pt).width > (W - 2 * M - 56)){ fs -= 2; setFont(c, 500, fs, 'T'); }
+    c.fillStyle = p.ink;
+    c.fillText(pt, M + 50, cy + 12);
+  }
+
+  /* 底部 CTA 面板 */
+  var py = 1104, ph = 196;
+  fillRR(c, M, py, W - 2 * M, ph, 22, p.paper);
+  strokeRR(c, M, py, W - 2 * M, ph, 22, p.primary, 3);
+  var sw = 148, sx = W - M - 22 - sw, sy = py + 24;
+  fillRR(c, sx, sy, sw, sw, 16, p.primary);
+  c.fillStyle = p.primaryInk; c.textAlign = 'center';
+  setFont(c, 600, 22, 'T'); c.fillText('限 额', sx + sw / 2, sy + 36);
+  setFont(c, 800, 62, 'B'); c.fillText(String(info.cap), sx + sw / 2, sy + 104);
+  setFont(c, 600, 20, 'T'); c.fillText('人', sx + sw / 2, sy + 132);
+  c.textAlign = 'left';
+  var lx = M + 28, lw = sx - 24 - lx;
+  c.fillStyle = p.primary; setFont(c, 700, 23, 'T');
+  c.fillText('报名方式 · ' + feeText(info), lx, py + 46);
+  c.fillStyle = p.ink; setFont(c, 700, 42, 'T');
+  var cl = wrapText(c, info.cta, lw);
+  if (cl.length > 2) cl = [cl[0], cl[1]];
+  cl.forEach(function(ln, i){ c.fillText(ln, lx, py + 106 + i * 52); });
+
+  /* 页脚：主办 + 程序化排版生成 */
+  c.strokeStyle = p.line; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(M, 1336); c.lineTo(W - M, 1336); c.stroke();
+  c.fillStyle = p.muted; setFont(c, 500, 22, 'T');
+  c.fillText('主办：' + APP.org, M, 1368);
+  c.textAlign = 'right'; c.fillText('程序化排版生成 · ' + APP.id, W - M, 1368); c.textAlign = 'left';
+
+  return { canvas:cv, titleSize:size, titleLines:lines.length, width:cv.width, height:cv.height };
+}
+
+/* ---------------------------- 4. PNG 元数据（pHYs + iTXt：程序化排版生成） ---------------------------- */
+
+var CRC_TABLE = (function(){ var t = [], n, k, c; for (n = 0; n < 256; n++){ c = n; for (k = 0; k < 8; k++){ c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); } t[n] = c >>> 0; } return t; })();
+function crc32(u8){ var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++){ c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); } return (c ^ 0xFFFFFFFF) >>> 0; }
+function u32(n){ return new Uint8Array([(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255]); }
+function u8str(s){ return new TextEncoder().encode(s); }
+function catBytes(parts){ var len = 0; parts.forEach(function(a){ len += a.length; }); var out = new Uint8Array(len), o = 0; parts.forEach(function(a){ out.set(a, o); o += a.length; }); return out; }
+function pngChunk(type, data){ var tb = u8str(type); var crc = crc32(catBytes([tb, data])); return catBytes([u32(data.length), tb, data, u32(crc)]); }
+function chunkPhys(){ return pngChunk('pHYs', catBytes([u32(11811), u32(11811), new Uint8Array([1])])); }
+function chunkTEXt(K, v){ return pngChunk('tEXt', catBytes([u8str(K), new Uint8Array([0]), u8str(v)])); }
+function chunkITXt(K, v){ return pngChunk('iTXt', catBytes([u8str(K), new Uint8Array([0, 0, 0]), u8str('zh-CN'), new Uint8Array([0]), u8str(''), new Uint8Array([0]), u8str(v)])); }
+function addPngMeta(blob, meta){
+  return new Promise(function(resolve, reject){
+    blob.arrayBuffer().then(function(buf){
+      try{
+        var u8 = new Uint8Array(buf), dv = new DataView(buf);
+        var out = [u8.subarray(0, 8)], pos = 8;
+        while (pos < u8.length){
+          var len = dv.getUint32(pos);
+          var type = String.fromCharCode(u8[pos + 4], u8[pos + 5], u8[pos + 6], u8[pos + 7]);
+          var whole = u8.subarray(pos, pos + 12 + len);
+          if (type === 'IHDR'){
+            out.push(whole);
+            out.push(chunkPhys());
+            out.push(chunkTEXt('Software', meta.software || (APP.id + ' Event Planner (Canvas 2D)')));
+            if (meta.title) out.push(chunkITXt('Title', meta.title));
+            if (meta.description) out.push(chunkITXt('Description', meta.description));
+            if (meta.comment) out.push(chunkITXt('Comment', meta.comment));
+            if (meta.source) out.push(chunkITXt('Source', meta.source));
+          } else if (type === 'pHYs' || type === 'tEXt' || type === 'iTXt' || type === 'zTXt' || type === 'tIME'){
+            /* 重写 */
+          } else {
+            out.push(whole);
+          }
+          pos += 12 + len;
+        }
+        resolve(new Blob(out, { type:'image/png' }));
+      }catch(e){ reject(e); }
+    }, reject);
+  });
+}
+function posterMeta(info){
+  return {
+    title:'「' + info.theme + '」活动海报',
+    description:'活动：' + info.theme + '（' + (TYPES[info.type] || TYPES.walk).name + '）· ' + dateLine(info) + ' ' + timeRange(info) + ' · ' + info.venue,
+    comment:'程序化排版生成（Canvas 2D，非 AI 绘画、非实景照片）；活动为样例/演示数据；报名信息仅用于本活动。',
+    source:APP.id + ' 文化活动策划和报名助手 v' + APP.version + ' · 本机离线生成 · 字体 Noto Sans SC / Noto Serif SC (OFL 1.1)'
+  };
+}
+function exportPosterBlob(info, scale){
+  return new Promise(function(resolve, reject){
+    try{
+      var r = renderPoster(info, scale || 1);
+      r.canvas.toBlob(function(blob){
+        if (!blob){ reject(new Error('toBlob failed')); return; }
+        addPngMeta(blob, posterMeta(info)).then(resolve, reject);
+      }, 'image/png');
+    }catch(e){ reject(e); }
+  });
+}
+function posterFileName(info, scale){
+  scale = scale || 1;
+  return APP.id + '_海报_' + info.theme + '_' + info.date + '_' + info.palette + '_' + (1080 * scale) + 'x' + (1440 * scale) + '.png';
+}
+
+/* ---------------------------- 5. 状态、使用记录与本机存储 ---------------------------- */
+
+var state = null, logs = [], fontsReady = false, uiBound = false, lastGenAt = 0;
+var TAB_KEYS = ['plan','promo','signup','remind','summary','about'];
+
+function seedState(){ var info = presetInfo('walk'); return { info:info, regs:seedRegs(), sent:seedSent(), budget:defaultBudget('walk', info.cap), summary:defaultSummary() }; }
+function emptyState(){ var info = presetInfo('walk'); return { info:info, regs:[], sent:{}, budget:defaultBudget('walk', info.cap), summary:{ actual:0, score:0, n:0, highlight:'', improve:'', next:'' } }; }
+function sanitizeState(raw){
+  if (!raw || typeof raw !== 'object') return seedState();
+  var info = normalizeInfo(raw.info || {});
+  var regs = Array.isArray(raw.regs) ? raw.regs.filter(function(r){ return r && r.id && r.name; }).map(function(r){
+    return { id:String(r.id), name:String(r.name), phone:String(r.phone || ''), count:Number(r.count) || 1, note:String(r.note || ''), status:(r.status === 'wait' || r.status === 'walk') ? r.status : 'ok', consent:r.consent !== false, checked:!!r.checked, at:String(r.at || ''), checkedAt:String(r.checkedAt || '') };
+  }) : [];
+  var sent = (raw.sent && typeof raw.sent === 'object') ? raw.sent : {};
+  var budget = (Array.isArray(raw.budget) && raw.budget.length) ? raw.budget.map(function(b){ return { name:String(b.name || '项目'), price:Number(b.price) || 0, qty:Number(b.qty) || 0, kind:b.kind || null }; }) : defaultBudget(info.type, info.cap);
+  var s = raw.summary || {};
+  var summary = { actual:Number(s.actual) || 0, score:Number(s.score) || 0, n:Number(s.n) || 0, highlight:String(s.highlight || ''), improve:String(s.improve || ''), next:String(s.next || '') };
+  return { info:info, regs:regs, sent:sent, budget:budget, summary:summary };
+}
+function loadState(){
+  try{ var raw = localStorage.getItem(STORE_KEY); state = raw ? sanitizeState(JSON.parse(raw)) : seedState(); }
+  catch(e){ state = seedState(); }
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function loadLogs(){
+  try{ var raw = localStorage.getItem(LOG_KEY); logs = raw ? JSON.parse(raw) : seedLogs(); if (!Array.isArray(logs)) logs = []; }
+  catch(e){ logs = seedLogs(); }
+}
+function saveLogs(){ try{ localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, MAX_LOG))); }catch(e){} }
+function log(action, detail){
+  logs.unshift({ t:nowStr(), action:action, detail:detail || '' });
+  if (logs.length > MAX_LOG) logs = logs.slice(0, MAX_LOG);
+  saveLogs();
+}
+
+/* ---------------------------- 6. 导出辅助 ---------------------------- */
+
+function saveBlob(name, blob){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name; a.style.display = 'none';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} URL.revokeObjectURL(url); }, 1500);
+}
+function saveText(name, text, mime){ saveBlob(name, new Blob([text], { type: mime || 'text/plain;charset=utf-8' })); }
+
+function csvSignup(info, regs){
+  var rows = [
+    ['# 「' + info.theme + '」报名信息仅用于本活动报名、提醒与签到，不用于其他用途。导出时间 ' + nowStr()],
+    ['编号','姓名','手机号','人数','备注','状态','状态说明','同意声明','报名时间']
+  ];
+  var stName = { ok:'已报名', wait:'候补', walk:'现场' };
+  var stNote = { ok:'计入名额', wait:'满额后按顺序转正', walk:'现场加录，不计入提前提醒' };
+  regs.forEach(function(r){
+    rows.push([r.id, r.name, r.phone, r.count, r.note, stName[r.status], stNote[r.status], (r.consent ? '已勾选：仅用于本活动' : '未记录'), r.at]);
+  });
+  return csvOf(rows);
+}
+function csvCheckin(info, regs){
+  var rows = [
+    ['# 「' + info.theme + '」签到表 · 仅用于本活动签到统计。导出时间 ' + nowStr()],
+    ['编号','姓名','手机号','人数','状态','是否签到','签到时间','备注']
+  ];
+  var stName = { ok:'已报名', wait:'候补', walk:'现场' };
+  regs.filter(function(r){ return r.status === 'ok' || r.status === 'walk'; }).forEach(function(r){
+    rows.push([r.id, r.name, r.phone, r.count, stName[r.status], (r.checked ? '是' : '否'), r.checkedAt || '', r.note]);
+  });
+  return csvOf(rows);
+}
+function csvRemind(info, regs, sent){
+  var slots = slotsFor(info);
+  var rows = [
+    ['# 「' + info.theme + '」提醒清单 · 仅用于本活动通知。导出时间 ' + nowStr()],
+    ['编号','姓名','人数','时点','计划时间','是否已发','发送时间','文案']
+  ];
+  regs.filter(function(r){ return r.status === 'ok'; }).forEach(function(r){
+    slots.forEach(function(s){
+      var k = r.id + '|' + s.i, t = sent[k] || '';
+      rows.push([r.id, r.name, r.count, s.label, mdhmOf(s.parts), (t ? '是' : '否'), t, reminderText(r, s.i, info)]);
+    });
+  });
+  return csvOf(rows);
+}
+function csvLogs(){
+  var rows = [['# 本机使用记录（只记录生成/导出等操作，不含报名者手机号等个人信息；导出时间 ' + nowStr() + '）'], ['时间','动作','说明']];
+  logs.forEach(function(l){ rows.push([l.t, l.action, l.detail]); });
+  return csvOf(rows);
+}
+
+/* ---------------------------- 7. 界面渲染 ---------------------------- */
+
+var PAL_NAMES = { paper:'纸墨红', celadon:'青瓷绿', night:'暮蓝' };
+var curTab = 'plan', toastTimer = null;
+
+function qsa(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+function toast(msg){
+  var t = $('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+function updateStatus(msg){ var s = $('status'); if (!s) return; s.textContent = msg; s.classList.add('ok'); }
+function statCard(v, l, cls){ return '<div class="stat' + (cls ? ' ' + cls : '') + '"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>'; }
+function stageStatus(){ var i = state.info; return '已就绪 · ' + dateShort(i) + ' ' + timeRange(i) + ' · ' + i.cap + ' 人 · 样例/演示数据'; }
+function copyText(text, done){
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (done) done(ok);
+    }catch(e){ if (done) done(false); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ if (done) done(true); }, function(){ fallback(); });
+  } else fallback();
+}
+
+function fillInputs(){
+  var i = state.info;
+  $('themeInput').value = i.theme;
+  $('dateInput').value = i.date;
+  $('timeInput').value = i.time;
+  $('durInput').value = i.dur;
+  $('capInput').value = i.cap;
+  $('venueInput').value = i.venue;
+  $('feeInput').value = i.fee;
+  $('ctaInput').value = i.cta;
+}
+function syncSide(){
+  var i = state.info, t = TYPES[i.type] || TYPES.walk;
+  qsa('#typeSeg button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-type') === i.type); });
+  $('typeHint').textContent = t.name + '：默认 ' + t.dur + ' 分钟 · ' + t.cap + ' 人 · ' + t.role + ' 1 名 + 志愿者 ' + Math.max(2, Math.ceil(i.cap / 10)) + ' 名。';
+  qsa('#themeChips button').forEach(function(b){ b.classList.toggle('on', TYPES[b.getAttribute('data-preset')].theme === i.theme); });
+  var th = String($('themeInput').value || '').trim();
+  if (th.length < 2) $('themeHint').textContent = '当前按默认主题「' + i.theme + '」显示；输入 2–14 字后点「生成」。';
+  else if (th.length > 14) $('themeHint').textContent = '超过 14 字：生成时取前 14 字（「' + th.slice(0, 14) + '」）。';
+  else $('themeHint').textContent = '当前主题「' + i.theme + '」（' + i.theme.length + ' 字）· 主题决定名字，结构来自类型。';
+  qsa('#paletteSeg button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-pal') === i.palette); });
+}
+
+/* ---- ① 策划案 ---- */
+function renderBudget(){
+  var b = state.budget, tot = budgetSum(b);
+  $('budgetTotal').textContent = '合计 ' + money(tot) + ' · ' + b.length + ' 行（示例单价，可改）';
+  $('budgetTable').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>项目</th><th class="num">单价（元）</th><th class="num">数量</th><th class="num">小计</th><th></th></tr></thead><tbody>' +
+    b.map(function(x, idx){
+      return '<tr><td class="muted">' + (idx + 1) + '</td>' +
+        '<td><input class="cell wide" data-bk="name" data-bi="' + idx + '" value="' + esc(x.name) + '" aria-label="项目名"></td>' +
+        '<td class="num"><input class="cell" type="number" min="0" step="0.5" data-bk="price" data-bi="' + idx + '" value="' + x.price + '" aria-label="单价"></td>' +
+        '<td class="num"><input class="cell" type="number" min="0" step="1" data-bk="qty" data-bi="' + idx + '" value="' + x.qty + '" aria-label="数量"></td>' +
+        '<td class="num strong">' + money(x.price * x.qty) + '</td>' +
+        '<td class="c"><button class="del" type="button" data-bdel="' + idx + '">删除</button></td></tr>';
+    }).join('') +
+    '</tbody><tfoot><tr><td></td><td class="strong">合计</td><td></td><td></td><td class="num strong">' + money(tot) + '</td><td></td></tr></tfoot></table></div>';
+}
+function onBudgetInput(e){
+  var t = e.target, bi = t.getAttribute && t.getAttribute('data-bi');
+  if (bi == null) return;
+  var idx = +bi, key = t.getAttribute('data-bk'), row = state.budget[idx];
+  if (!row) return;
+  if (key === 'name') row.name = String(t.value || '').slice(0, 30);
+  else row[key] = Math.max(0, Number(t.value) || 0);
+  var tr = t.closest('tr');
+  if (tr){ var cells = tr.querySelectorAll('td'); if (cells[4]) cells[4].textContent = money(row.price * row.qty); }
+  var tot = budgetSum(state.budget);
+  $('budgetTotal').textContent = '合计 ' + money(tot) + ' · ' + state.budget.length + ' 行（示例单价，可改）';
+  var foot = $('budgetTable').querySelector('tfoot td.num');
+  if (foot) foot.textContent = money(tot);
+  saveState();
+  if ($('panel-summary').classList.contains('on')) renderSummarySheet();
+}
+function renderPlan(){
+  var i = state.info, t = TYPES[i.type] || TYPES.walk;
+  $('planTitle').innerHTML = '「<span class="q">' + esc(i.theme) + '</span>」活动策划案';
+  $('planLead').textContent = t.lead;
+  var meta = [['类型', t.name], ['时间', dateLine(i) + ' ' + timeRange(i)], ['时长', i.dur + ' 分钟'], ['地点', i.venue], ['名额', i.cap + ' 人'], ['费用', feeText(i)], ['报名方式', i.cta]];
+  $('planMeta').innerHTML = meta.map(function(m){ return '<span class="meta-chip"><b>' + esc(m[0]) + '</b> ' + esc(m[1]) + '</span>'; }).join('') + '<span class="meta-chip"><b>样例</b> 演示数据</span>';
+  var st = computeStats(state.regs, i.cap);
+  var ov = [
+    ['面向人群', t.audience], ['主承办方', APP.org], ['现场角色', t.role + ' 1 名 · 志愿者 ' + Math.max(2, Math.ceil(i.cap / 10)) + ' 名'],
+    ['预算合计', money(budgetSum(state.budget)) + '（示例价，' + state.budget.length + ' 项）'],
+    ['报名进度', st.okOrders + ' 单 / ' + st.okPersons + ' 人（限额 ' + i.cap + ' 人，候补 ' + st.waitPersons + ' 人）'],
+    ['提醒与签到', '每位已报名者 3 个时点提醒；已签到 ' + st.arrivedPersons + ' / 应到 ' + st.expected + '（' + st.rate + '%）']
+  ];
+  $('planOverview').innerHTML = ov.map(function(x){ return '<div class="kv"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+
+  var flow = flowFor(i);
+  $('planFlow').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>时段</th><th class="num">时长</th><th>环节</th><th>做什么</th><th>负责</th></tr></thead><tbody>' +
+    flow.map(function(f){
+      return '<tr><td class="muted">' + (f.i + 1) + '</td><td class="mono">' + f.from + '–' + f.to + '</td><td class="num">' + f.dur + ' 分</td><td class="strong">' + esc(f.title) + '</td><td>' + esc(f.desc) + '</td><td class="muted">' + esc(f.who) + '</td></tr>';
+    }).join('') +
+    '</tbody><tfoot><tr><td></td><td class="strong">合计</td><td class="num strong">' + i.dur + ' 分</td><td colspan="3" class="muted">流程合计 = 活动时长，最后一段结束于 ' + flow[flow.length - 1].to + '（与右栏 ' + timeRange(i) + ' 一致）</td></tr></tfoot></table></div>';
+
+  var tasks = tasksFor(i);
+  $('planTasks').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>日期</th><th>倒排</th><th>要做的事</th><th>产出</th><th>负责</th></tr></thead><tbody>' +
+    tasks.map(function(x){
+      var tagCls = x.off === 0 ? 'done' : (x.off > 0 ? 'walk' : 'wait');
+      return '<tr><td class="mono">' + esc(x.date) + '</td><td><span class="badge ' + tagCls + '">' + esc(x.tag) + '</span></td><td>' + esc(x.what) + '</td><td>' + esc(x.out) + '</td><td class="muted">' + esc(x.who) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+
+  var roles = rolesFor(i.type, i.cap);
+  $('planRoles').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>角色</th><th class="num">人数</th><th>职责</th></tr></thead><tbody>' +
+    roles.map(function(r){ return '<tr><td class="strong">' + esc(r.role) + '</td><td class="num">' + esc(r.n) + '</td><td>' + esc(r.duty) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+
+  var mats = materialsFor(i.type, i.cap);
+  $('planMaterials').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>物料</th><th class="num">数量</th><th>说明</th></tr></thead><tbody>' +
+    mats.map(function(m){ return '<tr><td>' + esc(m.name) + '</td><td class="num">' + esc(m.qty) + '</td><td class="muted">' + esc(m.note) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+
+  renderBudget();
+
+  $('planRisks').innerHTML = '<ul class="kpi-list">' + risksFor().map(function(r){ return '<li><span><b>' + esc(r[0]) + '</b>：' + esc(r[1]) + '</span></li>'; }).join('') + '</ul>';
+  $('planIndicators').innerHTML = '<ul class="kpi-list">' + indicatorsFor(i).map(function(k){ return '<li><span>' + esc(k) + '</span></li>'; }).join('') + '</ul>';
+}
+
+/* ---- ② 文案与海报 ---- */
+function refreshPoster(){
+  var i = state.info;
+  var r = renderPoster(i, 1);
+  $('posterImg').src = r.canvas.toDataURL('image/png');
+  $('posterMeta').innerHTML = '尺寸 1080×1440 · 主标题 <b>' + r.titleSize + 'px</b>（≥ 画布宽 8% 的 86.4px）· ' + r.titleLines + ' 行 · 配色 ' + esc(PAL_NAMES[i.palette] || i.palette) +
+    ' · 页脚固定「程序化排版生成」· 下载时写入 PNG 元数据（程序化排版生成 / 非 AI 绘画）' + (fontsReady ? '' : ' · 字体加载中…');
+}
+function renderPromo(){
+  var c = copyOf(state.info);
+  $('copyXhs').textContent = c.xhs;
+  $('copyPyq').textContent = c.pyq;
+  $('copyGroup').textContent = c.group;
+  refreshPoster();
+}
+function doDownloadPoster(scale){
+  var info = clone(state.info);
+  exportPosterBlob(info, scale).then(function(blob){
+    var name = posterFileName(info, scale);
+    saveBlob(name, blob);
+    log('下载海报 PNG', (1080 * scale) + '×' + (1440 * scale) + ' · ' + (PAL_NAMES[info.palette] || info.palette));
+    renderAbout();
+    toast('海报已导出：' + name);
+  }).catch(function(e){ toast('海报导出失败：' + (e && e.message ? e.message : e)); });
+}
+
+/* ---- ③ 报名表 ---- */
+function renderSignup(){
+  var i = state.info, st = computeStats(state.regs, i.cap);
+  $('signupStats').innerHTML =
+    statCard(st.okPersons + '<small>/ ' + i.cap + '</small>', '已报名人数 / 名额', 'hero') +
+    statCard(st.remaining, '剩余名额', 'green') +
+    statCard(st.waitOrders + ' 单', '候补（' + st.waitPersons + ' 人）') +
+    statCard(st.arrivedPersons, '已签到人数') +
+    statCard(st.okOrders, '报名单数');
+  var show = $('showPhoneChk').checked;
+  var rows = state.regs;
+  if (!rows.length){
+    $('signupTable').innerHTML = '<div class="empty-row">还没有报名。用左侧表单登记第一条；或到「⑥ 说明与数据 → 重置为样例数据」载入 10 条演示报名（演示数据）。</div>';
+    return;
+  }
+  var body = rows.map(function(r){
+    var badge = r.status === 'ok' ? '<span class="badge ok">已报名</span>' : (r.status === 'wait' ? '<span class="badge wait">候补</span>' : '<span class="badge walk">现场</span>');
+    var phone = r.phone ? (show ? esc(r.phone) : esc(maskPhone(r.phone))) : '—';
+    var ops = '';
+    if (r.status === 'wait') ops += '<button class="mini' + (canPromote(r, state.regs, i.cap) ? '' : ' warn') + '" type="button" data-promote="' + esc(r.id) + '">转正</button>';
+    ops += '<button class="del" type="button" data-del="' + esc(r.id) + '">删除</button>';
+    var ck = r.checked ? '✓' + (r.checkedAt ? '<br><span class="muted" style="font-size:11px">' + esc(r.checkedAt) + '</span>' : '') : '—';
+    return '<tr class="' + (r.status === 'wait' ? 'wait' : '') + '"><td class="mono">' + esc(r.id) + '</td><td class="strong">' + esc(r.name) + '</td><td class="mono">' + phone + '</td><td class="num">' + r.count + '</td><td>' + esc(r.note || '') + '</td><td>' + badge + '</td><td class="c">' + ck + '</td><td class="muted">' + (r.status === 'walk' ? '现场加录' : '已同意') + '</td><td>' + ops + '</td></tr>';
+  }).join('');
+  $('signupTable').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>编号</th><th>姓名</th><th>手机号</th><th class="num">人数</th><th>备注</th><th>状态</th><th class="c">签到</th><th>同意声明</th><th>操作</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+}
+function addReg(){
+  var rawCount = $('regCount').value;
+  var inp = { name: $('regName').value, phone: String($('regPhone').value || '').replace(/\s+/g, ''), count: rawCount === '' ? NaN : Number(rawCount), note: $('regNote').value, consent: $('regConsent').checked };
+  var v = validateReg(inp, state.regs, state.info.cap);
+  var hint = $('regHint');
+  if (!v.ok){ hint.textContent = v.error; hint.className = 'hint warn'; toast(v.error); return; }
+  var id = nextRegId(state.regs, 'A');
+  var rec = { id:id, name:inp.name.trim(), phone:inp.phone, count:inp.count, note:inp.note.trim(), status:v.status, consent:true, checked:false, at:nowStr(), checkedAt:'' };
+  state.regs.push(rec);
+  saveState();
+  log(v.status === 'wait' ? '新增候补' : '新增报名', id + ' ' + rec.name + ' · ' + rec.count + ' 人 · ' + (v.status === 'wait' ? '候补（名额已满）' : '已报名'));
+  hint.className = 'hint';
+  hint.textContent = v.status === 'wait' ? ('名额已满：已进候补（编号 ' + id + '），有名额时点「转正」') : ('已保存（编号 ' + id + '，' + rec.count + ' 人已计入名额）');
+  $('regName').value = ''; $('regPhone').value = ''; $('regCount').value = '1'; $('regNote').value = ''; $('regConsent').checked = false;
+  renderSignup(); renderRemind(); renderPlan(); renderAbout();
+  toast('已保存 ' + id + ' · ' + rec.name);
+}
+function promote(id){
+  var r = state.regs.filter(function(x){ return x.id === id; })[0];
+  if (!r || r.status !== 'wait') return;
+  if (!canPromote(r, state.regs, state.info.cap)){ toast('剩余名额不足（需 ' + r.count + ' 人），暂不能转正'); return; }
+  r.status = 'ok';
+  saveState();
+  log('候补转正', r.id + ' ' + r.name + ' · ' + r.count + ' 人');
+  renderSignup(); renderRemind(); renderPlan(); renderAbout();
+  toast(r.name + ' 已转正 · ' + r.count + ' 人计入名额');
+}
+function removeReg(id){
+  var idx = -1; state.regs.forEach(function(r, k){ if (r.id === id) idx = k; });
+  if (idx < 0) return;
+  var r = state.regs[idx];
+  state.regs.splice(idx, 1);
+  Object.keys(state.sent).forEach(function(k){ if (k.indexOf(id + '|') === 0) delete state.sent[k]; });
+  saveState();
+  log('删除报名', id + ' ' + r.name + ' · 同时删除其提醒状态');
+  renderSignup(); renderRemind(); renderPlan(); renderAbout();
+  toast('已删除 ' + id + '（' + r.name + '）');
+}
+
+/* ---- ④ 提醒与签到 ---- */
+function renderRemind(){
+  var i = state.info, slots = slotsFor(i);
+  var st = computeStats(state.regs, i.cap);
+  var okRegs = state.regs.filter(function(r){ return r.status === 'ok'; });
+  var total = okRegs.length * 3, sentN = 0;
+  okRegs.forEach(function(r){ slots.forEach(function(s){ if (state.sent[r.id + '|' + s.i]) sentN++; }); });
+  $('remindSlots').innerHTML = slots.map(function(s){
+    var n = 0; okRegs.forEach(function(r){ if (state.sent[r.id + '|' + s.i]) n++; });
+    return '<div class="slot"><div class="t">' + mdhmOf(s.parts) + '</div><div class="l">' + esc(s.label) + ' · ' + esc(s.note) + '</div><div class="d">已发 ' + n + ' / ' + okRegs.length + ' 人</div></div>';
+  }).join('');
+  $('remindStats').innerHTML =
+    statCard(total, '应发条数（每人 3 条）') +
+    statCard(sentN, '已发条数', sentN === total && total > 0 ? 'green' : 'hero') +
+    statCard(total - sentN, '未发条数') +
+    statCard(okRegs.length, '提醒队列（人）') +
+    statCard(st.arrivedPersons + '<small>/ ' + st.expected + '</small>', '已签到 / 应到', 'green');
+  $('remindHint').textContent = '已发 ' + sentN + ' / ' + total + ' · 候补与现场加录不进入提醒队列（候补转正后自动生成）· 状态只存本机';
+  if (!okRegs.length){
+    $('remindTable').innerHTML = '<div class="empty-row">还没有已报名者。到 ③ 报名表登记（或重置样例数据）后，这里会为每位报名者排出 3 条提醒。</div>';
+  } else {
+    var h = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>编号</th><th>姓名 / 人数</th><th>时点</th><th>计划时间</th><th>发送状态</th><th>文案（点击展开）</th></tr></thead><tbody>';
+    okRegs.forEach(function(r){
+      slots.forEach(function(s){
+        var k = r.id + '|' + s.i, t = state.sent[k] || '';
+        h += '<tr><td class="mono">' + esc(r.id) + '</td><td><span class="strong">' + esc(r.name) + '</span> <span class="muted">×' + r.count + '</span></td>' +
+          '<td class="muted">' + esc(s.label) + '</td><td class="mono">' + mdhmOf(s.parts) + '</td>' +
+          '<td><button class="mini' + (t ? ' on' : '') + '" type="button" data-rsend="' + k + '">' + (t ? '已发 ' + esc(t) : '标记已发') + '</button></td>' +
+          '<td><details class="msg"><summary>看文案</summary><div class="remind-msg">' + esc(reminderText(r, s.i, i)) + '</div></details>' +
+          '<button class="mini" type="button" data-rcopy="' + k + '">复制</button></td></tr>';
+      });
+    });
+    h += '</tbody></table></div>';
+    $('remindTable').innerHTML = h;
+  }
+  var cks = state.regs.filter(function(r){ return r.status === 'ok' || r.status === 'walk'; });
+  if (!cks.length){
+    $('checkinList').innerHTML = '<div class="empty-row">还没有可签到的人。</div>';
+  } else {
+    $('checkinList').innerHTML = cks.map(function(r){
+      return '<label class="checkin-row' + (r.checked ? ' ck' : '') + '"><input type="checkbox" data-ck="' + esc(r.id) + '"' + (r.checked ? ' checked' : '') + '>' +
+        '<span><span class="nm">' + esc(r.name) + '</span> <span class="sub">' + esc(r.id) + ' · ' + r.count + ' 人' + (r.note ? ' · ' + esc(r.note) : '') + '</span></span>' +
+        '<span class="cnt">' + (r.checked ? '已到' + (r.checkedAt ? ' ' + esc(r.checkedAt) : '') : '未到') + '</span></label>';
+    }).join('');
+  }
+}
+function toggleSend(key){
+  var p = key.split('|'), id = p[0], si = +p[1];
+  var r = state.regs.filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  var slot = slotsFor(state.info)[si];
+  if (state.sent[key]){ delete state.sent[key]; log('取消提醒已发', id + ' ' + r.name + ' · ' + slot.label); }
+  else { state.sent[key] = nowStr(); log('标记提醒已发', id + ' ' + r.name + ' · ' + slot.label); }
+  saveState(); renderRemind(); renderAbout();
+}
+function copyRemind(key){
+  var p = key.split('|');
+  var r = state.regs.filter(function(x){ return x.id === p[0]; })[0];
+  if (!r) return;
+  copyText(reminderText(r, +p[1], state.info), function(ok){ toast(ok ? ('已复制 ' + r.name + ' 的提醒文案') : '复制未成功：请展开文案手动选中复制'); });
+}
+function markAllSent(){
+  var t = nowStr(), n = 0;
+  state.regs.filter(function(r){ return r.status === 'ok'; }).forEach(function(r){
+    for (var si = 0; si < 3; si++){ var k = r.id + '|' + si; if (!state.sent[k]){ state.sent[k] = t; n++; } }
+  });
+  saveState(); log('全部标记已发', n + ' 条 · 实际发送请人工完成');
+  renderRemind(); renderAbout();
+  toast(n ? ('已标记 ' + n + ' 条为已发；实际发送仍需人工完成') : '没有未发项');
+}
+function downloadIcs(){
+  var i = state.info;
+  saveText(APP.id + '_活动日历_' + i.theme + '_' + i.date + '.ics', buildICS(i), 'text/calendar;charset=utf-8');
+  log('下载 .ics 日历', i.theme + ' · 3 个日历闹钟（开始前 3 天 / 1 天 / 2 小时）');
+  renderAbout(); toast('.ics 已下载：导入手机日历后到点自动响');
+}
+function toggleCheck(id, checked){
+  var r = state.regs.filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  r.checked = !!checked; r.checkedAt = checked ? nowStr() : '';
+  saveState();
+  log(checked ? '签到' : '取消签到', id + ' ' + r.name + ' · ' + r.count + ' 人');
+  renderRemind(); renderSignup(); renderSummarySheet(); renderAbout();
+}
+function addWalk(){
+  var name = String($('walkName').value || '').trim();
+  if (!name){ toast('请填写现场加录的姓名'); $('walkName').focus(); return; }
+  if (name.length > 20) name = name.slice(0, 20);
+  var c = Number($('walkCount').value);
+  if (!(c >= 1 && c <= 5 && Math.floor(c) === c)){ toast('现场加录人数填 1–5 的整数'); return; }
+  var id = nextRegId(state.regs, 'W');
+  var rec = { id:id, name:name, phone:'', count:c, note:'现场加录', status:'walk', consent:true, checked:true, at:nowStr(), checkedAt:nowStr() };
+  state.regs.push(rec);
+  saveState();
+  log('现场加录', id + ' ' + name + ' · ' + c + ' 人 · 已签到');
+  $('walkName').value = ''; $('walkCount').value = '1';
+  renderSignup(); renderRemind(); renderSummarySheet(); renderPlan(); renderAbout();
+  toast('已现场加录 ' + id + ' · ' + name + '（' + c + ' 人，已签到）');
+}
+
+/* ---- ⑤ 活动小结 ---- */
+function readSummaryFields(){
+  var s = state.summary;
+  s.actual = Math.max(0, round2(Number($('sActual').value) || 0));
+  var sc = Number($('sScore').value); s.score = isNaN(sc) ? 0 : Math.max(0, Math.min(5, Math.round(sc * 10) / 10));
+  s.n = Math.max(0, Math.round(Number($('sN').value) || 0));
+  s.highlight = String($('sHighlight').value || '').slice(0, 300);
+  s.improve = String($('sImprove').value || '').slice(0, 300);
+  s.next = String($('sNext').value || '').slice(0, 300);
+}
+function summarySheetHTML(){
+  var i = state.info, s = state.summary, d = summaryData(i, state.regs, state.budget, s), st = d.st;
+  var kpi = [
+    ['应到（人）', String(st.expected)], ['实到（人）', String(st.arrivedPersons)], ['到场率', st.rate + '%'],
+    ['预算合计', money(d.budgetTotal)], ['实际支出', money(d.actual)]
+  ];
+  var bal = d.balance >= 0 ? ('结余 ' + money(d.balance)) : ('超支 ' + money(-d.balance));
+  var h = '<div class="sh-seal">小结</div>';
+  h += '<div class="sh-eyebrow">活动小结 · ' + esc(APP.org) + ' · ' + esc(APP.id) + '</div>';
+  h += '<h2>「' + esc(i.theme) + '」</h2>';
+  h += '<div class="sh-meta">' + esc(dateLine(i)) + ' ' + esc(timeRange(i)) + ' · ' + esc(i.venue) + ' · ' + esc((TYPES[i.type] || {}).name || '') + ' · 样例 / 演示数据</div>';
+  h += '<div class="sh-kpis">' + kpi.map(function(k){ return '<div class="sh-kpi"><div class="v">' + esc(k[1]) + '</div><div class="l">' + esc(k[0]) + '</div></div>'; }).join('') + '</div>';
+  h += '<div class="sh-sec"><h4>报名与到场</h4><p>已报名 ' + st.okOrders + ' 单、共 ' + st.okPersons + ' 人（限额 ' + i.cap + ' 人）；候补 ' + st.waitOrders + ' 单 ' + st.waitPersons + ' 人；现场加录 ' + st.walkOrders + ' 单 ' + st.walkPersons + ' 人；已签到 ' + st.arrivedPersons + ' 人，到场率 ' + st.rate + '%。</p></div>';
+  h += '<div class="sh-sec"><h4>预算与执行</h4><p>预算 ' + money(d.budgetTotal) + '（' + d.items + ' 项示例价），实际支出 ' + money(d.actual) + '，' + bal + '；流程 ' + d.flowN + ' 个环节，现场志愿者 ' + d.vols + ' 名。</p></div>';
+  h += '<div class="sh-sec"><h4>亮点</h4><p>' + (s.highlight ? esc(s.highlight) : '（待填）') + '</p></div>';
+  h += '<div class="sh-sec"><h4>做得不够 / 下次改</h4><p>' + (s.improve ? esc(s.improve) : '（待填）') + '</p></div>';
+  h += '<div class="sh-sec"><h4>下一步</h4><p>' + (s.next ? esc(s.next) : '（待填）') + '</p></div>';
+  h += '<div class="sh-sec"><h4>满意度</h4><p>' + (d.n > 0 ? ('回收 ' + d.n + ' 份，均分 ' + d.score.toFixed(1) + ' / 5。') : '尚未回收满意度问卷。') + '</p></div>';
+  h += '<div class="sh-foot"><span>数据来源：本机报名 / 签到 / 预算记录（同一份数据）</span><span>生成时间 ' + esc(nowStr()) + '</span></div>';
+  return h;
+}
+function renderSummarySheet(){ $('summarySheet').innerHTML = summarySheetHTML(); }
+function renderSummary(){
+  var s = state.summary;
+  $('sActual').value = s.actual; $('sScore').value = s.score; $('sN').value = s.n;
+  $('sHighlight').value = s.highlight; $('sImprove').value = s.improve; $('sNext').value = s.next;
+  renderSummarySheet();
+}
+function summaryMarkdown(){
+  var i = state.info, s = state.summary, d = summaryData(i, state.regs, state.budget, s), st = d.st;
+  var L = [];
+  L.push('# 「' + i.theme + '」活动小结');
+  L.push('');
+  L.push('> ' + APP.org + ' · ' + APP.id + ' · 样例/演示数据');
+  L.push('');
+  L.push('- 活动类型：' + (TYPES[i.type] || {}).name + ' · ' + dateLine(i) + ' ' + timeRange(i) + ' · ' + i.venue);
+  L.push('- 应到 ' + st.expected + ' 人 / 实到 ' + st.arrivedPersons + ' 人 / 到场率 ' + st.rate + '%');
+  L.push('- 报名 ' + st.okOrders + ' 单 ' + st.okPersons + ' 人；候补 ' + st.waitOrders + ' 单 ' + st.waitPersons + ' 人；现场加录 ' + st.walkOrders + ' 单 ' + st.walkPersons + ' 人');
+  L.push('- 预算 ' + money(d.budgetTotal) + '（' + d.items + ' 项）· 实际支出 ' + money(d.actual) + ' · 结余 ' + money(d.balance));
+  L.push('- 流程 ' + d.flowN + ' 个环节 · 现场志愿者 ' + d.vols + ' 名');
+  L.push('- 满意度：' + (d.n > 0 ? (d.score.toFixed(1) + ' / 5（回收 ' + d.n + ' 份）') : '未回收'));
+  L.push('');
+  L.push('## 亮点'); L.push(''); L.push(s.highlight || '（待填）'); L.push('');
+  L.push('## 做得不够 / 下次改'); L.push(''); L.push(s.improve || '（待填）'); L.push('');
+  L.push('## 下一步'); L.push(''); L.push(s.next || '（待填）'); L.push('');
+  L.push('---');
+  L.push('生成时间：' + nowStr() + ' · 数据来自本机报名 / 签到 / 预算记录');
+  return L.join('\n') + '\n';
+}
+
+/* ---- ⑥ 说明与数据 ---- */
+function renderAbout(){
+  var st = computeStats(state.regs, state.info.cap);
+  $('aboutStats').innerHTML =
+    statCard(logs.length, '使用记录（条）') +
+    statCard(state.regs.length, '报名记录（单）', 'green') +
+    statCard('0', '外部请求（离线运行）') +
+    statCard(st.okPersons + '<small>/ ' + state.info.cap + '</small>', '当前报名 / 名额');
+  var rows = logs.slice(0, 40);
+  if (!rows.length){
+    $('logTable').innerHTML = '<div class="empty-row">还没有使用记录。生成、下载、报名、提醒、签到、小结都会记一条（只存本机，最多 200 条）。</div>';
+    return;
+  }
+  $('logTable').innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>时间</th><th>动作</th><th>说明</th></tr></thead><tbody>' +
+    rows.map(function(l){ return '<tr><td class="mono muted">' + esc(l.t) + '</td><td class="strong">' + esc(l.action) + '</td><td>' + esc(l.detail) + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
+}
+
+/* ---- 打印 ---- */
+function buildPlanPrintHTML(){
+  var i = state.info, t = TYPES[i.type] || TYPES.walk;
+  var flow = flowFor(i), tasks = tasksFor(i), roles = rolesFor(i.type, i.cap), mats = materialsFor(i.type, i.cap), risks = risksFor(), kpis = indicatorsFor(i);
+  var tot = budgetSum(state.budget);
+  var h = '<h1>「' + esc(i.theme) + '」活动策划案</h1>';
+  h += '<p class="pmeta">' + esc(APP.org) + ' · ' + esc(t.name) + ' · ' + esc(dateLine(i)) + ' ' + esc(timeRange(i)) + '（' + i.dur + ' 分钟）· ' + esc(i.venue) + ' · 限额 ' + i.cap + ' 人 · ' + esc(feeText(i)) + ' · 样例/演示数据 · ' + esc(APP.id) + '</p>';
+  h += '<p>' + esc(t.lead) + '</p>';
+  h += '<h2>一、流程表（分钟级，合计 ' + i.dur + ' 分钟）</h2><table><tr><th>时段</th><th>时长</th><th>环节</th><th>做什么</th><th>负责</th></tr>';
+  flow.forEach(function(f){ h += '<tr><td>' + f.from + '–' + f.to + '</td><td>' + f.dur + ' 分钟</td><td>' + esc(f.title) + '</td><td>' + esc(f.desc) + '</td><td>' + esc(f.who) + '</td></tr>'; });
+  h += '</table><h2>二、筹备倒排</h2><table><tr><th>日期</th><th>倒排</th><th>要做的事</th><th>产出</th><th>负责</th></tr>';
+  tasks.forEach(function(x){ h += '<tr><td>' + esc(x.date) + '</td><td>' + esc(x.tag) + '</td><td>' + esc(x.what) + '</td><td>' + esc(x.out) + '</td><td>' + esc(x.who) + '</td></tr>'; });
+  h += '</table><h2>三、人员分工</h2><table><tr><th>角色</th><th>人数</th><th>职责</th></tr>';
+  roles.forEach(function(r){ h += '<tr><td>' + esc(r.role) + '</td><td>' + esc(r.n) + '</td><td>' + esc(r.duty) + '</td></tr>'; });
+  h += '</table><h2>四、物料清单</h2><table><tr><th>物料</th><th>数量</th><th>说明</th></tr>';
+  mats.forEach(function(m){ h += '<tr><td>' + esc(m.name) + '</td><td>' + esc(m.qty) + '</td><td>' + esc(m.note) + '</td></tr>'; });
+  h += '</table><h2>五、预算表（示例单价，合计 ' + money(tot) + '）</h2><table><tr><th>项目</th><th>单价（元）</th><th>数量</th><th>小计（元）</th></tr>';
+  state.budget.forEach(function(b){ h += '<tr><td>' + esc(b.name) + '</td><td>' + b.price + '</td><td>' + b.qty + '</td><td>' + round2(b.price * b.qty) + '</td></tr>'; });
+  h += '<tr><td><b>合计</b></td><td></td><td></td><td><b>' + round2(tot) + '</b></td></tr></table>';
+  h += '<h2>六、风险与预案</h2><table><tr><th>风险</th><th>预案</th></tr>';
+  risks.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; });
+  h += '</table><h2>七、效果指标</h2><ul>' + kpis.map(function(k){ return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>';
+  h += '<p class="sign-line">报名信息只用于本活动报名、提醒与签到；本页为样例/演示数据。生成时间 ' + esc(nowStr()) + '</p>';
+  return h;
+}
+function buildRosterPrintHTML(){
+  var i = state.info, st = computeStats(state.regs, i.cap);
+  var rows = state.regs.filter(function(r){ return r.status === 'ok' || r.status === 'walk'; });
+  var h = '<h1>「' + esc(i.theme) + '」签到表</h1>';
+  h += '<p class="pmeta">' + esc(dateLine(i)) + ' ' + esc(timeRange(i)) + ' · ' + esc(i.venue) + ' · 应到 ' + st.expected + ' 人 · 样例/演示数据</p>';
+  h += '<table><tr><th>编号</th><th>姓名</th><th>手机号（脱敏）</th><th>人数</th><th>签到</th><th>签到时间</th><th>备注</th></tr>';
+  rows.forEach(function(r){ h += '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td>' + esc(maskPhone(r.phone)) + '</td><td>' + r.count + '</td><td>' + (r.checked ? '✓' : '☐') + '</td><td>' + esc(r.checkedAt || '') + '</td><td>' + esc(r.note || '') + '</td></tr>'; });
+  h += '</table><p class="sign-line">工作人员签字：____________________　日期：____________　（完整手机号见导出的报名表 CSV）</p>';
+  return h;
+}
+function printSection(kind){
+  var pr = $('printRoot');
+  if (kind === 'plan') pr.innerHTML = buildPlanPrintHTML();
+  else if (kind === 'summary') pr.innerHTML = '<div class="summary-sheet">' + summarySheetHTML() + '</div>';
+  else if (kind === 'roster') pr.innerHTML = buildRosterPrintHTML();
+  window.print();
+}
+
+/* ---- 生成、预设与清空 ---- */
+function renderAll(){
+  renderPlan(); renderPromo(); renderSignup(); renderRemind(); renderSummary(); renderAbout();
+}
+function switchTab(key){
+  if (TAB_KEYS.indexOf(key) < 0) key = 'plan';
+  curTab = key;
+  qsa('#tabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === key); });
+  TAB_KEYS.forEach(function(k){ var p = $('panel-' + k); if (p) p.classList.toggle('on', k === key); });
+}
+function applyPreset(type){
+  if (TYPE_KEYS.indexOf(type) < 0) return;
+  var pal = state.info ? state.info.palette : 'paper';
+  var i = presetInfo(type); i.palette = pal;
+  state.info = i;
+  state.budget = defaultBudget(type, i.cap);
+  saveState(); fillInputs(); syncSide(); renderAll();
+  updateStatus('已套用「' + i.theme + '」· ' + TYPES[type].name + ' · ' + dateShort(i) + ' ' + timeRange(i) + ' · ' + i.cap + ' 人');
+  toast('已套用预设：' + i.theme);
+}
+function doGenerate(){
+  var now = Date.now();
+  if (now - lastGenAt < 400) return;   /* 连点防护：400ms 内只算一次 */
+  lastGenAt = now;
+  var prevCap = state.info.cap;
+  var rawTheme = String($('themeInput').value || '').trim();
+  var msgs = [];
+  var raw = {
+    theme: rawTheme, type: state.info.type,
+    date: $('dateInput').value, time: $('timeInput').value,
+    dur: $('durInput').value, cap: $('capInput').value,
+    venue: $('venueInput').value, fee: $('feeInput').value, cta: $('ctaInput').value,
+    palette: state.info.palette
+  };
+  var ni = normalizeInfo(raw);
+  if (rawTheme.length < 2) msgs.push('主题为空或不足 2 字：已用默认「' + ni.theme + '」');
+  else if (rawTheme.length > 14) msgs.push('主题超过 14 字：已取前 14 字「' + ni.theme + '」');
+  if (ni.cap !== prevCap) state.budget.forEach(function(b){ if (b.kind) b.qty = qtyOfKind(b.kind, ni.cap); });
+  state.info = ni;
+  saveState(); fillInputs(); syncSide(); renderAll();
+  log('生成策划 · 文案 · 海报', ni.theme + ' · ' + TYPES[ni.type].name + ' · ' + ni.date);
+  renderAbout();
+  var st = '已生成 · ' + dateShort(ni) + ' ' + timeRange(ni) + ' · ' + ni.cap + ' 人 · 策划 / 文案 / 海报 已刷新';
+  if (msgs.length) st += ' · ' + msgs.join('；');
+  updateStatus(st);
+  toast(msgs.length ? msgs[0] : '已按新信息生成：策划案 · 3 段文案 · 海报');
+  if (curTab !== 'plan') switchTab('plan');
+  /* 手机上左栏表单很长：生成后自动滚到结果区，省一次手动滑动 */
+  if (window.innerWidth <= 560){
+    var mainEl = document.querySelector('.main');
+    if (mainEl && mainEl.scrollIntoView) mainEl.scrollIntoView({ block:'start' });
+  }
+}
+function clearAllData(){
+  state = emptyState();
+  logs = [];
+  saveState(); saveLogs();
+  fillInputs(); syncSide(); renderAll();
+  updateStatus('已清空本机数据 · 报名 / 签到 / 提醒 / 小结已归零');
+  toast('已清空本机数据（无法恢复）');
+}
+
+/* ---- 事件绑定 ---- */
+function bindEvents(){
+  if (uiBound) return; uiBound = true;
+  $('typeSeg').addEventListener('click', function(e){ var b = e.target.closest('button[data-type]'); if (b) applyPreset(b.getAttribute('data-type')); });
+  $('themeChips').addEventListener('click', function(e){ var b = e.target.closest('button[data-preset]'); if (b) applyPreset(b.getAttribute('data-preset')); });
+  $('paletteSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-pal]'); if (!b) return;
+    state.info.palette = b.getAttribute('data-pal');
+    saveState(); syncSide(); refreshPoster();
+    log('切换海报配色', (PAL_NAMES[state.info.palette] || '') + ' · ' + state.info.theme);
+    renderAbout();
+  });
+  $('genBtn').addEventListener('click', function(){ doGenerate(); });
+  $('posterBtn').addEventListener('click', function(){ doDownloadPoster(1); });
+  $('dlPosterBtn').addEventListener('click', function(){ doDownloadPoster(1); });
+  $('dlPoster2xBtn').addEventListener('click', function(){ doDownloadPoster(2); });
+  $('themeInput').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); doGenerate(); } });
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('button[data-tab]'); if (b) switchTab(b.getAttribute('data-tab')); });
+  qsa('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-copy'), c = copyOf(state.info);
+      var names = { xhs:'小红书文案', pyq:'朋友圈文案', group:'社群接龙' };
+      copyText(c[k], function(ok){ toast(ok ? ('已复制「' + names[k] + '」') : '复制未成功：请手动选中文本复制'); });
+    });
+  });
+  $('copyPlanBtn').addEventListener('click', function(){ copyText(planMarkdown(state.info, state.budget, state.regs, state.summary), function(ok){ toast(ok ? '已复制策划案 Markdown' : '复制未成功：请手动复制'); }); });
+  $('dlPlanBtn').addEventListener('click', function(){
+    var i = state.info;
+    saveText(APP.id + '_策划案_' + i.theme + '_' + i.date + '.md', planMarkdown(i, state.budget, state.regs, state.summary), 'text/markdown;charset=utf-8');
+    log('下载策划案', i.theme + ' · ' + i.date); renderAbout(); toast('策划案 Markdown 已下载');
+  });
+  $('printPlanBtn').addEventListener('click', function(){ printSection('plan'); });
+  $('addBudgetBtn').addEventListener('click', function(){
+    state.budget.push({ name:'新项目', price:0, qty:1, kind:null });
+    saveState(); renderBudget(); renderSummarySheet();
+    var ins = $('budgetTable').querySelectorAll('input[data-bk="name"]');
+    if (ins.length) ins[ins.length - 1].focus();
+    toast('已加一行：填名称、单价、数量');
+  });
+  $('resetBudgetBtn').addEventListener('click', function(){
+    state.budget = defaultBudget(state.info.type, state.info.cap);
+    saveState(); renderBudget(); renderSummarySheet();
+    log('恢复样例预算', state.info.theme); renderAbout(); toast('已恢复样例预算（示例价）');
+  });
+  $('budgetTable').addEventListener('input', onBudgetInput);
+  $('budgetTable').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-bdel]'); if (!b) return;
+    var idx = +b.getAttribute('data-bdel');
+    if (!state.budget[idx]) return;
+    state.budget.splice(idx, 1); saveState(); renderBudget(); renderSummarySheet();
+  });
+  $('regAddBtn').addEventListener('click', addReg);
+  $('showPhoneChk').addEventListener('change', renderSignup);
+  $('signupTable').addEventListener('click', function(e){
+    var p = e.target.closest('button[data-promote]'); if (p){ promote(p.getAttribute('data-promote')); return; }
+    var d = e.target.closest('button[data-del]'); if (d) removeReg(d.getAttribute('data-del'));
+  });
+  $('remindTable').addEventListener('click', function(e){
+    var s = e.target.closest('button[data-rsend]'); if (s){ toggleSend(s.getAttribute('data-rsend')); return; }
+    var c = e.target.closest('button[data-rcopy]'); if (c) copyRemind(c.getAttribute('data-rcopy'));
+  });
+  $('markAllBtn').addEventListener('click', markAllSent);
+  $('dlIcsBtn').addEventListener('click', downloadIcs);
+  $('dlRemindCsvBtn').addEventListener('click', function(){
+    var i = state.info;
+    saveText(APP.id + '_提醒清单_' + i.theme + '_' + i.date + '.csv', csvRemind(i, state.regs, state.sent), 'text/csv;charset=utf-8');
+    log('导出提醒清单 CSV', i.theme); renderAbout(); toast('提醒清单 CSV 已下载');
+  });
+  $('dlSignupCsvBtn').addEventListener('click', function(){
+    var i = state.info;
+    saveText(APP.id + '_报名表_' + i.theme + '_' + i.date + '.csv', csvSignup(i, state.regs), 'text/csv;charset=utf-8');
+    log('导出报名表 CSV', i.theme + ' · ' + state.regs.length + ' 条（仅用于本活动）'); renderAbout();
+    toast('报名表 CSV 已下载（含完整手机号，仅工作人员使用）');
+  });
+  $('printRosterBtn').addEventListener('click', function(){ printSection('roster'); });
+  $('dlCheckinCsvBtn').addEventListener('click', function(){
+    var i = state.info;
+    saveText(APP.id + '_签到表_' + i.theme + '_' + i.date + '.csv', csvCheckin(i, state.regs), 'text/csv;charset=utf-8');
+    log('导出签到表 CSV', i.theme); renderAbout(); toast('签到表 CSV 已下载');
+  });
+  $('checkinList').addEventListener('change', function(e){ var c = e.target.closest('input[data-ck]'); if (c) toggleCheck(c.getAttribute('data-ck'), c.checked); });
+  $('walkAddBtn').addEventListener('click', addWalk);
+  ['sActual','sScore','sN','sHighlight','sImprove','sNext'].forEach(function(id){
+    $(id).addEventListener('input', function(){ readSummaryFields(); saveState(); renderSummarySheet(); });
+  });
+  $('genSummaryBtn').addEventListener('click', function(){
+    readSummaryFields(); saveState();
+    var d = summaryData(state.info, state.regs, state.budget, state.summary);
+    log('生成活动小结', '到场率 ' + d.st.rate + '% · 满意度 ' + (d.n > 0 ? d.score.toFixed(1) : '—') + '（' + d.n + ' 份）');
+    renderSummary(); renderAbout(); toast('小结已按报名 / 签到 / 预算刷新');
+  });
+  $('printSummaryBtn').addEventListener('click', function(){ readSummaryFields(); saveState(); printSection('summary'); });
+  $('dlSummaryMdBtn').addEventListener('click', function(){
+    readSummaryFields(); saveState();
+    var i = state.info;
+    saveText(APP.id + '_小结_' + i.theme + '_' + i.date + '.md', summaryMarkdown(), 'text/markdown;charset=utf-8');
+    log('下载活动小结', i.theme); renderAbout(); toast('活动小结 .md 已下载');
+  });
+  $('logCsvBtn').addEventListener('click', function(){
+    saveText(APP.id + '_使用记录_' + state.info.date + '.csv', csvLogs(), 'text/csv;charset=utf-8');
+    toast('使用记录 CSV 已下载');
+  });
+  $('logClearBtn').addEventListener('click', function(){ logs = []; saveLogs(); renderAbout(); toast('使用记录已清空'); });
+  $('resetDemoBtn').addEventListener('click', function(){
+    state = seedState(); saveState();
+    fillInputs(); syncSide(); renderAll(); updateStatus(stageStatus());
+    log('重置为样例数据', '10 条演示报名 · 16 条已发提醒状态（演示数据）');
+    renderAbout(); toast('已重置为样例数据（演示数据）');
+  });
+  /* 清空是不可恢复动作：两次点击（4 秒内）才执行，防误触 */
+  var clearArmedAt = 0;
+  $('clearAllBtn').addEventListener('click', function(){
+    var now = Date.now();
+    if (now - clearArmedAt > 4000){
+      clearArmedAt = now;
+      $('clearAllBtn').textContent = '再点一次确认清空';
+      toast('再点一次确认：清空本机报名 / 签到 / 提醒 / 小结（不可恢复）');
+      setTimeout(function(){ if (clearArmedAt && Date.now() - clearArmedAt >= 4000){ clearArmedAt = 0; $('clearAllBtn').textContent = '清空本机数据'; } }, 4300);
+      return;
+    }
+    clearArmedAt = 0;
+    $('clearAllBtn').textContent = '清空本机数据';
+    clearAllData();
+  });
+}
+
+/* ---- URL 参数（截图与验收用）---- */
+function applyURLParams(){
+  var q = {};
+  try{
+    location.search.replace(/^[?]/, '').split('&').forEach(function(kv){
+      if (!kv) return;
+      var p = kv.split('=');
+      q[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' '));
+    });
+  }catch(e){ return; }
+  if (q.clean === '1'){ state = emptyState(); logs = []; saveState(); saveLogs(); }
+  if (q.reset === '1'){ state = seedState(); logs = seedLogs(); saveState(); saveLogs(); }
+  if (q.type && TYPE_KEYS.indexOf(q.type) >= 0){
+    var pal = state.info.palette;
+    state.info = presetInfo(q.type); state.info.palette = pal;
+    state.budget = defaultBudget(q.type, state.info.cap);
+    saveState();
+  }
+  if (q.theme){
+    var inf = clone(state.info); inf.theme = q.theme;
+    state.info = normalizeInfo(inf); saveState();
+  }
+  if (q.pal && PALETTES[q.pal]){ state.info.palette = q.pal; saveState(); }
+  var demo = parseInt(q.demo, 10) || 0;
+  if (demo === 7){ state.info = presetInfo('workshop'); state.info.palette = q.pal && PALETTES[q.pal] ? q.pal : state.info.palette; state.budget = defaultBudget('workshop', state.info.cap); saveState(); curTab = 'plan'; }
+  else if (demo === 2) curTab = 'promo';
+  else if (demo === 3) curTab = 'signup';
+  else if (demo === 4) curTab = 'remind';
+  else if (demo === 5) curTab = 'summary';
+  else if (demo === 6) curTab = 'about';
+  if (q.tab && TAB_KEYS.indexOf(q.tab) >= 0) curTab = q.tab;
+}
+
+/* ---- 自测 ---- */
+function selftest(){
+  var checks = [];
+  function ok(name, cond, detail){ checks.push({ name:name, ok:!!cond, detail:detail == null ? '' : String(detail) }); }
+  var i = presetInfo('walk');
+  try{
+    var flow = flowFor(i);
+    ok('flow sum = dur (walk 150)', flow.reduce(function(a, f){ return a + f.dur; }, 0) === 150, flow.map(function(f){ return f.dur; }).join('+'));
+    ok('flow segments 6', flow.length === 6, flow.length);
+    ok('flow contiguity', flow.every(function(f, k){ return k === 0 || flow[k - 1].to === f.from; }), flow[0].from + '–' + flow[flow.length - 1].to);
+    ok('flow last ends at end time', flow[flow.length - 1].to === hmOf(endParts(i)), flow[flow.length - 1].to + ' vs ' + hmOf(endParts(i)));
+    ok('flow workshop = 120', flowFor(presetInfo('workshop')).reduce(function(a, f){ return a + f.dur; }, 0) === 120, '');
+    ok('flow talk = 90', flowFor(presetInfo('talk')).reduce(function(a, f){ return a + f.dur; }, 0) === 90, '');
+    var st = computeStats(seedRegs(), 20);
+    ok('stats okOrders 10', st.okOrders === 10, st.okOrders);
+    ok('stats okPersons 12', st.okPersons === 12, st.okPersons);
+    ok('stats arrived 11', st.arrivedPersons === 11, st.arrivedPersons);
+    ok('stats rate 91.7', st.rate === 91.7, st.rate);
+    ok('stats remaining 8', st.remaining === 8, st.remaining);
+    var v1 = validateReg({ name:'测试', phone:'13900000001', count:1, note:'', consent:false }, seedRegs(), 20);
+    ok('validate consent required', !v1.ok && /仅用于本活动/.test(v1.error), v1.error);
+    var v2 = validateReg({ name:'测试', phone:'12345', count:1, note:'', consent:true }, seedRegs(), 20);
+    ok('validate phone', !v2.ok, v2.error);
+    var v3 = validateReg({ name:'测试', phone:'13800000001', count:1, note:'', consent:true }, seedRegs(), 20);
+    ok('validate duplicate phone', !v3.ok && /已在名单中/.test(v3.error), v3.error);
+    var v4 = validateReg({ name:'测试', phone:'13900000001', count:2, note:'', consent:true }, seedRegs(), 20);
+    ok('validate ok', v4.ok && v4.status === 'ok', JSON.stringify(v4));
+    var v5 = validateReg({ name:'测试', phone:'13900000002', count:2, note:'', consent:true }, seedRegs(), 12);
+    ok('validate wait when full', v5.ok && v5.status === 'wait', JSON.stringify(v5));
+    var sl = slotsFor(i);
+    ok('slots 3', sl.length === 3, sl.map(function(s){ return mdhmOf(s.parts); }).join(' / '));
+    ok('slot times 12-24 10:00 / 12-26 10:00 / 12-27 12:00', mdhmOf(sl[0].parts) === '12-24 10:00' && mdhmOf(sl[1].parts) === '12-26 10:00' && mdhmOf(sl[2].parts) === '12-27 12:00', mdhmOf(sl[0].parts) + ',' + mdhmOf(sl[1].parts) + ',' + mdhmOf(sl[2].parts));
+    var ics = buildICS(i);
+    ok('ics VEVENT', ics.indexOf('BEGIN:VEVENT') >= 0 && ics.indexOf('END:VEVENT') >= 0, '');
+    ok('ics DTSTART/DTEND', ics.indexOf('DTSTART:20261227T060000Z') >= 0 && ics.indexOf('DTEND:20261227T083000Z') >= 0, '');
+    ok('ics 3 VALARM', (ics.match(/BEGIN:VALARM/g) || []).length === 3, (ics.match(/BEGIN:VALARM/g) || []).length);
+    ok('ics triggers', ics.indexOf('TRIGGER:-P3D') >= 0 && ics.indexOf('TRIGGER:-P1D') >= 0 && ics.indexOf('TRIGGER:-PT2H') >= 0, '');
+    ok('ics CRLF', ics.indexOf('\r\n') >= 0 && ics.slice(-2) === '\r\n' && ics.replace(/\r\n/g, '').indexOf('\n') < 0, '');
+    var maxLine = 0; ics.split('\r\n').forEach(function(l){ var b = new TextEncoder().encode(l).length; if (b > maxLine) maxLine = b; });
+    ok('ics lines <= 75 bytes', maxLine <= 75, maxLine);
+    var r = renderPoster(i, 1);
+    ok('poster 1080x1440', r.width === 1080 && r.height === 1440, r.width + 'x' + r.height);
+    ok('poster title >= 8% width', r.titleSize >= 86.4, r.titleSize + 'px');
+    ok('poster title <= 2 lines', r.titleLines <= 2, r.titleLines);
+    var px = r.canvas.getContext('2d').getImageData(0, 0, 1080, 1440).data;
+    var nonBg = 0; for (var k = 0; k < px.length; k += 4 * 977){ if (px[k] !== 244 || px[k + 1] !== 234 || px[k + 2] !== 215) nonBg++; }
+    ok('poster has drawn pixels', nonBg > 10, nonBg);
+    ['workshop', 'talk'].forEach(function(tp){
+      try{ var rr = renderPoster(presetInfo(tp), 1); ok('poster renders ' + tp, rr.width === 1080, rr.titleSize); }
+      catch(e){ ok('poster renders ' + tp, false, e.message); }
+    });
+    try{
+      var ip = presetInfo('walk'); ip.palette = 'night';
+      var rn = renderPoster(ip, 1); ok('poster renders night palette', rn.width === 1080, rn.titleSize);
+      ip.palette = 'celadon'; var rc = renderPoster(ip, 1); ok('poster renders celadon palette', rc.width === 1080, rc.titleSize);
+    }catch(e){ ok('poster renders palettes', false, e.message); }
+    var fname = posterFileName(i, 1);
+    ok('poster filename', /^SAIG24_海报_黎黄陂路·老街慢读会_2026-12-27_paper_1080x1440\.png$/.test(fname), fname);
+    ok('poster filename 2x', /_paper_2160x2880\.png$/.test(posterFileName(i, 2)), posterFileName(i, 2));
+    var c = copyOf(i);
+    ok('copy xhs has theme/cap/fee/tags', c.xhs.indexOf(i.theme) >= 0 && c.xhs.indexOf('名额 20 人') >= 0 && c.xhs.indexOf('#黎黄陂路') >= 0, '');
+    ok('copy group has 接龙', c.group.indexOf('接龙') >= 0, '');
+    var md = planMarkdown(i, state.budget, state.regs, state.summary);
+    ok('plan md 9 sections', ['一、','二、','三、','四、','五、','六、','七、','八、','九、'].every(function(x){ return md.indexOf('## ' + x) >= 0; }), md.length);
+    ok('plan md budget 279', md.indexOf('**279**') >= 0, '');
+    var cs = csvSignup(i, seedRegs());
+    ok('csv signup BOM + comment', cs.charCodeAt(0) === 0xFEFF && cs.indexOf('# 「') === 1, '');
+    ok('csv signup rows 12', cs.trim().split('\r\n').length === 12, cs.trim().split('\r\n').length);
+    var cr = csvRemind(i, seedRegs(), {});
+    ok('csv remind rows 32', cr.trim().split('\r\n').length === 32, cr.trim().split('\r\n').length);
+    ok('budget default 279', Math.abs(budgetSum(defaultBudget('walk', 20)) - 279) < 0.01, budgetSum(defaultBudget('walk', 20)));
+    var d = summaryData(i, seedRegs(), defaultBudget('walk', 20), defaultSummary());
+    ok('summary expected 12 arrived 11 rate 91.7', d.st.expected === 12 && d.st.arrivedPersons === 11 && d.st.rate === 91.7, d.st.rate);
+    ok('summary budget 279 balance 20', d.budgetTotal === 279 && d.balance === 20, d.budgetTotal + '/' + d.balance);
+    var n1 = normalizeInfo({ theme:'', type:'workshop' });
+    ok('normalize empty theme -> default', n1.theme === TYPES.workshop.theme, n1.theme);
+    var n2 = normalizeInfo({ theme:'一二三四五六七八九十一二三四五六七八九十', type:'talk' });
+    ok('normalize long theme -> 14 chars', n2.theme.length === 14, n2.theme.length);
+    var n3 = normalizeInfo({ theme:'测试主题', type:'walk', cap:9999, dur:5 });
+    ok('normalize cap/dur fallback', n3.cap === 20 && n3.dur === 150, n3.cap + '/' + n3.dur);
+    ok('logs array', Array.isArray(logs), logs.length);
+    ok('state object', !!(state && state.info && Array.isArray(state.regs)), '');
+  }catch(e){ ok('selftest sync exception', false, e.message); }
+
+  return exportPosterBlob(i, 1).then(function(blob){
+    return blob.arrayBuffer().then(function(buf){
+      try{
+        var u8 = new Uint8Array(buf), dv = new DataView(buf);
+        ok('png signature', u8[0] === 137 && u8[1] === 80 && u8[2] === 78 && u8[3] === 71, '');
+        var pos = 8, png = { itxt:'' };
+        while (pos < u8.length){
+          var len = dv.getUint32(pos), type = String.fromCharCode(u8[pos + 4], u8[pos + 5], u8[pos + 6], u8[pos + 7]);
+          if (type === 'IHDR'){ png.w = dv.getUint32(pos + 8); png.h = dv.getUint32(pos + 12); }
+          if (type === 'pHYs'){ png.ppu = dv.getUint32(pos + 8); }
+          if (type === 'iTXt'){ png.itxt += new TextDecoder('utf-8').decode(u8.subarray(pos + 8, pos + 8 + len)) + '\n'; }
+          pos += 12 + len;
+        }
+        ok('png 1080x1440', png.w === 1080 && png.h === 1440, png.w + 'x' + png.h);
+        ok('png pHYs 11811', png.ppu === 11811, png.ppu);
+        ok('png iTXt has 程序化排版生成', png.itxt.indexOf('程序化排版生成') >= 0, png.itxt.length);
+        ok('png iTXt Comment notes', png.itxt.indexOf('非 AI 绘画') >= 0 && png.itxt.indexOf('仅用于本活动') >= 0, '');
+        ok('png blob type', blob.type === 'image/png', blob.type);
+        ok('png size sanity', blob.size > 20000, blob.size);
+      }catch(e){ ok('png inspect exception', false, e.message); }
+      return finish();
+    });
+  }).catch(function(e){ ok('selftest exception', false, e && e.message); return finish(); });
+
+  function finish(){
+    var pass = 0; checks.forEach(function(c){ if (c.ok) pass++; });
+    return { checks:checks, pass:pass, fail:checks.length - pass, total:checks.length };
+  }
+}
+
+/* ---- 初始化 ---- */
+function init(){
+  loadState(); loadLogs();
+  applyURLParams();
+  fillInputs(); syncSide(); bindEvents();
+  renderAll(); switchTab(curTab);
+  document.documentElement.setAttribute('data-saig24', 'loading');
+  var finished = false;
+  function done(){
+    if (finished) return; finished = true;
+    fontsReady = true;
+    refreshPoster();
+    updateStatus(stageStatus());
+    document.documentElement.setAttribute('data-saig24', 'ready');
+  }
+  if (document.fonts && document.fonts.load){
+    Promise.all([document.fonts.load('800 40px "B"'), document.fonts.load('700 40px "T"')]).then(done, done);
+    setTimeout(done, 3000);
+    if (document.fonts.ready) document.fonts.ready.then(function(){ try{ refreshPoster(); }catch(e){} });
+  } else {
+    setTimeout(done, 0);
+  }
+}
+
+/* ---- 对外接口（自动化验收用）---- */
+window.SAIG24 = {
+  version: APP.version, APP: APP, TYPES: TYPES, PALETTES: PALETTES, TAB_KEYS: TAB_KEYS.slice(),
+  get state(){ return state; },
+  get logs(){ return logs; },
+  get fontsReady(){ return fontsReady; },
+  get curTab(){ return curTab; },
+  presetInfo: presetInfo, normalizeInfo: normalizeInfo, flowFor: flowFor, tasksFor: tasksFor,
+  rolesFor: rolesFor, materialsFor: materialsFor, indicatorsFor: indicatorsFor,
+  defaultBudget: defaultBudget, budgetSum: budgetSum, computeStats: computeStats,
+  validateReg: validateReg, maskPhone: maskPhone, nextRegId: nextRegId, canPromote: canPromote,
+  slotsFor: slotsFor, reminderText: reminderText, confirmText: confirmText, copyOf: copyOf,
+  summaryData: summaryData, summaryMarkdown: summaryMarkdown, planMarkdown: planMarkdown, buildICS: buildICS,
+  renderPoster: renderPoster, posterMeta: posterMeta, exportPosterBlob: exportPosterBlob, posterFileName: posterFileName,
+  csvSignup: csvSignup, csvCheckin: csvCheckin, csvRemind: csvRemind, csvLogs: csvLogs,
+  renderAll: renderAll, switchTab: switchTab, applyPreset: applyPreset, doGenerate: doGenerate,
+  printSection: printSection, buildPlanPrintHTML: buildPlanPrintHTML, buildRosterPrintHTML: buildRosterPrintHTML, summarySheetHTML: summarySheetHTML,
+  selftest: selftest
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+
+</script>
+</body>
+</html>
