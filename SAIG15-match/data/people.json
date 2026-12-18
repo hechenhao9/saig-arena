@@ -1,0 +1,507 @@
+{
+ "people": [
+  {
+   "id": "u01",
+   "name": "小满",
+   "b": 3,
+   "credit": 630,
+   "persona": "大方、怕麻烦别人",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u02",
+   "name": "林同学",
+   "b": 2,
+   "credit": 630,
+   "persona": "守时、爱做计划",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u03",
+   "name": "陈同学",
+   "b": 3,
+   "credit": 630,
+   "persona": "热心、会算账",
+   "warm": true,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u04",
+   "name": "周同学",
+   "b": 4,
+   "credit": 630,
+   "persona": "慢热、安静",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u05",
+   "name": "何同学",
+   "b": 2,
+   "credit": 630,
+   "persona": "干练、讲效率",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u06",
+   "name": "吴同学",
+   "b": 5,
+   "credit": 630,
+   "persona": "话少、靠谱",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u07",
+   "name": "郑同学",
+   "b": 1,
+   "credit": 784,
+   "persona": "好奇、爱凑热闹",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "奶茶",
+    "取快递"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:40"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u08",
+   "name": "王同学",
+   "b": 6,
+   "credit": 630,
+   "persona": "稳重、讲原则",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u09",
+   "name": "孙同学",
+   "b": 2,
+   "credit": 732,
+   "persona": "爱笑、爽快",
+   "warm": true,
+   "prefs": [
+    "买水",
+    "取快递",
+    "早餐"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "13:20"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u10",
+   "name": "李同学",
+   "b": 3,
+   "credit": 793,
+   "persona": "细心、怕辣",
+   "warm": false,
+   "prefs": [
+    "带饭",
+    "打印",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:20",
+     "13:30"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u11",
+   "name": "赵同学",
+   "b": 4,
+   "credit": 746,
+   "persona": "认真、爱问细节",
+   "warm": false,
+   "prefs": [
+    "打印",
+    "借书",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:10"
+    ],
+    [
+     "12:40",
+     "13:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u12",
+   "name": "钱同学",
+   "b": 1,
+   "credit": 776,
+   "persona": "随和、犹豫慢",
+   "warm": false,
+   "prefs": [
+    "取快递",
+    "奶茶",
+    "水果"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:00"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u13",
+   "name": "冯同学",
+   "b": 7,
+   "credit": 795,
+   "persona": "阳光、爱运动",
+   "warm": true,
+   "prefs": [
+    "买水",
+    "奶茶",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u14",
+   "name": "褚同学",
+   "b": 2,
+   "credit": 715,
+   "persona": "谨慎、守规则",
+   "warm": false,
+   "prefs": [
+    "取快递",
+    "买水"
+   ],
+   "free": [
+    [
+     "11:40",
+     "13:10"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u15",
+   "name": "卫同学",
+   "b": 5,
+   "credit": 778,
+   "persona": "爽朗、直话直说",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "买水",
+    "充电宝"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:05"
+    ],
+    [
+     "12:35",
+     "13:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u16",
+   "name": "蒋同学",
+   "b": 3,
+   "credit": 745,
+   "persona": "温和、好商量",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "早餐",
+    "水果"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u17",
+   "name": "沈同学",
+   "b": 6,
+   "credit": 723,
+   "persona": "内向、打字慢",
+   "warm": false,
+   "prefs": [
+    "取快递",
+    "充电宝"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:00"
+    ]
+   ],
+   "load": 2,
+   "flagged": false
+  },
+  {
+   "id": "u18",
+   "name": "韩同学",
+   "b": 4,
+   "credit": 794,
+   "persona": "幽默、爱聊天",
+   "warm": true,
+   "prefs": [
+    "咖啡",
+    "奶茶",
+    "早餐"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:20"
+    ],
+    [
+     "12:50",
+     "13:30"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u19",
+   "name": "杨同学",
+   "b": 1,
+   "credit": 735,
+   "persona": "稳妥、怕迟到",
+   "warm": false,
+   "prefs": [
+    "买水",
+    "早餐",
+    "取快递"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:20"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u20",
+   "name": "朱同学",
+   "b": 8,
+   "credit": 727,
+   "persona": "干脆、边界感强",
+   "warm": false,
+   "prefs": [
+    "水果",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:15"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u21",
+   "name": "秦同学",
+   "b": 2,
+   "credit": 744,
+   "persona": "热心、爱帮忙",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "买水",
+    "水果",
+    "充电宝"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:40"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u22",
+   "name": "尤同学",
+   "b": 7,
+   "credit": 728,
+   "persona": "慢热、爱记笔记",
+   "warm": false,
+   "prefs": [
+    "借书",
+    "打印"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:50"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u23",
+   "name": "许同学",
+   "b": 3,
+   "credit": 798,
+   "persona": "自律、要提前约",
+   "warm": false,
+   "prefs": [
+    "打印",
+    "借书",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:00"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u24",
+   "name": "吕同学",
+   "b": 5,
+   "credit": 780,
+   "persona": "随性、看心情",
+   "warm": false,
+   "prefs": [
+    "奶茶",
+    "水果",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:10"
+    ],
+    [
+     "12:45",
+     "13:30"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  }
+ ],
+ "buildings": {
+  "1": 0,
+  "2": 120,
+  "3": 220,
+  "4": 320,
+  "5": 440,
+  "6": 520,
+  "7": 640,
+  "8": 760
+ }
+}

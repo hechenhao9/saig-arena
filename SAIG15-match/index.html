@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豚豚派单 · PIG-MATCH v1.0（SAIG #15 · T02 豚豚 A2A）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;background:#f3ead9;color:#2f241a;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2b1c12;color:#f7ecd9;padding:0 16px;height:48px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffb27a,#e06a2c);display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 28px}
+.bt{font-weight:800;font-size:15px;white-space:nowrap;line-height:1.25}
+.bt .ver{font-weight:600;font-size:11px;color:#f0b78a;margin-left:4px}
+.bs{font-size:10.5px;color:#c9b39b;white-space:nowrap;line-height:1.3}
+.pillrow{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;justify-content:flex-end}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:#3a2719;color:#f2d7bb;border:1px solid #5a3d25;white-space:nowrap}
+.pill.ok{background:#1f3a26;border-color:#2f5d3c;color:#bfe6c8}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr) 388px;gap:10px;padding:10px;height:calc(100vh - 48px)}
+.col{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.main{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card{background:#fffdf8;border:1px solid #e9dcc6;border-radius:12px;padding:9px 12px;flex:0 0 auto}
+.card h3{margin:0 0 6px;font-size:12.5px;color:#8a6a4d;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{font-weight:600;color:#b09a82;font-size:11px}
+.hint{font-size:11px;color:#9b866e;line-height:1.5}
+.tabs{display:flex;gap:2px;padding:0 2px;flex:0 0 auto;align-items:center;flex-wrap:wrap}
+.tab{border:0;background:transparent;font:inherit;font-size:12.5px;color:#8a6a4d;font-weight:700;padding:6px 10px;border-bottom:2px solid transparent;cursor:pointer;border-radius:6px 6px 0 0}
+.tab.on{color:#c9561f;border-bottom-color:#d9622b;background:#fff8ec}
+.tab i{font-style:normal;font-size:10.5px;background:#f0e2cb;color:#8a6a4d;border-radius:999px;padding:0 5px;margin-left:2px}
+.pane{display:none;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto;padding-right:2px}
+.pane.on{display:flex}
+.card.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-weight:700;color:#8a6a4d;text-align:left;padding:4px 5px;border-bottom:1px solid #eadfcc;white-space:nowrap;position:sticky;top:0;background:#fffdf8}
+.tbl td{padding:3px 5px;border-bottom:1px solid #f1e7d6;vertical-align:middle}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:#fbf2e6}
+.tbl tr.sel td{background:#fdf1e0}
+.rk{color:#a58a6d;width:22px}
+.who{white-space:nowrap;font-weight:700}
+.sc{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
+.av{width:22px;height:22px;border-radius:50%;background:#f4d8b8;color:#8a4a1c;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:0 0 22px}
+.av.big{width:34px;height:34px;font-size:14px;flex:0 0 34px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tag.bad{background:#fbe0d9;color:#b13a22}
+.tag.ok{background:#e3f1e3;color:#2c6d3f}
+.tag.gray{background:#eee6d8;color:#7a6a57}
+.btn{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #e5d4bd;background:#faf3e6;color:#7a5a3c;border-radius:999px;padding:3px 10px;cursor:pointer}
+.btn.primary{background:#d9622b;border-color:#d9622b;color:#fff}
+.btn:hover{filter:brightness(.97)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #e5d4bd;background:#faf3e6;color:#7a5a3c;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.oh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-radius:8px;padding:6px 8px;background:#fffaf1;color:#2f241a;resize:vertical;line-height:1.5}
+.rq-row{display:flex;gap:6px;align-items:center;padding:4px 4px;border-radius:8px;cursor:pointer;font-size:12px}
+.rq-row:hover{background:#fbf0df}
+.rq-row.sel{background:#fcefe0;outline:1px solid #e8c9a4}
+.rq-id{font-weight:800;color:#c9561f;font-size:11px}
+.rq-nm{font-weight:700}
+.rq-mu{color:#9b866e;font-size:11px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd{padding:5px 0;border-bottom:1px dashed #f0e6d4}
+.rd:last-child{border-bottom:0}
+.rd-h{font-weight:800;font-size:12.5px;color:#c9561f}
+.rd-e{font-size:12px;padding:2px 0 2px 6px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+.rd-e .why{color:#9b866e;font-size:11.5px}
+.bar{height:6px;width:90px;border-radius:3px;background:#f0e2cd;overflow:hidden;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:#d9622b}
+.frow{display:flex;gap:6px;align-items:center;padding:2px 0;font-size:12px}
+.frow b{width:32px;color:#8a6a4d;flex:0 0 32px}
+.frow .fv{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.fnote{font-size:11px;color:#9b866e;line-height:1.45;margin:-1px 0 4px 38px}
+.pc-head{display:flex;align-items:center;gap:8px}
+.pc-name{font-weight:800;font-size:15px}
+.pc-bldg{font-weight:600;font-size:11px;color:#9a8268;margin-left:4px}
+.pc-sub{font-size:11px;color:#9b866e}
+.pc-score{margin-left:auto;text-align:right;font-weight:800;font-size:26px;line-height:1;color:#c9561f}
+.pc-score span{display:block;font-size:10px;color:#a58a6d;font-weight:600;margin-top:2px}
+.pc-badges{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.ev-foot{font-size:11.5px;color:#9b866e;margin-top:4px;border-top:1px dashed #ecdfca;padding-top:4px;line-height:1.55}
+.rf-formula{font-size:12.5px;font-weight:700;background:#faf3e6;border:1px solid #f0e2cd;border-radius:8px;padding:6px 8px;line-height:1.7}
+.rf-ul{margin:2px 0 0;padding-left:16px;font-size:12px;line-height:1.75}
+.rf-ex{font-size:12px;background:#faf3e6;border-radius:8px;padding:5px 8px;line-height:1.6}
+.rf-red{font-size:12px;background:#fff1ec;border:1px solid #f3c8b8;color:#8a3a1c;border-radius:8px;padding:6px 8px;line-height:1.6}
+.ahead{font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}
+.aitem{display:flex;gap:8px;align-items:flex-start;padding:5px 2px;border-bottom:1px dashed #f0e6d4;font-size:12px}
+.aitem b{display:block;font-size:12.5px}
+.aitem i{font-style:normal;color:#9b866e;font-size:11px;display:block;line-height:1.5}
+.aico{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#e3f1e3;color:#2c6d3f;margin-top:2px}
+.aitem.bad .aico{background:#fbe0d9;color:#b13a22}
+@media (max-width:1200px){
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px}
+  .brand .bs{display:none}
+  .pillrow{flex-wrap:wrap;flex:1 1 auto;justify-content:flex-start}
+  .layout{grid-template-columns:minmax(0,1fr);height:auto;padding:10px}
+  .layout>*{min-width:0}
+  body{overflow:auto}
+  .col,.main{overflow:visible}
+  .pane{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🐷</span>
+    <div>
+      <div class="bt">豚豚派单<span class="ver">PIG-MATCH v1.0</span></div>
+      <div class="bs">需求匹配 · 派给最合适的几个豚豚 · SAIG #15 · T02 豚豚 A2A</div>
+    </div>
+  </div>
+  <div class="pillrow">
+    <span class="pill">演示数据 · 24 位虚构同学</span>
+    <span class="pill">可派单 17 位（#14 信用分）</span>
+    <span class="pill ok">每轮最多 3 个豚豚</span>
+    <span class="pill">虚拟积分 PIG · 沙盒</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="col">
+    <div class="card">
+      <h3>现场发求助 <span class="mut">一两句原话就行</span></h3>
+      <textarea id="ask-text" rows="3" placeholder="例：帮带一杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 积分"></textarea>
+      <div class="chips" style="margin-top:6px">
+        <button class="btn primary" onclick="submitAsk()">拆解并派单</button>
+        <button class="btn" onclick="fillAsk()">填个示例</button>
+      </div>
+      <div id="ask-hint" class="hint" style="margin-top:5px">说得越全越好：要什么 / 送到哪 / 几点前 / 跑腿费。没说到的用默认值，会在提示里标明。</div>
+    </div>
+    <div class="card">
+      <h3>排序四因子 <span class="mut">权重合计 100</span></h3>
+      <div id="w-brief"></div>
+      <div class="hint" style="margin-top:4px">排序高的先问；每次最多问 3 个豚豚，都婉拒就下一轮从没问过的人里再取 3 个。</div>
+    </div>
+    <div class="card grow">
+      <h3>求助列表 <span class="mut" id="req-sum"></span></h3>
+      <div id="req-list"></div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="dispatch">派单 <i>逐轮</i></button>
+      <button class="tab" data-tab="rank">候选排序 <i>17</i></button>
+      <button class="tab" data-tab="rows">10 条复盘 <i>10</i></button>
+      <button class="tab" data-tab="rules">规则说明</button>
+      <button class="tab" data-tab="audit">审计自检 <i>10</i></button>
+    </div>
+    <div class="pane on" id="pane-dispatch">
+      <div class="card" id="d-req"></div>
+      <div class="card" id="d-ctrl"></div>
+      <div class="card grow" id="d-log"></div>
+    </div>
+    <div class="pane" id="pane-rank">
+      <div class="card" id="rank-head"></div>
+      <div class="card grow" id="rank-wrap"></div>
+    </div>
+    <div class="pane" id="pane-rows">
+      <div class="card" id="rows-head"></div>
+      <div class="card grow" id="rows-wrap"></div>
+    </div>
+    <div class="pane" id="pane-rules">
+      <div class="card grow" id="rules-body"></div>
+    </div>
+    <div class="pane" id="pane-audit">
+      <div class="card grow" id="audit-body"></div>
+    </div>
+  </section>
+
+  <aside class="col">
+    <div class="card" id="right-req"></div>
+    <div class="card" id="right-person"></div>
+    <div class="card" id="right-round"></div>
+    <div class="card grow" id="right-replies"></div>
+  </aside>
+</div>
+
+<pre id="state-probe" style="display:none"></pre>
+<pre id="js-errors" style="display:none"></pre>
+
+<script type="application/json" id="data-people">{
+ "people": [
+  {
+   "id": "u01",
+   "name": "小满",
+   "b": 3,
+   "credit": 630,
+   "persona": "大方、怕麻烦别人",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u02",
+   "name": "林同学",
+   "b": 2,
+   "credit": 630,
+   "persona": "守时、爱做计划",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u03",
+   "name": "陈同学",
+   "b": 3,
+   "credit": 630,
+   "persona": "热心、会算账",
+   "warm": true,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u04",
+   "name": "周同学",
+   "b": 4,
+   "credit": 630,
+   "persona": "慢热、安静",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u05",
+   "name": "何同学",
+   "b": 2,
+   "credit": 630,
+   "persona": "干练、讲效率",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u06",
+   "name": "吴同学",
+   "b": 5,
+   "credit": 630,
+   "persona": "话少、靠谱",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u07",
+   "name": "郑同学",
+   "b": 1,
+   "credit": 784,
+   "persona": "好奇、爱凑热闹",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "奶茶",
+    "取快递"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:40"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u08",
+   "name": "王同学",
+   "b": 6,
+   "credit": 630,
+   "persona": "稳重、讲原则",
+   "warm": false,
+   "prefs": [],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": true
+  },
+  {
+   "id": "u09",
+   "name": "孙同学",
+   "b": 2,
+   "credit": 732,
+   "persona": "爱笑、爽快",
+   "warm": true,
+   "prefs": [
+    "买水",
+    "取快递",
+    "早餐"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "13:20"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u10",
+   "name": "李同学",
+   "b": 3,
+   "credit": 793,
+   "persona": "细心、怕辣",
+   "warm": false,
+   "prefs": [
+    "带饭",
+    "打印",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:20",
+     "13:30"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u11",
+   "name": "赵同学",
+   "b": 4,
+   "credit": 746,
+   "persona": "认真、爱问细节",
+   "warm": false,
+   "prefs": [
+    "打印",
+    "借书",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:10"
+    ],
+    [
+     "12:40",
+     "13:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u12",
+   "name": "钱同学",
+   "b": 1,
+   "credit": 776,
+   "persona": "随和、犹豫慢",
+   "warm": false,
+   "prefs": [
+    "取快递",
+    "奶茶",
+    "水果"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:00"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u13",
+   "name": "冯同学",
+   "b": 7,
+   "credit": 795,
+   "persona": "阳光、爱运动",
+   "warm": true,
+   "prefs": [
+    "买水",
+    "奶茶",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u14",
+   "name": "褚同学",
+   "b": 2,
+   "credit": 715,
+   "persona": "谨慎、守规则",
+   "warm": false,
+   "prefs": [
+    "取快递",
+    "买水"
+   ],
+   "free": [
+    [
+     "11:40",
+     "13:10"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u15",
+   "name": "卫同学",
+   "b": 5,
+   "credit": 778,
+   "persona": "爽朗、直话直说",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "买水",
+    "充电宝"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:05"
+    ],
+    [
+     "12:35",
+     "13:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u16",
+   "name": "蒋同学",
+   "b": 3,
+   "credit": 745,
+   "persona": "温和、好商量",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "早餐",
+    "水果"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:30"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u17",
+   "name": "沈同学",
+   "b": 6,
+   "credit": 723,
+   "persona": "内向、打字慢",
+   "warm": false,
+   "prefs": [
+    "取快递",
+    "充电宝"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:00"
+    ]
+   ],
+   "load": 2,
+   "flagged": false
+  },
+  {
+   "id": "u18",
+   "name": "韩同学",
+   "b": 4,
+   "credit": 794,
+   "persona": "幽默、爱聊天",
+   "warm": true,
+   "prefs": [
+    "咖啡",
+    "奶茶",
+    "早餐"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:20"
+    ],
+    [
+     "12:50",
+     "13:30"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u19",
+   "name": "杨同学",
+   "b": 1,
+   "credit": 735,
+   "persona": "稳妥、怕迟到",
+   "warm": false,
+   "prefs": [
+    "买水",
+    "早餐",
+    "取快递"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:20"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u20",
+   "name": "朱同学",
+   "b": 8,
+   "credit": 727,
+   "persona": "干脆、边界感强",
+   "warm": false,
+   "prefs": [
+    "水果",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:15"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u21",
+   "name": "秦同学",
+   "b": 2,
+   "credit": 744,
+   "persona": "热心、爱帮忙",
+   "warm": true,
+   "prefs": [
+    "带饭",
+    "买水",
+    "水果",
+    "充电宝"
+   ],
+   "free": [
+    [
+     "11:30",
+     "13:40"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  },
+  {
+   "id": "u22",
+   "name": "尤同学",
+   "b": 7,
+   "credit": 728,
+   "persona": "慢热、爱记笔记",
+   "warm": false,
+   "prefs": [
+    "借书",
+    "打印"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:50"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u23",
+   "name": "许同学",
+   "b": 3,
+   "credit": 798,
+   "persona": "自律、要提前约",
+   "warm": false,
+   "prefs": [
+    "打印",
+    "借书",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:00"
+    ]
+   ],
+   "load": 0,
+   "flagged": false
+  },
+  {
+   "id": "u24",
+   "name": "吕同学",
+   "b": 5,
+   "credit": 780,
+   "persona": "随性、看心情",
+   "warm": false,
+   "prefs": [
+    "奶茶",
+    "水果",
+    "咖啡"
+   ],
+   "free": [
+    [
+     "11:30",
+     "12:10"
+    ],
+    [
+     "12:45",
+     "13:30"
+    ]
+   ],
+   "load": 1,
+   "flagged": false
+  }
+ ],
+ "buildings": {
+  "1": 0,
+  "2": 120,
+  "3": 220,
+  "4": 320,
+  "5": 440,
+  "6": 520,
+  "7": 640,
+  "8": 760
+ }
+}</script>
+<script type="application/json" id="data-requests">{
+ "requests": [
+  {
+   "id": "r_01",
+   "text": "帮带一份番茄牛腩饭（食堂二楼），送到 3 号楼一楼门厅，12:00 前，跑腿费 6 积分。",
+   "item": "带饭",
+   "pickup": "食堂（1 号楼旁）",
+   "pk": 60,
+   "to": 3,
+   "deadline": "12:00",
+   "fee": 6
+  },
+  {
+   "id": "r_02",
+   "text": "帮我买两瓶矿泉水，送到 5 号楼楼下，12:05 前，跑腿费 4 积分。",
+   "item": "买水",
+   "pickup": "校内超市（3 号楼旁）",
+   "pk": 240,
+   "to": 5,
+   "deadline": "12:05",
+   "fee": 4
+  },
+  {
+   "id": "r_03",
+   "text": "菜鸟驿站有一个快递，帮我取到 2 号楼门口，12:10 前，跑腿费 5 积分。",
+   "item": "取快递",
+   "pickup": "菜鸟驿站（2 号楼旁）",
+   "pk": 100,
+   "to": 2,
+   "deadline": "12:10",
+   "fee": 5
+  },
+  {
+   "id": "r_04",
+   "text": "帮我去图书馆打印店打论文 20 页，送到 4 号楼 201，12:15 前，跑腿费 7 积分。",
+   "item": "打印",
+   "pickup": "图书馆打印店",
+   "pk": 400,
+   "to": 4,
+   "deadline": "12:15",
+   "fee": 7
+  },
+  {
+   "id": "r_05",
+   "text": "南门奶茶店一杯少糖的柠檬茶，送到 3 号楼，12:00 前，跑腿费 6 积分。",
+   "item": "奶茶",
+   "pickup": "南门奶茶店",
+   "pk": 800,
+   "to": 3,
+   "deadline": "12:00",
+   "fee": 6
+  },
+  {
+   "id": "r_06",
+   "text": "帮我借一个充电宝，送到 6 号楼楼下，12:20 前，跑腿费 5 积分。",
+   "item": "充电宝",
+   "pickup": "校内超市（3 号楼旁）",
+   "pk": 240,
+   "to": 6,
+   "deadline": "12:20",
+   "fee": 5
+  },
+  {
+   "id": "r_07",
+   "text": "帮我带一份包子豆浆（早餐铺），送到 1 号楼门口，12:30 前，跑腿费 4 积分。",
+   "item": "早餐",
+   "pickup": "早餐铺（1 号楼旁）",
+   "pk": 60,
+   "to": 1,
+   "deadline": "12:30",
+   "fee": 4
+  },
+  {
+   "id": "r_08",
+   "text": "帮我去图书馆前台借《算法导论》，送到 7 号楼，12:20 前，跑腿费 8 积分。",
+   "item": "借书",
+   "pickup": "图书馆前台",
+   "pk": 400,
+   "to": 7,
+   "deadline": "12:20",
+   "fee": 8
+  },
+  {
+   "id": "r_09",
+   "text": "帮我在南门水果店买一盒草莓，送到 4 号楼门口，12:25 前，跑腿费 9 积分。",
+   "item": "水果",
+   "pickup": "水果店（南门）",
+   "pk": 800,
+   "to": 4,
+   "deadline": "12:25",
+   "fee": 9
+  },
+  {
+   "id": "r_10",
+   "text": "帮我带一杯冰美式（教学楼咖啡店），送到 7 号楼，12:15 前，跑腿费 7 积分。",
+   "item": "咖啡",
+   "pickup": "咖啡店（教学楼）",
+   "pk": 400,
+   "to": 7,
+   "deadline": "12:15",
+   "fee": 7
+  }
+ ]
+}</script>
+<script type="application/json" id="data-config">{
+ "version": "pig-match-v1",
+ "now": "11:50",
+ "weights": {
+  "dist": 40,
+  "free": 25,
+  "willing": 20,
+  "credit": 15
+ },
+ "maxPerRound": 3,
+ "distSpan": 900,
+ "creditBase": 600,
+ "creditSpan": 200,
+ "acceptThreshold": 0.75,
+ "w": {
+  "base": 0.3,
+  "pref": 0.3,
+  "fee8": 0.15,
+  "fee6": 0.1,
+  "fee5": 0.05,
+  "load0": 0.15,
+  "load1": 0.05,
+  "warm": 0.1
+ },
+ "buildings": {
+  "1": 0,
+  "2": 120,
+  "3": 220,
+  "4": 320,
+  "5": 440,
+  "6": 520,
+  "7": 640,
+  "8": 760
+ }
+}</script>
+
+<script>
+(function(){
+  'use strict';
+  var PL = [], RQ = [], CFG = null, BLDG = {};
+  var E = {tab:'dispatch', cur:'r_01', sel:null, reqs:[], xseq:0, audit:null};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function f1(x){ return (Math.round(x*10)/10).toFixed(1); }
+  function pct1(x){ return (Math.round(x*1000)/10).toFixed(1)+'%'; }
+
+  /* ---------- 数据 ---------- */
+  function loadData(){
+    var pj = JSON.parse($('data-people').textContent);
+    PL = pj.people; BLDG = pj.buildings;
+    RQ = JSON.parse($('data-requests').textContent).requests;
+    CFG = JSON.parse($('data-config').textContent);
+  }
+  function toMin(s){ var a=String(s).split(':'); return (+a[0])*60+(+a[1]); }
+  function freeCover(p,r){
+    var a=toMin(CFG.now), b=toMin(r.deadline); if(b<=a) return 0;
+    var ov=0;
+    for(var i=0;i<p.free.length;i++){ var lo=Math.max(a,toMin(p.free[i][0])), hi=Math.min(b,toMin(p.free[i][1])); if(hi>lo) ov+=hi-lo; }
+    return Math.min(1, ov/(b-a));
+  }
+  function distOf(p,r){ var bp=BLDG[String(p.b)]; return Math.abs(bp-r.pk)+Math.abs(r.pk-BLDG[String(r.to)]); }
+  function wvOf(p,r){
+    var w=CFG.w, v=w.base;
+    if(p.prefs.indexOf(r.item)>=0) v+=w.pref;
+    v += r.fee>=8 ? w.fee8 : r.fee>=6 ? w.fee6 : r.fee>=5 ? w.fee5 : 0;
+    v += p.load===0 ? w.load0 : p.load===1 ? w.load1 : 0;
+    if(p.warm) v+=w.warm;
+    return Math.max(0, Math.min(1, v));
+  }
+  function scoreOf(p,r){
+    var W=CFG.weights;
+    var dist=distOf(p,r);
+    var dS=W.dist*Math.max(0,Math.min(1,1-dist/CFG.distSpan));
+    var cover=freeCover(p,r);
+    var fS=W.free*cover;
+    var wv=wvOf(p,r);
+    var wS=W.willing*wv;
+    var cS=W.credit*Math.max(0,Math.min(1,(p.credit-CFG.creditBase)/CFG.creditSpan));
+    return {total:dS+fS+wS+cS, dist:dist, cover:cover, wv:wv, dS:dS, fS:fS, wS:wS, cS:cS, accept:(cover>=1 && wv>=CFG.acceptThreshold)};
+  }
+  function visible(){ return PL.filter(function(p){return !p.flagged;}); }
+  function pById(id){ for(var i=0;i<PL.length;i++) if(PL[i].id===id) return PL[i]; return null; }
+  function rankList(r){
+    var askedIds={}; r.asked.forEach(function(a){askedIds[a.id]=1;});
+    return visible().map(function(p){ return {p:p, s:scoreOf(p,r), asked:!!askedIds[p.id]}; })
+      .sort(function(a,b){ return (b.s.total-a.s.total) || (a.s.dist-b.s.dist) || (b.p.credit-a.p.credit) || (a.p.id<b.p.id?-1:1); });
+  }
+  function whyDecline(p,r){
+    var s=scoreOf(p,r);
+    if(s.cover<1) return '这个点我有事（有空：'+p.free.map(function(f){return f[0]+'–'+f[1];}).join('、')+'）';
+    if(s.wv<CFG.acceptThreshold){
+      if(p.prefs.indexOf(r.item)<0) return '这类单我平时不接（常接：'+(p.prefs.join('、')||'无')+'）';
+      if(p.load>=2) return '今天已经接了 '+p.load+' 单，跑不动了';
+      return '意愿不高（跑腿费 '+r.fee+' 分，今天已接 '+p.load+' 单）';
+    }
+    return '';
+  }
+
+  /* ---------- 运行时求助 ---------- */
+  function mkReq(r){ return {id:r.id,text:r.text,item:r.item,pickup:r.pickup,pk:r.pk,to:r.to,deadline:r.deadline,fee:r.fee,round:0,asked:[],log:[],status:'open',acceptedBy:null,acceptRound:null}; }
+  function freshReqs(){ return RQ.map(mkReq); }
+  function curReq(){ for(var i=0;i<E.reqs.length;i++) if(E.reqs[i].id===E.cur) return E.reqs[i]; return E.reqs[0]; }
+  function reqById(id){ for(var i=0;i<E.reqs.length;i++) if(E.reqs[i].id===id) return E.reqs[i]; return null; }
+
+  function doRound(r){
+    if(r.status==='accepted' || r.status==='exhausted') return false;
+    var ranked = rankList(r);
+    var unasked = ranked.filter(function(x){ return !x.asked; });
+    if(!unasked.length){ r.status='exhausted'; return false; }
+    var batch = unasked.slice(0, CFG.maxPerRound);
+    r.round++;
+    var entries=[], winner=null;
+    batch.forEach(function(x){
+      var acc = x.s.accept;
+      var e={id:x.p.id,name:x.p.name,total:+f1(x.s.total),reply:'decline',why:''};
+      if(acc && !winner){ winner=x.p.id; e.reply='accept'; e.why='意愿 '+Math.round(x.s.wv*100)+'%（≥ '+Math.round(CFG.acceptThreshold*100)+'%）· 全时段有空'; }
+      else if(acc){ e.reply='accept2'; e.why='也愿意接（按排名让给前面）'; }
+      else { e.why=whyDecline(x.p,r); }
+      entries.push(e);
+      r.asked.push({id:x.p.id, round:r.round, reply:e.reply, why:e.why, score:e.total});
+    });
+    r.log.push({round:r.round, size:entries.length, entries:entries, winner:winner});
+    if(winner){ r.status='accepted'; r.acceptedBy=winner; r.acceptRound=r.round; }
+    else { r.status = (visible().length - r.asked.length) > 0 ? 'waiting' : 'exhausted'; }
+    return true;
+  }
+  function runToEnd(r){ var g=0; while(r.status!=='accepted' && r.status!=='exhausted' && g++<30){ doRound(r); } return r; }
+  function statsOf(rs){
+    var acc=0,sum=0,maxR=0,maxPer=0;
+    rs.forEach(function(r){ if(r.status==='accepted'){ acc++; sum+=r.acceptRound; if(r.acceptRound>maxR) maxR=r.acceptRound; } r.log.forEach(function(L){ if(L.size>maxPer) maxPer=L.size; }); });
+    return {rows:rs.length, accepted:acc, avg: acc? sum/acc : 0, maxR:maxR, maxPer:maxPer};
+  }
+  function simAll(){ var rs=RQ.map(function(r){ return runToEnd(mkReq(r)); }); return {rows:rs, st:statsOf(rs)}; }
+  function curStats(){ return statsOf(E.reqs.filter(function(r){ return r.id.indexOf('r_')===0; })); }
+
+  /* ---------- 现场解析 ---------- */
+  var PICKUP = {'带饭':['食堂（1 号楼旁）',60],'买水':['校内超市（3 号楼旁）',240],'取快递':['菜鸟驿站（2 号楼旁）',100],'打印':['图书馆打印店',400],'奶茶':['南门奶茶店',800],'充电宝':['校内超市（3 号楼旁）',240],'早餐':['早餐铺（1 号楼旁）',60],'借书':['图书馆前台',400],'水果':['水果店（南门）',800],'咖啡':['咖啡店（教学楼）',400]};
+  var ITEM_KEYS = [['奶茶','奶茶'],['柠檬茶','奶茶'],['咖啡','咖啡'],['美式','咖啡'],['拿铁','咖啡'],['打印','打印'],['快递','取快递'],['包裹','取快递'],['充电宝','充电宝'],['早餐','早餐'],['包子','早餐'],['豆浆','早餐'],['水果','水果'],['草莓','水果'],['苹果','水果'],['香蕉','水果'],['《','借书'],['借书','借书'],['书','借书'],['矿泉水','买水'],['买水','买水'],['水','买水'],['麻辣烫','带饭'],['牛腩','带饭'],['鸡腿','带饭'],['带饭','带饭'],['饭','带饭'],['面','带饭']];
+  function parseAsk(text){
+    var t=String(text||'').replace(/\s+/g,' ').trim();
+    var out={text:t, item:'带饭', to:3, deadline:'12:05', fee:5, guess:{}};
+    var it=null;
+    for(var i=0;i<ITEM_KEYS.length;i++){ if(t.indexOf(ITEM_KEYS[i][0])>=0){ it=ITEM_KEYS[i][1]; break; } }
+    if(it) out.item=it; else out.guess.item=true;
+    var bm=t.match(/([1-8])\s*号\s*楼/);
+    if(bm) out.to=+bm[1]; else out.guess.to=true;
+    var tm=t.match(/(\d{1,2})\s*[:：]\s*(\d{2})/);
+    if(tm){ out.deadline=(tm[1].length<2?('0'+tm[1]):tm[1])+':'+tm[2]; }
+    else { var dm=t.match(/(\d{1,2})\s*点\s*(半)?/); if(dm){ out.deadline=(dm[1].length<2?('0'+dm[1]):dm[1])+':'+(dm[2]?'30':'00'); } else out.guess.deadline=true; }
+    var fm=t.match(/跑腿费\s*(\d+)/)||t.match(/(\d+)\s*(?:积分|元|块)/);
+    if(fm) out.fee=Math.max(1,Math.min(50,+fm[1])); else out.guess.fee=true;
+    if(toMin(out.deadline)<=toMin(CFG.now)){ out.deadline='12:05'; out.guess.deadline=true; }
+    var pu=PICKUP[out.item]; out.pickup=pu[0]; out.pk=pu[1];
+    return out;
+  }
+  function fillAsk(){ $('ask-text').value='帮我带一杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 积分'; }
+  function submitAsk(){
+    var el=$('ask-text'); var t=(el.value||'').trim();
+    if(!t){ $('ask-hint').textContent='先写一句求助（例：帮带一杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 积分）。'; el.focus(); return; }
+    var p=parseAsk(t);
+    var id='x_'+('0'+(++E.xseq)).slice(-2);
+    var rr=mkReq({id:id,text:p.text,item:p.item,pickup:p.pickup,pk:p.pk,to:p.to,deadline:p.deadline,fee:p.fee});
+    E.reqs.push(rr); E.cur=id; E.sel=null; E.tab='dispatch';
+    var g=[]; var names={item:'要什么',to:'送到哪',deadline:'几点前',fee:'跑腿费'};
+    for(var k in p.guess){ if(p.guess[k]) g.push(names[k]); }
+    $('ask-hint').textContent='已拆解：'+p.item+' · 送到 '+p.to+' 号楼 · '+p.deadline+' 前 · 跑腿费 '+p.fee+' 积分'+(g.length?('（'+g.join('、')+' 用了默认值）'):'');
+    el.value='';
+    applyTabs(); renderAll();
+  }
+
+  /* ---------- 渲染：左栏 ---------- */
+  function renderLeft(){
+    var W=CFG.weights;
+    var rows=[['距离',W.dist,'路线米数：楼栋 → 取货点 → 送达楼栋，900 米封顶'],['空闲',W.free,'现在到截止，有空时段的占比'],['意愿',W.willing,'常接 · 跑腿费档 · 今日负载 · 热心性格'],['信用',W.credit,'#14 信用分（600–800 映射到 0–15）']];
+    $('w-brief').innerHTML = rows.map(function(x){
+      return '<div class="frow"><b>'+x[0]+'</b><span class="bar"><i style="width:'+Math.round(x[1]/40*100)+'%"></i></span><span class="fv">'+x[1]+'</span></div><div class="fnote" style="margin-left:0">'+x[2]+'</div>';
+    }).join('');
+    var st=curStats();
+    $('req-sum').textContent = st.accepted+' / 10 已接';
+    var h='';
+    E.reqs.forEach(function(r){
+      var stx=stOf(r);
+      h+='<div class="rq-row'+(r.id===E.cur?' sel':'')+'" onclick="gotoReq(\''+r.id+'\')"><span class="rq-id">'+esc(r.id)+'</span><span class="rq-nm">'+esc(r.item)+'</span><span class="rq-mu">'+r.to+' 号楼 · '+esc(r.deadline)+' · '+r.fee+' 分</span><span class="tag '+stx.c+'">'+esc(stx.short)+'</span></div>';
+    });
+    $('req-list').innerHTML=h;
+  }
+  function stOf(r){
+    if(r.status==='accepted'){ var n=(pById(r.acceptedBy)||{}).name||''; return {t:'已接单 · '+n+'（第 '+r.acceptRound+' 轮）', c:'ok', short:'✓'+n}; }
+    if(r.status==='waiting') return {t:'第 '+r.round+' 轮都婉拒 · 待扩大', c:'bad', short:'待扩大'};
+    if(r.status==='exhausted') return {t:'17 位问完，没人接', c:'bad', short:'无人接'};
+    return {t:'未派单', c:'gray', short:'未派'};
+  }
+
+  /* ---------- 渲染：派单 tab ---------- */
+  function renderDispatch(){
+    var r=curReq(); var stx=stOf(r);
+    $('d-req').innerHTML='<div class="oh"><span class="tag gray">'+esc(r.id)+'</span><span class="tag gray">'+esc(r.item)+'</span><span class="tag '+stx.c+'">'+esc(stx.t)+'</span></div>'
+      +'<div style="font-size:13px;font-weight:700;margin-top:5px;line-height:1.55">'+esc(r.text)+'</div>'
+      +'<div class="chips" style="margin-top:6px"><span class="chip">要什么：'+esc(r.item)+'</span><span class="chip">送到：'+r.to+' 号楼</span><span class="chip">几点前：'+esc(r.deadline)+'</span><span class="chip">跑腿费：'+r.fee+' 积分</span></div>';
+    var un=visible().length - r.asked.length;
+    var h='<h3>轮次控制 <span class="mut">每轮最多 '+CFG.maxPerRound+' 人 · 还有 '+un+' 位没问过</span></h3>';
+    h+='<div class="hint">排序高的先问：每次只问不超过 '+CFG.maxPerRound+' 位；都婉拒 → 下一轮从没问过的人里再取 '+CFG.maxPerRound+' 位（扩大一圈），绝不群发。</div>';
+    h+='<div class="chips" style="margin-top:6px">';
+    if(r.status==='open'||r.status==='waiting'){
+      h+='<button class="btn primary" onclick="askRound()">'+(r.status==='open'?'发第 1 轮 · 问不超过 3 个豚豚':'下一轮 · 扩大（再问 3 个）')+'</button>';
+      h+='<button class="btn" onclick="runCur()">▶ 一键跑完这单</button>';
+    } else if(r.status==='accepted'){
+      h+='<span class="tag ok">已接单 · '+esc((pById(r.acceptedBy)||{}).name)+' · 第 '+r.acceptRound+' 轮</span>';
+      h+='<button class="btn" onclick="nextReq()">换下一单 →</button>';
+    } else {
+      h+='<span class="tag bad">17 位问完，没人接</span>';
+    }
+    if(r.round>0) h+='<button class="btn" onclick="resetCur()">⟲ 重置本单</button>';
+    h+='</div>';
+    $('d-ctrl').innerHTML=h;
+    var lg='<h3>轮次记录 <span class="mut">'+(r.round?('已问 '+r.asked.length+' 人 · '+r.round+' 轮'):'还没发过')+'</span></h3>';
+    if(!r.log.length) lg+='<div class="hint">还没人收到求助。点「发第 1 轮」——只问排在最前面的 3 位豚豚，不会群发。</div>';
+    r.log.forEach(function(L){
+      var win = L.winner ? ('已有人接单：'+(pById(L.winner)||{}).name) : '都婉拒，可扩大一轮';
+      lg+='<div class="rd"><div class="rd-h">第 '+L.round+' 轮 · 问了 '+L.size+' 人 · '+esc(win)+'</div>';
+      L.entries.forEach(function(e){
+        lg+='<div class="rd-e"><b>'+esc(e.name)+'</b><span class="mut">'+f1(e.total)+' 分</span><span class="tag '+(e.reply==='accept'?'ok':e.reply==='accept2'?'gray':'bad')+'">'+(e.reply==='accept'?'接单 ✓':e.reply==='accept2'?'也愿意':'婉拒')+'</span><span class="why">'+esc(e.why)+'</span></div>';
+      });
+      lg+='</div>';
+    });
+    $('d-log').innerHTML=lg;
+  }
+
+  /* ---------- 渲染：候选排序 tab ---------- */
+  function shortWhy(p,r,s){
+    var b=[];
+    b.push('距 '+s.dist+'m');
+    b.push(s.cover>=1?'时段全空':('有空 '+Math.round(s.cover*100)+'%'));
+    b.push(p.prefs.indexOf(r.item)>=0?('爱接'+r.item):('不常接'+r.item));
+    b.push('信用 '+p.credit);
+    return b.join(' · ');
+  }
+  function renderRank(){
+    var r=curReq();
+    $('rank-head').innerHTML='<div class="oh"><span class="tag gray">'+esc(r.id)+'</span><b>'+esc(r.item)+' · 送到 '+r.to+' 号楼 · 截止 '+esc(r.deadline)+' · '+r.fee+' 积分</b><span class="mut">点左栏可换一条求助</span></div>'
+      +'<div class="hint">排序分 = 距离 40 + 空闲 25 + 意愿 20 + 信用 15（满分 100）。同分先比路线米数（近的在前），再比信用分，再比编号。点任意一行，右栏列出 4 条理由。</div>';
+    var rk=rankList(r);
+    var h='<table class="tbl"><thead><tr><th>#</th><th>豚豚</th><th>楼</th><th>距离</th><th>空闲</th><th>意愿</th><th>信用</th><th>总分</th><th>状态</th><th>为什么排这里</th></tr></thead><tbody>';
+    rk.forEach(function(x,i){
+      var a=null;
+      for(var k=0;k<r.asked.length;k++) if(r.asked[k].id===x.p.id) a=r.asked[k];
+      var stx=a? (a.reply==='accept'?'已问·接单':a.reply==='accept2'?'已问·也愿意':'已问·婉拒') : '未问';
+      var tc=a? (a.reply==='decline'?'bad':a.reply==='accept2'?'gray':'ok') : 'gray';
+      h+='<tr class="click'+(E.sel===x.p.id?' sel':'')+'" onclick="selectPerson(\''+x.p.id+'\')">'
+        +'<td class="rk">'+(i+1)+'</td>'
+        +'<td class="who"><span class="av">'+esc(x.p.name.charAt(0))+'</span> '+esc(x.p.name)+'</td>'
+        +'<td>'+x.p.b+'</td>'
+        +'<td class="mono">'+f1(x.s.dS)+'</td><td class="mono">'+f1(x.s.fS)+'</td><td class="mono">'+f1(x.s.wS)+'</td><td class="mono">'+f1(x.s.cS)+'</td>'
+        +'<td class="sc">'+f1(x.s.total)+'</td>'
+        +'<td><span class="tag '+tc+'">'+stx+'</span></td>'
+        +'<td class="mut">'+esc(shortWhy(x.p,r,x.s))+'</td></tr>';
+    });
+    h+='</tbody></table>';
+    $('rank-wrap').innerHTML=h;
+  }
+
+  /* ---------- 渲染：10 条复盘 tab ---------- */
+  function renderRows(){
+    var st=curStats();
+    var h='<div class="oh"><b>10 条求助：'+(st.accepted?(st.avg.toFixed(2)+' 轮'):'未全量跑')+'平均有人接</b>'
+      +'<span class="tag '+(st.accepted===10?'ok':'gray')+'">'+st.accepted+' / 10 已接</span>'
+      +'<span class="tag gray">最大一轮 '+st.maxPer+' 人（上限 '+CFG.maxPerRound+'）</span>'
+      +'<span class="tag gray">最慢 '+st.maxR+' 轮</span>'
+      +'<button class="btn primary" onclick="runAll()">▶ 一键跑 10 条</button>'
+      +'<button class="btn" onclick="resetAll()">⟲ 重置 10 条</button></div>'
+      +'<div class="hint">口径：轮次从第 1 批 3 人开始数，到有人接单为止；平均轮次 = 各单轮次之和 ÷ 已接单数。点任意一行跳到那一单的派单现场。</div>';
+    $('rows-head').innerHTML=h;
+    var rows=E.reqs.filter(function(r){ return r.id.indexOf('r_')===0; });
+    var t='<table class="tbl"><thead><tr><th>求助</th><th>拆解</th><th>每轮人数</th><th>轮次</th><th>接单豚豚</th><th>状态</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var stx=stOf(r);
+      var who=r.acceptedBy ? (pById(r.acceptedBy)||{}).name : '—';
+      var sz=r.log.map(function(L){return L.size;}).join(' + ')||'—';
+      t+='<tr class="click" onclick="gotoReq(\''+r.id+'\')"><td><b>'+esc(r.id)+'</b> <span class="mut">'+esc(r.item)+'</span></td>'
+        +'<td class="mut">'+r.to+' 号楼 · '+esc(r.deadline)+' · '+r.fee+' 分</td>'
+        +'<td class="mono">'+sz+'</td>'
+        +'<td class="mono">'+(r.acceptRound?('第 '+r.acceptRound+' 轮'):'—')+'</td>'
+        +'<td>'+esc(who)+'</td>'
+        +'<td><span class="tag '+stx.c+'">'+esc(stx.short)+'</span></td></tr>';
+    });
+    t+='</tbody></table>';
+    $('rows-wrap').innerHTML=t;
+  }
+
+  /* ---------- 渲染：规则说明 tab ---------- */
+  function renderRules(){
+    var W=CFG.weights;
+    var h='<h3>信用之外，这次看的是「这单该问谁」 <span class="mut">pig-match-v1 · 公开规则，一页</span></h3>';
+    h+='<div class="rf-formula">总分 = '+W.dist+' × 距离分 + '+W.free+' × 空闲分 + '+W.willing+' × 意愿分 + '+W.credit+' × 信用分（四项相加 = 100 分，高者先问）</div>';
+    h+='<div class="hint">所有分数都从同一份公开参数（data/config.json）算出来；页面上每一行的 4 个分项相加都等于总分。</div>';
+    h+='<div class="rf-ul"><b>① 距离分（0–'+W.dist+'）</b> = '+W.dist+' × (1 − 路线米数 ÷ '+CFG.distSpan+')，下限 0。路线 = 跑腿同学楼栋 → 取货点 → 送达楼栋；楼栋坐标：1 号楼 0m、2 号楼 120m、3 号楼 220m、4 号楼 320m、5 号楼 440m、6 号楼 520m、7 号楼 640m、8 号楼 760m。</div>';
+    h+='<div class="rf-ul"><b>② 空闲分（0–'+W.free+'）</b> = '+W.free+' × 覆盖比：从 '+CFG.now+' 到截止时间，跑腿同学「有空」的时段占多少。覆盖比不到 1（有课时段撞上）的人不会接这单。</div>';
+    h+='<div class="rf-ul"><b>③ 意愿分（0–'+W.willing+'）</b> = '+W.willing+' × w；w = '+CFG.w.base+' 基础 + '+CFG.w.pref+' 常接这类单 + 跑腿费档（≥8 加 '+CFG.w.fee8+' / ≥6 加 '+CFG.w.fee6+' / ≥5 加 '+CFG.w.fee5+'）+ 今日负载（没接加 '+CFG.w.load0+' / 接了 1 单加 '+CFG.w.load1+'）+ 热心性格加 '+CFG.w.warm+'。w ≥ '+CFG.acceptThreshold+' 且全时段有空才会接单，否则婉拒并给出理由。</div>';
+    h+='<div class="rf-ul"><b>④ 信用分（0–'+W.credit+'）</b> = '+W.credit+' × (信用分 − 600) ÷ 200（截断 0–15）。信用分取自 #14 互评与信用规则；7 位刷分嫌疑（u01–u06、u08，信用分 630）直接不进入候选池，不会被派单。</div>';
+    h+='<div class="rf-ul"><b>轮次机制：每次最多问 '+CFG.maxPerRound+' 个豚豚。</b>按总分从高到低排队；第 1 轮只问前 3 位；3 位都婉拒 → 第 2 轮从没问过的人里再取 3 位（「扩大一圈」）；最多问完 17 位。绝不群发、不会重复问同一个人。</div>';
+    h+='<div class="rf-ul"><b>并列时：</b>先比路线米数（近者在前），再比信用分（高者在前），再比编号（小者在前）。</div>';
+    h+='<div class="rf-ex"><b>算例（r_01 · 带饭 → 3 号楼 · 12:00 前 · 6 分）：</b>郑同学 距离 '+f1(scoreOf(pById('u07'), curReq()).dS)+' + 空闲 '+f1(scoreOf(pById('u07'), curReq()).fS)+' + 意愿 '+f1(scoreOf(pById('u07'), curReq()).wS)+' + 信用 '+f1(scoreOf(pById('u07'), curReq()).cS)+' = '+f1(scoreOf(pById('u07'), curReq()).total)+'（第 1 轮第 1 位被问，接单）。</div>';
+    h+='<div class="rf-red"><b>红线：</b>24 位同学、17 条可派单信用分、10 条求助全部为虚构演示数据，不含任何真实学生信息；虚拟积分 PIG 仅演示，不接真实支付。</div>';
+    $('rules-body').innerHTML=h;
+  }
+
+  /* ---------- 右栏 ---------- */
+  function frow(label,val,max,text){
+    return '<div class="frow"><b>'+label+'</b><span class="bar"><i style="width:'+Math.round(Math.max(0,Math.min(1,val/max))*100)+'%"></i></span><span class="fv">'+f1(val)+' / '+max+'</span></div><div class="fnote">'+text+'</div>';
+  }
+  function renderRight(){
+    var r=curReq(), stx=stOf(r);
+    $('right-req').innerHTML='<h3>当前求助 <span class="mut">'+esc(r.id)+'</span></h3>'
+      +'<div class="oh"><span class="tag gray">'+esc(r.item)+'</span><span class="tag '+stx.c+'">'+esc(stx.t)+'</span></div>'
+      +'<div style="font-size:12.5px;font-weight:700;margin-top:5px;line-height:1.5">'+esc(r.text)+'</div>'
+      +'<div class="chips" style="margin-top:6px"><span class="chip">送到 '+r.to+' 号楼</span><span class="chip">截止 '+esc(r.deadline)+'</span><span class="chip">跑腿费 '+r.fee+' 积分</span></div>';
+    // person
+    var rk=rankList(r);
+    var pi=-1;
+    if(E.sel){ for(var i=0;i<rk.length;i++) if(rk[i].p.id===E.sel) pi=i; }
+    if(pi<0) pi=0;
+    var x=rk[pi], p=x.p, s=x.s;
+    var match=p.prefs.indexOf(r.item)>=0;
+    var h='<h3>选中豚豚 · 排序理由 <span class="mut">第 '+(pi+1)+' 名 / 17</span></h3>';
+    h+='<div class="pc-head"><span class="av big">'+esc(p.name.charAt(0))+'</span><div><div class="pc-name">'+esc(p.name)+'<span class="pc-bldg">'+p.b+' 号楼</span></div><div class="pc-sub">'+esc(p.persona)+' · 今日已接 '+p.load+' 单</div></div><div class="pc-score">'+f1(s.total)+'<span>总分 / 100</span></div></div>';
+    h+='<div class="pc-badges"><span class="tag gray">常接：'+esc(p.prefs.join('、'))+'</span><span class="tag ok">信用分 '+p.credit+'</span><span class="tag '+(s.accept?'ok':'bad')+'">'+(s.accept?'这单会接':'这单不会接')+'</span></div>';
+    h+='<div style="margin-top:6px">';
+    h+=frow('距离',s.dS,CFG.weights.dist,'路线 '+p.b+' 号楼 → '+esc(r.pickup)+' → '+r.to+' 号楼，约 '+s.dist+' 米；得分 = '+CFG.weights.dist+' × (1 − '+s.dist+' ÷ '+CFG.distSpan+')。');
+    h+=frow('空闲',s.fS,CFG.weights.free,'有空时段：'+p.free.map(function(f){return f[0]+'–'+f[1];}).join('、')+'；从 '+CFG.now+' 到 '+r.deadline+' 的覆盖 '+pct1(s.cover)+'。');
+    h+=frow('意愿',s.wS,CFG.weights.willing,'w = '+s.wv.toFixed(2)+'：常接'+(match?'含':'不含')+'「'+r.item+'」· 跑腿费 '+r.fee+' 分 · 今日已接 '+p.load+' 单'+(p.warm?' · '+p.persona:'')+'；≥ '+CFG.acceptThreshold+' 才接。');
+    h+=frow('信用',s.cS,CFG.weights.credit,'信用分 '+p.credit+'（来自 #14），得分 = '+CFG.weights.credit+' × ('+p.credit+' − 600) ÷ 200。');
+    h+='</div>';
+    h+='<div class="ev-foot">第 '+(pi+1)+' 名：'+f1(s.dS)+' + '+f1(s.fS)+' + '+f1(s.wS)+' + '+f1(s.cS)+' = <b>'+f1(s.total)+'</b>。'+(s.accept?'这个人愿意接（意愿 '+pct1(s.wv)+' ≥ '+pct1(CFG.acceptThreshold)+'，全时段有空），轮到 TA 这一批时会被问。':'这单不会接：'+esc(whyDecline(p,r))+'。')+'</div>';
+    $('right-person').innerHTML=h;
+    // round asked
+    var h2='<h3>本轮问了谁 <span class="mut">'+(r.round?('第 '+r.round+' 轮'):'还没发')+'</span></h3>';
+    if(!r.round) h2+='<div class="hint">还没发。点「发第 1 轮」，只问排序最前的 3 位。</div>';
+    else {
+      var L=r.log[r.log.length-1];
+      L.entries.forEach(function(e){
+        h2+='<div class="rd-e"><b>'+esc(e.name)+'</b><span class="mut">'+f1(e.total)+' 分</span><span class="tag '+(e.reply==='accept'?'ok':e.reply==='accept2'?'gray':'bad')+'">'+(e.reply==='accept'?'接单 ✓':e.reply==='accept2'?'也愿意':'婉拒')+'</span><span class="why">'+esc(e.why)+'</span></div>';
+      });
+    }
+    $('right-round').innerHTML=h2;
+    // replies
+    var h3='<h3>最新答复 <span class="mut">按轮次倒序</span></h3>';
+    var any=false;
+    for(var j=r.log.length-1;j>=0;j--){
+      var L2=r.log[j];
+      L2.entries.forEach(function(e){
+        any=true;
+        h3+='<div class="rd-e"><span class="mut">第 '+L2.round+' 轮</span><b>'+esc(e.name)+'</b><span class="tag '+(e.reply==='accept'?'ok':e.reply==='accept2'?'gray':'bad')+'">'+(e.reply==='accept'?'接单':e.reply==='accept2'?'也愿意':'婉拒')+'</span><span class="why">'+esc(e.why)+'</span></div>';
+      });
+    }
+    if(!any) h3+='<div class="hint">点「发第 1 轮」后，这里按时间列每位豚豚的答复（接单 / 婉拒 + 理由）。</div>';
+    $('right-replies').innerHTML=h3;
+  }
+
+  /* ---------- 审计 ---------- */
+  function parseSelfTests(){
+    var a=parseAsk('帮带一份番茄牛腩饭，送到 3 号楼，12:00 前，跑腿费 6 积分');
+    var b=parseAsk('去菜鸟驿站取个快递，送到 2 号楼门口，12:10 前，跑腿费 5 积分');
+    var c=parseAsk('帮我带杯奶茶');
+    return {a:a,b:b,c:c};
+  }
+  function runAudit(){
+    var vis=visible(); var flagged=PL.filter(function(p){return p.flagged;});
+    var sim=simAll(); var st=sim.st;
+    var items=[];
+    var ok1 = PL.length===24 && vis.length===17 && flagged.length===7 && PL.every(function(p){return p.b>=1&&p.b<=8&&p.credit>=0&&p.credit<=1000;});
+    items.push({t:'数据合法：24 位虚构同学 = 17 可派 + 7 排除（来自 #14 信用规则）', d:'实测：'+PL.length+' 位 · 可派 '+vis.length+' · 排除 '+flagged.length+'（'+flagged.map(function(p){return p.id;}).join(',')+'）· 楼栋 1–8 · 信用分 630–798', ok:ok1});
+    var ws=CFG.weights.dist+CFG.weights.free+CFG.weights.willing+CFG.weights.credit;
+    items.push({t:'四因子权重相加 = 100（距离 '+CFG.weights.dist+' + 空闲 '+CFG.weights.free+' + 意愿 '+CFG.weights.willing+' + 信用 '+CFG.weights.credit+'）', d:'实测：'+CFG.weights.dist+' + '+CFG.weights.free+' + '+CFG.weights.willing+' + '+CFG.weights.credit+' = '+ws, ok:ws===100});
+    items.push({t:'每轮不超过 3 人（10 条求助实跑，最大一轮人数 ≤ 3）', d:'实测：最大一轮 '+st.maxPer+' 人 · 上限 '+CFG.maxPerRound+' 人', ok: st.maxPer===CFG.maxPerRound});
+    items.push({t:'10 条求助全部有人接，平均不超过 3 轮', d:'实测：'+st.accepted+' / '+st.rows+' 有人接 · 平均 '+st.avg.toFixed(2)+' 轮 · 最慢 '+st.maxR+' 轮', ok: st.accepted===RQ.length && st.avg<=3});
+    var inv=0;
+    RQ.forEach(function(rr){ var rk=rankList(mkReq(rr)); for(var i=1;i<rk.length;i++){ if(rk[i].s.total > rk[i-1].s.total + 1e-9) inv++; } });
+    items.push({t:'排序无逆序：每条求助 17 位候选按总分降序排列', d:'实测：10 条 × 17 位 = 170 个位置，逆序 '+inv+' 处', ok: inv===0});
+    var dif=0, cnt=0;
+    RQ.forEach(function(rr){ vis.forEach(function(p){ var s=scoreOf(p,rr); cnt++; if(Math.abs((s.dS+s.fS+s.wS+s.cS)-s.total)>1e-9) dif++; }); });
+    items.push({t:'分项相加 = 总分（10 条 × 17 位逐人验算）', d:'实测：'+cnt+' 人次，差异 '+dif+' 处', ok: dif===0});
+    var bad=0;
+    sim.rows.forEach(function(r){ r.asked.forEach(function(a){ if(flagged.some(function(f){return f.id===a.id;})) bad++; }); });
+    items.push({t:'刷分嫌疑 7 位（u01–u06、u08）不被派单', d:'实测：10 条求助被问 '+sim.rows.reduce(function(n,r){return n+r.asked.length;},0)+' 人次，其中刷分嫌疑 '+bad+' 次', ok: bad===0});
+    var pt=parseSelfTests();
+    var ok8 = pt.a.item==='带饭'&&pt.a.to===3&&pt.a.deadline==='12:00'&&pt.a.fee===6
+        && pt.b.item==='取快递'&&pt.b.to===2&&pt.b.deadline==='12:10'&&pt.b.fee===5
+        && pt.c.item==='奶茶'&&pt.c.guess.to===true&&pt.c.guess.deadline===true&&pt.c.guess.fee===true;
+    items.push({t:'现场拆解：3 条样例（带饭 / 取快递 / 只说「带杯奶茶」→ 缺的项走默认并标出）', d:'实测：'+pt.a.item+' '+pt.a.to+'号楼 '+pt.a.deadline+' '+pt.a.fee+' 分；'+pt.b.item+' '+pt.b.to+'号楼 '+pt.b.deadline+' '+pt.b.fee+' 分；'+pt.c.item+'（默认 '+pt.c.to+'号楼 '+pt.c.deadline+' '+pt.c.fee+' 分）', ok:ok8});
+    var dup=0;
+    sim.rows.forEach(function(r){ var seen={}; r.asked.forEach(function(a){ if(seen[a.id]) dup++; seen[a.id]=1; }); });
+    items.push({t:'同一单不会重复问同一位豚豚（17 位问完即止）', d:'实测：10 条 asked 合计 '+sim.rows.reduce(function(n,r){return n+r.asked.length;},0)+' 人次，重复 '+dup+' 次', ok: dup===0});
+    var txt=document.body.innerText||'';
+    var phones=(txt.match(/(^|\D)1[3-9]\d{9}(\D|$)/g)||[]).length;
+    var links=(txt.match(/https?:\/\//g)||[]).length;
+    items.push({t:'红线：24 位虚构同学，不含真实学生信息；页面无手机号、无外链', d:'实测：虚构同学 '+PL.length+' 位 · 页面 11 位手机号 '+phones+' 个 · 外链 '+links+' 个', ok: (PL.length===24 && phones===0 && links===0)});
+    var ok=0; items.forEach(function(it){ if(it.ok) ok++; });
+    return {ok:ok, total:items.length, items:items};
+  }
+  function renderAuditView(){
+    var a=E.audit||runAudit();
+    var h='<div class="ahead">自检结果：'+a.ok+' / '+a.total+' 通过 <button class="btn" onclick="doAudit()">重新运行</button></div>';
+    a.items.forEach(function(it,i){
+      h+='<div class="aitem'+(it.ok?'':' bad')+'"><div class="aico">'+(it.ok?'✓':'!')+'</div><div><b>'+(i+1)+'. '+esc(it.t)+'</b><i>'+esc(it.d)+'</i></div></div>';
+    });
+    h+='<div class="hint" style="margin-top:6px">闸门（引擎里硬编码，不靠自觉）</div>'
+      +'<div class="rf-ul">'
+      +'<li>排序分只有这一条：'+CFG.weights.dist+' × 距离 + '+CFG.weights.free+' × 空闲 + '+CFG.weights.willing+' × 意愿 + '+CFG.weights.credit+' × 信用，总和 100。</li>'
+      +'<li>每轮最多问 '+CFG.maxPerRound+' 人（硬上限），从没问过的人里按总分取前 3；不会重复问。</li>'
+      +'<li>接单条件：意愿 w ≥ '+CFG.acceptThreshold+' 且 ' + CFG.now + '–截止 全时段有空；否则婉拒并给出理由。</li>'
+      +'<li>7 位刷分嫌疑（#14）不进候选池；同分比距离 → 信用 → 编号。</li>'
+      +'<li>所有分数都由 data/config.json 同一份参数算出，页面和 tools/match_lib.mjs 外部复算同源同参。</li>'
+      +'</div>';
+    $('audit-body').innerHTML=h;
+  }
+
+  /* ---------- 交互 ---------- */
+  function applyTabs(){
+    var tabs=document.querySelectorAll('#tabs .tab');
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute('data-tab')===E.tab;
+      tabs[i].className='tab'+(on?' on':'');
+    }
+    var panes=['dispatch','rank','rows','rules','audit'];
+    panes.forEach(function(p){ $('pane-'+p).className='pane'+(p===E.tab?' on':''); });
+  }
+  function switchTab(t){ E.tab=t; applyTabs(); renderAll(); }
+  function gotoReq(id){ E.cur=id; E.sel=null; E.tab='dispatch'; applyTabs(); renderAll(); }
+  function selectPerson(id){ E.sel=id; renderAll(); }
+  function askRound(){ var r=curReq(); doRound(r); renderAll(); }
+  function runCur(){ var r=curReq(); runToEnd(r); renderAll(); }
+  function resetCur(){
+    var r=curReq(); if(r.id.indexOf('r_')===0){ var fresh=mkReq(RQ.filter(function(q){return q.id===r.id;})[0]); var i=E.reqs.indexOf(r); E.reqs[i]=fresh; }
+    else { var i2=E.reqs.indexOf(r); E.reqs.splice(i2,1); E.cur='r_01'; }
+    E.sel=null; renderAll();
+  }
+  function nextReq(){
+    var ids=RQ.map(function(q){return q.id;}); var i=ids.indexOf(E.cur);
+    gotoReq(ids[(i+1)%ids.length]);
+  }
+  function resetAll(){ E.reqs=freshReqs(); E.xseq=0; E.cur='r_01'; E.sel=null; E.tab='dispatch'; applyTabs(); renderAll(); }
+  function runAll(){ E.reqs=freshReqs(); E.reqs.forEach(function(r){ runToEnd(r); }); E.tab='rows'; applyTabs(); renderAll(); }
+  function doAudit(){ E.audit=runAudit(); E.tab='audit'; applyTabs(); renderAll(); }
+
+  function writeProbe(){
+    try{
+      var r=curReq(); var st=curStats();
+      var obj={tab:E.tab, cur:E.cur, sel:E.sel, round:r.round, status:r.status, acceptRound:r.acceptRound, acceptedBy:r.acceptedBy,
+        asked:r.asked.length, rounds:r.log.length,
+        reqs:E.reqs.map(function(x){ return {id:x.id,status:x.status,round:x.round,acceptRound:x.acceptRound,acceptedBy:x.acceptedBy,asked:x.asked.length}; }),
+        stats:{total:st.rows, accepted:st.accepted, avg:Math.round(st.avg*100)/100, maxRound:st.maxR, maxPerRound:st.maxPer},
+        audit:{ok:(E.audit||{}).ok||0,total:(E.audit||{}).total||0},
+        vw:window.innerWidth, dw:document.documentElement.scrollWidth};
+      $('state-probe').textContent=JSON.stringify(obj);
+    }catch(e){ $('js-errors').textContent += 'probe:'+e.message+'\n'; }
+  }
+  function renderAll(){
+    renderLeft();
+    if(E.tab==='dispatch') renderDispatch();
+    else if(E.tab==='rank') renderRank();
+    else if(E.tab==='rows') renderRows();
+    else if(E.tab==='rules') renderRules();
+    else if(E.tab==='audit') renderAuditView();
+    renderRight();
+    writeProbe();
+  }
+
+  /* ---------- 预置状态 ---------- */
+  function req(id){ for(var i=0;i<E.reqs.length;i++) if(E.reqs[i].id===id) return E.reqs[i]; return null; }
+  function runDemo(n){
+    n=+n||0;
+    if(n===2){ doRound(req('r_01')); E.cur='r_01'; E.tab='dispatch'; }
+    else if(n===3){ doRound(req('r_08')); E.cur='r_08'; E.tab='dispatch'; }
+    else if(n===4){ doRound(req('r_08')); doRound(req('r_08')); E.cur='r_08'; E.tab='dispatch'; }
+    else if(n===5){ doRound(req('r_09')); doRound(req('r_09')); E.cur='r_09'; E.tab='dispatch'; }
+    else if(n===6){ E.tab='rank'; E.cur='r_01'; }
+    else if(n===7){ doRound(req('r_08')); doRound(req('r_08')); E.tab='rank'; E.cur='r_08'; E.sel='u22'; }
+    else if(n===8){ E.reqs.forEach(runToEnd); E.tab='rows'; }
+    else if(n===9){ E.tab='rules'; }
+    else if(n===10){ E.reqs.forEach(runToEnd); E.tab='audit'; }
+    else if(n===11){ doRound(req('r_10')); E.cur='r_10'; E.tab='dispatch'; }
+    else if(n===12){ doRound(req('r_02')); doRound(req('r_02')); E.cur='r_02'; E.tab='dispatch'; }
+  }
+
+  /* ---------- 启动 ---------- */
+  function qs(){
+    var q={};
+    var p=new URLSearchParams(location.search);
+    p.forEach(function(v,k){ q[k]=v; });
+    return q;
+  }
+  function boot(){
+    try{
+      loadData();
+      E.reqs=freshReqs();
+      var q=qs();
+      if(q.tab) E.tab=q.tab;
+      if(q.cur) E.cur=q.cur;
+      if(q.demo) runDemo(q.demo);
+      E.audit=runAudit();
+      applyTabs();
+      renderAll();
+      if(q.ask){ $('ask-text').value=q.ask; submitAsk(); }
+      document.getElementById('tabs').addEventListener('click', function(ev){
+        var t=ev.target; while(t && t!==this && !(t.getAttribute && t.getAttribute('data-tab'))) t=t.parentNode;
+        if(t && t!==this && t.getAttribute) switchTab(t.getAttribute('data-tab'));
+      });
+      $('ask-text').addEventListener('keydown', function(ev){ if(ev.key==='Enter' && (ev.ctrlKey||ev.metaKey)) submitAsk(); });
+    }catch(e){ $('js-errors').textContent += (e && e.stack ? e.stack : e) + '\n'; }
+  }
+  window.addEventListener('error', function(ev){
+    var p=document.getElementById('js-errors'); if(p) p.textContent += (ev.message||'error')+(ev.lineno?(' @'+ev.lineno):'')+'\n';
+  });
+  window.PIGMATCH = { state:function(){return E;}, parseAsk:parseAsk, rankList:rankList, runAudit:runAudit, doRound:doRound, runAll:runAll, simAll:simAll };
+  window.gotoReq=gotoReq; window.selectPerson=selectPerson; window.askRound=askRound; window.runCur=runCur; window.resetCur=resetCur;
+  window.nextReq=nextReq; window.resetAll=resetAll; window.runAll=runAll; window.doAudit=doAudit; window.submitAsk=submitAsk; window.fillAsk=fillAsk; window.switchTab=switchTab;
+  boot();
+})();
+</script>
+</body>
+</html>
