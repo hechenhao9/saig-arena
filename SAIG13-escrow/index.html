@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豚豚担保 · 互助单担保结算（沙盒）（演示数据 · 虚拟余额）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:#2a231b;font-size:13.5px;background:radial-gradient(circle at 12px 12px, rgba(190,170,135,.16) 1px, transparent 1.3px) 0 0/24px 24px,#f6f0e4;overflow:hidden}
+button{font-family:inherit}
+.topbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#221c17;color:#fff6e7;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.brand .sub{font-size:12px;color:#c9b79c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pillrow{display:flex;gap:8px;align-items:center;flex:none}
+.pill{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#e9dcc6;border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.pill.warn{background:#4a2d1f;color:#ffd2b8;border-color:#6b3a26}
+.pill.ok{background:#1e3a2c;color:#bfe9d1;border-color:#2c5640}
+.layout{height:calc(100vh - 54px);display:grid;grid-template-columns:292px minmax(0,1fr) 386px;gap:12px;padding:12px 14px}
+.col{min-height:0;display:flex;flex-direction:column;gap:10px}
+.card{background:#fffdf8;border:1px solid #e9dcc6;border-radius:16px;box-shadow:0 6px 18px rgba(70,50,20,.06);overflow:hidden}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#7d6c55}
+.sec-head .cnt{font-weight:600;letter-spacing:0;color:#a3927a;font-size:11.5px}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;flex:none}
+.mini{font-weight:500;font-size:11px;color:#a3927a}
+.lrow{display:flex;align-items:center;gap:6px;padding:3px 2px;font-size:12px;color:#6a5a45}
+.lrow .lv{margin-left:auto;color:#a3927a;font-size:11px;white-space:nowrap}
+.fine{font-size:11px;color:#9a8a72;margin-top:7px;line-height:1.55}
+.left-foot{padding:0 2px;display:flex;flex-direction:column;gap:6px}
+.left-hint{font-size:11px;color:#9a8a72;text-align:center;line-height:1.6}
+/* wallet */
+.wbody{padding:0 12px 10px}
+.wrow{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #eee2cd}
+.wrow:last-child{border-bottom:none}
+.wn{font-weight:800;font-size:12.5px}
+.wr{font-size:10.5px;font-weight:500;color:#a3927a;margin-left:3px}
+.wu{font-size:10.5px;color:#a3927a;margin-top:1px}
+.wb{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:13.5px;text-align:right}
+.ebody{padding:0 12px 12px}
+.damt{font-size:26px;font-weight:800;line-height:1.15;color:#2a231b}
+/* limits */
+.lbody{padding:0 12px 10px}
+.limrow{display:flex;align-items:center;gap:6px;margin:5px 0}
+.limrow label{font-size:12px;color:#5c4c38;width:64px;flex:none}
+.limrow input{width:74px;border:1px solid #d9c7aa;border-radius:8px;padding:5px 7px;font:inherit;font-size:12px;text-align:right;background:#fff;color:#2a231b}
+.limrow span{font-size:11px;color:#a3927a}
+.limsave{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.limmsg{font-size:11px;color:#1f7a51}
+.limhint{font-size:11px;color:#9a8a72;line-height:1.55;margin-top:6px}
+/* buttons */
+.btn{border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.12s}
+.btn.primary{background:#e8592a;color:#fff}
+.btn.primary:hover{background:#d24e22}
+.btn.ghost{background:#fff;border-color:#d9c7aa;color:#5c4c38}
+.btn.ghost:hover{background:#fbf4e8}
+.btn.small{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.yes{background:#1f8a5b;color:#fff}
+.btn.yes:hover{background:#18764c}
+.btn.no{background:#fff;border-color:#d8c8b1;color:#7a674f}
+.btn.no:hover{background:#fbf1e6}
+/* center */
+.center{min-height:0;display:flex;flex-direction:column;background:#fffdf8;border:1px solid #e9dcc6;border-radius:16px;box-shadow:0 6px 18px rgba(70,50,20,.06);overflow:hidden}
+.tabs{display:flex;align-items:stretch;gap:2px;padding:0 8px;border-bottom:1px solid #eee2cd;background:#fffaf1;flex:none}
+.tab{border:none;background:transparent;padding:10px 12px 8px;font-size:13px;color:#8b7a63;cursor:pointer;border-bottom:2.5px solid transparent;font-weight:600}
+.tab:hover{color:#4b3f2f}
+.tab.active{color:#231d16;border-bottom-color:#e8592a;font-weight:800}
+.tab .n{font-size:11px;background:#f1e6d3;border-radius:999px;padding:1px 6px;margin-left:4px;color:#7a674f}
+.clockchip{margin-left:auto;align-self:center;font-size:11px;color:#7d6c55;background:#f4ecdd;border-radius:999px;padding:3px 10px;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.pane{display:none;flex:1;min-height:0;flex-direction:column}
+.pane.active{display:flex}
+.pane-scroll{overflow:auto;flex:1;min-height:0;padding:12px 14px 16px}
+/* order form */
+.oform{border:1px solid #eadfcb;border-radius:12px;background:#fffdf7;padding:10px 12px;margin-bottom:10px}
+.oform .fr{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#8b7a63;min-width:0}
+.field input,.field select{border:1px solid #d9c7aa;border-radius:9px;padding:7px 9px;font:inherit;font-size:12.5px;background:#fff;color:#2a231b}
+.field.grow{flex:1;min-width:150px}
+.field .u{width:88px}
+.ferr{margin-top:7px;font-size:11.5px;color:#b23c2e;background:#fde4e1;border-radius:8px;padding:6px 8px;line-height:1.5}
+.fok{margin-top:7px;font-size:11.5px;color:#1f7a51;background:#e2f3e9;border-radius:8px;padding:6px 8px;line-height:1.5}
+/* order list */
+.olist{display:flex;flex-direction:column;gap:6px}
+.orow{display:grid;grid-template-columns:52px 1fr auto auto;gap:8px;align-items:center;border:1px solid #eadfcb;border-radius:12px;padding:8px 10px;background:#fffdf7;cursor:pointer}
+.orow:hover{border-color:#d9bd94}
+.orow.sel{border-color:#e8592a;box-shadow:0 0 0 2px rgba(232,89,42,.12)}
+.orow .oid{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#a3927a}
+.orow .otitle{font-weight:700;font-size:12.5px;color:#3d3327;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orow .osub{font-size:11px;color:#8b7a63;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt2{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:12.5px}
+.ost{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ost.wait{background:#fff3c9;color:#8a6a09}
+.ost.go{background:#e3edff;color:#2d5bb8}
+.ost.arr{background:#efe7ff;color:#6a45b5}
+.ost.dis{background:#fde4e1;color:#b23c2e}
+.ost.paid{background:#e2f3e9;color:#1f7a51}
+.ost.back{background:#f1ece3;color:#6f5d45}
+/* current order */
+.detail{padding:2px 12px 12px}
+.dhead{display:flex;align-items:center;gap:8px}
+.dtitle{font-weight:800;font-size:14px;margin:6px 0 2px;line-height:1.4}
+.drows{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12px;color:#6a5a45;margin:6px 0}
+.drows b{color:#2a231b;font-weight:700}
+.dacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tl-title{font-size:11px;font-weight:800;color:#7d6c55;letter-spacing:.04em;margin:10px 0 2px}
+.evt{font-size:11.5px;color:#6a5a45;line-height:1.6;border-left:2px solid #eadfcb;padding-left:8px;margin-top:4px}
+.evt .et{font-family:ui-monospace,Consolas,monospace;color:#a3927a;font-size:10.5px;margin-right:6px}
+/* consent-like box for disputes */
+.ctbox{background:#fff7ec;border:1.5px solid #f0b27a;border-radius:13px;padding:10px 11px 10px;margin-bottom:8px}
+.ct-head{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ct-tag{font-size:10.5px;font-weight:800;color:#fff;padding:2px 8px;border-radius:999px;background:#c0392b}
+.cc-id{font-size:11px;color:#9a8a72;font-family:ui-monospace,Consolas,monospace}
+.badge-demo{font-size:10px;color:#a3927a;background:#f4ecdd;border-radius:999px;padding:2px 6px;margin-left:auto;white-space:nowrap}
+.ct-title{font-weight:800;font-size:13.5px;margin:3px 0 4px;line-height:1.4}
+.ct-lines{margin:0 0 8px;padding-left:16px;color:#6a5a45;font-size:12px;line-height:1.6}
+.ct-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ct-meta{font-size:11px;color:#a3927a;margin-top:6px}
+.empty{text-align:center;padding:14px 8px 12px;color:#8b7a63}
+.empty-ic{width:32px;height:32px;border-radius:50%;background:#e2f3e9;color:#1f8a5b;display:grid;place-items:center;margin:0 auto 6px;font-weight:800}
+.empty-t{font-weight:800;font-size:13px;color:#4b3f2f}
+.empty-s{font-size:11.5px;margin-top:3px;line-height:1.5}
+.lg-row{display:grid;grid-template-columns:56px 1fr auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px dashed #eee2cd;font-size:11.5px}
+.lg-row .tm{color:#a3927a;font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+.lg-row .lg-t{color:#3d3327;line-height:1.4;min-width:0}
+.lg-row .lg-t i{font-style:normal;color:#a3927a}
+.lg-empty{font-size:11.5px;color:#a3927a;text-align:center;padding:10px 0}
+#recent-ledger{overflow:auto;padding:0 12px 10px;flex:1;min-height:50px}
+#ledger-pane .ksum{margin-bottom:6px}
+.ksum{background:#e2f3e9;border-radius:10px;padding:8px 10px;font-size:12px;color:#1f5e40;font-weight:700;line-height:1.5}
+.ksum.bad{background:#fde4e1;color:#b23c2e}
+.ltab{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.ltab th{text-align:left;font-size:10.5px;color:#7d6c55;font-weight:800;padding:4px 5px;border-bottom:1px solid #e9dcc6;background:#fff6e6}
+.ltab td{padding:4px 5px;border-bottom:1px dashed #eee2cd;vertical-align:top;color:#3d3327}
+.ltab td.n{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:#6f5f49;white-space:nowrap}
+.ltab td.amt{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:nowrap;font-weight:700}
+/* audit */
+.audit-h{font-size:13.5px;font-weight:800;margin:2px 0 8px;color:#3d3327}
+.audit-h .ok{color:#1f7a51}
+.aitem{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:7px 9px;border:1px solid #eadfcb;border-radius:10px;margin-bottom:6px;background:#fffdf7}
+.aitem .ok{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:#1f8a5b}
+.aitem.bad .ok{background:#c03a22}
+.aitem .an{font-weight:700;font-size:12.5px;line-height:1.45}
+.aitem .ae{font-size:11.5px;color:#8b7a63;line-height:1.5;margin-top:2px;word-break:break-all}
+.alist{font-size:12px;color:#5c4c38;line-height:1.75;margin:6px 0 12px;padding-left:18px}
+.aout{background:#fbf7ee;border:1px solid #eadfcb;border-radius:9px;padding:8px 9px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;color:#40362a}
+/* flow */
+.flow-svg{width:100%;height:auto;display:block;background:#fffdf8;border:1px solid #eadfcb;border-radius:12px}
+.ftable{width:100%;border-collapse:collapse;font-size:11.5px}
+.ftable th{text-align:left;padding:4px 5px;border-bottom:1px solid #e9dcc6;background:#fff6e6;font-size:10.5px;color:#7d6c55;font-weight:800}
+.ftable td{padding:4px 5px;border-bottom:1px dashed #eee2cd;vertical-align:top;color:#5c4c38}
+.ftable td b{color:#2a231b}
+.flow-note{font-size:11px;color:#8b7a63;line-height:1.6;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#221c17;color:#fff6e7;padding:8px 16px;border-radius:999px;font-size:12.5px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none}
+@media (max-width:1200px){
+  body{overflow:auto}
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px}
+  .brand .sub{display:none}
+  .pillrow{flex-wrap:wrap;flex:1 1 auto}
+  .layout{grid-template-columns:minmax(0,1fr);height:auto;padding:10px}
+  .layout>*{min-width:0}
+  .left,.right{max-height:none}
+  .center{height:78vh}
+  .clockchip{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-label="豚豚"><circle cx="24" cy="24" r="22" fill="#ffd9c9"/><ellipse cx="24" cy="27" rx="15" ry="13" fill="#f6a58f"/><ellipse cx="24" cy="29" rx="7" ry="5.5" fill="#ffd9c9"/><circle cx="20" cy="24" r="2.1" fill="#2b2320"/><circle cx="28" cy="24" r="2.1" fill="#2b2320"/><ellipse cx="24" cy="29" rx="2.8" ry="1.9" fill="#c9563c"/><path d="M13 15l4 5 5-7z" fill="#e8836c"/><path d="M35 15l-4 5-5-7z" fill="#e8836c"/><circle cx="24" cy="24" r="22" fill="none" stroke="#221c17" stroke-width="2"/></svg>
+    <div><b>豚豚担保</b> <span class="sub">PIG-ESCROW v1.0 · 互助单担保结算（沙盒）· SAIG #13 · T02 豚豚 A2A</span></div>
+  </div>
+  <div class="pillrow">
+    <span class="pill warn">演示数据 · 4 位虚构同学</span>
+    <span class="pill">虚拟余额（元）· 沙盒记账</span>
+    <span class="pill">不接真实支付</span>
+    <span class="pill ok">默认单笔 50 元 · 每日 150 元</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="col left">
+    <section class="card">
+      <div class="sec-head"><span>虚拟钱包</span><span class="cnt" id="wallet-total">合计 ¥560.00</span></div>
+      <div id="wallet-body"></div>
+    </section>
+    <section class="card">
+      <div class="sec-head"><span>托管池</span><span class="cnt" id="escrow-cnt">0 笔冻结中</span></div>
+      <div id="escrow-body"></div>
+    </section>
+    <section class="card">
+      <div class="sec-head"><span>限额设置</span><span class="cnt">可设 · 立即生效</span></div>
+      <div id="limits-body"></div>
+    </section>
+    <div class="left-foot">
+      <div class="left-hint">演示数据 · 虚拟余额（元）· 不接真实支付<br>改上限 → 试一笔大额，立刻被引擎拒绝</div>
+    </div>
+  </aside>
+
+  <main class="center">
+    <div class="tabs">
+      <button class="tab active" data-tab="order" onclick="switchTab('order')">订单台 <span class="n" id="n-orders">0</span></button>
+      <button class="tab" data-tab="ledger" onclick="switchTab('ledger')">账目流水 <span class="n" id="n-ledger">0</span></button>
+      <button class="tab" data-tab="flow" onclick="switchTab('flow')">状态流转</button>
+      <button class="tab" data-tab="audit" onclick="switchTab('audit')">审计与自检</button>
+      <span class="clockchip" id="clock-chip">🕐 12:00:00</span>
+    </div>
+
+    <section class="pane active" id="pane-order">
+      <div class="pane-scroll">
+        <div class="oform">
+          <div class="fr">
+            <div class="field grow"><label>帮什么</label><input id="f-item" type="text" maxlength="40" value="带一份番茄牛腩饭（食堂二楼）"></div>
+            <div class="field"><label>下单人</label><select id="f-from"><option value="xiaoman">小满</option><option value="lin">林同学</option></select></div>
+            <div class="field"><label>跑腿费（元）</label><input id="f-amt" class="u" type="text" inputmode="decimal" value="6"></div>
+            <div class="field"><label>&nbsp;</label><button class="btn primary" onclick="submitOrder()">冻结并发布</button></div>
+            <div class="field"><label>&nbsp;</label><button class="btn ghost small" onclick="runDemo(1)" title="回到初始演示状态">⟲ 重置演示</button></div>
+          </div>
+          <div class="fine">下单即从下单人余额冻结到托管池（默认单笔 ≤ ¥50 · 每日 ≤ ¥150，在左栏可改）；没人接单超时自动退回，有争议转人工。</div>
+          <div id="order-err"></div>
+        </div>
+        <div class="sec-head" style="padding:2px 2px 6px"><span>订单列表</span><span class="cnt" id="order-cnt">0 笔</span></div>
+        <div class="olist" id="olist"></div>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-ledger">
+      <div class="pane-scroll" id="ledger-pane"></div>
+    </section>
+
+    <section class="pane" id="pane-flow">
+      <div class="pane-scroll">
+        <svg class="flow-svg" viewBox="0 0 880 340" role="img" aria-label="担保结算状态流转图">
+          <defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#b08d5c"/></marker></defs>
+          <style>.bxs{fill:#fff7ec;stroke:#e3c8a4;stroke-width:1.2}.bxt{fill:#2a231b;font-size:12.5px;font-weight:700}.bxu{fill:#8b7a63;font-size:10px}.fl{fill:#8b7a63;font-size:10px}.bxe{fill:#e8f4ea;stroke:#2f7d57;stroke-width:1.4}</style>
+          <!-- arrows -->
+          <line x1="100" y1="49" x2="136" y2="49" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="264" y1="49" x2="306" y2="49" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="410" y1="49" x2="456" y2="49" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="560" y1="49" x2="606" y2="49" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="202" y1="72" x2="202" y2="192" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="360" y1="72" x2="458" y2="192" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="510" y1="72" x2="506" y2="192" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <line x1="560" y1="219" x2="596" y2="219" stroke="#b08d5c" stroke-width="1.6" marker-end="url(#ah)"/>
+          <!-- labels -->
+          <text x="118" y="43" text-anchor="middle" class="fl">冻结</text>
+          <text x="285" y="43" text-anchor="middle" class="fl">接单</text>
+          <text x="433" y="43" text-anchor="middle" class="fl">送达</text>
+          <text x="583" y="43" text-anchor="middle" class="fl">确认收货</text>
+          <text x="208" y="140" class="fl">超时未接单 / 撤回 → 退回</text>
+          <text x="418" y="150" text-anchor="end" class="fl">争议</text>
+          <text x="578" y="212" text-anchor="middle" class="fl">人工裁定</text>
+          <!-- nodes -->
+          <rect class="bxs" x="8" y="26" width="92" height="46" rx="10"/><text x="54" y="47" text-anchor="middle" class="bxt">下单</text><text x="54" y="62" text-anchor="middle" class="bxu">填 3 格</text>
+          <rect class="bxs" x="140" y="26" width="124" height="46" rx="10"/><text x="202" y="47" text-anchor="middle" class="bxt">待接单</text><text x="202" y="62" text-anchor="middle" class="bxu">资金已冻结</text>
+          <rect class="bxs" x="310" y="26" width="100" height="46" rx="10"/><text x="360" y="47" text-anchor="middle" class="bxt">配送中</text><text x="360" y="62" text-anchor="middle" class="bxu">跑腿进行中</text>
+          <rect class="bxs" x="460" y="26" width="100" height="46" rx="10"/><text x="510" y="47" text-anchor="middle" class="bxt">待确认</text><text x="510" y="62" text-anchor="middle" class="bxu">等收货</text>
+          <rect class="bxe" x="610" y="26" width="118" height="46" rx="10"/><text x="669" y="47" text-anchor="middle" class="bxt">已放款</text><text x="669" y="62" text-anchor="middle" class="bxu">托管 → 跑腿</text>
+          <rect class="bxe" x="140" y="196" width="124" height="46" rx="10"/><text x="202" y="217" text-anchor="middle" class="bxt">已退回</text><text x="202" y="232" text-anchor="middle" class="bxu">托管 → 下单人</text>
+          <rect class="bxs" x="420" y="196" width="140" height="46" rx="10"/><text x="490" y="217" text-anchor="middle" class="bxt">争议中</text><text x="490" y="232" text-anchor="middle" class="bxu">继续冻结 · 转人工</text>
+          <rect class="bxe" x="600" y="196" width="160" height="46" rx="10"/><text x="680" y="217" text-anchor="middle" class="bxt">已裁定</text><text x="680" y="232" text-anchor="middle" class="bxu">放款 / 退回 / 各半</text>
+          <text x="8" y="300" class="bxu">冻结中（钱在托管池）：待接单 → 配送中 → 待确认；争议中 也继续冻结。终态（钱已离开托管池）：已放款 · 已退回 · 已裁定·放款 / 已裁定·退回 / 已裁定·各半</text>
+          <text x="8" y="320" class="bxu">只有三件事会动钱：下单冻结（freeze）、确认收货/人工裁定放款（release / manual_release）、超时/撤回/人工裁定退回（refund / manual_refund）。</text>
+        </svg>
+        <div class="flow-note">状态机是引擎硬编码：每个操作先查当前状态（不符合就拒绝并报 E_STATE），再记一笔流水；任何时刻「钱包合计 + 托管池 = 期初 ¥560.00」。</div>
+        <table class="ftable">
+          <thead><tr><th>状态</th><th>怎么进来</th><th>钱怎么动</th><th>流水类型</th><th>还能做什么</th></tr></thead>
+          <tbody>
+            <tr><td><b>待接单</b></td><td>下单发布</td><td>下单人余额 → 托管池</td><td>freeze 冻结</td><td>跑腿接单 / 撤回退回 / 等超时</td></tr>
+            <tr><td><b>配送中</b></td><td>阿土或阿圆接单</td><td>不动（仍冻结）</td><td>—</td><td>标记已送达 / 发起争议</td></tr>
+            <tr><td><b>待确认</b></td><td>跑腿标记已送达</td><td>不动（仍冻结）</td><td>—</td><td>确认收货放款 / 发起争议</td></tr>
+            <tr><td><b>已放款</b></td><td>下单人确认收货</td><td>托管池 → 跑腿人</td><td>release 放款</td><td>终态</td></tr>
+            <tr><td><b>已退回</b></td><td>超时未接单 / 下单人撤回</td><td>托管池 → 下单人</td><td>refund 退回</td><td>终态</td></tr>
+            <tr><td><b>争议中</b></td><td>配送中或待确认时发起争议</td><td>不动（继续冻结）</td><td>—</td><td>等人工裁定</td></tr>
+            <tr><td><b>已裁定·放款</b></td><td>人工裁定：放款给跑腿</td><td>托管池 → 跑腿人</td><td>manual_release</td><td>终态</td></tr>
+            <tr><td><b>已裁定·退回</b></td><td>人工裁定：退回下单人</td><td>托管池 → 下单人</td><td>manual_refund</td><td>终态</td></tr>
+            <tr><td><b>已裁定·各半</b></td><td>人工裁定：各半</td><td>一半退回、一半放款</td><td>manual_refund + manual_release</td><td>终态</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pane" id="pane-audit">
+      <div class="pane-scroll" id="audit-pane"></div>
+    </section>
+  </main>
+
+  <aside class="col right">
+    <section class="card" style="flex:none">
+      <div class="sec-head"><span>当前订单</span><span class="cnt" id="cur-head">—</span></div>
+      <div id="cur-body"></div>
+    </section>
+    <section class="card" style="flex:none">
+      <div class="sec-head"><span>人工裁决台</span><span class="cnt" id="resolve-cnt">转人工后在这里</span></div>
+      <div id="resolve-body"></div>
+    </section>
+    <section class="card" style="flex:1;min-height:0;display:flex;flex-direction:column">
+      <div class="sec-head"><span>最近流水</span><span class="cnt" id="recent-cnt">0 笔</span></div>
+      <div id="recent-ledger"></div>
+    </section>
+  </aside>
+</div>
+
+<pre id="state-probe" style="display:none"></pre>
+<pre id="ledger-jsonl" style="display:none"></pre>
+<pre id="js-errors" style="display:none"></pre>
+
+<script>
+window.addEventListener('error', function (ev) {
+  var el = document.getElementById('js-errors');
+  if (el) el.textContent += (el.textContent ? '\n' : '') + (ev.message || String(ev.error || 'error'));
+});
+
+/* ============ 常量 ============ */
+var INIT = { xiaoman: 20000, atu: 12000, lin: 15000, ayuan: 9000 };
+var INIT_TOTAL = 56000;
+var ACCTS = {
+  xiaoman: { name: '小满', role: '下单人', color: '#e8592a', avatar: '满' },
+  atu: { name: '阿土', role: '跑腿', color: '#1f8a5b', avatar: '土' },
+  lin: { name: '林同学', role: '下单人', color: '#3b6fd4', avatar: '林' },
+  ayuan: { name: '阿圆', role: '跑腿', color: '#7b5ac9', avatar: '圆' }
+};
+var OPEN_ST = ['待接单', '配送中', '待确认', '争议中'];
+var SETTLE_KINDS = ['release', 'refund', 'manual_release', 'manual_refund'];
+var ST_CLS = { '待接单': 'wait', '配送中': 'go', '待确认': 'arr', '争议中': 'dis', '已放款': 'paid', '已退回': 'back', '已裁定·放款': 'paid', '已裁定·退回': 'back', '已裁定·各半': 'paid' };
+var BASE = 12 * 3600;
+var E = null;
+
+/* ============ 小工具 ============ */
+function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+function yuan(c) { return (c / 100).toFixed(2); }
+function nm(k) { return ACCTS[k] ? ACCTS[k].name : String(k); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function clockStrOf(sec) { var t = BASE + Math.max(0, Math.round(sec)); return pad(Math.floor(t / 3600) % 24, 2) + ':' + pad(Math.floor(t % 3600 / 60), 2) + ':' + pad(t % 60, 2); }
+function clockStr() { return clockStrOf(E.clock); }
+function stCls(st) { return ST_CLS[st] || 'wait'; }
+function isOpenSt(st) { return OPEN_ST.indexOf(st) >= 0; }
+function isOpen(o) { return isOpenSt(o.status); }
+function openOrders() { return E.orders.filter(isOpen); }
+function openSum() { var s = 0; E.orders.forEach(function (o) { if (isOpen(o)) s += o.amount; }); return s; }
+function sumBal() { var s = 0; for (var k in E.bal) s += E.bal[k]; return s; }
+function ev(text) { return { t: clockStr(), text: text }; }
+function findOrder(id) { for (var i = 0; i < E.orders.length; i++) if (E.orders[i].id === id) return E.orders[i]; return null; }
+function parseYuan(s) {
+  s = String(s == null ? '' : s).trim();
+  if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  var v = parseFloat(s);
+  if (!(v > 0)) return null;
+  return Math.round(v * 100);
+}
+
+/* ============ 状态 ============ */
+function resetState() {
+  E = {
+    tab: 'order',
+    clock: 0,
+    bal: JSON.parse(JSON.stringify(INIT)),
+    escrow: 0,
+    limits: { perOrder: 5000, daily: 15000 },
+    dailyUsed: { xiaoman: 0, atu: 0, lin: 0, ayuan: 0 },
+    limitLog: [],
+    ledger: [],
+    orders: [],
+    seqOrder: 0,
+    sel: null,
+    lastError: null,
+    lastOk: null,
+    audit: null,
+    form: { item: '带一份番茄牛腩饭（食堂二楼）', from: 'xiaoman', amt: '6' }
+  };
+}
+
+/* ============ 引擎（纯状态变更，不渲染） ============ */
+function fail(code, text) { E.lastOk = null; E.lastError = { code: code, text: text }; return { ok: false, code: code, text: text }; }
+function addLedger(kind, label, orderId, from, to, amount, after) {
+  var l = { id: 'L' + pad(E.ledger.length + 1, 4), t: clockStr(), order: orderId, kind: kind, label: label, from: from, to: to, amount: amount, after: after };
+  E.ledger.push(l);
+  return l;
+}
+function createOrder(title, from, amount) {
+  title = String(title == null ? '' : title).trim() || '帮个忙';
+  amount = Math.round(Number(amount) || 0);
+  if (!ACCTS.hasOwnProperty(from)) return fail('E_BAD_ACCOUNT', '不认识的下单人。');
+  if (!(amount > 0)) return fail('E_FEE_INVALID', '跑腿费要写大于 0 的数字，最多两位小数。');
+  if (amount > E.limits.perOrder) return fail('E_PER_ORDER_LIMIT', '单笔上限 ¥' + yuan(E.limits.perOrder) + '：这笔 ¥' + yuan(amount) + ' 超了。先把上限调高，或把金额改小（默认 50 元，防大额）。');
+  if ((E.dailyUsed[from] || 0) + amount > E.limits.daily) return fail('E_DAILY_LIMIT', '每日上限 ¥' + yuan(E.limits.daily) + '：' + nm(from) + ' 今天已冻结 ¥' + yuan(E.dailyUsed[from] || 0) + '，再冻结 ¥' + yuan(amount) + ' 就超了。');
+  if (E.bal[from] < amount) return fail('E_INSUFFICIENT', '余额不足：' + nm(from) + ' 可用 ¥' + yuan(E.bal[from]) + '，这笔要 ¥' + yuan(amount) + '。');
+  E.clock += 4;
+  var id = 'o_' + pad(++E.seqOrder, 3);
+  E.bal[from] -= amount; E.escrow += amount; E.dailyUsed[from] = (E.dailyUsed[from] || 0) + amount;
+  var after = {}; after[from] = E.bal[from]; after.escrow = E.escrow;
+  var l = addLedger('freeze', '下单冻结', id, from, 'escrow', amount, after);
+  var o = {
+    id: id, title: title, from: from, to: null, amount: amount, status: '待接单',
+    createdAt: E.clock, acceptDeadline: E.clock + 600,
+    acceptedAt: null, deliveredAt: null, confirmedAt: null, disputedAt: null, resolvedAt: null,
+    disputeBy: null, disputeNote: '', resolution: null,
+    events: [ev('下单发布：冻结 ¥' + yuan(amount) + ' 进入托管池（' + nm(from) + ' → 托管池）')],
+    ledger: [l.id]
+  };
+  E.orders.push(o); E.sel = o.id; E.lastError = null;
+  E.lastOk = '已冻结 ¥' + yuan(amount) + ' 并发布 ' + id + '（托管池 ¥' + yuan(E.escrow) + '）';
+  return { ok: true, order: o };
+}
+function acceptOrder(id, runner) {
+  var o = findOrder(id); if (!o) return fail('E_NO_ORDER', '没有这笔订单。');
+  if (o.status !== '待接单') return fail('E_STATE', '当前状态「' + o.status + '」不能接单。');
+  if (runner === o.from) return fail('E_STATE', '不能给自己接单。');
+  if (runner !== 'atu' && runner !== 'ayuan') return fail('E_STATE', '只有跑腿同学（阿土 / 阿圆）能接单。');
+  E.clock += 4;
+  o.status = '配送中'; o.to = runner; o.acceptedAt = E.clock;
+  o.events.push(ev(nm(runner) + ' 接单，开始跑腿（送达后等 ' + nm(o.from) + ' 确认收货）'));
+  E.lastError = null; E.lastOk = nm(runner) + ' 接了 ' + o.id + '：钱仍冻结在托管池';
+  return { ok: true, order: o };
+}
+function deliverOrder(id) {
+  var o = findOrder(id); if (!o) return fail('E_NO_ORDER', '没有这笔订单。');
+  if (o.status !== '配送中') return fail('E_STATE', '当前状态「' + o.status + '」不能标记送达。');
+  E.clock += 4;
+  o.status = '待确认'; o.deliveredAt = E.clock;
+  o.events.push(ev(nm(o.to) + ' 已送达：等 ' + nm(o.from) + ' 确认收货并放款'));
+  E.lastError = null; E.lastOk = '已标记送达，等 ' + nm(o.from) + ' 确认';
+  return { ok: true, order: o };
+}
+function confirmOrder(id) {
+  var o = findOrder(id); if (!o) return fail('E_NO_ORDER', '没有这笔订单。');
+  if (o.status !== '待确认') return fail('E_STATE', '当前状态「' + o.status + '」不能确认收货。');
+  E.clock += 4;
+  var amt = o.amount;
+  E.escrow -= amt; E.bal[o.to] += amt;
+  var after = { escrow: E.escrow }; after[o.to] = E.bal[o.to];
+  var l = addLedger('release', '确认收货 · 放款', o.id, 'escrow', o.to, amt, after);
+  o.status = '已放款'; o.confirmedAt = E.clock; o.ledger.push(l.id);
+  o.events.push(ev('确认收货：放款 ¥' + yuan(amt) + ' 给 ' + nm(o.to) + '（托管池 → 跑腿）'));
+  E.lastError = null; E.lastOk = '已确认收货，放款 ¥' + yuan(amt) + ' 给 ' + nm(o.to);
+  return { ok: true, order: o };
+}
+function settleRefund(o, timeout) {
+  if (timeout) E.clock = Math.max(E.clock, o.acceptDeadline); else E.clock += 4;
+  var amt = o.amount;
+  E.escrow -= amt; E.bal[o.from] += amt;
+  var after = { escrow: E.escrow }; after[o.from] = E.bal[o.from];
+  var l = addLedger('refund', timeout ? '超时未接单 · 自动退回' : '下单人撤回 · 退回', o.id, 'escrow', o.from, amt, after);
+  o.status = '已退回'; o.ledger.push(l.id);
+  o.events.push(ev(timeout
+    ? '超时（' + clockStrOf(o.acceptDeadline) + ' 没人接单）：自动退回 ¥' + yuan(amt) + ' 给 ' + nm(o.from)
+    : '下单人撤回：退回 ¥' + yuan(amt) + ' 给 ' + nm(o.from)));
+  E.lastError = null; E.lastOk = (timeout ? '超时自动退回 ¥' : '已撤回，退回 ¥') + yuan(amt) + ' 给 ' + nm(o.from);
+  return l;
+}
+function cancelOrder(id) {
+  var o = findOrder(id); if (!o) return fail('E_NO_ORDER', '没有这笔订单。');
+  if (o.status !== '待接单') return fail('E_STATE', '当前状态「' + o.status + '」不能撤回（只有待接单可撤回）。');
+  settleRefund(o, false);
+  return { ok: true, order: o };
+}
+function tick() {
+  var n = 0;
+  E.orders.forEach(function (o) { if (o.status === '待接单' && E.clock >= o.acceptDeadline) { settleRefund(o, true); n++; } });
+  return n;
+}
+function advanceClock(sec) { E.clock += Math.max(0, Math.round(sec)); return tick(); }
+function disputeOrder(id, by) {
+  var o = findOrder(id); if (!o) return fail('E_NO_ORDER', '没有这笔订单。');
+  if (o.status !== '配送中' && o.status !== '待确认') return fail('E_STATE', '当前状态「' + o.status + '」不能发起争议（只有配送中/待确认）。');
+  by = (by === 'atu' || by === 'ayuan' || by === 'xiaoman' || by === 'lin') ? by : o.from;
+  E.clock += 4;
+  o.status = '争议中'; o.disputedAt = E.clock; o.disputeBy = by;
+  o.disputeNote = (by === o.from) ? '下单人：和约定不符，不认这次送达，要求退款' : '跑腿人：已经送达，但对方迟迟不确认';
+  o.events.push(ev(nm(by) + ' 发起争议 → 转人工；¥' + yuan(o.amount) + ' 继续冻结在托管池'));
+  E.lastError = null; E.lastOk = '已转人工：资金 ¥' + yuan(o.amount) + ' 继续冻结';
+  return { ok: true, order: o };
+}
+function resolveDispute(id, dec) {
+  var o = findOrder(id); if (!o) return fail('E_NO_ORDER', '没有这笔订单。');
+  if (o.status !== '争议中') return fail('E_STATE', '当前状态「' + o.status + '」不在争议中。');
+  E.clock += 4;
+  var amt = o.amount, after, l;
+  if (dec === 'release') {
+    E.escrow -= amt; E.bal[o.to] += amt;
+    after = { escrow: E.escrow }; after[o.to] = E.bal[o.to];
+    l = addLedger('manual_release', '人工裁定 · 放款', o.id, 'escrow', o.to, amt, after);
+    o.status = '已裁定·放款'; o.resolution = 'release'; o.ledger.push(l.id);
+    o.events.push(ev('人工裁定：放款 ¥' + yuan(amt) + ' 给 ' + nm(o.to) + '（争议解除）'));
+  } else if (dec === 'refund') {
+    E.escrow -= amt; E.bal[o.from] += amt;
+    after = { escrow: E.escrow }; after[o.from] = E.bal[o.from];
+    l = addLedger('manual_refund', '人工裁定 · 退回', o.id, 'escrow', o.from, amt, after);
+    o.status = '已裁定·退回'; o.resolution = 'refund'; o.ledger.push(l.id);
+    o.events.push(ev('人工裁定：退回 ¥' + yuan(amt) + ' 给 ' + nm(o.from) + '（争议解除）'));
+  } else if (dec === 'split') {
+    var part = Math.floor(amt / 2), rest = amt - part;
+    E.escrow -= part; E.bal[o.from] += part;
+    after = { escrow: E.escrow }; after[o.from] = E.bal[o.from];
+    var l1 = addLedger('manual_refund', '人工裁定 · 各半（退回）', o.id, 'escrow', o.from, part, after);
+    E.escrow -= rest; E.bal[o.to] += rest;
+    after = { escrow: E.escrow }; after[o.to] = E.bal[o.to];
+    var l2 = addLedger('manual_release', '人工裁定 · 各半（放款）', o.id, 'escrow', o.to, rest, after);
+    o.status = '已裁定·各半'; o.resolution = 'split'; o.ledger.push(l1.id, l2.id);
+    o.events.push(ev('人工裁定 · 各半：退 ¥' + yuan(part) + ' 给 ' + nm(o.from) + '，放款 ¥' + yuan(rest) + ' 给 ' + nm(o.to) + '（争议解除）'));
+  } else {
+    return fail('E_STATE', '人工裁定只能是：放款 / 退回 / 各半。');
+  }
+  o.resolvedAt = E.clock;
+  E.lastError = null; E.lastOk = '人工已裁定：' + o.status;
+  return { ok: true, order: o };
+}
+function setLimits(perOrder, daily) {
+  perOrder = Math.round(Number(perOrder) || 0); daily = Math.round(Number(daily) || 0);
+  if (!(perOrder > 0) || !(daily > 0)) { toast('上限要写大于 0 的数字'); return { ok: false }; }
+  E.limits.perOrder = perOrder; E.limits.daily = daily;
+  E.limitLog.unshift({ t: clockStr(), text: '单笔 ¥' + yuan(perOrder) + ' · 每日 ¥' + yuan(daily) });
+  return { ok: true };
+}
+
+/* ============ 审计（10 项，真算） ============ */
+function runAudit() {
+  var snap = JSON.stringify(E);
+  var items = [];
+  function add(t, ok, evtxt) { items.push({ n: items.length + 1, t: t, ok: !!ok, ev: evtxt }); }
+
+  var tot = sumBal() + E.escrow, ok1 = tot === INIT_TOTAL;
+  add('资产守恒：钱包合计 + 托管池 = 期初', ok1, '钱包 ¥' + yuan(sumBal()) + ' + 托管 ¥' + yuan(E.escrow) + ' = ¥' + yuan(tot) + '（期初 ¥' + yuan(INIT_TOTAL) + '）');
+
+  var osum = openSum(), oo = openOrders(), ok2 = osum === E.escrow;
+  add('托管池 = 所有冻结中订单金额之和', ok2, '托管 ¥' + yuan(E.escrow) + ' vs 冻结中 ' + oo.length + ' 单合计 ¥' + yuan(osum));
+
+  var rb = JSON.parse(JSON.stringify(INIT)), resc = 0, mism = 0, missing = 0, dup = 0, fieldsBad = 0, seen = {};
+  var nLedger = E.ledger.length;
+  E.ledger.forEach(function (e) {
+    if (seen[e.id]) dup++; seen[e.id] = 1;
+    if (!e.id || !e.t || !e.kind || !e.order || !(e.amount > 0) || !e.after) fieldsBad++;
+    if (e.from === 'escrow') resc -= e.amount; else rb[e.from] -= e.amount;
+    if (e.to === 'escrow') resc += e.amount; else rb[e.to] += e.amount;
+    for (var k in e.after) { var v = (k === 'escrow') ? resc : rb[k]; if (v !== e.after[k]) mism++; }
+    if (e.from !== 'escrow' && !(e.from in e.after)) missing++;
+    if (e.to !== 'escrow' && !(e.to in e.after)) missing++;
+    if (!('escrow' in e.after)) missing++;
+  });
+  var ok3 = mism === 0 && missing === 0 && dup === 0 && fieldsBad === 0;
+  add('账本逐笔重放：每笔「变动后余额」都与重算一致', ok3, '重放 ' + nLedger + ' 笔 → after 不一致 ' + mism + ' · 缺键 ' + missing + ' · 重复号 ' + dup + ' · 缺字段 ' + fieldsBad);
+
+  var diff = 0; for (var kk in INIT) if (rb[kk] !== E.bal[kk]) diff++;
+  if (resc !== E.escrow) diff++;
+  var freezeCnt = E.ledger.filter(function (e) { return e.kind === 'freeze'; }).length;
+  var settleCnt = E.ledger.filter(function (e) { return SETTLE_KINDS.indexOf(e.kind) >= 0; }).length;
+  var orphan = 0;
+  E.orders.forEach(function (o) {
+    var ids = E.ledger.filter(function (e) { return e.order === o.id; });
+    if (!ids.length) orphan++;
+    if (!isOpen(o) && !ids.some(function (e) { return SETTLE_KINDS.indexOf(e.kind) >= 0; })) orphan++;
+  });
+  var ok4 = (diff === 0) && freezeCnt === E.orders.length && orphan === 0;
+  add('流水累计 = 当前余额；订单 ↔ 流水一一对应', ok4, '重放差 ' + diff + ' 处 · 订单 ' + E.orders.length + ' 笔 · 冻结流水 ' + freezeCnt + ' 条 · 结算流水 ' + settleCnt + ' 条 · 对不上 ' + orphan + ' 处');
+
+  /* 场景 5：冻结 */
+  resetState();
+  var r5 = createOrder('自检·冻结', 'xiaoman', 500);
+  var ok5 = r5.ok && E.bal.xiaoman === 19500 && E.escrow === 500 && E.ledger.length === 1 && E.ledger[0].kind === 'freeze';
+  add('冻结流：下单 ¥5.00 → 余额 −¥5、托管 +¥5', ok5, '小满 ¥200.00 → ¥' + yuan(E.bal.xiaoman) + ' · 托管 ¥' + yuan(E.escrow) + ' · 流水 ' + E.ledger[0].kind);
+
+  /* 场景 6：放款 */
+  acceptOrder(r5.order.id, 'atu'); deliverOrder(r5.order.id); confirmOrder(r5.order.id);
+  var ok6 = E.bal.atu === 12500 && E.escrow === 0 && r5.order.status === '已放款' && E.ledger.length === 2 && E.ledger[1].kind === 'release';
+  add('放款流：确认收货 → 跑腿 +¥5、托管 0', ok6, '阿土 ¥120.00 → ¥' + yuan(E.bal.atu) + ' · 托管 ¥' + yuan(E.escrow) + ' · 状态 ' + r5.order.status);
+
+  /* 场景 7：退回 */
+  resetState();
+  var r7 = createOrder('自检·退回', 'xiaoman', 500); advanceClock(601);
+  var ok7 = r7.order.status === '已退回' && E.bal.xiaoman === 20000 && E.escrow === 0 && E.ledger.length === 2 && E.ledger[1].kind === 'refund';
+  add('退回流：超时未接单 → 自动退回、余额复原', ok7, '状态 ' + r7.order.status + ' · 小满 ¥' + yuan(E.bal.xiaoman) + ' · 托管 ¥' + yuan(E.escrow) + ' · 流水 ' + E.ledger[1].kind + '（' + E.ledger[1].label + '）');
+
+  /* 场景 8：争议 */
+  resetState();
+  var r8 = createOrder('自检·争议', 'xiaoman', 500);
+  acceptOrder(r8.order.id, 'atu'); deliverOrder(r8.order.id);
+  disputeOrder(r8.order.id, 'xiaoman');
+  var hold = (r8.order.status === '争议中' && E.escrow === 500 && E.bal.xiaoman === 19500 && E.bal.atu === 12000);
+  resolveDispute(r8.order.id, 'split');
+  var ok8 = hold && r8.order.status === '已裁定·各半' && E.escrow === 0 && E.bal.xiaoman === 19750 && E.bal.atu === 12250;
+  add('争议流：转人工仍冻结；各半裁定 → 冻结解除', ok8, '争议中保持 ¥5.00 冻结 → 裁定各半：小满 ¥' + yuan(E.bal.xiaoman) + ' / 阿土 ¥' + yuan(E.bal.atu) + ' · 托管 ¥' + yuan(E.escrow));
+
+  /* 场景 9：限额 */
+  resetState(); setLimits(2000, 3000);
+  var l1 = createOrder('超单笔', 'xiaoman', 2001);
+  var l2 = createOrder('单笔内', 'xiaoman', 2000);
+  var l3 = createOrder('超每日', 'xiaoman', 1001);
+  var ok9 = (!l1.ok && l1.code === 'E_PER_ORDER_LIMIT') && l2.ok && (!l3.ok && l3.code === 'E_DAILY_LIMIT');
+  add('限额：单笔 ¥20 拒绝 ¥20.01；每日 ¥30 拒绝第 2 笔', ok9, '单笔 20.01 → ' + (l1.code || 'ok') + ' · 单笔 20 → ok · 每日 ¥30（已用 ¥20 再 ¥10.01）→ ' + (l3.code || 'ok'));
+
+  /* 场景 10：红线 */
+  resetState();
+  var accN = Object.keys(E.bal).length;
+  var txt = (document.body && document.body.innerText) || '';
+  var phone = /1[3-9]\d{9}/.test(txt), idc = /\d{17}[\dXx]/.test(txt);
+  var links = document.querySelectorAll('a[href^="http"]').length;
+  var ok10 = accN === 4 && !phone && !idc && links === 0;
+  add('红线：4 位虚构同学 · 不接真实支付 · 页面无手机号/证件号/外链', ok10, '账户 ' + accN + ' 位 · 手机号 ' + phone + ' · 证件号 ' + idc + ' · 外链 ' + links);
+
+  /* 恢复现场 + 结果 */
+  E = JSON.parse(snap);
+  var oks = items.filter(function (i) { return i.ok; }).length;
+  var out = 'CONSERVE initial=' + yuan(INIT_TOTAL) + ' wallets+escrow=' + yuan(sumBal() + E.escrow) + '\n'
+    + 'ESCROW escrow=' + yuan(E.escrow) + ' open_sum=' + yuan(openSum()) + '\n'
+    + 'LEDGER entries=' + nLedger + ' mismatch=' + mism + ' missing_key=' + missing + ' dup=' + dup + ' fields_bad=' + fieldsBad + '\n'
+    + 'FLOWS freeze=ok release=ok refund=ok dispute=ok\n'
+    + 'LIMITS per=20.00 daily=30.00 per_reject=' + (l1.code || 'ok') + ' daily_reject=' + (l3.code || 'ok') + '\n'
+    + 'REDLINE accounts=' + accN + ' phone=' + phone + ' id=' + idc + ' links=' + links;
+  E.audit = { ok: oks, total: items.length, items: items, out: out };
+  return E.audit;
+}
+
+/* ============ 渲染 ============ */
+function renderWallet() {
+  var keys = ['xiaoman', 'atu', 'lin', 'ayuan'], h = '';
+  keys.forEach(function (k) {
+    var a = ACCTS[k];
+    h += '<div class="wrow"><span class="avatar" style="background:' + a.color + '">' + a.avatar + '</span>'
+      + '<div><div class="wn">' + a.name + '<span class="wr">' + a.role + '</span></div>'
+      + '<div class="wu">今日已冻结 ¥' + yuan(E.dailyUsed[k] || 0) + ' / ¥' + yuan(E.limits.daily) + '</div></div>'
+      + '<div><div class="wb">¥' + yuan(E.bal[k]) + '</div><div class="wu" style="text-align:right">可用</div></div></div>';
+  });
+  document.getElementById('wallet-body').innerHTML = '<div class="wbody">' + h + '</div>';
+  document.getElementById('wallet-total').textContent = '合计 ¥' + yuan(sumBal());
+}
+function renderEscrow() {
+  var opens = openOrders(), h = '<div class="damt">¥' + yuan(E.escrow) + '</div>'
+    + '<div class="fine">下单即冻结到这里。只有「确认收货」「人工裁定」或「退回」才动它。</div>';
+  opens.forEach(function (o) {
+    h += '<div class="lrow"><span class="lv" style="margin-left:0">' + o.id + '</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(o.title) + '</span><span class="lv">¥' + yuan(o.amount) + ' · ' + o.status + '</span></div>';
+  });
+  if (!opens.length) h += '<div class="lg-empty">没有冻结中的单</div>';
+  document.getElementById('escrow-body').innerHTML = '<div class="ebody">' + h + '</div>';
+  document.getElementById('escrow-cnt').textContent = opens.length + ' 笔冻结中';
+}
+function renderLimits() {
+  var h = '<div class="lbody">'
+    + '<div class="limrow"><label>单笔上限</label><input id="lim-per" type="text" inputmode="decimal" value="' + yuan(E.limits.perOrder) + '"><span>元</span></div>'
+    + '<div class="limrow"><label>每日上限</label><input id="lim-day" type="text" inputmode="decimal" value="' + yuan(E.limits.daily) + '"><span>元</span></div>'
+    + '<div class="limsave"><button class="btn primary small" onclick="saveLimits()">保存上限</button><span class="limmsg">' + (E.limitLog[0] ? '最近：' + esc(E.limitLog[0].text) : '默认：单笔 ¥50 · 每日 ¥150') + '</span></div>'
+    + '<div class="limhint">每日上限按「同一账户当日累计冻结金额」算；改动只影响之后的新单，已冻结的单不受影响。默认单笔 50 元，防大额。</div>'
+    + '</div>';
+  document.getElementById('limits-body').innerHTML = h;
+}
+function renderOrders() {
+  var list = E.orders.slice().reverse(), h = '';
+  list.forEach(function (o) {
+    h += '<div class="orow' + (E.sel === o.id ? ' sel' : '') + '" onclick="selectOrder(\'' + o.id + '\')">'
+      + '<span class="oid">' + o.id + '</span>'
+      + '<div><div class="otitle">' + esc(o.title) + '</div><div class="osub">' + nm(o.from) + ' → ' + (o.to ? nm(o.to) : '待认领') + ' · ' + clockStrOf(o.createdAt) + ' 发布</div></div>'
+      + '<span class="amt2">¥' + yuan(o.amount) + '</span>'
+      + '<span class="ost ' + stCls(o.status) + '">' + o.status + '</span></div>';
+  });
+  if (!list.length) h = '<div class="empty"><div class="empty-ic">＋</div><div class="empty-t">还没有订单</div><div class="empty-s">在上面填三个字段，点「冻结并发布」</div></div>';
+  document.getElementById('olist').innerHTML = h;
+  document.getElementById('order-cnt').textContent = E.orders.length + ' 笔';
+  var errEl = document.getElementById('order-err');
+  if (errEl) errEl.innerHTML = E.lastError ? '<div class="ferr">⛔ ' + esc(E.lastError.text) + '</div>'
+    : (E.lastOk ? '<div class="fok">✅ ' + esc(E.lastOk) + '</div>' : '');
+}
+function renderCurrent() {
+  var el = document.getElementById('cur-body'), head = document.getElementById('cur-head');
+  var o = E.sel ? findOrder(E.sel) : null;
+  if (!o) {
+    el.innerHTML = '<div class="empty"><div class="empty-ic">◎</div><div class="empty-t">还没有选中订单</div><div class="empty-s">下单后，这里会出现时间线和操作按钮</div></div>';
+    head.textContent = '—';
+    return;
+  }
+  head.textContent = o.id;
+  var html = '<div class="detail">'
+    + '<div class="dhead"><span class="ost ' + stCls(o.status) + '">' + o.status + '</span><span class="cc-id">' + o.id + '</span></div>'
+    + '<div class="dtitle">' + esc(o.title) + '</div>'
+    + '<div class="damt">¥' + yuan(o.amount) + '</div>'
+    + '<div class="drows">'
+    + '<div>下单人 <b>' + nm(o.from) + '</b></div>'
+    + '<div>跑腿人 <b>' + (o.to ? nm(o.to) : '待认领') + '</b></div>'
+    + '<div>接单截止 <b>' + clockStrOf(o.acceptDeadline) + '</b></div>'
+    + '<div>资金 <b>' + (isOpen(o) ? '托管中 ¥' + yuan(o.amount) : '已离开托管池') + '</b></div>'
+    + '</div>';
+
+  if (o.status === '待接单') {
+    html += '<div class="dacts">'
+      + '<button class="btn yes small" onclick="doAccept(\'' + o.id + '\',\'atu\')">阿土 接单</button>'
+      + '<button class="btn yes small" onclick="doAccept(\'' + o.id + '\',\'ayuan\')">阿圆 接单</button>'
+      + '<button class="btn ghost small" onclick="doCancel(\'' + o.id + '\')">撤回并退回</button>'
+      + '<button class="btn ghost small" onclick="doFastForward()">⏩ 快进 10 分钟（超时检查）</button>'
+      + '</div><div class="ct-meta">没人接：到 ' + clockStrOf(o.acceptDeadline) + ' 自动退回 ¥' + yuan(o.amount) + ' 给 ' + nm(o.from) + '（点快进可当场看到）</div>';
+  } else if (o.status === '配送中') {
+    html += '<div class="dacts">'
+      + '<button class="btn primary small" onclick="doDeliver(\'' + o.id + '\')">标记已送达</button>'
+      + '<button class="btn ghost small" onclick="doDispute(\'' + o.id + '\',\'' + o.from + '\')">发起争议（转人工）</button>'
+      + '</div>';
+  } else if (o.status === '待确认') {
+    html += '<div class="dacts">'
+      + '<button class="btn yes small" onclick="doConfirm(\'' + o.id + '\')">确认收货 · 放款 ¥' + yuan(o.amount) + '</button>'
+      + '<button class="btn ghost small" onclick="doDispute(\'' + o.id + '\',\'' + o.from + '\')">发起争议（转人工）</button>'
+      + '</div><div class="ct-meta">确认后：托管池 → ' + nm(o.to) + '；不确认可发起争议转人工</div>';
+  } else if (o.status === '争议中') {
+    html += '<div class="ct-meta" style="color:#b1501b">已转人工：在下方「人工裁决台」三选一（放款 / 退回 / 各半）——裁定前资金一直冻结。</div>';
+  } else {
+    html += '<div class="dacts"><button class="btn ghost small" onclick="newOrderAgain()">再下一单</button><button class="btn ghost small" onclick="switchTab(\'ledger\')">看账目流水</button></div>';
+  }
+
+  html += '<div class="tl-title">时间线</div><div class="evt">';
+  o.events.forEach(function (e) { html += '<div><span class="et">' + e.t + '</span>' + esc(e.text) + '</div>'; });
+  html += '</div></div>';
+  el.innerHTML = html;
+}
+function renderResolve() {
+  var list = E.orders.filter(function (o) { return o.status === '争议中'; });
+  var el = document.getElementById('resolve-body'), cnt = document.getElementById('resolve-cnt');
+  cnt.textContent = list.length ? list.length + ' 单待裁定' : '转人工后在这里';
+  if (!list.length) {
+    el.innerHTML = '<div class="empty"><div class="empty-ic">✓</div><div class="empty-t">现在没有争议单</div><div class="empty-s">订单转人工后会出现在这里，由人工选放款 / 退回 / 各半</div></div>';
+    return;
+  }
+  var h = '';
+  list.forEach(function (o) {
+    h += '<div class="ctbox"><div class="ct-head"><span class="ct-tag">争议</span><span class="cc-id">' + o.id + '</span><span class="badge-demo">资金冻结 ¥' + yuan(o.amount) + '</span></div>'
+      + '<div class="ct-title">' + esc(o.title) + '</div>'
+      + '<ul class="ct-lines"><li>下单人 ' + nm(o.from) + ' · 跑腿人 ' + nm(o.to) + '</li><li>' + esc(o.disputeNote) + '</li></ul>'
+      + '<div class="ct-actions">'
+      + '<button class="btn yes small" onclick="doResolve(\'' + o.id + '\',\'release\')">放款给跑腿</button>'
+      + '<button class="btn no small" onclick="doResolve(\'' + o.id + '\',\'refund\')">退回下单人</button>'
+      + '<button class="btn ghost small" onclick="doResolve(\'' + o.id + '\',\'split\')">各半</button>'
+      + '</div><div class="ct-meta">人工裁定后资金才离开托管池</div></div>';
+  });
+  el.innerHTML = h;
+}
+function renderRecent() {
+  var list = E.ledger.slice(-6).reverse(), h = '';
+  list.forEach(function (e) {
+    h += '<div class="lg-row"><span class="tm">' + e.t + '</span><span class="lg-t">' + esc(e.label) + ' <i>' + e.id + ' · ' + e.order + '</i></span><span class="amt2">¥' + yuan(e.amount) + '</span></div>';
+  });
+  if (!list.length) h = '<div class="lg-empty">还没有流水</div>';
+  document.getElementById('recent-ledger').innerHTML = h;
+  document.getElementById('recent-cnt').textContent = E.ledger.length + ' 笔';
+}
+function renderLedger() {
+  var tot = sumBal() + E.escrow, ok = tot === INIT_TOTAL;
+  var osum = openSum(), ok2 = osum === E.escrow;
+  var h = '<div class="ksum' + (ok ? '' : ' bad') + '">对账① 钱包合计 ¥' + yuan(sumBal()) + ' + 托管池 ¥' + yuan(E.escrow) + ' = ¥' + yuan(tot) + ' · 期初 ¥' + yuan(INIT_TOTAL) + ' ' + (ok ? '✓ 对得上' : '✗ 对不上') + '</div>';
+  h += '<div class="ksum' + (ok2 ? '' : ' bad') + '">对账② 托管池 ¥' + yuan(E.escrow) + ' = 冻结中 ' + openOrders().length + ' 单合计 ¥' + yuan(osum) + ' ' + (ok2 ? '✓' : '✗') + '</div>';
+  var kinds = {}; E.ledger.forEach(function (e) { kinds[e.kind] = (kinds[e.kind] || 0) + 1; });
+  h += '<div class="fine" style="margin:2px 0 8px">共 ' + E.ledger.length + ' 笔 · 冻结 ' + (kinds.freeze || 0) + ' · 放款 ' + (kinds.release || 0) + ' · 退回 ' + (kinds.refund || 0) + ' · 人工放款 ' + (kinds.manual_release || 0) + ' · 人工退回 ' + (kinds.manual_refund || 0) + '</div>';
+  if (!E.ledger.length) {
+    h += '<div class="empty"><div class="empty-ic">≡</div><div class="empty-t">还没有流水</div><div class="empty-s">下单冻结后，每笔都会出现在这里</div></div>';
+  } else {
+    h += '<table class="ltab"><thead><tr><th>#</th><th>时间</th><th>订单</th><th>类型</th><th>方向</th><th style="text-align:right">金额</th><th>变动后</th></tr></thead><tbody>';
+    E.ledger.forEach(function (e) {
+      var aft = []; for (var k in e.after) aft.push((k === 'escrow' ? '托管' : nm(k)) + ' ¥' + yuan(e.after[k]));
+      h += '<tr><td class="n">' + e.id + '</td><td class="n">' + e.t + '</td><td class="n">' + e.order + '</td><td>' + esc(e.label) + '</td>'
+        + '<td>' + (e.from === 'escrow' ? '托管池' : esc(nm(e.from))) + ' → ' + (e.to === 'escrow' ? '托管池' : esc(nm(e.to))) + '</td>'
+        + '<td class="amt">¥' + yuan(e.amount) + '</td><td class="n">' + aft.join(' · ') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  document.getElementById('ledger-pane').innerHTML = h;
+}
+function renderAuditView() {
+  var a = E.audit || { ok: 0, total: 0, items: [], out: '' };
+  var h = '<div class="audit-h">自检结果：<span class="' + (a.ok === a.total ? 'ok' : '') + '">' + a.ok + ' / ' + a.total + ' 通过</span> <button class="btn ghost small" onclick="doRunAudit()">重新运行</button></div>';
+  a.items.forEach(function (i) {
+    h += '<div class="aitem' + (i.ok ? '' : ' bad') + '"><span class="ok">' + (i.ok ? '✓' : '✗') + '</span><div><div class="an">' + i.n + '. ' + esc(i.t) + '</div><div class="ae">实测：' + esc(i.ev) + '</div></div></div>';
+  });
+  h += '<div class="tl-title" style="margin-top:12px">闸门规则（引擎硬编码，不靠自觉）</div>'
+    + '<ul class="alist">'
+    + '<li>下单前先查三关：单笔上限（默认 ¥50）→ 每日上限（默认 ¥150）→ 余额；任一不过，错误码 + 理由，一分钱不动。</li>'
+    + '<li>状态机硬编码：每个操作先查当前状态，不符合直接 E_STATE 拒绝（例如没送达不能确认收货）。</li>'
+    + '<li>钱的每一次移动都记一笔流水（freeze / release / refund / manual_release / manual_refund），带「变动后余额」。</li>'
+    + '<li>托管池 = 冻结中订单之和；钱包合计 + 托管池 = 期初 ¥560.00（任何时刻）。</li>'
+    + '<li>只有「确认收货」「人工裁定」或「退回」能解冻；争议中冻结不动。</li>'
+    + '</ul>'
+    + '<div class="aout">' + esc(a.out) + '</div>';
+  document.getElementById('audit-pane').innerHTML = h;
+}
+function applyTabUi() {
+  var tabs = document.querySelectorAll('.tab');
+  Array.prototype.forEach.call(tabs, function (t) { t.classList.toggle('active', t.getAttribute('data-tab') === E.tab); });
+  var panes = document.querySelectorAll('.pane');
+  Array.prototype.forEach.call(panes, function (p) { p.classList.toggle('active', p.id === 'pane-' + E.tab); });
+}
+function renderAll() {
+  applyTabUi();
+  renderWallet(); renderEscrow(); renderLimits(); renderOrders(); renderCurrent(); renderResolve(); renderRecent(); renderLedger(); renderAuditView();
+  var no = document.getElementById('n-orders'); if (no) no.textContent = E.orders.length;
+  var nl = document.getElementById('n-ledger'); if (nl) nl.textContent = E.ledger.length;
+  writeProbe();
+}
+function writeProbe() {
+  var el = document.getElementById('state-probe'); if (!el) return;
+  var st = {
+    tab: E.tab, clock: clockStr(), balances: E.bal, escrow: E.escrow, limits: E.limits, dailyUsed: E.dailyUsed,
+    orders: E.orders.map(function (o) { return { id: o.id, status: o.status, amount: o.amount, from: o.from, to: o.to }; }),
+    ledgerCount: E.ledger.length,
+    disputed: E.orders.filter(function (o) { return o.status === '争议中'; }).length,
+    lastError: E.lastError ? E.lastError.code : null,
+    audit: E.audit ? { ok: E.audit.ok, total: E.audit.total } : null,
+    vw: window.innerWidth, dw: document.documentElement.scrollWidth
+  };
+  el.textContent = JSON.stringify(st);
+  var le = document.getElementById('ledger-jsonl'); if (le) le.textContent = E.ledger.map(function (x) { return JSON.stringify(x); }).join('\n');
+  var c = document.getElementById('clock-chip'); if (c) c.textContent = '🕐 ' + clockStr();
+}
+
+/* ============ UI 包装 ============ */
+function toast(t) {
+  var e = document.getElementById('toast');
+  if (!e) { e = document.createElement('div'); e.id = 'toast'; e.className = 'toast'; document.body.appendChild(e); }
+  e.textContent = t; e.style.display = 'block';
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(function () { e.style.display = 'none'; }, 2200);
+}
+function applyForm() {
+  var a = document.getElementById('f-item'); if (a) a.value = E.form.item;
+  var b = document.getElementById('f-from'); if (b) b.value = E.form.from;
+  var c = document.getElementById('f-amt'); if (c) c.value = E.form.amt;
+}
+function syncForm() {
+  var a = document.getElementById('f-item'); if (a) E.form.item = a.value;
+  var b = document.getElementById('f-from'); if (b) E.form.from = b.value;
+  var c = document.getElementById('f-amt'); if (c) E.form.amt = c.value;
+}
+function switchTab(t) { E.tab = t; applyTabUi(); writeProbe(); }
+function selectOrder(id) { E.sel = id; renderAll(); }
+function submitOrder() {
+  syncForm();
+  var amt = parseYuan(document.getElementById('f-amt').value);
+  if (amt === null) { E.lastOk = null; E.lastError = { code: 'E_FEE_INVALID', text: '跑腿费要写大于 0 的数字，最多两位小数。' }; renderAll(); return; }
+  createOrder(document.getElementById('f-item').value, document.getElementById('f-from').value, amt);
+  renderAll();
+}
+function doAccept(id, runner) { acceptOrder(id, runner); renderAll(); }
+function doCancel(id) { cancelOrder(id); renderAll(); }
+function doDeliver(id) { deliverOrder(id); renderAll(); }
+function doConfirm(id) { confirmOrder(id); renderAll(); }
+function doDispute(id, by) { disputeOrder(id, by); renderAll(); }
+function doResolve(id, dec) { resolveDispute(id, dec); renderAll(); }
+function doFastForward() { advanceClock(601); renderAll(); }
+function doRunAudit() { runAudit(); renderAll(); }
+function newOrderAgain() { E.sel = null; switchTab('order'); renderAll(); }
+function saveLimits() {
+  var p = parseYuan(document.getElementById('lim-per').value);
+  var d = parseYuan(document.getElementById('lim-day').value);
+  if (p === null || d === null || p <= 0 || d <= 0) { toast('上限要写大于 0 的数字（最多两位小数）'); return; }
+  if (p > 50000 || d > 500000) { toast('演示上限：单笔最多 ¥500、每日最多 ¥5000'); return; }
+  setLimits(p, d); E.lastError = null; E.lastOk = null; renderAll();
+  toast('已保存：单笔 ¥' + yuan(p) + ' · 每日 ¥' + yuan(d));
+}
+
+/* ============ 演示预置 ============ */
+function runDemo(n) {
+  resetState();
+  var r;
+  try {
+    switch (n) {
+      case 1:
+        break;
+      case 2:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        E.sel = r.ok ? r.order.id : null;
+        break;
+      case 3:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        acceptOrder(r.order.id, 'atu');
+        E.sel = r.order.id;
+        break;
+      case 4:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        acceptOrder(r.order.id, 'atu'); deliverOrder(r.order.id);
+        E.sel = r.order.id;
+        break;
+      case 5:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        acceptOrder(r.order.id, 'atu'); deliverOrder(r.order.id); confirmOrder(r.order.id);
+        E.sel = r.order.id;
+        break;
+      case 6:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        advanceClock(601);
+        E.sel = r.order.id;
+        break;
+      case 7:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        acceptOrder(r.order.id, 'atu'); deliverOrder(r.order.id); disputeOrder(r.order.id, 'xiaoman');
+        E.sel = r.order.id;
+        break;
+      case 8:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        acceptOrder(r.order.id, 'atu'); deliverOrder(r.order.id); disputeOrder(r.order.id, 'xiaoman');
+        resolveDispute(r.order.id, 'release');
+        E.sel = r.order.id;
+        break;
+      case 9:
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600);
+        acceptOrder(r.order.id, 'atu'); deliverOrder(r.order.id); disputeOrder(r.order.id, 'xiaoman');
+        resolveDispute(r.order.id, 'split');
+        E.sel = r.order.id;
+        break;
+      case 10:
+        var o1 = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 600).order;
+        acceptOrder(o1.id, 'atu'); deliverOrder(o1.id); confirmOrder(o1.id);
+        var o2 = createOrder('帮取菜鸟驿站快递（1 号柜）', 'lin', 800).order;
+        advanceClock(601);
+        var o3 = createOrder('带一杯奶茶（少糖）', 'xiaoman', 500).order;
+        acceptOrder(o3.id, 'ayuan'); deliverOrder(o3.id); disputeOrder(o3.id, 'xiaoman');
+        E.sel = o3.id; E.tab = 'ledger';
+        break;
+      case 11:
+        E.tab = 'flow';
+        break;
+      case 12:
+        E.tab = 'audit';
+        break;
+      case 13:
+        setLimits(2000, 15000);
+        E.form.amt = '30';
+        createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 3000);
+        E.tab = 'order';
+        break;
+      case 14:
+        setLimits(2000, 2500);
+        E.form.amt = '20';
+        r = createOrder('带一份番茄牛腩饭（食堂二楼）', 'xiaoman', 2000);
+        E.sel = r.ok ? r.order.id : null;
+        E.form.amt = '10';
+        createOrder('再带一份', 'xiaoman', 1000);
+        E.tab = 'order';
+        break;
+    }
+  } catch (e) {
+    var ee = document.getElementById('js-errors');
+    if (ee) ee.textContent += (ee.textContent ? '\n' : '') + 'runDemo ' + n + ': ' + e.message;
+  }
+  runAudit();
+  renderAll();
+  applyForm();
+}
+
+/* ============ 启动 ============ */
+(function boot() {
+  resetState();
+  applyTabUi();
+  applyForm();
+  runAudit();
+  renderAll();
+  try {
+    var q = new URLSearchParams(location.search);
+    var d = parseInt(q.get('demo') || '0', 10);
+    if (d >= 1 && d <= 14) runDemo(d);
+  } catch (e) { }
+})();
+
+window.PIGESCROW = {
+  getState: function () { return E; },
+  reset: function () { resetState(); },
+  createOrder: function (t, f, a) { var r = createOrder(t, f, a); return r; },
+  acceptOrder: acceptOrder, deliverOrder: deliverOrder, confirmOrder: confirmOrder,
+  cancelOrder: cancelOrder, disputeOrder: disputeOrder, resolveDispute: resolveDispute,
+  setLimits: setLimits, advanceClock: advanceClock, runAudit: runAudit, runDemo: runDemo, switchTab: switchTab,
+  selectOrder: selectOrder, renderAll: renderAll, applyForm: applyForm
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+﻿== 订单\SAIG13-escrow\tools\_sweep\dom1.html
+STATE {"tab":"order","clock":"12:00:00","balances":{"xiaoman":20000,"atu":12000,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":0,"atu":0,"lin":0,"ayuan":0},"orders":[],"ledgerCount":0,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=0 disputeCards=0 recentRows=0 ledgerTableRows=0
+
+== 订单\SAIG13-escrow\tools\_sweep\dom2.html
+STATE {"tab":"order","clock":"12:00:04","balances":{"xiaoman":19400,"atu":12000,"lin":15000,"ayuan":9000},"escrow":600,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"待接单","amount":600,"from":"xiaoman","to":null}],"ledgerCount":1,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=1 ledgerTableRows=1
+
+== 订单\SAIG13-escrow\tools\_sweep\dom3.html
+STATE {"tab":"order","clock":"12:00:08","balances":{"xiaoman":19400,"atu":12000,"lin":15000,"ayuan":9000},"escrow":600,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"配送中","amount":600,"from":"xiaoman","to":"atu"}],"ledgerCount":1,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=1 ledgerTableRows=1
+
+== 订单\SAIG13-escrow\tools\_sweep\dom4.html
+STATE {"tab":"order","clock":"12:00:12","balances":{"xiaoman":19400,"atu":12000,"lin":15000,"ayuan":9000},"escrow":600,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"待确认","amount":600,"from":"xiaoman","to":"atu"}],"ledgerCount":1,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=1 ledgerTableRows=1
+
+== 订单\SAIG13-escrow\tools\_sweep\dom5.html
+STATE {"tab":"order","clock":"12:00:16","balances":{"xiaoman":19400,"atu":12600,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"已放款","amount":600,"from":"xiaoman","to":"atu"}],"ledgerCount":2,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=2 ledgerTableRows=2
+
+== 订单\SAIG13-escrow\tools\_sweep\dom6.html
+STATE {"tab":"order","clock":"12:10:05","balances":{"xiaoman":20000,"atu":12000,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"已退回","amount":600,"from":"xiaoman","to":null}],"ledgerCount":2,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=2 ledgerTableRows=2
+
+== 订单\SAIG13-escrow\tools\_sweep\dom7.html
+STATE {"tab":"order","clock":"12:00:16","balances":{"xiaoman":19400,"atu":12000,"lin":15000,"ayuan":9000},"escrow":600,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"争议中","amount":600,"from":"xiaoman","to":"atu"}],"ledgerCount":1,"disputed":1,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=1 recentRows=1 ledgerTableRows=1
+
+== 订单\SAIG13-escrow\tools\_sweep\dom8.html
+STATE {"tab":"order","clock":"12:00:20","balances":{"xiaoman":19400,"atu":12600,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"已裁定·放款","amount":600,"from":"xiaoman","to":"atu"}],"ledgerCount":2,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=2 ledgerTableRows=2
+
+== 订单\SAIG13-escrow\tools\_sweep\dom9.html
+STATE {"tab":"order","clock":"12:00:20","balances":{"xiaoman":19700,"atu":12300,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":600,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"已裁定·各半","amount":600,"from":"xiaoman","to":"atu"}],"ledgerCount":3,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=3 ledgerTableRows=3
+
+== 订单\SAIG13-escrow\tools\_sweep\dom10.html
+STATE {"tab":"ledger","clock":"12:10:37","balances":{"xiaoman":18900,"atu":12600,"lin":15000,"ayuan":9000},"escrow":500,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":1100,"atu":0,"lin":800,"ayuan":0},"orders":[{"id":"o_001","status":"已放款","amount":600,"from":"xiaoman","to":"atu"},{"id":"o_002","status":"已退回","amount":800,"from":"lin","to":null},{"id":"o_003","status":"争议中","amount":500,"from":"xiaoman","to":"ayuan"}],"ledgerCount":5,"disputed":1,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=3 disputeCards=1 recentRows=5 ledgerTableRows=5
+
+== 订单\SAIG13-escrow\tools\_sweep\dom11.html
+STATE {"tab":"flow","clock":"12:00:00","balances":{"xiaoman":20000,"atu":12000,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":0,"atu":0,"lin":0,"ayuan":0},"orders":[],"ledgerCount":0,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=0 disputeCards=0 recentRows=0 ledgerTableRows=0
+
+== 订单\SAIG13-escrow\tools\_sweep\dom12.html
+STATE {"tab":"audit","clock":"12:00:00","balances":{"xiaoman":20000,"atu":12000,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":5000,"daily":15000},"dailyUsed":{"xiaoman":0,"atu":0,"lin":0,"ayuan":0},"orders":[],"ledgerCount":0,"disputed":0,"lastError":null,"audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=0 disputeCards=0 recentRows=0 ledgerTableRows=0
+
+== 订单\SAIG13-escrow\tools\_sweep\dom13.html
+STATE {"tab":"order","clock":"12:00:00","balances":{"xiaoman":20000,"atu":12000,"lin":15000,"ayuan":9000},"escrow":0,"limits":{"perOrder":2000,"daily":15000},"dailyUsed":{"xiaoman":0,"atu":0,"lin":0,"ayuan":0},"orders":[],"ledgerCount":0,"disputed":0,"lastError":"E_PER_ORDER_LIMIT","audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=0 disputeCards=0 recentRows=0 ledgerTableRows=0
+
+== 订单\SAIG13-escrow\tools\_sweep\dom14.html
+STATE {"tab":"order","clock":"12:00:04","balances":{"xiaoman":18000,"atu":12000,"lin":15000,"ayuan":9000},"escrow":2000,"limits":{"perOrder":2000,"daily":2500},"dailyUsed":{"xiaoman":2000,"atu":0,"lin":0,"ayuan":0},"orders":[{"id":"o_001","status":"待接单","amount":2000,"from":"xiaoman","to":null}],"ledgerCount":1,"disputed":0,"lastError":"E_DAILY_LIMIT","audit":{"ok":10,"total":10},"vw":1414,"dw":1414}
+ERRS (empty)
+AUDIT items=10 bad=0 head=自检结果： 10 / 10 通过 重新运行
+UI orderRows=1 disputeCards=0 recentRows=1 ledgerTableRows=1
+

@@ -1,0 +1,19 @@
+FLOW PROBE · 真页面（Chrome CDP）· 所有断言由页面引擎真实执行
+1) 冻结 → 接单 → 送达 → 确认收货放款（小满 6 元 → 阿土）
+   {"status":"已放款","balX":19400,"balA":12600,"escrow":0,"ledger":2,"kinds":["freeze","release"]}
+2) 超时未接单自动退回（6 元，快进 601 秒）
+   {"status":"已退回","ticked":1,"balX":20000,"escrow":0,"ledger":2,"kinds":["freeze","refund"]}
+3) 争议 → 转人工各半（6 元：退 3 给下单人，放 3 给跑腿）
+   {"hold":{"status":"争议中","escrow":600},"status":"已裁定·各半","balX":19700,"balA":12300,"escrow":0,"ledger":3,"kinds":["freeze","manual_refund","manual_release"]}
+4) 争议 → 人工放款（8 元，林同学 → 阿圆）
+   {"status":"已裁定·放款","balL":14200,"balY":9800,"escrow":0,"ledger":2}
+5) 争议 → 人工退回（5 元，回到小满）
+   {"status":"已裁定·退回","balX":20000,"escrow":0,"ledger":2}
+6) 上限可设：单笔 ¥20、每日 ¥30 → 20.01 拒、20 过、再 10.01 拒（已用 20）
+   {"a":"E_PER_ORDER_LIMIT","b":true,"c":"E_DAILY_LIMIT","balX":18000,"escrow":2000,"limits":{"perOrder":2000,"daily":3000}}
+7) 状态机硬编码：没送达不能确认收货 / 自己不能接单 / 配送中不能撤回 / 争议中不能再确认
+   {"confirmBeforeDeliver":"E_STATE","selfAccept":"E_STATE","cancelDuringDelivery":"E_STATE","confirmWhileDelivering":"E_STATE","confirmDuringDispute":"E_STATE","status":"争议中","escrow":600,"ledger":1}
+8) 审计（runAudit 真实重算）
+   {"ok":10,"total":10,"out":"CONSERVE initial=560.00 wallets+escrow=560.00\nESCROW escrow=6.00 open_sum=6.00\nLEDGER entries=1 mismatch=0 missing_key=0 dup=0 fields_bad=0\nFLOWS freeze=ok release=ok refund=ok dispute=ok\nLIMITS per=20.00 daily=30.00 per_reject=E_PER_ORDER_LIMIT daily_reject=E_DAILY_LIMIT\nREDLINE accounts=4 phone=false id=false links=0"}
+9) JS 错误 / 视口
+   {"errs":"","vw":754,"dw":754}
