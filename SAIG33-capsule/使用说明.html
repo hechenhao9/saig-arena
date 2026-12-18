@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="#33 Mark印时间胶囊：写给十年后的自己 —— 五问三分钟，本人确认才保存">
+<title>#33 Mark印时间胶囊 · 一页使用说明</title>
+<style>
+  :root{--ink:#17151b;--muted:#665f57;--line:#e4dbc8;--accent:#a6372a;--bg:#f4efe2;--paper:#fffdf8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","Microsoft YaHei",serif;line-height:1.8}
+  .page{max-width:880px;margin:28px auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:34px 42px 30px;box-shadow:0 10px 30px rgba(64,45,20,.06)}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:25px;margin:6px 0 14px;line-height:1.45;letter-spacing:.3px}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  .lead{background:#f7edda;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f3ecdf;border:1px solid #e4d8bf;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f4ead7}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0;background:var(--paper)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#faf6ec}
+  .note{margin-top:18px;padding:12px 14px;border:1px dashed #d8c8a8;border-radius:8px;background:#fbf6ea;font-size:13.5px;color:var(--muted)}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">打开时间胶囊</a> · <a href="?sample=acheng">看虚构样例</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#33 Mark印 · 时间胶囊：写给十年后的自己 · 一页使用说明</h1>
+
+<p class="lead"><strong>一句话</strong>：陪用户聊 3 分钟——只问五句，把用户<strong>自己的原话</strong>整理成一封写给十年后的信、一张 900×1260 的卡片、一个可写入 NFC 卡的页面。<strong>本人确认才保存</strong>。</p>
+<h2>一、怎么打开</h2>
+<ul><li><strong>A 离线单文件</strong>：双击 <code>index.html</code>（单文件 145,935 字节，无外链资源）。五问→预览→封存全可用；本机 AES-GCM 加密后只存这个浏览器（localStorage）。离线模式不提供分享链接（按钮禁用并说明）。</li><li><strong>B 本机服务 + 扫码/NFC</strong>：双击 <code>run.ps1</code> 或 <code>start.cmd</code>（Python 3.12 标准库，端口 <strong>8766</strong>），自动打开 <code>http://127.0.0.1:8766/</code>；同一 Wi-Fi 下手机扫二维码打开局域网地址。密文存 <code>data/capsules/&lt;id&gt;.json</code>。</li><li>演示/测试：<code>scripts\e2e.mjs</code>、<code>scripts\shots.mjs</code>（截图 12 张：<code>01–08</code> 1440×900 + <code>09–12</code> 390×844）。</li><li>样例回放：页面内置 3 个虚构样例（阿澄 / 小满 / 老周）。</li></ul>
+<h2>二、怎么用（3 步）</h2>
+<ol><li>点「开始写信」开始计时（目标 3:00）；五句逐句回答，可「跳过这句」「上一句」，Enter 下一句。</li><li><strong>预览</strong>：信里正文只能来自你的五句，只补句末标点；空句不补；每行「改这句」可回去重写。选主题（星野 / 晨光 / 深海 / 山岚 / 麦田）与启封日期（默认 10 年后）。</li><li>勾「这封信写的是我自己的意思」；选「仅保存在本机」（默认）或「加密链接 / 写入 NFC 卡」（需服务在线且再勾一次同意）→「确认封存」。<strong>封存前什么都不保存</strong>（刷新页面草稿即清空）。</li></ol>
+<h2>三、5 分钟演示直达</h2>
+<ul><li>离线打开 <code>index.html</code> → 「开始写信」→ 五句逐句回答（可跳一句、回改上一句）→ 预览：指出正文只来自原话、只补句末标点、空句不补。</li><li>换主题、改启封日期（默认 10 年后）→ 勾本人确认 → 「仅保存在本机」→ 确认封存 → 展示卡片（900×1260，下载 PNG 1800×2520）与「复制全文」。</li><li>演示「我的胶囊」与使用记录；说明离线不提供分享链接的原因（按钮禁用并说明）。</li><li>服务模式：<code>run.ps1</code> → <code>http://127.0.0.1:8766/</code> → 选「加密链接 / 写入 NFC 卡」并再勾一次同意 → 封存得 <code>…/c/&lt;id&gt;#k=…</code> → 手机同一 Wi-Fi 扫码打开「启封封面」。</li><li>边界演示：缺 key / 错 key / 404 的提示；点「提前打开」可看原文（时间只是提醒，不是锁）。</li></ul>
+<h2>四、可核对数字</h2>
+<ul><li><code>node src\test-core.mjs</code> → <strong>125/0</strong>；<code>node src\test-crypto.mjs</code> → <strong>14/0</strong>；<code>node scripts\e2e.mjs</code> → <strong>86/0</strong>（约 40 s，覆盖空答被拦、跳过留空、上一句回改、勾选规则、本机封存、计时冻结 3→3、卡片 PNG 1800×2520 约 2.8 MB、复制全文、分享封存 <code>…/c/&lt;id&gt;#k=…</code>、服务端密文无明文、缺 key / 错 key / 404、file:// 离线封存、390 宽四视图无横向溢出）。</li><li>截图 12 张（8 张 1440×900 + 4 张 390×844）。</li><li>独立 QA：待 QA（提交清单排队中）</li></ul>
+<h2>五、可改位置</h2>
+<p>改完 <code>node build.mjs</code> 重新生成 <code>index.html</code>。</p>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>五问 / 示例 / 主题 / 3 个样例</td><td><code>src\core.js</code>：<code>STEPS</code>（问题/提示/示例）、<code>THEMES</code>、<code>RAW_SAMPLES</code>（阿澄 / 小满 / 老周，虚构）</td></tr>
+<tr><td>卡片（900×1260）/ 配色</td><td><code>src\card.js</code>（<code>PALETTES</code>、<code>drawCard</code>）</td></tr>
+<tr><td>交互 / 文案 / 路由</td><td><code>src\app.js</code>、<code>src\styles.css</code>、<code>src\index.template.html</code></td></tr>
+<tr><td>服务端</td><td><code>server.py</code>（端口与接口）；<code>scripts\cdp.mjs</code> 是测试/截图用 Edge CDP 小驱动</td></tr>
+</table>
+<h2>六、边界与红线</h2>
+<ul><li><strong>本机</strong>：AES-GCM 256 加密后存 localStorage（键 <code>saig33.v1</code>），密钥也在本机；防别人翻浏览器缓存，不防打开这个浏览器的人。</li><li><strong>加密链接 / NFC</strong>：服务端只存 <code>v,iv,ct,createdAt,storedAt</code> 密文；256 位密钥只在链接 <code>#k=</code> 之后（fragment 不发送给服务器）。<strong>任何拿到完整链接或卡的人都能读</strong>——这是「本人同意带走/公开」的显式选择，界面有说明 + 二次确认。</li><li>没勾本人确认、或选分享但没勾同意、或分享时服务不在线：封存按钮禁用并说明。分享模式服务未启动不会静默降级。</li><li>使用记录 <code>saig33.log.v1</code> 与服务端 <code>/api/events</code> 只记动作/时间/条数，不记内容；不收集姓名、手机号、位置。</li><li><strong>规则对话，不是大模型</strong>：五问固定，只清理答案、补句末标点；不替用户造句，示例只展示不自动填入。</li><li>加密链接/NFC 需 <code>server.py</code> 在线；链接里的地址是写入时的局域网地址，换机器或换网络后会失效（卡上地址需重写）。</li><li>浏览器一键写 NFC 仅支持 <code>NDEFReader</code> 的安卓 Chrome（HTTPS/localhost）；本机 http 局域网地址通常要手机写卡工具（如 NFC Tools）写入完整链接。卡建议 NTAG213（144B）/NTAG215；写卡说明页可下载 txt。</li><li>时间只是提醒，不是锁：链接打开是「启封封面」，点「提前打开」即可看原文。</li><li>仅实测 Edge 桌面/headless 与 390×844 视口；<strong>未在真机 NFC 卡与微信内置浏览器上实测</strong>。</li></ul>
+<h2>七、文件清单</h2>
+<ul><li>成品：<code>index.html</code>（145,935 B，无外链资源）；<code>server.py</code> + <code>run.ps1</code> / <code>start.cmd</code>；<code>data/</code>（服务模式密文）。</li><li>截图：<code>screenshots\</code>（12 张）；测试与源码：<code>scripts\</code>、<code>src\</code>、<code>build.mjs</code>。</li><li>文档：<code>README.md</code>、<code>demo-script.md</code>、<code>验收自查.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>来源与许可.md</code>、<code>交付说明.md</code>。</li></ul>
+
+  <div class="note"><strong>在线演示说明：</strong>GitHub Pages 提供纯静态入口，五问、预览、本机 AES-GCM 封存与卡片 PNG 都可直接使用；「加密链接 / 写入 NFC 卡」需本机 Python 服务（见说明 B 段），站点同时附上 <code>server.py</code>、<code>run.ps1</code>、<code>start.cmd</code> 供下载后在本机运行。</div>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-home.png"><img src="screenshots/01-home.png" alt="01 · 首页：用三分钟，给十年后的自己写一封信（米色纸感 + 深墨 + 印章红）" loading="lazy"></a><figcaption>01 · 首页：用三分钟，给十年后的自己写一封信（米色纸感 + 深墨 + 印章红）</figcaption></figure>
+    <figure class="shot"><a href="screenshots/02-chat.png"><img src="screenshots/02-chat.png" alt="02 · 五问对话：只问五句，可跳过、可回改上一句，开始即计时" loading="lazy"></a><figcaption>02 · 五问对话：只问五句，可跳过、可回改上一句，开始即计时</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03-review.png"><img src="screenshots/03-review.png" alt="03 · 成稿预览：正文只来自五句原话，只补句末标点，每句可「改这句」" loading="lazy"></a><figcaption>03 · 成稿预览：正文只来自五句原话，只补句末标点，每句可「改这句」</figcaption></figure>
+    <figure class="shot"><a href="screenshots/04-result-sample.png"><img src="screenshots/04-result-sample.png" alt="04 · 样例结果：虚构样例「阿澄」的 900×1260 卡片，带示例标记" loading="lazy"></a><figcaption>04 · 样例结果：虚构样例「阿澄」的 900×1260 卡片，带示例标记</figcaption></figure>
+    <figure class="shot"><a href="screenshots/05-share-nfc.png"><img src="screenshots/05-share-nfc.png" alt="05 · 分享与 NFC：密钥只在 #k= 后，可写 NTAG213/215 或扫码启封" loading="lazy"></a><figcaption>05 · 分享与 NFC：密钥只在 #k= 后，可写 NTAG213/215 或扫码启封</figcaption></figure>
+  </div>
+
+  <footer>SAIG #33 · Mark印时间胶囊 · 数命SPU社区 · 虚构样例与自测数据均在页面标注</footer>
+</div>
+</body>
+</html>
