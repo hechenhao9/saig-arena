@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<title>老街文创图案设计助手 · SAIG22 · 江岸区墨以文化</title>
+<style>
+@font-face{font-family:"T";font-weight:100 900;font-display:swap;src:url("fonts/title.ttf") format("truetype")}
+@font-face{font-family:"B";font-weight:100 900;font-display:swap;src:url("fonts/body.ttf") format("truetype")}
+*{box-sizing:border-box}
+:root{
+  --paper:#F4EFE3;--paper2:#FBF7EE;--white:#FFFDF8;--ink:#241F1A;--muted:#6F6455;--line:#D9CDB8;--line2:#E8DECB;
+  --brick:#A8392B;--brick-dark:#8A2C21;--teal:#244651;--teal-dark:#1D3942;--gold:#C59A4A;--ok:#2F6B4F;--warn:#B5561F;
+}
+html,body{margin:0;padding:0}
+body{font-family:"T",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.55;color:var(--ink);
+  background:radial-gradient(1100px 520px at 12% -8%,#FCF6E8 0,transparent 60%),radial-gradient(900px 480px at 100% 0,#F1E7D2 0,transparent 55%),var(--paper);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-weight:800}
+h2{font-family:"B","T",serif;font-size:22px;letter-spacing:.02em;line-height:1.3}
+h3{font-family:"B","T",serif;font-size:16.5px;line-height:1.35}
+p{margin:0}
+a{color:var(--brick)}
+.top{background:linear-gradient(180deg,#2A4F5B 0%,#1F3D47 100%);color:#F7F0E1;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1440px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.brand-co{font-size:11.5px;letter-spacing:.14em;opacity:.82;white-space:nowrap}
+.brand-co .dot{opacity:.55;margin:0 4px}
+h1{font-family:"B","T",serif;font-size:23px;letter-spacing:.06em;font-weight:900;line-height:1.2;margin-top:2px}
+.top-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:12px;padding:5px 10px;border:1px solid rgba(247,240,225,.26);border-radius:999px;white-space:nowrap;color:#F3EAD6}
+.chip-offline{background:rgba(197,154,74,.2);border-color:rgba(197,154,74,.65);color:#F5DFAF}
+.app{max-width:1440px;margin:0 auto;padding:18px 24px 22px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.side{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
+.side-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 13px 13px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 rgba(36,31,26,.03)}
+.side-h{font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px;letter-spacing:.02em}
+.side-h .num{color:var(--brick);font-weight:900;font-family:"B",serif;font-size:15px}
+.side-h .req{font-weight:500;font-size:11px;color:var(--muted);margin-left:auto}
+.theme-row input{width:100%;font:inherit;font-size:17px;font-weight:800;padding:9px 10px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);outline:none;letter-spacing:.03em}
+.theme-row input:focus{border-color:var(--brick);box-shadow:0 0 0 3px rgba(168,57,43,.12)}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap}
+.cbtn{font-size:12px;padding:4px 9px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--muted)}
+.cbtn:hover{border-color:var(--brick);color:var(--brick)}
+.cbtn.on{border-color:var(--brick);color:var(--brick);background:#FBEDE8}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.55}
+.hint.warn{color:var(--warn)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.seg button{flex:1;padding:8px 4px;border:0;background:transparent;font-size:12.5px;color:var(--muted);white-space:nowrap;line-height:1.3}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button.on{background:var(--teal);color:#F7F1E4;font-weight:800}
+.seg3 button{font-size:12px}
+.btn{display:block;width:100%;padding:11px 12px;border-radius:10px;font-weight:800;font-size:14px;text-align:center;border:1px solid transparent;transition:filter .15s,border-color .15s,color .15s;line-height:1.35}
+.btn.primary{background:var(--brick);color:#FFF9EE;box-shadow:0 2px 0 var(--brick-dark)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.primary:active{transform:translateY(1px);box-shadow:0 1px 0 var(--brick-dark)}
+.btn.ghost{background:var(--white);border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--brick);color:var(--brick)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:8px;width:auto;display:inline-block}
+.side-actions{display:grid;gap:8px}
+.status{font-size:12px;color:var(--muted);background:#EFE7D7;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;line-height:1.55}
+.status b{color:var(--ink)}
+.side-foot{font-size:11px;color:var(--muted);opacity:.9;text-align:center;line-height:1.5}
+.main{min-width:0}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:9px 14px;border:0;background:transparent;font-size:14px;font-weight:800;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;letter-spacing:.01em}
+.tabs button.on{color:var(--brick);border-bottom-color:var(--brick)}
+.ts{display:none}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 0 rgba(36,31,26,.03)}
+.card+.card{margin-top:14px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;color:var(--brick);font-weight:800;text-transform:uppercase;margin-bottom:3px}
+.sub{color:var(--muted);font-size:13px;line-height:1.65;margin-top:4px}
+.loading{display:none;font-size:13px;color:var(--muted);padding:6px 2px}
+.loading.on{display:block}
+.sets-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-end}
+.sets-meta{display:flex;gap:10px;flex:none}
+.metric{background:#F3ECDD;border:1px solid var(--line2);border-radius:10px;padding:6px 12px;text-align:center;min-width:66px}
+.metric b{display:block;font-family:"B",serif;font-size:22px;line-height:1.1;color:var(--brick)}
+.metric span{font-size:11px;color:var(--muted)}
+.sets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.set-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 rgba(36,31,26,.03)}
+.set-top{display:flex;gap:10px;align-items:flex-start;min-height:62px}
+.set-badge{width:34px;height:34px;border-radius:9px;background:var(--brick);color:#FFF9EE;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;font-family:"B",serif;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.set-top h3{font-family:"B","T",serif;font-size:18px;line-height:1.25}
+.set-top h3 small{font-family:"T";font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-left:5px}
+.set-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:2px}
+.set-prev{position:relative;border:1px solid var(--line);border-radius:8px;padding:8px;background:#EFE7D6;cursor:zoom-in;display:flex;align-items:center;justify-content:center;height:206px;width:100%;overflow:hidden}
+.set-prev img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;box-shadow:0 6px 18px rgba(36,31,26,.18)}
+.set-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.set-chips{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:999px;background:#F3ECDD;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.tip-row{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+.tip-row b{color:var(--ink)}
+.print-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:14px;align-items:start}
+.sheet-card{display:flex;flex-direction:column;gap:10px}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sheet-head h2{font-size:21px}
+.overlay-toggle label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;padding-top:6px}
+.overlay-toggle input{accent-color:var(--brick);width:15px;height:15px}
+.sheet-stage{display:flex;justify-content:center;align-items:center;background:#EDE5D3;border:1px solid var(--line2);border-radius:12px;padding:22px 18px;min-height:420px}
+.sheet{position:relative;display:inline-block;max-width:100%;line-height:0;box-shadow:0 14px 34px rgba(36,31,26,.22);background:#fff}
+.sheet img{display:block;max-width:100%;max-height:520px;width:auto;height:auto}
+.guides{position:absolute;inset:0;pointer-events:none;display:none}
+.sheet.overlay .guides{display:block}
+.g-trim{position:absolute;border:1.5px dashed #1F6FEB;box-sizing:border-box}
+.g-trim i{position:absolute;left:0;top:0;transform:translateY(-100%);font-size:11px;line-height:17px;background:#1F6FEB;color:#fff;padding:0 6px;border-radius:3px 3px 0 0;font-style:normal;white-space:nowrap}
+.g-safe{position:absolute;border:1.5px dashed #2E7D32;box-sizing:border-box}
+.g-safe i{position:absolute;right:0;bottom:0;transform:translateY(100%);font-size:11px;line-height:17px;background:#2E7D32;color:#fff;padding:0 6px;border-radius:0 0 3px 3px;font-style:normal;white-space:nowrap}
+.g-bleed-tag{position:absolute;left:4px;bottom:4px;font-size:10.5px;line-height:16px;background:rgba(168,57,43,.92);color:#FFF9EE;padding:0 6px;border-radius:3px;white-space:nowrap}
+.sheet-foot{font-size:12.5px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.sheet-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sheet-tip{font-size:11.5px;color:var(--muted)}
+.spec-card{display:flex;flex-direction:column;gap:10px}
+.pick-row{display:flex;align-items:center;gap:8px}
+.pick-row>span{font-size:12px;color:var(--muted);flex:none;width:30px}
+.pick-row .seg{flex:1}
+.kv{width:100%;border-collapse:collapse;font-size:12.5px}
+.kv th{width:88px;text-align:left;font-weight:600;color:var(--muted);padding:6px 8px 6px 0;vertical-align:top;white-space:nowrap}
+.kv td{padding:6px 0;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.kv tr:last-child td{border-bottom:0}
+.mini-note{font-size:11.5px;color:var(--muted);line-height:1.6;background:#F3ECDD;border-radius:8px;padding:8px 10px}
+.dims-card{margin-top:14px}
+.dims-card h3{margin-bottom:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.5}
+.tbl th{background:#F3ECDD;color:#4A4135;font-weight:800;text-align:left;padding:8px 9px;border:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:8px 9px;border:1px solid var(--line2);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#FCF8EF}
+.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.stat{background:#F3ECDD;border:1px solid var(--line2);border-radius:10px;padding:7px 12px;font-size:12px;color:var(--muted)}
+.stat b{color:var(--ink);font-size:17px;font-family:"B",serif;margin-right:4px}
+.src-actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.spec-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.spec-two.card{margin-top:0}
+.check{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:#40382E}
+.check li{margin-bottom:3px}
+.check b{color:var(--ink)}
+.steps,.qs{margin:8px 0 0;padding-left:20px;font-size:12.5px;line-height:1.75;color:#40382E}
+.steps li,.qs li{margin-bottom:4px}
+.fact{margin-top:8px;font-size:12.5px;line-height:1.75;color:#40382E}
+.fact h4{font-family:"B",serif;font-size:14px;margin:10px 0 2px}
+.fact ul{margin:4px 0;padding-left:18px}
+.fact .note{font-size:11.5px;color:var(--muted);background:#F3ECDD;border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.6}
+.foot{max-width:1440px;margin:0 auto;padding:4px 24px 26px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);background:rgba(36,31,26,.92);color:#FFF9EE;padding:9px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:50;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#printRoot{display:none}
+@media print{
+  body>*{display:none !important}
+  #printRoot{display:block !important;margin:0;padding:0;overflow:hidden}
+  #printRoot img{display:block;width:100%;height:100%;max-height:100%}
+  html,body{background:#fff;margin:0;padding:0;width:auto;height:auto}
+}
+@media (max-width:1020px){
+  .app{grid-template-columns:1fr;padding:12px}
+  .side{position:static}
+  .sets-grid{grid-template-columns:1fr}
+  .print-grid{grid-template-columns:1fr}
+  .spec-two{grid-template-columns:1fr}
+  .top-chips{display:none}
+  h1{font-size:19px}
+  .sets-head{flex-direction:column;align-items:flex-start}
+  .tabs button{padding:8px 10px;font-size:13px}
+  .sheet img{max-height:62vh}
+  .card{padding:13px 13px}
+  .set-prev{height:190px}
+}
+@media (max-width:480px){
+  .top-in{padding:9px 12px}
+  h1{font-size:17.5px}
+  .brand-co{font-size:10px}
+  .tabs{gap:0}
+  .tabs button{font-size:12px;padding:8px 7px;flex:1 1 auto}
+  .ts{display:inline}
+  .tl{display:none}
+  .sheet-stage{padding:12px 8px;min-height:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="14" fill="#F4EFE3"/>
+        <path d="M16 51V31a16 16 0 0 1 32 0v20" fill="none" stroke="#A8392B" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M25 51V35M32 51V29M39 51V35" stroke="#244651" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M22 41h20" stroke="#244651" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="32" cy="19.5" r="3.2" fill="#C59A4A"/>
+      </svg>
+      <div>
+        <div class="brand-co">江岸区墨以文化<span class="dot">·</span>SAIG22<span class="dot">·</span>订单 #22<span class="dot">·</span>A80</div>
+        <h1>老街文创图案设计助手</h1>
+      </div>
+    </div>
+    <div class="top-chips">
+      <span class="chip">输入主题 → 3 套图案</span>
+      <span class="chip">3 产品印刷稿 · 300dpi</span>
+      <span class="chip chip-offline">● 离线本地运行</span>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="side">
+    <div class="side-card">
+      <div class="side-h"><span class="num">①</span> 输入主题 <span class="req">2–8 个字</span></div>
+      <div class="theme-row">
+        <input id="themeInput" type="text" maxlength="40" value="黎黄陂路" placeholder="如：黎黄陂路 / 巴公房子" aria-label="主题" autocomplete="off">
+      </div>
+      <div class="chips-row" id="themeChips">
+        <button type="button" class="cbtn" data-theme="黎黄陂路">黎黄陂路</button>
+        <button type="button" class="cbtn" data-theme="巴公房子">巴公房子</button>
+        <button type="button" class="cbtn" data-theme="江岸老街">江岸老街</button>
+      </div>
+      <div class="hint" id="themeHint">例：黎黄陂路、巴公房子；其他主题自动套用江岸老街底款并题字。</div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-h"><span class="num">②</span> 预览产品</div>
+      <div class="seg" id="productSeg" role="group" aria-label="预览产品">
+        <button type="button" data-product="postcard" class="on">明信片</button>
+        <button type="button" data-product="tote">帆布袋</button>
+        <button type="button" data-product="magnet">冰箱贴</button>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-h"><span class="num">③</span> 图案套系</div>
+      <div class="seg seg3" id="setSeg" role="group" aria-label="图案套系">
+        <button type="button" data-set="A" class="on">A 砖拱纹</button>
+        <button type="button" data-set="B">B 街角徽章</button>
+        <button type="button" data-set="C">C 字景印章</button>
+      </div>
+      <div class="hint" id="setHint">A 满印几何 · B 主图徽章 · C 字景印章</div>
+    </div>
+
+    <button type="button" class="btn primary" id="genBtn">生成 3 套图案</button>
+    <div class="side-actions">
+      <button type="button" class="btn ghost" id="zipBtn">下载 9 张印刷稿（ZIP）</button>
+      <button type="button" class="btn ghost" id="curBtn">下载当前稿 PNG（300dpi）</button>
+    </div>
+    <div class="status" id="status">已选：黎黄陂路 · 3 套 × 3 产品 = 9 张印刷稿</div>
+    <div class="side-foot">全部图形由本页本地绘制 · 不联网 · 不上传<br>使用记录只存本机 localStorage</div>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs" id="tabs" role="tablist">
+      <button type="button" data-tab="sets" class="on"><span class="tl">① 图案与套样</span><span class="ts">①套样</span></button>
+      <button type="button" data-tab="print"><span class="tl">② 印刷稿与尺寸</span><span class="ts">②印刷稿</span></button>
+      <button type="button" data-tab="sources"><span class="tl">③ 素材来源表</span><span class="ts">③来源表</span></button>
+      <button type="button" data-tab="spec"><span class="tl">④ 打样说明</span><span class="ts">④打样</span></button>
+      <button type="button" data-tab="usage"><span class="tl">⑤ 使用记录</span><span class="ts">⑤记录</span></button>
+    </nav>
+    <div class="loading" id="loading">正在绘制 3 套图案…</div>
+
+    <section class="panel on" id="panel-sets" aria-labelledby="setsTitle">
+      <div class="card sets-head">
+        <div>
+          <div class="eyebrow">第 1 步 · 主题 → 3 套图案</div>
+          <h2 id="setsTitle">为「黎黄陂路」生成 3 套江岸文创图案</h2>
+          <p class="sub" id="setsSub">三套结构互斥：A 满印几何纹样 · B 主图徽章 · C 字景印章；同一主题每次生成结果一致（无随机数）。</p>
+        </div>
+        <div class="sets-meta">
+          <div class="metric"><b>3</b><span>套图案</span></div>
+          <div class="metric"><b>3</b><span>种产品</span></div>
+          <div class="metric"><b>9</b><span>张 300dpi 印刷稿</span></div>
+        </div>
+      </div>
+      <div class="sets-grid" id="setsGrid"></div>
+      <div class="card tip-row">
+        <div><b>怎么用：</b>点任意一张的「看印刷稿」→ 选 3 种产品 → 下载 300dpi PNG（含 3mm 出血、裁切角线、AI 标识）；或一键打包当前主题 9 张 ZIP。</div>
+        <button type="button" class="btn sm ghost" id="goPrintBtn">去印刷稿 →</button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-print">
+      <div class="print-grid">
+        <div class="card sheet-card">
+          <div class="sheet-head">
+            <div>
+              <div class="eyebrow" id="pEyebrow">套系 A · 砖拱纹</div>
+              <h2 id="pTitle">明信片 · 印刷稿</h2>
+            </div>
+            <div class="overlay-toggle"><label><input type="checkbox" id="overlayChk" checked> 显示出血 / 裁切线 / 安全区</label></div>
+          </div>
+          <div class="sheet-stage">
+            <div class="sheet overlay" id="sheetBox">
+              <img id="printImg" alt="印刷稿预览">
+              <div class="guides" id="guides">
+                <div class="g-bleed-tag">出血 3mm</div>
+                <div class="g-trim" id="gTrim"><i id="gTrimLabel">裁切线 · 成品</i></div>
+                <div class="g-safe" id="gSafe"><i id="gSafeLabel">安全区</i></div>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-foot" id="sheetFoot"></div>
+          <div class="sheet-actions">
+            <button type="button" class="btn primary sm" id="dlCurBtn">下载本稿 PNG（300dpi）</button>
+            <button type="button" class="btn ghost sm" id="pdfBtn">打印 / 存 PDF（1:1 实际尺寸）</button>
+            <span class="sheet-tip">屏幕预览非 300dpi；下载文件为 300dpi、内嵌 pHYs 与「AI 辅助生成」元数据</span>
+          </div>
+        </div>
+        <div class="card spec-card">
+          <div class="eyebrow">套系 / 产品选择</div>
+          <div class="pick-row"><span>套系</span>
+            <div class="seg seg3" id="setSeg2" role="group" aria-label="图案套系">
+              <button type="button" data-set="A" class="on">A 砖拱纹</button>
+              <button type="button" data-set="B">B 街角徽章</button>
+              <button type="button" data-set="C">C 字景印章</button>
+            </div>
+          </div>
+          <div class="pick-row"><span>产品</span>
+            <div class="seg" id="productSeg2" role="group" aria-label="产品">
+              <button type="button" data-product="postcard" class="on">明信片</button>
+              <button type="button" data-product="tote">帆布袋</button>
+              <button type="button" data-product="magnet">冰箱贴</button>
+            </div>
+          </div>
+          <table class="kv" id="pSpec"></table>
+          <div class="mini-note">尺寸按毫米计算：px = mm ÷ 25.4 × 300。<br>出血区图案连续到画布边；裁切角线从成品角伸入出血区 2.3mm；标题、主题字与 AI 标识全部在安全区内。</div>
+        </div>
+      </div>
+      <div class="card dims-card">
+        <h3>3 种产品尺寸对照（去印厂直接抄这张表）</h3>
+        <table class="tbl" id="dimsTable"></table>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-sources">
+      <div class="card">
+        <div class="eyebrow">第 3 步 · 素材来源表（随主题自动生成，可导出 CSV）</div>
+        <h2>素材来源表</h2>
+        <p class="sub">只用自有或公有领域素材：0 张第三方图片；全部图形为自建 Canvas 矢量绘制；字体 OFL 1.1；每张导出稿都带 AI 辅助生成标识（画面可见 + PNG 元数据）。</p>
+        <div class="stat-row" id="srcStats"></div>
+        <table class="tbl" id="srcTable"></table>
+        <div class="src-actions">
+          <button type="button" class="btn sm primary" id="csvBtn">导出素材来源表 CSV</button>
+          <span class="hint" id="srcCsvHint">UTF-8 BOM，Excel / WPS 可直接打开；导出内容与当前主题一致。</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>历史建筑表现核对（红线：历史建筑表现要尊重原貌）</h3>
+        <div class="fact" id="factBox"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-spec">
+      <div class="card">
+        <div class="eyebrow">第 4 步 · 打样说明（可直接打印带去印厂）</div>
+        <h2>3 种产品印刷规格（300dpi · 四边 3mm 出血 · 安全区内缩）</h2>
+        <table class="tbl" style="margin-top:10px">
+          <thead><tr><th>产品</th><th>成品 / 印花区</th><th>出血</th><th>含出血画布</th><th>像素 @300dpi</th><th>安全区</th><th>建议材质与工艺</th></tr></thead>
+          <tbody>
+            <tr><td><b>明信片</b></td><td>148 × 100 mm（横版）</td><td>四边 3 mm</td><td class="num">154 × 106 mm</td><td class="num">1819 × 1252 px</td><td>内缩 4 mm</td><td>300g 哑粉纸 · 四色数码印刷（单面）</td></tr>
+            <tr><td><b>帆布袋</b></td><td>印花区 300 × 300 mm（袋身 340 × 400 mm 正面居中）</td><td>四边 3 mm</td><td class="num">306 × 306 mm</td><td class="num">3614 × 3614 px</td><td>内缩 5 mm</td><td>12 安本色帆布 · 丝网印或数码直喷</td></tr>
+            <tr><td><b>冰箱贴</b></td><td>60 × 80 mm（竖版）</td><td>四边 3 mm</td><td class="num">66 × 86 mm</td><td class="num">780 × 1016 px</td><td>内缩 3 mm</td><td>0.8 mm 铁底 + 亚光覆膜，或 3 mm 亚克力 · UV 印刷</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:8px">换算公式：px = mm ÷ 25.4 × 300（四舍五入）。例：154 ÷ 25.4 × 300 = 1818.9 → 1819 px。下载的 PNG 已写 pHYs = 11811 px/m（即 300dpi），置入 AI / PS 时按原始尺寸置入，不要缩放。</p>
+      </div>
+      <div class="spec-two">
+        <div class="card">
+          <h3>打样前逐项核对（工具已自动做到）</h3>
+          <ul class="check">
+            <li><b>300dpi</b>：每张 PNG 写入 pHYs 11811 px/m（=300dpi），可被 Photoshop / InDesign 识别。</li>
+            <li><b>3mm 出血</b>：底色与纹样一直画到画布边，不带白边。</li>
+            <li><b>裁切角线</b>：成品四角各 2 条，伸入出血区 2.3mm。</li>
+            <li><b>安全区</b>：标题、主题字、「AI 辅助生成」标识全部在安全区内。</li>
+            <li><b>AI 标识</b>：画面内「AI 辅助生成」+ PNG iTXt 元数据（可脚本读回）。</li>
+            <li><b>字体</b>：Noto Sans SC / Noto Serif SC（OFL 1.1），随包 fonts/。</li>
+            <li><b>素材</b>：0 张第三方图片；全部图形为自建 Canvas 矢量绘制。</li>
+            <li><b>颜色</b>：屏幕 sRGB 输出；印厂转 CMYK 前先出数码样。荧光色、亮蓝、亮绿印出来会发灰，建议避开。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>打样 3 步（约 3 分钟）</h3>
+          <ol class="steps">
+            <li><b>选稿</b>：② 印刷稿与尺寸 → 选套系与产品 → 点「下载本稿 PNG（300dpi）」；或左下「下载 9 张印刷稿 ZIP」一次拿当前主题全部 9 张（3 套 × 3 产品）。</li>
+            <li><b>置入</b>：把 PNG 交给印厂，按 300dpi 原始尺寸（mm）置入，<b>不要缩放</b>，不要二次压缩。</li>
+            <li><b>出样</b>：先出 1 份数码样核对颜色与裁切；帆布袋先印 1 个白样，冰箱贴先打 1 个 UV 样。</li>
+          </ol>
+          <p class="hint" style="margin-top:8px">要 PDF：点 ② 里的「打印 / 存 PDF（1:1 实际尺寸）」，打印对话框选「另存为 PDF」、缩放 100%、边距「无」——页面尺寸就是含出血画布尺寸。</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>要问客户的 5 个问题（按重要性排序）</h3>
+        <ol class="qs">
+          <li>首批打样数量与材质：明信片用 300g 哑粉纸？帆布袋用 12 安本色帆布？冰箱贴用 0.8mm 铁底还是 3mm 亚克力？</li>
+          <li>是否需要加门店 logo、二维码？如需，请提供矢量 logo 与可扫码链接（本工具全程离线，不生成二维码）。</li>
+          <li>明信片是否需要背面（地址栏、邮资框）？默认只出正面。</li>
+          <li>巴公房子 / 黎黄陂路的官方照片或文保公开资料能否提供？用于写实版核对（当前为几何化意向表达）。</li>
+          <li>是否需要中英双语？当前在标题绶带、页内副标处已含英文，正文以中文为主。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>边界与假设（如实说明）</h3>
+        <ul class="check">
+          <li><b>AI 辅助</b>：本工具不调用外部图像大模型，图形由 Canvas 代码按主题规则绘制；出于审慎，每张稿都按「AI 辅助生成」加显式 + 隐式标识。</li>
+          <li><b>历史建筑</b>：只取公开外观要点做几何化（巴公房子：三角形船头转角、红砖清水墙、连续拱券窗、坡屋顶、1910），为意向表达而非测绘图；正式发布前请以文保公开资料核对。</li>
+          <li><b>颜色</b>：屏幕 RGB 与印刷 CMYK 存在色差；以数码样 / 实物样为准。</li>
+          <li><b>数据</b>：不联网、不上传、不收集个人信息；使用记录只存本机 localStorage，可一键清空。</li>
+          <li><b>局限</b>：水彩、书法、人物肖像等写实风格不在本工具范围；主题超过 8 个字自动截取前 8 个字。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-usage">
+      <div class="card">
+        <div class="eyebrow">第 5 步 · 使用记录（只存本机 localStorage）</div>
+        <h2>使用记录</h2>
+        <p class="sub">每次「生成」「下载」「打印」都会在本机留一条记录；不上传、不含个人信息。可用来统计这个工具被用了几次、哪个主题出得多。</p>
+        <div class="stat-row" id="usageStats"></div>
+        <table class="tbl" id="usageTable"></table>
+        <div class="src-actions">
+          <button type="button" class="btn sm ghost" id="logCsvBtn">导出使用记录 CSV</button>
+          <button type="button" class="btn sm ghost" id="logClearBtn">清空本机记录</button>
+          <span class="hint">记录最多保留 200 条；清空后不可恢复。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="foot">SAIG22 · 老街文创图案设计助手 · 江岸区墨以文化 · 单文件离线工具（index.html + fonts/） · 全部图形由本页程序化绘制（AI 辅助生成）并加显式 + 隐式标识<br>素材：自建矢量 0 第三方图片 · 字体 Noto Sans SC / Noto Serif SC（SIL OFL 1.1） · 预渲染样稿与来源表见同级 output/ 与 来源与许可.md</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+
+<script>
+/* SAIG22 · 老街文创图案设计助手 · 全部逻辑自建（Canvas 2D，无外部依赖）
+   设计：江岸区墨以文化席 · 输入主题 → 3 套图案 → 3 种产品印刷稿（300dpi + 3mm 出血） */
+(function () {
+  'use strict';
+
+  // =====================================================================
+  // 0. 数据层：产品 / 主题 / 配色 / 套系
+  // =====================================================================
+  const APP = { code: 'SAIG22', order: '#22', client: '江岸区墨以文化', version: '1.0.0', dpi: 300 };
+  const DPI = 300;
+  const MM_PER_IN = 25.4;
+  const pxOfMm = (mm) => Math.round((mm / MM_PER_IN) * DPI);
+
+  const PRODUCTS = [
+    {
+      key: 'postcard', name: '明信片', en: 'POSTCARD', orientation: '横版',
+      trimW: 148, trimH: 100, bleed: 3, safe: 4,
+      material: '300g 哑粉纸 · 四色数码印刷（单面）',
+      note: 'A6 标准明信片（横版，成品 148×100mm）',
+    },
+    {
+      key: 'tote', name: '帆布袋', en: 'TOTE BAG', orientation: '印花区·正方形',
+      trimW: 300, trimH: 300, bleed: 3, safe: 5,
+      material: '12 安本色帆布 · 丝网印或数码直喷',
+      note: '印花区 300×300mm（居中于袋身 340×400mm 正面）',
+    },
+    {
+      key: 'magnet', name: '冰箱贴', en: 'FRIDGE MAGNET', orientation: '竖版',
+      trimW: 60, trimH: 80, bleed: 3, safe: 3,
+      material: '0.8mm 铁底 + 亚光覆膜，或 3mm 亚克力 · UV 印刷',
+      note: '成品 60×80mm（竖版）',
+    },
+  ];
+  const product = (k) => PRODUCTS.find((p) => p.key === k) || PRODUCTS[0];
+  const pxDims = (p) => ({ w: pxOfMm(p.trimW + p.bleed * 2), h: pxOfMm(p.trimH + p.bleed * 2) });
+
+  const THEME_PRESETS = [
+    { key: 'lihuangpi', name: '黎黄陂路', pinyin: 'LIHUANGPI RD.', sub: '武汉 · 江岸 · 街头博物馆', motif: 'lihuangpi', palette: 'lihuangpi', desc: '拱窗、梧桐、街灯，一条街的日常。' },
+    { key: 'bagong', name: '巴公房子', pinyin: 'BAGONG HOUSE · 1910', sub: '武汉 · 江岸 · 1910 年建成', motif: 'bagong', palette: 'bagong', desc: '船头转角、红砖拱窗，一栋楼的城市记忆。' },
+    { key: 'oldstreet', name: '江岸老街', pinyin: 'JIANG’AN OLD STREET', sub: '武汉 · 江岸 · 老街里份', motif: 'oldstreet', palette: 'oldstreet', desc: '里份门楼、砖墙与树影，任意主题都能套的底款。' },
+  ];
+
+  const PALETTES = {
+    lihuangpi: { paper: '#F5EDDC', primary: '#B03A2A', secondary: '#234A58', accent: '#D2A04B', ink: '#241F1A', soft: '#E7D8BF', line: '#8B775E', deep: '#8E2C20' },
+    bagong: { paper: '#F4ECDC', primary: '#A63224', secondary: '#3B4F45', accent: '#C99A4A', ink: '#231E1A', soft: '#E8D6BC', line: '#8C7659', deep: '#84251B' },
+    oldstreet: { paper: '#F3EEE0', primary: '#8C3A2C', secondary: '#2F4E49', accent: '#C6A04A', ink: '#24211C', soft: '#E4D8C0', line: '#8C7A62', deep: '#6E2B20' },
+  };
+
+  const SET_KEYS = ['A', 'B', 'C'];
+  const SET_DESCS = {
+    lihuangpi: {
+      A: '拱窗、砖缝与梧桐叶组成 40mm 无缝单元，满印到边；配竖排题字纸签。',
+      B: '拱门里的一条老街：连拱立面、梧桐、街灯与题字绶带，居中主图。',
+      C: '「黎黄陂路」四字方印 + 竖排题名 + 「江岸」副印，适合帆布袋主图。',
+    },
+    bagong: {
+      A: '红砖拱窗与船头山花交替排列，40mm 无缝单元；配竖排题字纸签。',
+      B: '像从船头看巴公房子：三角形转角、红砖清水墙、连续拱券窗与 1910 落款。',
+      C: '「巴公房子」四字方印 + 竖排题名 + 「江岸」副印，纪念感强。',
+    },
+    oldstreet: {
+      A: '石库门门楼与梧桐叶的 40mm 无缝单元，满印到边；配竖排题字纸签。',
+      B: '里份门楼正面：门楣山花、对开木门、砖墙与树影，居中主图。',
+      C: '主题题字方印 + 竖排题名 + 「江岸」副印，任意主题都成立。',
+    },
+  };
+
+  function setMeta(theme) {
+    const m = (theme && theme.motif) || 'oldstreet';
+    const names = {
+      lihuangpi: { A: '砖拱纹', B: '街角徽章', C: '字景印章' },
+      bagong: { A: '拱窗红砖', B: '船头转角', C: '巴公印记' },
+      oldstreet: { A: '里份砖纹', B: '门楼徽章', C: '字景印章' },
+    }[m];
+    const kinds = { A: '满印几何纹样', B: '主图徽章', C: '字景印章' };
+    const chips = {
+      A: ['40mm 无缝', '矢量绘制', '3mm 出血'],
+      B: ['主图徽章', '题字绶带', '3mm 出血'],
+      C: ['字体图形', '方印 + 副印', '3mm 出血'],
+    };
+    const d = SET_DESCS[m];
+    const out = {};
+    SET_KEYS.forEach((k) => {
+      out[k] = { key: k, name: names[k], kind: kinds[k], desc: d[k], chips: chips[k] };
+    });
+    return out;
+  }
+
+  function resolveTheme(input) {
+    const raw = String(input == null ? '' : input).trim().replace(/\s+/g, ' ');
+    let name = raw || '黎黄陂路';
+    let truncated = false;
+    const arr = Array.from(name);
+    if (arr.length > 8) { name = arr.slice(0, 8).join(''); truncated = true; }
+    let hit = null;
+    if (raw) {
+      hit = THEME_PRESETS.find((t) => raw.indexOf(t.name) >= 0 || (t.key === 'bagong' && raw.indexOf('巴公') >= 0) || (t.key === 'lihuangpi' && raw.indexOf('黎黄陂') >= 0));
+    }
+    if (!raw) hit = THEME_PRESETS[0];
+    const base = hit || {
+      key: 'custom', name, pinyin: 'JIANG’AN · WENCHUANG', sub: '武汉 · 江岸 · 老街文创', motif: 'oldstreet', palette: 'oldstreet', desc: '自定义主题：套用江岸老街底款并题字。',
+    };
+    return {
+      key: base.key, name: hit ? base.name : name, pinyin: base.pinyin, sub: base.sub,
+      motif: base.motif, palette: base.palette, desc: base.desc,
+      custom: !hit, empty: !raw, truncated, input: raw,
+    };
+  }
+
+  // =====================================================================
+  // 1. 通用小工具
+  // =====================================================================
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const tick = (ms) => new Promise((res) => setTimeout(res, ms || 0));
+  const yieldUI = () => new Promise((res) => setTimeout(res, 16));
+
+  function withAlpha(hex, a) {
+    const h = String(hex || '#000000').replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function csvCell(v) {
+    const s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvOf(header, rows) {
+    return '\uFEFF' + header.join(',') + '\r\n' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  }
+  function nowStr() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function pad(n, w) { let s = String(n); while (s.length < w) s = '0' + s; return s; }
+
+  // =====================================================================
+  // 2. Canvas 基础绘图（全部以 mm 为单位）
+  // =====================================================================
+  function rr(g, x, y, w, h, r) {
+    const rad = Math.max(0, Math.min(r || 0, Math.min(Math.abs(w), Math.abs(h)) / 2));
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.arcTo(x + w, y, x + w, y + h, rad);
+    g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad);
+    g.arcTo(x, y, x + w, y, rad);
+    g.closePath();
+  }
+  function fillRR(g, x, y, w, h, r, fill, stroke, lw) {
+    rr(g, x, y, w, h, r);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 0.4; g.stroke(); }
+  }
+  function strokeRR(g, x, y, w, h, r, color, lw) {
+    g.save(); rr(g, x, y, w, h, r); g.strokeStyle = color; g.lineWidth = lw || 0.5; g.stroke(); g.restore();
+  }
+  function archPath(g, x, y, w, h) {
+    const r = w / 2;
+    g.beginPath();
+    g.moveTo(x, y + h);
+    g.lineTo(x, y + r);
+    g.arc(x + r, y + r, r, Math.PI, 0, false);
+    g.lineTo(x + w, y + h);
+    g.closePath();
+  }
+  function circle(g, cx, cy, r) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); }
+  function line(g, x1, y1, x2, y2, color, lw, alpha) {
+    g.save(); if (alpha != null) g.globalAlpha *= alpha; g.strokeStyle = color; g.lineWidth = lw || 0.4;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore();
+  }
+  function text(g, s, x, y, size, opt) {
+    const o = opt || {};
+    g.save();
+    if (o.alpha != null) g.globalAlpha *= o.alpha;
+    g.font = (o.weight || 900) + ' ' + size + 'px ' + (o.font || 'B');
+    g.fillStyle = o.color || '#000';
+    g.textAlign = o.align || 'center';
+    g.textBaseline = o.baseline || 'alphabetic';
+    if (o.stroke) { g.strokeStyle = o.stroke; g.lineWidth = o.strokeW || 0.3; g.strokeText(s, x, y); }
+    g.fillText(s, x, y);
+    g.restore();
+  }
+  // 手动字距横排（返回总宽）
+  function tracked(g, s, x, y, size, color, font, weight, spacing, align) {
+    const chars = Array.from(String(s));
+    g.save();
+    g.font = (weight || 700) + ' ' + size + 'px ' + (font || 'T');
+    g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    const sp = spacing == null ? 0.14 : spacing;
+    const ws = chars.map((c) => g.measureText(c).width + size * sp);
+    let total = ws.reduce((a, b) => a + b, 0) - (chars.length ? size * sp : 0);
+    let cx = align === 'right' ? x - total : align === 'center' ? x - total / 2 : x;
+    chars.forEach((c, i) => { g.fillText(c, cx, y); cx += ws[i]; });
+    g.restore();
+    return total;
+  }
+  // 竖排题名：top 为第一字字形顶部，步进 = 字号 × step
+  function vtext(g, s, cx, top, size, opt) {
+    const o = opt || {};
+    const chars = Array.from(String(s));
+    g.save();
+    g.font = (o.weight || 900) + ' ' + size + 'px ' + (o.font || 'B');
+    g.fillStyle = o.color || '#000';
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    const step = size * (o.step || 1.12);
+    let y = top + size * 0.86;
+    chars.forEach((c) => { g.fillText(c, cx + (o.dx || 0), y); y += step; });
+    g.restore();
+    return chars.length * step;
+  }
+  function brickHatch(g, x, y, w, h, color, rowH, colW) {
+    const rh = rowH || 3.2, cw = colW || 5.6;
+    g.save(); g.strokeStyle = color; g.lineWidth = 0.3; g.beginPath();
+    const rows = Math.ceil(h / rh);
+    for (let r = 0; r < rows; r++) {
+      const yy = y + (r + 1) * rh;
+      if (yy > y + h + 0.01) break;
+      g.moveTo(x, yy); g.lineTo(x + w, Math.min(yy, y + h));
+      const off = r % 2 ? cw / 2 : 0;
+      for (let xx = x + off; xx < x + w; xx += cw) {
+        const top = Math.max(y, yy - rh);
+        g.moveTo(xx, top); g.lineTo(xx, Math.min(yy, y + h));
+      }
+    }
+    g.stroke(); g.restore();
+  }
+  function lineWithDiamond(g, cx, y, halfW, p) {
+    g.save();
+    g.strokeStyle = withAlpha(p.primary, 0.75); g.lineWidth = 0.7;
+    g.beginPath(); g.moveTo(cx - halfW, y); g.lineTo(cx - 6, y); g.moveTo(cx + 6, y); g.lineTo(cx + halfW, y); g.stroke();
+    g.fillStyle = p.accent;
+    g.beginPath(); g.moveTo(cx, y - 3); g.lineTo(cx + 3.4, y); g.lineTo(cx, y + 3); g.lineTo(cx - 3.4, y); g.closePath(); g.fill();
+    g.restore();
+  }
+
+  // 梧桐叶（20 点轮廓；unit 半径 1）
+  const LEAF_PTS = [[0, -1.05], [0.12, -0.6], [0.38, -0.92], [0.42, -0.45], [0.88, -0.56], [0.6, -0.1], [0.94, 0.14], [0.44, 0.22], [0.32, 0.52], [0.1, 0.28], [0, 0.52], [-0.1, 0.28], [-0.32, 0.52], [-0.44, 0.22], [-0.94, 0.14], [-0.6, -0.1], [-0.88, -0.56], [-0.42, -0.45], [-0.38, -0.92], [-0.12, -0.6]];
+  function leafSmall(g, cx, cy, s, rot, fill, vein) {
+    g.save(); g.translate(cx, cy); g.rotate(rot || 0);
+    g.beginPath();
+    LEAF_PTS.forEach((pt, i) => { const x = pt[0] * s, y = pt[1] * s; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+    g.closePath(); g.fillStyle = fill; g.fill();
+    if (vein) {
+      g.strokeStyle = vein; g.lineWidth = Math.max(0.14, s * 0.085); g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(0, s * 0.44); g.lineTo(0, -s * 0.68);
+      g.moveTo(0, s * 0.06); g.lineTo(s * 0.5, -s * 0.26);
+      g.moveTo(0, s * 0.06); g.lineTo(-s * 0.5, -s * 0.26);
+      g.stroke();
+    }
+    g.restore();
+  }
+  function bird(g, x, y, s, color) {
+    g.save(); g.strokeStyle = color; g.lineWidth = Math.max(0.25, s * 0.22); g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x - s, y); g.quadraticCurveTo(x - s * 0.4, y - s * 0.75, x, y);
+    g.quadraticCurveTo(x + s * 0.4, y - s * 0.75, x + s, y); g.stroke(); g.restore();
+  }
+  function archWindow(g, x, y, w, h, fill, lineColor, lw) {
+    archPath(g, x, y, w, h); g.fillStyle = fill; g.fill();
+    g.save(); g.strokeStyle = lineColor; g.lineWidth = lw || 0.42; g.stroke();
+    g.beginPath();
+    g.moveTo(x + w / 2, y + h * 0.2); g.lineTo(x + w / 2, y + h);
+    g.moveTo(x, y + h * 0.58); g.lineTo(x + w, y + h * 0.58);
+    g.stroke(); g.restore();
+  }
+  // 拱窗装饰件（大号）
+  function decoArch(g, cx, cy, w, h, p, opt) {
+    const o = opt || {};
+    const x = cx - w / 2, y = cy - h / 2;
+    archPath(g, x, y, w, h); g.fillStyle = o.fill || p.secondary; g.fill();
+    g.save();
+    g.strokeStyle = o.accent || p.accent; g.lineWidth = Math.max(0.4, w * 0.06); g.stroke();
+    g.strokeStyle = o.inner || p.paper; g.lineWidth = Math.max(0.3, w * 0.045);
+    const inner = new Path2D();
+    const ix = x + w * 0.16, iy = y + h * 0.13, iw = w * 0.68, ih = h * 0.80;
+    inner.moveTo(ix, iy + ih); inner.lineTo(ix, iy + iw / 2);
+    inner.arc(ix + iw / 2, iy + iw / 2, iw / 2, Math.PI, 0, false);
+    inner.lineTo(ix + iw, iy + ih);
+    g.stroke(inner);
+    g.beginPath();
+    g.moveTo(cx, iy + iw / 2); g.lineTo(cx, iy + ih);
+    g.moveTo(ix, iy + iw / 2 + ih * 0.24); g.lineTo(ix + iw, iy + iw / 2 + ih * 0.24);
+    g.stroke();
+    // 拱心石 + 窗台
+    g.fillStyle = o.accent || p.accent;
+    g.beginPath(); g.moveTo(cx - w * 0.10, y + h * 0.10); g.lineTo(cx, y + h * 0.005); g.lineTo(cx + w * 0.10, y + h * 0.10); g.closePath(); g.fill();
+    g.fillRect(x - w * 0.10, y + h, w * 1.2, Math.max(0.8, h * 0.045));
+    g.restore();
+  }
+  // 梧桐树
+  function tree(g, x, baseY, h, p, color) {
+    const top = baseY - h;
+    g.save();
+    g.strokeStyle = p.ink; g.lineCap = 'round';
+    g.lineWidth = Math.max(0.9, h * 0.045);
+    g.beginPath(); g.moveTo(x, baseY); g.lineTo(x, top + h * 0.42); g.stroke();
+    g.lineWidth = Math.max(0.6, h * 0.028);
+    g.beginPath();
+    g.moveTo(x, top + h * 0.66); g.quadraticCurveTo(x - h * 0.12, top + h * 0.5, x - h * 0.22, top + h * 0.42);
+    g.moveTo(x, top + h * 0.58); g.quadraticCurveTo(x + h * 0.12, top + h * 0.46, x + h * 0.2, top + h * 0.36);
+    g.stroke();
+    const r = h * 0.26;
+    const blobs = [[0, top + h * 0.30, 1], [-h * 0.22, top + h * 0.42, 0.78], [h * 0.22, top + h * 0.40, 0.82], [0, top + h * 0.46, 0.78]];
+    blobs.forEach((b) => { circle(g, x + b[0], b[1], r * b[2]); g.fillStyle = color; g.fill(); });
+    leafSmall(g, x - h * 0.12, top + h * 0.20, h * 0.11, -0.6, p.accent, withAlpha(p.paper, 0.65));
+    leafSmall(g, x + h * 0.10, top + h * 0.30, h * 0.10, 0.5, p.accent, withAlpha(p.paper, 0.65));
+    leafSmall(g, x - h * 0.22, top + h * 0.38, h * 0.09, 0.15, p.accent, withAlpha(p.paper, 0.65));
+    g.restore();
+  }
+  // 街灯
+  function lamp(g, x, baseY, h, p) {
+    const top = baseY - h;
+    g.save();
+    g.strokeStyle = p.ink; g.lineCap = 'round'; g.lineWidth = Math.max(0.7, h * 0.035);
+    g.beginPath(); g.moveTo(x, baseY); g.lineTo(x, top + h * 0.2); g.stroke();
+    g.fillStyle = p.ink; g.fillRect(x - h * 0.06, baseY - h * 0.055, h * 0.12, h * 0.055);
+    g.beginPath(); g.moveTo(x, top + h * 0.2); g.quadraticCurveTo(x, top + h * 0.06, x + h * 0.13, top + h * 0.06); g.stroke();
+    const lx = x + h * 0.13, ly = top + h * 0.06;
+    g.strokeStyle = p.ink; g.lineWidth = Math.max(0.35, h * 0.02);
+    g.fillStyle = p.accent;
+    g.beginPath();
+    g.moveTo(lx - h * 0.055, ly); g.lineTo(lx + h * 0.055, ly); g.lineTo(lx + h * 0.078, ly + h * 0.14); g.lineTo(lx - h * 0.078, ly + h * 0.14);
+    g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(lx - h * 0.078, ly + h * 0.14); g.lineTo(lx + h * 0.078, ly + h * 0.14); g.stroke();
+    g.beginPath(); g.arc(lx, ly, h * 0.038, Math.PI, 0); g.fillStyle = p.ink; g.fill();
+    g.restore();
+  }
+  // 建筑立面（轴对齐）
+  function facade(g, x, w, top, base, p, opt) {
+    const o = opt || {};
+    g.fillStyle = o.fill || p.soft; g.fillRect(x, top, w, base - top);
+    if (o.hatch) brickHatch(g, x, top, w, base - top, withAlpha(p.paper, 0.16), o.hatchRow || 3.0, o.hatchCol || 5.0);
+    g.strokeStyle = withAlpha(p.ink, 0.55); g.lineWidth = 0.45; g.strokeRect(x, top, w, base - top);
+    // 檐口
+    g.fillStyle = o.cornice || p.accent; g.fillRect(x - 0.9, top - 1.7, w + 1.8, 2.0);
+    g.strokeStyle = p.ink; g.lineWidth = 0.4; g.strokeRect(x - 0.9, top - 1.7, w + 1.8, 2.0);
+    const cols = o.cols || 2, rows = o.rows || 3;
+    const ww = o.ww || 5.2, wh = o.wh || 6.8;
+    const gapX = (w - cols * ww) / (cols + 1);
+    const top0 = top + (o.topPad == null ? 4.2 : o.topPad);
+    const bottomLimit = base - (o.door ? 12 : (o.bottomPad == null ? 3 : o.bottomPad));
+    const gapY = rows > 1 ? Math.max(0.8, (bottomLimit - top0 - rows * wh) / (rows - 1)) : 0;
+    for (let r = 0; r < rows; r++) {
+      const y = top0 + r * (wh + gapY);
+      if (y + wh > bottomLimit + 0.3) break;
+      for (let c = 0; c < cols; c++) {
+        archWindow(g, x + gapX + c * (ww + gapX), y, ww, wh, o.window || p.paper, o.windowLine || p.ink, 0.42);
+      }
+    }
+    if (o.door) {
+      const dw = o.doorW || 7.4, dh = o.doorH || 10.2;
+      archWindow(g, x + w / 2 - dw / 2, base - dh, dw, dh, o.doorFill || p.primary, p.ink, 0.5);
+    }
+  }
+
+  // =====================================================================
+  // 3. A 套：40mm 满印几何纹样
+  // =====================================================================
+  function patternBg(motif, p) { return motif === 'oldstreet' ? p.secondary : p.primary; }
+  const TILE_ICONS = {
+    lihuangpi: ['arch', 'leaf', 'leaf', 'arch'],
+    bagong: ['arch', 'pediment', 'pediment', 'arch'],
+    oldstreet: ['gate', 'leaf', 'leaf', 'gate'],
+  };
+  function iconArch(g, cx, cy, p) {
+    const w = 6.6, h = 9.2, x = cx - w / 2, y = cy - h / 2 + 0.3;
+    archPath(g, x, y, w, h); g.fillStyle = p.secondary; g.fill();
+    g.save();
+    g.strokeStyle = p.paper; g.lineWidth = 0.55;
+    g.beginPath(); g.moveTo(cx, y + 2.2); g.lineTo(cx, y + h); g.moveTo(x, y + h * 0.6); g.lineTo(x + w, y + h * 0.6); g.stroke();
+    g.strokeStyle = p.accent; g.lineWidth = 0.5;
+    g.beginPath(); g.arc(cx, y + w / 2, w / 2 + 0.9, Math.PI, 0); g.stroke();
+    g.restore();
+    g.fillStyle = p.accent;
+    g.beginPath(); g.moveTo(cx - 1.1, y + 1.6); g.lineTo(cx, y - 0.2); g.lineTo(cx + 1.1, y + 1.6); g.closePath(); g.fill();
+    g.fillRect(x - 0.9, y + h, w + 1.8, 0.9);
+  }
+  function iconLeaf(g, cx, cy, p) {
+    leafSmall(g, cx, cy, 4.7, -0.35, p.secondary, p.paper);
+    g.fillStyle = p.accent; circle(g, cx + 3.6, cy - 3.4, 0.7); g.fill();
+  }
+  function iconGate(g, cx, cy, p) {
+    g.fillStyle = p.accent; g.fillRect(cx - 4.4, cy - 5.7, 8.8, 1.1);
+    archPath(g, cx - 3.6, cy - 4.5, 7.2, 9.7); g.fillStyle = p.primary; g.fill();
+    archPath(g, cx - 2.55, cy - 3.45, 5.1, 8.65); g.fillStyle = p.secondary; g.fill();
+    g.save(); g.strokeStyle = p.paper; g.lineWidth = 0.5;
+    g.beginPath(); g.moveTo(cx, cy - 3.2); g.lineTo(cx, cy + 5.2); g.stroke(); g.restore();
+    g.fillStyle = p.accent;
+    circle(g, cx - 0.95, cy + 0.5, 0.5); g.fill(); circle(g, cx + 0.95, cy + 0.5, 0.5); g.fill();
+    g.fillStyle = p.ink; g.fillRect(cx - 4.4, cy + 5.2, 8.8, 0.8);
+  }
+  function iconPediment(g, cx, cy, p) {
+    g.beginPath(); g.moveTo(cx - 5.4, cy - 0.8); g.lineTo(cx, cy - 5.2); g.lineTo(cx + 5.4, cy - 0.8); g.closePath();
+    g.fillStyle = p.secondary; g.fill();
+    g.save(); g.strokeStyle = p.accent; g.lineWidth = 0.5; g.stroke(); g.restore();
+    g.fillStyle = p.accent; circle(g, cx, cy - 2.9, 0.85); g.fill();
+    archPath(g, cx - 3.6, cy + 0.3, 3.2, 4.6); g.fillStyle = p.secondary; g.fill();
+    archPath(g, cx + 0.4, cy + 0.3, 3.2, 4.6); g.fillStyle = p.secondary; g.fill();
+    g.fillStyle = p.accent; g.fillRect(cx - 4.6, cy + 4.9, 9.2, 0.9);
+  }
+  function drawPatternTile(g, ox, oy, T, motif, p) {
+    const s = T / 40;
+    g.save(); g.translate(ox, oy); g.scale(s, s);
+    // 砖缝
+    g.save();
+    g.strokeStyle = withAlpha(p.accent, 0.30); g.lineWidth = 0.5;
+    g.beginPath();
+    for (let r = 1; r <= 4; r++) { const yy = r * 10; g.moveTo(0, yy); g.lineTo(40, yy); }
+    for (let r = 0; r < 4; r++) {
+      const off = r % 2 ? 5 : 0;
+      for (let c = 0; c <= 4; c++) { const xx = off + c * 10; g.moveTo(xx, r * 10); g.lineTo(xx, r * 10 + 10); }
+    }
+    g.stroke(); g.restore();
+    // 四枚圆章（2×2）
+    const icons = TILE_ICONS[motif] || TILE_ICONS.oldstreet;
+    const pos = [[10, 10], [30, 10], [10, 30], [30, 30]];
+    pos.forEach((pt, i) => {
+      const cx = pt[0], cy = pt[1];
+      circle(g, cx, cy, 7.6); g.fillStyle = p.paper; g.fill();
+      g.save(); g.strokeStyle = p.accent; g.lineWidth = 0.6; g.stroke(); g.restore();
+      circle(g, cx, cy, 6.5); g.save(); g.strokeStyle = withAlpha(p.primary, 0.35); g.lineWidth = 0.3; g.stroke(); g.restore();
+      const ic = icons[i];
+      if (ic === 'arch') iconArch(g, cx, cy, p);
+      else if (ic === 'leaf') iconLeaf(g, cx, cy, p);
+      else if (ic === 'gate') iconGate(g, cx, cy, p);
+      else iconPediment(g, cx, cy, p);
+    });
+    // 四角小星（边界处，跨瓦片一致）
+    g.fillStyle = withAlpha(p.accent, 0.9);
+    [[20, 0], [0, 20], [40, 20], [20, 40]].forEach((pt) => {
+      g.save(); g.translate(pt[0], pt[1]); g.rotate(Math.PI / 4);
+      g.fillRect(-0.95, -0.95, 1.9, 1.9); g.restore();
+    });
+    g.restore();
+  }
+  function drawPattern(g, x0, y0, x1, y1, motif, p, opt) {
+    const o = opt || {};
+    const T = o.tile || 40;
+    const cx = o.center ? o.center[0] : (x0 + x1) / 2;
+    const cy = o.center ? o.center[1] : (y0 + y1) / 2;
+    const ox = cx - 10 * (T / 40), oy = cy - 10 * (T / 40);
+    g.save();
+    g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
+    g.fillStyle = o.bg || patternBg(motif, p); g.fillRect(x0, y0, x1 - x0, y1 - y0);
+    const n0 = Math.floor((x0 - ox) / T) - 1, n1 = Math.ceil((x1 - ox) / T) + 1;
+    const m0 = Math.floor((y0 - oy) / T) - 1, m1 = Math.ceil((y1 - oy) / T) + 1;
+    for (let m = m0; m <= m1; m++) for (let n = n0; n <= n1; n++) drawPatternTile(g, ox + n * T, oy + m * T, T, motif, p);
+    g.restore();
+  }
+
+  // =====================================================================
+  // 4. B 套：主图徽章（100 × 120 单位盒）
+  // =====================================================================
+  function drawBanner(g, cx, y, w, h, name, pinyin, p) {
+    g.save();
+    const x0 = cx - w / 2, x1 = cx + w / 2;
+    // 绶带尾
+    g.fillStyle = p.accent;
+    g.beginPath(); g.moveTo(x0 + 0.5, y + 3.8); g.lineTo(x0 - 8, y + 3.8); g.lineTo(x0 - 4.6, y + h / 2); g.lineTo(x0 - 8, y + h - 3.8); g.lineTo(x0 + 0.5, y + h - 3.8); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(x1 - 0.5, y + 3.8); g.lineTo(x1 + 8, y + 3.8); g.lineTo(x1 + 4.6, y + h / 2); g.lineTo(x1 + 8, y + h - 3.8); g.lineTo(x1 - 0.5, y + h - 3.8); g.closePath(); g.fill();
+    // 主带
+    fillRR(g, x0, y, w, h, 1.4, p.paper, p.primary, 1.5);
+    strokeRR(g, x0 + 1.9, y + 1.9, w - 3.8, h - 3.8, 0.8, withAlpha(p.accent, 0.95), 0.55);
+    // 主题字
+    const chars = Array.from(name);
+    const fs = Math.min(h * 0.5, ((w - 13) / Math.max(chars.length, 1)) * 0.98);
+    g.font = '900 ' + fs + 'px B'; g.fillStyle = p.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(name, cx, pinyin ? y + h * 0.36 : y + h * 0.52);
+    if (pinyin) tracked(g, pinyin, cx, y + h * 0.74, Math.min(h * 0.135, 2.6), p.secondary, 'T', 700, 0.2, 'center');
+    g.restore();
+  }
+
+  function emblemLihuangpi(g, p, theme) {
+    // 拱门裁切场景
+    g.save(); archPath(g, 6.5, 5, 87, 111); g.clip();
+    g.fillStyle = p.paper; g.fillRect(0, 0, 100, 120);
+    // 太阳与飞鸟
+    g.fillStyle = withAlpha(p.accent, 0.95); circle(g, 77, 25, 8); g.fill();
+    g.save(); g.strokeStyle = withAlpha(p.accent, 0.5); g.lineWidth = 0.8; circle(g, 77, 25, 10.4); g.stroke(); g.restore();
+    bird(g, 22, 24, 2.4, p.ink); bird(g, 28, 20.5, 1.8, p.ink); bird(g, 15, 30, 1.5, p.ink);
+    // 地面
+    g.fillStyle = p.soft; g.fillRect(0, 86, 100, 34);
+    g.fillStyle = p.ink; g.fillRect(0, 85.4, 100, 1.3);
+    g.save(); g.strokeStyle = withAlpha(p.ink, 0.32); g.lineWidth = 0.4;
+    for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(12 + i * 12, 88.6); g.lineTo(18 + i * 12, 88.6); g.stroke(); }
+    g.restore();
+    // 两侧建筑
+    facade(g, 9, 22, 55, 86, p, { fill: p.soft, cols: 2, rows: 3, ww: 5.2, wh: 6.8 });
+    facade(g, 69, 22, 57, 86, p, { fill: p.soft, cols: 2, rows: 2, ww: 5.2, wh: 6.8, topPad: 5 });
+    // 中楼（砖红）
+    facade(g, 31, 38, 44, 86, p, { fill: p.primary, cols: 3, rows: 2, ww: 6.4, wh: 8.4, hatch: true, hatchRow: 3.0, hatchCol: 5.2, door: true, doorW: 8.6, doorH: 9.8, doorFill: p.secondary, cornice: p.accent });
+    // 山花
+    g.save();
+    g.beginPath(); g.moveTo(29, 44.5); g.lineTo(50, 32.5); g.lineTo(71, 44.5); g.closePath();
+    g.fillStyle = p.accent; g.fill(); g.strokeStyle = p.ink; g.lineWidth = 0.55; g.stroke();
+    g.fillStyle = p.primary; circle(g, 50, 40.2, 2.3); g.fill();
+    g.strokeStyle = p.paper; g.lineWidth = 0.4; circle(g, 50, 40.2, 2.3); g.stroke();
+    g.restore();
+    // 中楼腰线
+    g.fillStyle = withAlpha(p.paper, 0.86); g.fillRect(31, 63.4, 38, 0.7);
+    // 梧桐与街灯
+    tree(g, 10.5, 86, 31, p, p.secondary);
+    tree(g, 90, 86, 28, p, p.secondary);
+    lamp(g, 44.4, 86, 30, p);
+    g.restore();
+    // 拱门外框
+    archPath(g, 3.5, 2, 93, 114); g.save(); g.strokeStyle = p.primary; g.lineWidth = 1.9; g.stroke();
+    archPath(g, 6.5, 5, 87, 111); g.strokeStyle = p.accent; g.lineWidth = 0.6; g.stroke(); g.restore();
+    drawBanner(g, 50, 94, 68, 19.5, theme.name, theme.pinyin, p);
+  }
+
+  function bMap(side, u, v) {
+    const x = 50 + side * 42 * u;
+    const top = 33 + 11 * u, bot = 86 - 5 * u;
+    return [x, top + v * (bot - top)];
+  }
+  function bWindow(g, side, u0, u1, v0, v1, p) {
+    const um = (u0 + u1) / 2, vm = v0 + (v1 - v0) * 0.42;
+    const pts = [];
+    pts.push(bMap(side, u0, v1)); pts.push(bMap(side, u1, v1)); pts.push(bMap(side, u1, vm));
+    for (let i = 1; i <= 6; i++) {
+      const t = (Math.PI * i) / 6;
+      const u = um + Math.cos(t) * ((u1 - u0) / 2);
+      const v = vm + (v0 - vm) * Math.sin(t);
+      pts.push(bMap(side, u, v));
+    }
+    pts.push(bMap(side, u0, v1));
+    g.beginPath(); pts.forEach((pt, i) => { if (i) g.lineTo(pt[0], pt[1]); else g.moveTo(pt[0], pt[1]); }); g.closePath();
+    g.fillStyle = p.paper; g.fill();
+    g.save(); g.strokeStyle = p.ink; g.lineWidth = 0.38; g.stroke();
+    const a = bMap(side, um, v0 + 0.02), b = bMap(side, um, v1);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    const c = bMap(side, u0, vm + (v1 - vm) * 0.44), d = bMap(side, u1, vm + (v1 - vm) * 0.44);
+    g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.stroke();
+    g.restore();
+  }
+  function emblemBagong(g, p, theme) {
+    const topU = (u) => 33 + 11 * u;
+    const botU = (u) => 86 - 5 * u;
+    const roofT = (u) => topU(u) - (5 - 2 * u);
+    g.save(); rr(g, 7.4, 7.4, 85.2, 105, 1.2); g.clip();
+    g.fillStyle = p.paper; g.fillRect(0, 0, 100, 120);
+    // 太阳与鸟
+    g.fillStyle = withAlpha(p.accent, 0.95); circle(g, 22, 22, 6.6); g.fill();
+    g.save(); g.strokeStyle = withAlpha(p.accent, 0.5); g.lineWidth = 0.7; circle(g, 22, 22, 8.8); g.stroke(); g.restore();
+    bird(g, 68, 18, 2.0, p.ink); bird(g, 74, 15, 1.5, p.ink);
+    // 地面
+    g.fillStyle = p.soft; g.fillRect(0, 86, 100, 34);
+    g.fillStyle = p.ink; g.fillRect(0, 85.4, 100, 1.2);
+    g.save(); g.strokeStyle = withAlpha(p.ink, 0.3); g.lineWidth = 0.4;
+    for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(10 + i * 12, 88.6); g.lineTo(16 + i * 12, 88.6); g.stroke(); }
+    g.restore();
+    // 两翼坡屋顶
+    [-1, 1].forEach((side) => {
+      g.beginPath();
+      g.moveTo(50, roofT(0)); g.lineTo(50 + side * 42, roofT(1)); g.lineTo(50 + side * 42, topU(1)); g.lineTo(50, topU(0)); g.closePath();
+      g.fillStyle = p.secondary; g.fill();
+      g.save(); g.strokeStyle = p.ink; g.lineWidth = 0.42; g.stroke();
+      g.strokeStyle = withAlpha(p.paper, 0.26); g.lineWidth = 0.32;
+      for (let k = 0.12; k < 1; k += 0.13) {
+        const xx = 50 + side * 42 * k;
+        g.beginPath(); g.moveTo(xx, roofT(k)); g.lineTo(xx, topU(k)); g.stroke();
+      }
+      g.restore();
+    });
+    // 两翼墙面
+    [-1, 1].forEach((side) => {
+      g.beginPath();
+      g.moveTo(50, topU(0)); g.lineTo(50 + side * 42, topU(1)); g.lineTo(50 + side * 42, botU(1)); g.lineTo(50, botU(0)); g.closePath();
+      g.fillStyle = p.primary; g.fill();
+      if (side === 1) { g.fillStyle = 'rgba(0,0,0,0.10)'; g.fill(); }
+      g.save(); g.strokeStyle = p.ink; g.lineWidth = 0.45; g.stroke();
+      // 砖缝
+      g.strokeStyle = withAlpha(p.paper, 0.16); g.lineWidth = 0.28;
+      for (let v = 0.06; v < 1; v += 0.1) {
+        const a = bMap(side, 0, v), b = bMap(side, 1, v);
+        g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+      }
+      g.restore();
+    });
+    // 石带
+    [0.16, 0.56].forEach((v0) => {
+      [-1, 1].forEach((side) => {
+        const pts = [bMap(side, 0, v0), bMap(side, 1, v0), bMap(side, 1, v0 + 0.05), bMap(side, 0, v0 + 0.05)];
+        g.beginPath(); pts.forEach((pt, i) => { if (i) g.lineTo(pt[0], pt[1]); else g.moveTo(pt[0], pt[1]); }); g.closePath();
+        g.fillStyle = p.paper; g.fill();
+      });
+    });
+    // 拱窗
+    [-1, 1].forEach((side) => {
+      [[0.10, 0.34], [0.48, 0.80]].forEach((uu) => {
+        [[0.27, 0.50], [0.67, 0.90]].forEach((vv) => bWindow(g, side, uu[0], uu[1], vv[0], vv[1], p));
+      });
+    });
+    // 转角线
+    line(g, 50, 33, 50, 86, p.ink, 0.9);
+    // 勒脚
+    [-1, 1].forEach((side) => {
+      const pts = [bMap(side, 0, 0.94), bMap(side, 1, 0.94), bMap(side, 1, 1), bMap(side, 0, 1)];
+      g.beginPath(); pts.forEach((pt, i) => { if (i) g.lineTo(pt[0], pt[1]); else g.moveTo(pt[0], pt[1]); }); g.closePath();
+      g.fillStyle = p.ink; g.fill();
+    });
+    // 梧桐与街灯
+    tree(g, 9.5, 86, 30, p, p.secondary);
+    tree(g, 90.5, 86, 28, p, p.secondary);
+    lamp(g, 65.2, 86, 30, p);
+    g.restore();
+    // 圆角边框
+    g.save();
+    strokeRR(g, 4, 4, 92, 112, 2.6, p.primary, 1.9);
+    strokeRR(g, 6.4, 6.4, 87.2, 107.2, 1.6, p.accent, 0.6);
+    g.restore();
+    drawBanner(g, 50, 93.5, 70, 20, theme.name, theme.pinyin, p);
+  }
+
+  function emblemOldstreet(g, p, theme) {
+    g.save(); archPath(g, 6.5, 5, 87, 111); g.clip();
+    g.fillStyle = p.paper; g.fillRect(0, 0, 100, 120);
+    // 月/太阳
+    g.fillStyle = withAlpha(p.accent, 0.95); circle(g, 77, 25, 7.4); g.fill();
+    g.save(); g.strokeStyle = withAlpha(p.accent, 0.5); g.lineWidth = 0.8; circle(g, 77, 25, 9.8); g.stroke(); g.restore();
+    bird(g, 20, 23, 2.2, p.ink); bird(g, 26, 19.5, 1.7, p.ink);
+    // 地面
+    g.fillStyle = p.soft; g.fillRect(0, 86, 100, 34);
+    g.fillStyle = p.ink; g.fillRect(0, 85.4, 100, 1.3);
+    g.save(); g.strokeStyle = withAlpha(p.ink, 0.32); g.lineWidth = 0.4;
+    for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(12 + i * 12, 88.6); g.lineTo(18 + i * 12, 88.6); g.stroke(); }
+    g.restore();
+    // 侧翼
+    facade(g, 8, 22, 60, 86, p, { fill: p.soft, cols: 2, rows: 2, ww: 5.2, wh: 7.2, topPad: 5, cornice: p.accent });
+    facade(g, 70, 22, 62, 86, p, { fill: p.soft, cols: 2, rows: 2, ww: 5.2, wh: 7.2, topPad: 5, cornice: p.accent });
+    // 中块
+    g.fillStyle = p.primary; g.fillRect(29, 46, 42, 40);
+    brickHatch(g, 29, 46, 42, 40, withAlpha(p.paper, 0.16), 3.0, 4.6);
+    g.save(); g.strokeStyle = withAlpha(p.ink, 0.55); g.lineWidth = 0.45; g.strokeRect(29, 46, 42, 40); g.restore();
+    // 山花
+    g.save();
+    g.beginPath(); g.moveTo(27, 46.5); g.lineTo(50, 34); g.lineTo(73, 46.5); g.closePath();
+    g.fillStyle = p.accent; g.fill(); g.strokeStyle = p.ink; g.lineWidth = 0.55; g.stroke();
+    g.fillStyle = p.secondary; circle(g, 50, 41.8, 2.3); g.fill();
+    g.fillStyle = p.paper; g.fillRect(27.5, 46, 45, 1.3);
+    g.restore();
+    // 石库门：石门套
+    archPath(g, 38.5, 50, 23, 36); g.fillStyle = p.accent; g.fill();
+    g.save(); g.strokeStyle = p.ink; g.lineWidth = 0.5; g.stroke();
+    g.strokeStyle = withAlpha(p.paper, 0.75); g.lineWidth = 0.4;
+    archPath(g, 40.4, 52, 19.2, 32.5); g.stroke();
+    g.restore();
+    // 门洞（深色对开木门）
+    archPath(g, 42, 53.5, 16, 32.5); g.fillStyle = p.secondary; g.fill();
+    g.save();
+    g.strokeStyle = p.paper; g.lineWidth = 0.55;
+    g.beginPath(); g.moveTo(50, 55); g.lineTo(50, 86); g.stroke();
+    g.strokeStyle = withAlpha(p.paper, 0.65); g.lineWidth = 0.32;
+    [43.4, 51.4].forEach((dx) => { rr(g, dx, 60, 5.2, 23.5, 0.6); g.stroke(); });
+    g.fillStyle = p.accent;
+    circle(g, 47.5, 69.5, 0.85); g.fill(); circle(g, 52.5, 69.5, 0.85); g.fill();
+    g.restore();
+    // 拱心石
+    g.fillStyle = p.accent;
+    g.beginPath(); g.moveTo(47.9, 50.2); g.lineTo(50, 48.5); g.lineTo(52.1, 50.2); g.lineTo(51.3, 53.4); g.lineTo(48.7, 53.4); g.closePath(); g.fill();
+    // 梧桐与街灯
+    tree(g, 11, 86, 31, p, p.secondary);
+    tree(g, 89, 86, 29, p, p.secondary);
+    lamp(g, 68.4, 86, 30, p);
+    g.restore();
+    // 拱门外框
+    g.save();
+    archPath(g, 3.5, 2, 93, 114); g.strokeStyle = p.primary; g.lineWidth = 1.9; g.stroke();
+    archPath(g, 6.5, 5, 87, 111); g.strokeStyle = p.accent; g.lineWidth = 0.6; g.stroke();
+    g.restore();
+    drawBanner(g, 50, 94, 68, 19.5, theme.name, theme.pinyin, p);
+  }
+
+  function drawEmblem(g, cx, cy, width, theme, p) {
+    const s = width / 100;
+    g.save();
+    g.translate(cx - 50 * s, cy - 60 * s);
+    g.scale(s, s);
+    if (theme.motif === 'bagong') emblemBagong(g, p, theme);
+    else if (theme.motif === 'lihuangpi') emblemLihuangpi(g, p, theme);
+    else emblemOldstreet(g, p, theme);
+    g.restore();
+  }
+
+  // =====================================================================
+  // 5. C 套：字景印章
+  // =====================================================================
+  function drawSealBlock(g, cx, cy, size, theme, p) {
+    const x = cx - size / 2, y = cy - size / 2;
+    fillRR(g, x, y, size, size, size * 0.04, p.primary);
+    g.save();
+    rr(g, x + size * 0.045, y + size * 0.045, size * 0.91, size * 0.91, size * 0.02);
+    g.strokeStyle = p.paper; g.lineWidth = size * 0.018; g.stroke();
+    rr(g, x + size * 0.088, y + size * 0.088, size * 0.824, size * 0.824, size * 0.014);
+    g.strokeStyle = withAlpha(p.accent, 0.95); g.lineWidth = size * 0.007; g.stroke();
+    g.fillStyle = p.paper;
+    [[0.115, 0.115], [0.885, 0.115], [0.115, 0.885], [0.885, 0.885]].forEach((pt) => {
+      circle(g, x + size * pt[0], y + size * pt[1], size * 0.012); g.fill();
+    });
+    g.restore();
+    const chars = Array.from(theme.name);
+    const n = chars.length;
+    let cols, rows;
+    if (n <= 1) { cols = 1; rows = 1; }
+    else if (n === 2) { cols = 1; rows = 2; }
+    else if (n <= 4) { cols = 2; rows = 2; }
+    else { cols = 2; rows = Math.ceil(n / 2); }
+    const inner = size * 0.72;
+    const cellW = inner / cols, cellH = inner / rows;
+    const fs = Math.min(cellW, cellH) * 0.84;
+    g.save();
+    g.fillStyle = p.paper; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 ' + fs + 'px B';
+    const x0 = x + size * 0.14 + cellW / 2, y0 = y + size * 0.14 + cellH / 2;
+    chars.forEach((ch, i) => {
+      let r = Math.floor(i / cols), c = i % cols;
+      if (n === 3 && i === 2) c = 0.5;
+      if (n > 4 && i === n - 1 && n % 2 === 1) c = 0.5;
+      g.fillText(ch, x0 + c * cellW, y0 + r * cellH + fs * 0.02);
+    });
+    g.restore();
+  }
+  function drawMiniSeal(g, cx, cy, size, label, p) {
+    const x = cx - size / 2, y = cy - size / 2;
+    fillRR(g, x, y, size, size, size * 0.08, p.accent);
+    strokeRR(g, x + size * 0.08, y + size * 0.08, size * 0.84, size * 0.84, size * 0.04, p.ink, size * 0.035);
+    const chars = Array.from(String(label));
+    const s = size * (chars.length > 1 ? 0.4 : 0.56);
+    g.save(); g.font = '900 ' + s + 'px B'; g.fillStyle = p.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    chars.forEach((ch, i) => g.fillText(ch, cx, cy + (i - (chars.length - 1) / 2) * s * 1.02));
+    g.restore();
+  }
+
+  // =====================================================================
+  // 6. 产品套版（mm 坐标；尺寸 = 成品 + 2×出血）
+  // =====================================================================
+  // ---------- 明信片 154 × 106 ----------
+  function postcardA(g, theme, p) {
+    drawPattern(g, 0, 0, 154, 106, theme.motif, p);
+    const px = 11, py = 11, pw = 58, ph = 84;
+    fillRR(g, px, py, pw, ph, 2.2, p.paper, p.primary, 1.4);
+    strokeRR(g, px + 2.3, py + 2.3, pw - 4.6, ph - 4.6, 1.2, withAlpha(p.accent, 0.95), 0.5);
+    tracked(g, '江岸老街 · 纹样 A', px + pw / 2, py + 8.6, 2.4, p.secondary, 'T', 700, 0.14, 'center');
+    line(g, px + 9, py + 11.4, px + pw - 9, py + 11.4, withAlpha(p.primary, 0.45), 0.4);
+    const n = Array.from(theme.name).length;
+    const ts = Math.min(13.4, (56 / n) / 1.12);
+    vtext(g, theme.name, px + 20.5, py + 13.2, ts, { font: 'B', weight: 900, color: p.ink, step: 1.12 });
+    decoArch(g, px + 45, py + 28, 12.6, 18.6, p, { fill: p.secondary });
+    leafSmall(g, px + 44, py + 47, 4.4, -0.35, p.secondary, p.paper);
+    leafSmall(g, px + 50.2, py + 43.6, 3.0, 0.5, p.accent, null);
+    tracked(g, theme.pinyin, px + pw / 2, py + ph - 13.6, 2.35, p.secondary, 'T', 700, 0.12, 'center');
+    tracked(g, 'AI 辅助生成 · SAIG22', px + pw / 2, py + ph - 6.2, 2.15, p.line, 'T', 700, 0.06, 'center');
+  }
+  function postcardB(g, theme, p) {
+    g.fillStyle = p.paper; g.fillRect(0, 0, 154, 106);
+    strokeRR(g, 9, 9, 136, 88, 1.6, p.primary, 1.3);
+    strokeRR(g, 11.4, 11.4, 131.2, 83.2, 1.1, withAlpha(p.accent, 0.95), 0.55);
+    drawEmblem(g, 77, 51, 64, theme, p);
+    // 两侧装饰
+    leafSmall(g, 25, 49, 5.2, -0.5, p.secondary, p.paper);
+    leafSmall(g, 30.5, 57, 3.2, 0.35, p.accent, null);
+    decoArch(g, 24.5, 69.5, 8.6, 12.4, p, { fill: p.secondary });
+    leafSmall(g, 129, 49, 5.2, 0.5, p.secondary, p.paper);
+    leafSmall(g, 123.5, 57, 3.2, -0.35, p.accent, null);
+    decoArch(g, 129.5, 69.5, 8.6, 12.4, p, { fill: p.secondary });
+    tracked(g, 'SAIG22 · 纹样 B', 16, 19.2, 2.3, p.secondary, 'T', 700, 0.12, 'left');
+    tracked(g, '武汉 · 江岸 · 老街文创', 77, 93.4, 2.3, p.line, 'T', 700, 0.16, 'center');
+    tracked(g, 'AI 辅助生成', 139, 93.4, 2.2, p.line, 'T', 700, 0.08, 'right');
+  }
+  function postcardC(g, theme, p) {
+    g.fillStyle = p.paper; g.fillRect(0, 0, 154, 106);
+    tracked(g, '江岸老街 · 字景印章', 13, 18.8, 2.4, p.secondary, 'T', 700, 0.14, 'left');
+    drawSealBlock(g, 47, 50.5, 68, theme, p);
+    const n = Array.from(theme.name).length;
+    const ts = Math.min(12.6, (56 / n) / 1.12);
+    vtext(g, theme.name, 98.5, 21, ts, { font: 'B', weight: 900, color: p.ink, step: 1.12 });
+    line(g, 110.5, 22, 110.5, 79.5, withAlpha(p.accent, 0.9), 0.7);
+    vtext(g, '武汉江岸', 117.6, 23.5, 4.1, { font: 'B', weight: 700, color: p.secondary, step: 1.14 });
+    leafSmall(g, 132, 41, 5.0, 0.4, p.secondary, p.paper);
+    drawMiniSeal(g, 132.5, 63, 14, '江岸', p);
+    g.save(); g.strokeStyle = withAlpha(p.primary, 0.35); g.lineWidth = 0.4;
+    g.beginPath(); g.moveTo(13, 89.6); g.lineTo(141, 89.6); g.stroke(); g.restore();
+    tracked(g, '纹样 C · 字景印章', 13, 95.2, 2.2, p.line, 'T', 700, 0.1, 'left');
+    tracked(g, 'AI 辅助生成', 141, 95.2, 2.2, p.line, 'T', 700, 0.08, 'right');
+  }
+
+  // ---------- 帆布袋 306 × 306 ----------
+  function toteA(g, theme, p) {
+    drawPattern(g, 0, 0, 306, 306, theme.motif, p, { center: [153, 153] });
+    archPath(g, 66, 22, 174, 226); g.fillStyle = p.paper; g.fill();
+    g.save(); archPath(g, 66, 22, 174, 226); g.clip();
+    // 纸面淡砖纹
+    brickHatch(g, 70, 130, 166, 116, withAlpha(p.soft, 0.55), 10, 16);
+    tracked(g, '江岸老街 · 文创纹样 A', 153, 64, 5.2, p.secondary, 'T', 700, 0.16, 'center');
+    const n = Array.from(theme.name).length;
+    const ts = Math.min(34, 146 / n);
+    g.save(); g.font = '900 ' + ts + 'px B'; g.fillStyle = p.ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillText(theme.name, 153, 136); g.restore();
+    tracked(g, theme.pinyin, 153, 158, 5.4, p.secondary, 'T', 700, 0.16, 'center');
+    lineWithDiamond(g, 153, 172, 84, p);
+    decoArch(g, 153, 201, 31, 44, p, { fill: p.secondary });
+    leafSmall(g, 101, 202, 7.4, -0.5, p.secondary, p.paper);
+    leafSmall(g, 205, 202, 7.4, 0.5, p.secondary, p.paper);
+    tracked(g, 'AI 辅助生成 · SAIG22 · 武汉江岸', 153, 241, 4.2, p.line, 'T', 700, 0.1, 'center');
+    g.restore();
+    g.save();
+    archPath(g, 66, 22, 174, 226); g.strokeStyle = p.primary; g.lineWidth = 2.2; g.stroke();
+    archPath(g, 69.6, 25.6, 166.8, 218.8); g.strokeStyle = withAlpha(p.accent, 0.95); g.lineWidth = 0.8; g.stroke();
+    g.restore();
+  }
+  function toteB(g, theme, p) {
+    g.fillStyle = p.paper; g.fillRect(0, 0, 306, 306);
+    // 淡水印纹样（极淡）：防止大面留白
+    g.save(); g.globalAlpha = 0.07; drawPattern(g, 0, 0, 306, 306, theme.motif, p, { center: [153, 153] }); g.restore();
+    strokeRR(g, 12, 12, 282, 282, 2.4, p.primary, 1.6);
+    strokeRR(g, 16, 16, 274, 274, 1.8, withAlpha(p.accent, 0.95), 0.7);
+    [[27, 27], [279, 27], [27, 279], [279, 279]].forEach((pt) => {
+      g.save(); g.translate(pt[0], pt[1]); g.rotate(Math.PI / 4); g.fillStyle = p.accent; g.fillRect(-2.6, -2.6, 5.2, 5.2); g.restore();
+    });
+    tracked(g, 'SAIG22 · 纹样 B · 主图徽章', 153, 27, 4.2, p.secondary, 'T', 700, 0.18, 'center');
+    drawEmblem(g, 153, 152, 198, theme, p);
+    leafSmall(g, 38, 152, 8, -0.5, p.secondary, p.paper);
+    leafSmall(g, 268, 152, 8, 0.5, p.secondary, p.paper);
+    tracked(g, 'AI 辅助生成 · 武汉 · 江岸', 153, 288, 4.2, p.line, 'T', 700, 0.12, 'center');
+  }
+  function toteC(g, theme, p) {
+    g.fillStyle = p.paper; g.fillRect(0, 0, 306, 306);
+    tracked(g, '江岸老街 · 字景印章', 153, 31, 4.8, p.secondary, 'T', 700, 0.18, 'center');
+    [48, 258].forEach((x) => {
+      line(g, x, 58, x, 212, withAlpha(p.accent, 0.9), 1.2);
+      g.save(); g.translate(x, 58); g.rotate(Math.PI / 4); g.fillStyle = p.accent; g.fillRect(-2.2, -2.2, 4.4, 4.4); g.restore();
+      g.save(); g.translate(x, 212); g.rotate(Math.PI / 4); g.fillStyle = p.accent; g.fillRect(-2.2, -2.2, 4.4, 4.4); g.restore();
+    });
+    drawSealBlock(g, 153, 135, 186, theme, p);
+    tracked(g, theme.pinyin, 153, 253, 6.2, p.secondary, 'T', 700, 0.18, 'center');
+    tracked(g, '武汉 · 江岸 · 老街文创', 153, 269, 4.8, p.line, 'T', 700, 0.16, 'center');
+    tracked(g, 'AI 辅助生成 · SAIG22', 153, 291, 4.2, p.line, 'T', 700, 0.1, 'center');
+  }
+
+  // ---------- 冰箱贴 66 × 86 ----------
+  function magnetA(g, theme, p) {
+    drawPattern(g, 0, 0, 66, 86, theme.motif, p, { center: [33, 43] });
+    // 横向纸带
+    fillRR(g, 6, 24, 54, 36, 2.6, p.paper, p.primary, 1.3);
+    strokeRR(g, 8.2, 26.2, 49.6, 31.6, 1.6, withAlpha(p.accent, 0.95), 0.5);
+    tracked(g, '纹样 A · 江岸老街', 33, 31.4, 2.3, p.secondary, 'T', 700, 0.1, 'center');
+    const n = Array.from(theme.name).length;
+    const ts = Math.min(9.8, 44 / n);
+    g.save(); g.font = '900 ' + ts + 'px B'; g.fillStyle = p.ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillText(theme.name, 33, 42.6); g.restore();
+    tracked(g, theme.pinyin, 33, 49.0, 2.2, p.secondary, 'T', 700, 0.08, 'center');
+    tracked(g, 'AI 辅助生成', 33, 55.6, 2.0, p.line, 'T', 700, 0.06, 'center');
+  }
+  function magnetB(g, theme, p) {
+    g.fillStyle = p.paper; g.fillRect(0, 0, 66, 86);
+    strokeRR(g, 7, 7, 52, 72, 1.8, p.primary, 1.0);
+    strokeRR(g, 8.9, 8.9, 48.2, 68.2, 1.2, withAlpha(p.accent, 0.9), 0.4);
+    drawEmblem(g, 33, 36.5, 44, theme, p);
+    tracked(g, 'AI 辅助生成 · SAIG22', 33, 74.6, 2.1, p.line, 'T', 700, 0.06, 'center');
+  }
+  function magnetC(g, theme, p) {
+    g.fillStyle = p.paper; g.fillRect(0, 0, 66, 86);
+    strokeRR(g, 7, 7, 52, 72, 1.8, p.primary, 1.0);
+    strokeRR(g, 8.9, 8.9, 48.2, 68.2, 1.2, withAlpha(p.accent, 0.9), 0.4);
+    drawSealBlock(g, 33, 32.5, 40, theme, p);
+    tracked(g, theme.pinyin, 33, 60.8, 2.4, p.secondary, 'T', 700, 0.06, 'center');
+    tracked(g, '字景印章 · 纹样 C', 33, 67.4, 2.1, p.line, 'T', 700, 0.08, 'center');
+    tracked(g, 'AI 辅助生成', 33, 74.6, 2.0, p.line, 'T', 700, 0.06, 'center');
+  }
+
+  function drawLayout(g, theme, setKey, prod, p) {
+    const fn = {
+      postcard: { A: postcardA, B: postcardB, C: postcardC },
+      tote: { A: toteA, B: toteB, C: toteC },
+      magnet: { A: magnetA, B: magnetB, C: magnetC },
+    }[prod.key][setKey];
+    fn(g, theme, p);
+  }
+
+  // 裁切角线：成品四角，各 2 条，伸入出血区 2.3mm
+  function drawCropMarks(g, W, H, b) {
+    const len = b - 0.7;
+    const segs = [
+      [b - len, b, b, b], [b, b - len, b, b],
+      [W - b, b, W - b + len, b], [W - b, b - len, W - b, b],
+      [b - len, H - b, b, H - b], [b, H - b, b, H - b + len],
+      [W - b, H - b, W - b + len, H - b], [W - b, H - b, W - b, H - b + len],
+    ];
+    g.save(); g.strokeStyle = '#000000'; g.lineWidth = 0.22; g.lineCap = 'butt';
+    segs.forEach((s) => { g.beginPath(); g.moveTo(s[0], s[1]); g.lineTo(s[2], s[3]); g.stroke(); });
+    g.restore();
+  }
+
+  function renderSheet(g, o) {
+    const prod = product(o.productKey);
+    const Wmm = prod.trimW + prod.bleed * 2, Hmm = prod.trimH + prod.bleed * 2;
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, o.pxW, o.pxH);
+    g.restore();
+    g.save();
+    g.setTransform(o.pxW / Wmm, 0, 0, o.pxH / Hmm, 0, 0);
+    const p = PALETTES[o.theme.palette] || PALETTES.oldstreet;
+    drawLayout(g, o.theme, o.setKey, prod, p);
+    if (o.marks !== false) drawCropMarks(g, Wmm, Hmm, prod.bleed);
+    g.restore();
+  }
+
+  // =====================================================================
+  // 7. PNG 元数据（pHYs + tEXt + iTXt）· CRC32 · ZIP（store）
+  // =====================================================================
+  const CRC_TABLE = (function () {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32Bytes(buf) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function pngChunk(type, data) {
+    const out = new Uint8Array(12 + data.length);
+    const dv = new DataView(out.buffer);
+    dv.setUint32(0, data.length, false);
+    for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+    out.set(data, 8);
+    dv.setUint32(8 + data.length, crc32Bytes(out.subarray(4, 8 + data.length)), false);
+    return out;
+  }
+  function latin1(str) {
+    const out = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xFF;
+    return out;
+  }
+  function iTXtChunk(keyword, textStr) {
+    const k = latin1(keyword), t = new TextEncoder().encode(textStr);
+    const out = new Uint8Array(k.length + 5 + t.length);
+    let p = 0;
+    out.set(k, p); p += k.length;
+    out[p++] = 0; // keyword 结束
+    out[p++] = 0; // 压缩标志
+    out[p++] = 0; // 压缩方法
+    out[p++] = 0; // 语言标签空 + 结束
+    out[p++] = 0; // 翻译关键字空 + 结束
+    out.set(t, p);
+    return pngChunk('iTXt', out);
+  }
+  function tEXtChunk(keyword, textStr) {
+    const k = latin1(keyword), t = latin1(textStr);
+    const out = new Uint8Array(k.length + 1 + t.length);
+    out.set(k, 0); out[k.length] = 0; out.set(t, k.length + 1);
+    return pngChunk('tEXt', out);
+  }
+  function physChunk(dpi) {
+    const out = new Uint8Array(9);
+    const dv = new DataView(out.buffer);
+    const ppm = Math.round(dpi / 0.0254);
+    dv.setUint32(0, ppm, false); dv.setUint32(4, ppm, false); out[8] = 1;
+    return pngChunk('pHYs', out);
+  }
+  async function addPngMeta(blob, meta) {
+    try {
+      const src = new Uint8Array(await blob.arrayBuffer());
+      const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+      for (let i = 0; i < 8; i++) if (src[i] !== sig[i]) return blob;
+      const dv = new DataView(src.buffer, src.byteOffset, src.byteLength);
+      let pos = 8; const chunks = [];
+      while (pos + 12 <= src.length) {
+        const len = dv.getUint32(pos, false);
+        const type = String.fromCharCode(src[pos + 4], src[pos + 5], src[pos + 6], src[pos + 7]);
+        if (type !== 'pHYs' && type !== 'tEXt' && type !== 'iTXt') chunks.push(src.subarray(pos, pos + 12 + len));
+        pos += 12 + len;
+        if (type === 'IEND') break;
+      }
+      if (!chunks.length) return blob;
+      const extra = [
+        physChunk(DPI),
+        tEXtChunk('Software', 'SAIG22 Pattern Studio v1.0'),
+        iTXtChunk('Title', meta.title || ''),
+        iTXtChunk('Description', meta.description || ''),
+        iTXtChunk('Comment', meta.comment || ''),
+        iTXtChunk('Source', meta.source || ''),
+      ];
+      const parts = [src.subarray(0, 8), chunks[0]].concat(extra, chunks.slice(1));
+      return new Blob(parts, { type: 'image/png' });
+    } catch (e) {
+      return blob;
+    }
+  }
+
+  function zipStore(files) {
+    const enc = new TextEncoder();
+    const parts = [], central = [];
+    let offset = 0;
+    files.forEach((f) => {
+      const name = enc.encode(f.name);
+      const data = f.data;
+      const crc = crc32Bytes(data);
+      const local = new Uint8Array(30 + name.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true); lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true); lv.setUint16(12, 0x21, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true); lv.setUint16(28, 0, true);
+      local.set(name, 30);
+      parts.push(local, data);
+      const cd = new Uint8Array(46 + name.length);
+      const cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true); cv.setUint16(12, 0, true); cv.setUint16(14, 0x21, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(name, 46);
+      central.push(cd);
+      offset += local.length + data.length;
+    });
+    const cdSize = central.reduce((a, b) => a + b.length, 0);
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+    const total = offset + cdSize + 22;
+    const out = new Uint8Array(total);
+    let p = 0;
+    parts.forEach((x) => { out.set(x, p); p += x.length; });
+    central.forEach((x) => { out.set(x, p); p += x.length; });
+    out.set(end, p);
+    return out;
+  }
+
+  // =====================================================================
+  // 8. 导出：文件名 / 元数据 / 渲染
+  // =====================================================================
+  function fileName(theme, setKey, prod) {
+    const W = prod.trimW + prod.bleed * 2, H = prod.trimH + prod.bleed * 2;
+    const safe = String(theme.name).replace(/[\\/:*?"<>|\s]/g, '');
+    return 'SAIG22_' + safe + '_' + setKey + '_' + prod.name + '_' + W + 'x' + H + 'mm_300dpi.png';
+  }
+  function buildMeta(theme, setKey, prod) {
+    const W = prod.trimW + prod.bleed * 2, H = prod.trimH + prod.bleed * 2;
+    const d = pxDims(prod);
+    const nm = setMeta(theme)[setKey];
+    return {
+      title: 'SAIG22 老街文创图案 · ' + theme.name + ' · 套系 ' + setKey + ' ' + nm.name + ' · ' + prod.name,
+      description: '成品 ' + prod.trimW + '×' + prod.trimH + 'mm；四边出血 ' + prod.bleed + 'mm；含出血画布 ' + W + '×' + H + 'mm；' + d.w + '×' + d.h + 'px @300dpi；安全区内缩 ' + prod.safe + 'mm；主题=' + theme.name + '；套系=' + setKey + ' ' + nm.name + '；产品=' + prod.name + '；材质=' + prod.material,
+      comment: 'AI 辅助生成（本图案由 SAIG22 老街文创图案设计助手程序化绘制，已加显式与隐式标识；依据订单 #22 红线「AI 生成内容加标识」）。素材：自建矢量图形，0 张第三方图片；字体 Noto Sans SC / Noto Serif SC（SIL OFL 1.1）。素材来源表与许可见交付包 来源与许可.md。',
+      source: 'SAIG22 老街文创图案设计助手 v1.0 · 江岸区墨以文化 · 本地离线生成',
+    };
+  }
+  async function renderExportBlob(theme, setKey, productKey) {
+    const prod = product(productKey);
+    const d = pxDims(prod);
+    const c = document.createElement('canvas');
+    c.width = d.w; c.height = d.h;
+    const g = c.getContext('2d');
+    renderSheet(g, { theme: theme, setKey: setKey, productKey: productKey, pxW: d.w, pxH: d.h, marks: true });
+    const raw = await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('toBlob 返回空'))), 'image/png'));
+    return await addPngMeta(raw, buildMeta(theme, setKey, prod));
+  }
+  function previewURL(theme, setKey, productKey, maxDim) {
+    const prod = product(productKey);
+    const Wmm = prod.trimW + prod.bleed * 2, Hmm = prod.trimH + prod.bleed * 2;
+    const md = maxDim || 1000;
+    const scale = Math.min(md / Wmm, md / Hmm);
+    const w = Math.max(240, Math.round(Wmm * scale));
+    const h = Math.max(240, Math.round((w * Hmm) / Wmm));
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    renderSheet(g, { theme: theme, setKey: setKey, productKey: productKey, pxW: w, pxH: h, marks: true });
+    return c.toDataURL('image/png');
+  }
+  async function exportDataURL(themeInput, setKey, productKey) {
+    const theme = resolveTheme(themeInput);
+    const blob = await renderExportBlob(theme, setKey, productKey);
+    const dataURL = await new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(fr.result);
+      fr.onerror = () => rej(new Error('FileReader 失败'));
+      fr.readAsDataURL(blob);
+    });
+    return { dataURL: dataURL, blob: blob, name: fileName(theme, setKey, product(productKey)), theme: theme };
+  }
+
+  // =====================================================================
+  // 9. 素材来源表 / 事实核对 / 规格表 / 说明文本
+  // =====================================================================
+  function sourceRows(theme) {
+    const n = setMeta(theme);
+    const t = theme.name;
+    const rows = [
+      { id: 'S-01', use: 'A ' + n.A.name + '（3 产品）', element: theme.motif === 'bagong' ? '拱窗 / 船头山花 / 砖缝 / 圆章环' : (theme.motif === 'lihuangpi' ? '拱窗 / 梧桐叶 / 砖缝 / 圆章环' : '门楼 / 梧桐叶 / 砖缝 / 圆章环'), type: '自建矢量图形（Canvas 代码实时绘制）', source: 'SAIG22 交付自建 · 主题「' + t + '」', license: '自有 · 随本工具交付，可用于本次文创打样与商用', ai: 'AI 辅助生成', note: '40mm 无缝单元；无随机数，同主题可复现' },
+      { id: 'S-02', use: 'B ' + n.B.name + '（3 产品）', element: theme.motif === 'bagong' ? '巴公房子正立面（船头转角、红砖拱窗、坡屋顶）/ 梧桐 / 街灯 / 题字绶带' : (theme.motif === 'lihuangpi' ? '连拱立面 / 拱门框 / 梧桐 / 街灯 / 太阳飞鸟 / 题字绶带' : '里份门楼 / 石库门对开木门 / 砖墙 / 梧桐 / 街灯 / 题字绶带'), type: '自建矢量图形（Canvas 代码绘制）', source: 'SAIG22 交付自建 · 主题「' + t + '」', license: '自有 · 可商用', ai: 'AI 辅助生成', note: '历史建筑仅取公开外观要点做几何化，非测绘图' },
+      { id: 'S-03', use: 'C ' + n.C.name + '（3 产品）', element: '主题汉字方印 / 边框纹 / 副印「江岸」', type: '字体图形（Canvas 绘制）', source: 'SAIG22 交付自建', license: '自有 · 可商用；汉字字形由 OFL 字体渲染', ai: 'AI 辅助生成', note: '主题字来自订单示例或用户输入，工具不内置任何商标' },
+      { id: 'S-04', use: '全部 9 张印刷稿', element: '标题字体 title.ttf（Noto Sans SC 可变字体）', type: '字体', source: 'Google Noto CJK 开源项目（随包 fonts/title.ttf）', license: 'SIL Open Font License 1.1', ai: '—（工具字体）', note: '可商用；许可说明随 fonts/README.md' },
+      { id: 'S-05', use: '全部 9 张印刷稿', element: '正文字体 body.ttf（Noto Serif SC 可变字体）', type: '字体', source: 'Google Noto CJK 开源项目（随包 fonts/body.ttf）', license: 'SIL Open Font License 1.1', ai: '—（工具字体）', note: '可商用' },
+    ];
+    if (theme.motif === 'bagong') {
+      rows.push({ id: 'S-06', use: 'B 徽章 / A 纹样', element: '巴公房子外观要点：三角形船头转角平面、红砖清水墙、连续拱券窗、坡屋顶、1910 年建成', type: '史实与外观参考（文字，不含图片）', source: '公开资料常识性归纳（未联网复核；正式发布前以江岸区文旅局 / 文保单位公开资料为准）', license: '事实性信息，无版权素材；未使用照片、测绘图、商标', ai: '—', note: '只提取可辨识特征做几何化，不虚构构件、不变形' });
+    } else if (theme.motif === 'lihuangpi') {
+      rows.push({ id: 'S-06', use: 'B 徽章 / A 纹样', element: '黎黄陂路街区氛围要点：沿街老建筑连拱立面、梧桐、街灯、「街头博物馆」公开称谓', type: '史实与外观参考（文字，不含图片）', source: '公开资料常识性归纳（未联网复核；正式发布前以江岸区文旅局公开资料为准）', license: '事实性信息，无版权素材；未使用照片、测绘图、商标', ai: '—', note: '仅概括街区氛围，不对应具体受保护建筑' });
+    } else {
+      rows.push({ id: 'S-06', use: 'B 徽章 / A 纹样', element: '江岸老里份常见建筑语汇：石库门门楼、砖墙、梧桐', type: '通用建筑语汇参考（文字，不含图片）', source: '公开资料常识性归纳（未联网复核）', license: '事实性信息，无版权素材', ai: '—', note: '不对应任何具体建筑；自定义主题的文字来自用户输入' });
+    }
+    rows.push({ id: 'S-07', use: '全部 9 张印刷稿', element: 'AI 辅助生成标识（显式：画面内文字；隐式：PNG iTXt Title / Description / Comment / Source）', type: 'AI 标识', source: '本工具自动写入；依据订单 #22 红线「AI 生成内容加标识」', license: '—', ai: 'AI 辅助生成（每张稿均加）', note: '画面「AI 辅助生成」在安全区内；元数据可用自测脚本读回' });
+    rows.push({ id: 'S-08', use: '本工具页面', element: '界面与排版代码', type: '代码', source: 'SAIG22 本单自建（单文件 HTML + Canvas 2D，无外部依赖）', license: '自有 · 随本工具交付', ai: '—', note: '0 个外部请求；字体本地加载' });
+    rows.push({ id: 'S-09', use: '全部', element: '外部图片 / 图标 / 素材包', type: '第三方素材', source: '无（0 张）', license: '—', ai: '—', note: '不使用任何真实照片、他人作品、明星肖像或品牌标识' });
+    return rows;
+  }
+  function sourceCSV(theme) {
+    const rows = sourceRows(theme);
+    const head = ['编号', '用于套系', '元素', '类型', '来源 / 作者', '许可', 'AI 标识', '备注'];
+    return csvOf(head, rows.map((r) => [r.id, r.use, r.element, r.type, r.source, r.license, r.ai, r.note]));
+  }
+  function specCSV() {
+    const head = ['产品', '成品/印花区 W(mm)', '成品/印花区 H(mm)', '出血(mm/边)', '含出血画布 W(mm)', '含出血画布 H(mm)', '像素 W', '像素 H', 'DPI', '安全区内缩(mm)', '建议材质与工艺'];
+    return csvOf(head, PRODUCTS.map((p) => {
+      const d = pxDims(p);
+      return [p.name, p.trimW, p.trimH, p.bleed, p.trimW + p.bleed * 2, p.trimH + p.bleed * 2, d.w, d.h, DPI, p.safe, p.material];
+    }));
+  }
+  function specTableText() {
+    const lines = ['产品 | 成品/印花区 | 出血 | 含出血画布 | 像素@300dpi | 安全区 | 建议材质与工艺'];
+    PRODUCTS.forEach((p) => {
+      const d = pxDims(p);
+      lines.push(p.name + ' | ' + p.trimW + '×' + p.trimH + 'mm | 四边' + p.bleed + 'mm | ' + (p.trimW + 2 * p.bleed) + '×' + (p.trimH + 2 * p.bleed) + 'mm | ' + d.w + '×' + d.h + 'px | 内缩' + p.safe + 'mm | ' + p.material);
+    });
+    return lines.join('\r\n');
+  }
+  function printNotesText(theme) {
+    return [
+      'SAIG22 老街文创图案设计助手 · 打样说明（主题：' + theme.name + '）',
+      '================================================',
+      '一、文件规格（每张 PNG 已写入）',
+      '1) 分辨率 300dpi：pHYs = 11811 px/m；换算公式 px = mm ÷ 25.4 × 300。',
+      '2) 出血：四边各 3mm，底色与纹样一直画到画布边。',
+      '3) 裁切角线：成品四角各 2 条，伸入出血区 2.3mm，线宽 0.22mm。',
+      '4) 安全区：明信片内缩 4mm / 帆布袋 5mm / 冰箱贴 3mm；标题、主题字、AI 标识都在安全区内。',
+      '5) 颜色：屏幕 sRGB 输出；印厂转 CMYK 前先出数码样。荧光色、亮蓝、亮绿印出来会发灰。',
+      '6) 字体：Noto Sans SC / Noto Serif SC（SIL OFL 1.1），随包 fonts/。',
+      '7) 素材：0 张第三方图片；全部图形为 Canvas 自建矢量绘制。',
+      '8) AI 标识：画面内「AI 辅助生成」+ PNG iTXt 元数据（Title / Description / Comment / Source）。',
+      '',
+      '二、3 种产品尺寸',
+      specTableText(),
+      '',
+      '三、打样 3 步',
+      '1) 选稿：在工具「② 印刷稿与尺寸」里选套系与产品，点「下载本稿 PNG（300dpi）」，或一次下载 9 张 ZIP。',
+      '2) 置入：把 PNG 交给印厂，按 300dpi 原始尺寸（mm）置入，不要缩放、不要二次压缩。',
+      '3) 出样：先出 1 份数码样核对颜色与裁切；帆布袋先印 1 个白样，冰箱贴先打 1 个 UV 样。',
+      '',
+      '四、要问客户的 5 个问题',
+      '1) 首批打样数量与材质：明信片 300g 哑粉纸？帆布袋 12 安本色帆布？冰箱贴 0.8mm 铁底还是 3mm 亚克力？',
+      '2) 是否需要加门店 logo、二维码？如需请提供矢量 logo 与可扫码链接（本工具离线，不生成二维码）。',
+      '3) 明信片是否需要背面（地址栏、邮资框）？默认只出正面。',
+      '4) 巴公房子 / 黎黄陂路的官方照片或文保公开资料能否提供？用于写实版核对（当前为几何化意向表达）。',
+      '5) 是否需要中英双语？当前标题绶带与副标已含英文，正文以中文为主。',
+      '',
+      '五、边界',
+      '本工具不调用外部图像大模型，图形由 Canvas 代码按主题规则绘制；出于审慎，每张稿都按「AI 辅助生成」加显式+隐式标识。历史建筑只取公开外观要点做几何化，为意向表达而非测绘图；正式发布前请以文保公开资料核对。',
+    ].join('\r\n');
+  }
+  function usageNotesText() {
+    return [
+      'SAIG22 老街文创图案设计助手 · 使用说明',
+      '=====================================',
+      '打开方式：双击 index.html（与 fonts/ 同目录）；或用任意静态服务器打开，全程离线。',
+      '① 在左侧输入主题（2–8 个字，例：黎黄陂路、巴公房子），点「生成 3 套图案」。',
+      '② 页签「① 图案与套样」：查看 A/B/C 三套图案（可点卡片看印刷稿）。',
+      '③ 页签「② 印刷稿与尺寸」：选套系、选产品（明信片 / 帆布袋 / 冰箱贴），可开/关出血·裁切线·安全区标记；',
+      '   点「下载本稿 PNG（300dpi）」保存单张；点「打印 / 存 PDF」按 1:1 实际尺寸出 PDF。',
+      '④ 页签「③ 素材来源表」：查看并导出 CSV（UTF-8 BOM）。',
+      '⑤ 页签「④ 打样说明」：3 产品规格、核对清单、打样 3 步、要问客户的 5 个问题。',
+      '⑥ 页签「⑤ 使用记录」：查看/导出/清空本机使用记录（localStorage，不上传）。',
+      '左侧「下载 9 张印刷稿（ZIP）」：当前主题 3 套 × 3 产品 = 9 张 300dpi PNG + 素材来源表.csv + 印刷规格表.csv + 打样说明.txt + 使用说明.txt。',
+      '',
+      '可复现性：同一主题每次生成结果完全一致（无随机数）。',
+      '自定义主题：不在预设（黎黄陂路 / 巴公房子 / 江岸老街）里的主题自动套用江岸老街底款并题字。',
+      '边界：主题超过 8 个字自动截取前 8 个字；不联网、不上传、不收集个人信息。',
+    ].join('\r\n');
+  }
+
+  function factHTML(theme) {
+    const common = '<div class="note">以上为公开资料的常识性归纳，仅用于文化创意图案的意向表达，<b>不是测绘图，也不替代文保档案</b>；不虚构构件，不改变建筑识别特征。比赛现场离线、未联网复核；正式发布前请以江岸区文化和旅游局 / 文物保护单位公开资料核对。</div>';
+    if (theme.motif === 'bagong') {
+      return '<h4>巴公房子 · 公开外观要点 → 本工具怎么画</h4>' +
+        '<ul>' +
+        '<li><b>三角形「船头」转角平面</b>：徽章 B 正对转角，两翼对称展开（各 42 单位收分），中轴压一道转角线。</li>' +
+        '<li><b>红砖清水墙</b>：砖红主色 + 浅色砖缝暗纹；石带两道、檐口一道，全部为几何化示意。</li>' +
+        '<li><b>连续拱券窗</b>：两翼各 2 列 × 2 层半圆拱窗，保留窗棂十字与拱心石。</li>' +
+        '<li><b>坡屋顶</b>：两翼屋面收分，瓦缝线 6 道；屋脊在转角处交汇。</li>' +
+        '<li><b>1910 年建成</b>：题字绶带写作「BAGONG HOUSE · 1910」。</li>' +
+        '</ul>' + common;
+    }
+    if (theme.motif === 'lihuangpi') {
+      return '<h4>黎黄陂路 · 公开外观要点 → 本工具怎么画</h4>' +
+        '<ul>' +
+        '<li><b>沿街老建筑连拱立面</b>：徽章 B 用「左 / 中 / 右」三段楼体概括连拱与山花，中楼为砖红、两翼为浅色。</li>' +
+        '<li><b>梧桐与街灯</b>：两株梧桐 + 一盏街灯，是这条街辨识度高的日常元素。</li>' +
+        '<li><b>「街头博物馆」称谓</b>：公开资料对黎黄陂路历史街区氛围的称呼，用于副标题。</li>' +
+        '<li><b>不指定具体建筑</b>：徽章为街区氛围的意向概括，不对应任何一栋受保护建筑，不改变其原貌。</li>' +
+        '</ul>' + common;
+    }
+    return '<h4>江岸老街 / 自定义主题 · 通用建筑语汇 → 本工具怎么画</h4>' +
+      '<ul>' +
+      '<li><b>里份门楼（石库门）</b>：门楣山花、石门套、对开木门与铜环，是江岸老里份常见语汇。</li>' +
+      '<li><b>砖墙与梧桐</b>：砖缝暗纹 + 两株梧桐 + 一盏街灯，构成通用街巷底款。</li>' +
+      '<li><b>自定义主题</b>：只在绶带与印章处题写输入文字；建筑部分仍为通用语汇，不对应具体建筑。</li>' +
+      '</ul>' + common;
+  }
+
+  // =====================================================================
+  // 10. UI 状态与交互
+  // =====================================================================
+  const LOG_KEY = 'saig22:usage:v1';
+  const state = {
+    input: '黎黄陂路',
+    theme: resolveTheme('黎黄陂路'),
+    product: 'postcard',
+    set: 'A',
+    tab: 'sets',
+    overlay: true,
+    previews: {},
+    busy: false,
+    fontOk: true,
+  };
+
+  function loadLogs() {
+    try {
+      const raw = localStorage.getItem(LOG_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveLogs(arr) {
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(arr.slice(-200))); } catch (e) { /* 私密模式忽略 */ }
+  }
+  function logUsage(kind, detail) {
+    const arr = loadLogs();
+    arr.push({
+      t: nowStr(), kind: kind, theme: state.theme ? state.theme.name : '',
+      set: state.set, product: product(state.product).name, detail: detail || '',
+    });
+    saveLogs(arr);
+    if (state.tab === 'usage') renderUsage();
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('#toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+  }
+  function saveBlob(blob, name) {
+    const a = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  function refreshThemeUI() {
+    const t = state.theme;
+    const hint = $('#themeHint');
+    if (t.empty) {
+      hint.className = 'hint warn';
+      hint.textContent = '主题为空：已用默认「黎黄陂路」生成。输入 2–8 个字后点「生成 3 套图案」。';
+    } else if (t.truncated) {
+      hint.className = 'hint warn';
+      hint.textContent = '主题超过 8 个字：已截取前 8 个字「' + t.name + '」生成。';
+    } else if (t.custom) {
+      hint.className = 'hint';
+      hint.textContent = '自定义主题「' + t.name + '」：自动套用江岸老街底款并在绶带与印章处题字。';
+    } else {
+      hint.className = 'hint';
+      hint.textContent = t.desc;
+    }
+    $$('#themeChips .cbtn').forEach((b) => {
+      b.classList.toggle('on', b.dataset.theme === t.name);
+    });
+  }
+  function refreshSetLabels() {
+    const nm = setMeta(state.theme);
+    ['#setSeg', '#setSeg2'].forEach((sel) => {
+      $$(sel + ' button').forEach((b) => { b.textContent = b.dataset.set + ' ' + nm[b.dataset.set].name; });
+    });
+    $$('#setSeg button').forEach((b) => b.classList.toggle('on', b.dataset.set === state.set));
+    $$('#setSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.set === state.set));
+    $$('#productSeg button').forEach((b) => b.classList.toggle('on', b.dataset.product === state.product));
+    $$('#productSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.product === state.product));
+    const sh = $('#setHint');
+    if (sh) sh.textContent = state.set + ' ' + nm[state.set].name + '：' + nm[state.set].kind;
+  }
+
+  function renderSets() {
+    const theme = state.theme;
+    const nm = setMeta(theme);
+    const prod = product(state.product);
+    const W = prod.trimW + prod.bleed * 2, H = prod.trimH + prod.bleed * 2;
+    const title = $('#setsTitle');
+    if (title) title.textContent = '为「' + theme.name + '」生成 3 套江岸文创图案';
+    const sub = $('#setsSub');
+    if (sub) sub.textContent = '三套结构互斥：A 满印几何纹样 · B 主图徽章 · C 字景印章；当前预览产品：' + prod.name + '（' + W + '×' + H + 'mm 含出血）。同一主题每次生成结果一致（无随机数）。';
+    const grid = $('#setsGrid');
+    if (!grid) return;
+    grid.innerHTML = SET_KEYS.map((k) => {
+      const m = nm[k];
+      const url = state.previews[k] || '';
+      return '<article class="set-card" data-set="' + k + '">' +
+        '<div class="set-top"><span class="set-badge">' + k + '</span><div><h3>' + m.name + ' <small>' + m.kind + '</small></h3><p class="set-desc">' + m.desc + '</p></div></div>' +
+        '<button type="button" class="set-prev" data-open="' + k + '" aria-label="查看套系 ' + k + ' ' + m.name + ' 的印刷稿"><img src="' + url + '" alt="套系 ' + k + ' ' + m.name + ' · ' + prod.name + ' 预览"></button>' +
+        '<div class="set-foot"><div class="set-chips">' + m.chips.map((c) => '<span class="tag">' + c + '</span>').join('') + '</div>' +
+        '<button type="button" class="btn sm primary" data-open="' + k + '">看印刷稿 →</button></div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function renderPrint() {
+    const theme = state.theme;
+    const prod = product(state.product);
+    const nm = setMeta(theme)[state.set];
+    $('#pEyebrow').textContent = '套系 ' + state.set + ' · ' + nm.name + ' · 主题「' + theme.name + '」 · ' + nm.kind;
+    $('#pTitle').textContent = prod.name + ' · 印刷稿';
+    const maxDim = state.product === 'magnet' ? 900 : 1500;
+    const url = previewURL(theme, state.set, state.product, maxDim);
+    const img = $('#printImg');
+    img.src = url;
+    img.alt = theme.name + ' ' + nm.name + ' ' + prod.name + ' 印刷稿预览（含出血与裁切角线）';
+    const b = prod.bleed, W = prod.trimW + 2 * b, H = prod.trimH + 2 * b;
+    const gt = $('#gTrim'), gs = $('#gSafe');
+    gt.style.left = (b / W * 100) + '%'; gt.style.top = (b / H * 100) + '%';
+    gt.style.width = (prod.trimW / W * 100) + '%'; gt.style.height = (prod.trimH / H * 100) + '%';
+    gs.style.left = ((b + prod.safe) / W * 100) + '%'; gs.style.top = ((b + prod.safe) / H * 100) + '%';
+    gs.style.width = ((prod.trimW - 2 * prod.safe) / W * 100) + '%'; gs.style.height = ((prod.trimH - 2 * prod.safe) / H * 100) + '%';
+    $('#gTrimLabel').textContent = '裁切线 · 成品 ' + prod.trimW + '×' + prod.trimH + 'mm';
+    $('#gSafeLabel').textContent = '安全区（内缩 ' + prod.safe + 'mm）';
+    const d = pxDims(prod);
+    $('#sheetFoot').textContent = '成品 ' + prod.trimW + '×' + prod.trimH + 'mm · 含出血 ' + W + '×' + H + 'mm · ' + d.w + '×' + d.h + 'px @300dpi · 安全区内缩 ' + prod.safe + 'mm';
+    $('#pSpec').innerHTML =
+      '<tr><th>当前</th><td>' + prod.name + ' · ' + theme.name + ' · 套系 ' + state.set + ' ' + nm.name + '</td></tr>' +
+      '<tr><th>成品</th><td>' + prod.trimW + ' × ' + prod.trimH + ' mm（' + prod.orientation + '）</td></tr>' +
+      '<tr><th>出血</th><td>四边各 ' + prod.bleed + ' mm</td></tr>' +
+      '<tr><th>画布</th><td>' + W + ' × ' + H + ' mm = ' + d.w + ' × ' + d.h + ' px @300dpi</td></tr>' +
+      '<tr><th>安全区</th><td>内缩 ' + prod.safe + ' mm（关键文字与 AI 标识都在其中）</td></tr>' +
+      '<tr><th>材质</th><td>' + prod.material + '</td></tr>' +
+      '<tr><th>文件名</th><td>' + fileName(theme, state.set, prod) + '</td></tr>' +
+      '<tr><th>AI 标识</th><td>画面「AI 辅助生成」+ PNG 元数据（导出时写入）</td></tr>';
+    const dt = $('#dimsTable');
+    if (dt) {
+      dt.innerHTML = '<thead><tr><th>产品</th><th>成品 / 印花区</th><th>出血</th><th>含出血画布</th><th>像素 @300dpi</th><th>安全区</th><th>建议材质与工艺</th></tr></thead><tbody>' +
+        PRODUCTS.map((p) => {
+          const pd = pxDims(p);
+          const on = p.key === state.product ? ' style="background:#FBEDE8"' : '';
+          return '<tr' + on + '><td><b>' + p.name + '</b></td><td>' + p.trimW + ' × ' + p.trimH + ' mm（' + p.orientation + '）</td><td>四边 ' + p.bleed + ' mm</td><td class="num">' + (p.trimW + 2 * p.bleed) + ' × ' + (p.trimH + 2 * p.bleed) + ' mm</td><td class="num">' + pd.w + ' × ' + pd.h + ' px</td><td>内缩 ' + p.safe + ' mm</td><td>' + p.material + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    syncOverlay();
+    refreshSetLabels();
+  }
+
+  function renderSources() {
+    const theme = state.theme;
+    const rows = sourceRows(theme);
+    const stats = $('#srcStats');
+    if (stats) {
+      stats.innerHTML =
+        '<div class="stat"><b>' + rows.length + '</b>条来源</div>' +
+        '<div class="stat"><b>0</b>张第三方图片</div>' +
+        '<div class="stat"><b>2</b>款 OFL 1.1 字体</div>' +
+        '<div class="stat"><b>9/9</b>张稿含 AI 标识</div>' +
+        '<div class="stat"><b>' + theme.name + '</b>当前主题</div>';
+    }
+    const tbl = $('#srcTable');
+    if (tbl) {
+      tbl.innerHTML = '<thead><tr><th>编号</th><th>用于</th><th>元素</th><th>类型</th><th>来源 / 作者</th><th>许可</th><th>AI 标识</th><th>备注</th></tr></thead><tbody>' +
+        rows.map((r) => '<tr><td class="num"><b>' + r.id + '</b></td><td>' + r.use + '</td><td>' + r.element + '</td><td>' + r.type + '</td><td>' + r.source + '</td><td>' + r.license + '</td><td>' + r.ai + '</td><td>' + r.note + '</td></tr>').join('') +
+        '</tbody>';
+    }
+    const fb = $('#factBox');
+    if (fb) fb.innerHTML = factHTML(theme);
+  }
+
+  function renderUsage() {
+    const logs = loadLogs();
+    const stats = $('#usageStats');
+    const gens = logs.filter((l) => l.kind === '生成').length;
+    const dls = logs.filter((l) => l.kind && l.kind.indexOf('下载') === 0).length;
+    const themes = {};
+    logs.forEach((l) => { if (l.theme) themes[l.theme] = 1; });
+    const themeCount = Object.keys(themes).length;
+    if (stats) {
+      stats.innerHTML =
+        '<div class="stat"><b>' + logs.length + '</b>条本机记录</div>' +
+        '<div class="stat"><b>' + gens + '</b>次生成</div>' +
+        '<div class="stat"><b>' + dls + '</b>次下载</div>' +
+        '<div class="stat"><b>' + themeCount + '</b>个主题</div>' +
+        '<div class="stat"><b>0</b>条上传（纯本机）</div>';
+    }
+    const tbl = $('#usageTable');
+    if (tbl) {
+      if (!logs.length) {
+        tbl.innerHTML = '<thead><tr><th>时间</th><th>动作</th><th>主题</th><th>套系</th><th>产品</th><th>说明</th></tr></thead><tbody><tr><td colspan="6">还没有记录：点一次「生成 3 套图案」或「下载…」就会出现在这里。</td></tr></tbody>';
+      } else {
+        const list = logs.slice(-24).reverse();
+        tbl.innerHTML = '<thead><tr><th>时间</th><th>动作</th><th>主题</th><th>套系</th><th>产品</th><th>说明</th></tr></thead><tbody>' +
+          list.map((l) => '<tr><td class="num">' + (l.t || '') + '</td><td><b>' + (l.kind || '') + '</b></td><td>' + (l.theme || '') + '</td><td>' + (l.set || '') + '</td><td>' + (l.product || '') + '</td><td>' + (l.detail || '') + '</td></tr>').join('') +
+          '</tbody>';
+      }
+    }
+  }
+
+  function switchTab(t) {
+    state.tab = t;
+    $$('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+    $$('.panel').forEach((p) => p.classList.toggle('on', p.id === 'panel-' + t));
+    if (t === 'print') renderPrint();
+    if (t === 'sources') renderSources();
+    if (t === 'usage') renderUsage();
+  }
+
+  function syncOverlay() {
+    const box = $('#sheetBox');
+    if (box) box.classList.toggle('overlay', !!state.overlay);
+    const chk = $('#overlayChk');
+    if (chk) chk.checked = !!state.overlay;
+  }
+
+  function updateStatus(extra) {
+    const el = $('#status');
+    if (!el) return;
+    const t = state.theme;
+    const prod = product(state.product);
+    el.innerHTML = '<b>' + t.name + '</b> · 套系 <b>' + state.set + '</b> ' + setMeta(t)[state.set].name + ' · 预览 ' + prod.name + '<br>3 套 × 3 产品 = 9 张 300dpi 印刷稿（含 3mm 出血）' + (extra ? '<br>' + extra : '');
+  }
+
+  function setBusy(b) {
+    state.busy = !!b;
+    ['#genBtn', '#zipBtn', '#curBtn', '#dlCurBtn', '#pdfBtn'].forEach((s) => {
+      const el = $(s); if (el) el.disabled = !!b;
+    });
+  }
+
+  // 重新生成 3 套预览
+  function regenerate() {
+    state.theme = resolveTheme(state.input);
+    refreshThemeUI();
+    refreshSetLabels();
+    state.previews = {};
+    SET_KEYS.forEach((k) => { state.previews[k] = previewURL(state.theme, k, state.product, 1000); });
+    renderSets();
+    if (state.tab === 'print') renderPrint();
+    if (state.tab === 'sources') renderSources();
+    updateStatus();
+  }
+
+  let lastGenAt = 0;
+  function doGenerate() {
+    if (state.busy) return;
+    const now = Date.now();
+    if (now - lastGenAt < 300) return; // 连点防抖：300ms 内只生成一次
+    lastGenAt = now;
+    regenerate();
+    logUsage('生成', '3 套图案 · 预览 ' + product(state.product).name);
+    toast('已生成 3 套图案：' + state.theme.name + '（' + SET_KEYS.join(' / ') + '）');
+  }
+
+  function setThemeInput(v, fromChip) {
+    const inp = $('#themeInput');
+    if (fromChip) inp.value = v;
+    state.input = inp.value;
+    regenerate();
+  }
+
+  async function downloadCurrent() {
+    if (state.busy) return;
+    setBusy(true);
+    try {
+      const theme = state.theme;
+      const prod = product(state.product);
+      toast('正在导出 300dpi PNG（' + prod.name + ' · 套系 ' + state.set + '）…');
+      await tick(30);
+      const blob = await renderExportBlob(theme, state.set, state.product);
+      const name = fileName(theme, state.set, prod);
+      saveBlob(blob, name);
+      const d = pxDims(prod);
+      logUsage('下载 PNG', prod.name + ' · 套系 ' + state.set + ' · ' + d.w + '×' + d.h + 'px @300dpi');
+      toast('已下载：' + name);
+    } catch (e) {
+      toast('导出遇到问题：' + (e && e.message ? e.message : e));
+    }
+    setBusy(false);
+  }
+
+  async function downloadZip() {
+    if (state.busy) return;
+    setBusy(true);
+    const theme = state.theme;
+    try {
+      const files = [];
+      const total = SET_KEYS.length * PRODUCTS.length;
+      let i = 0;
+      for (const sk of SET_KEYS) {
+        for (const pr of PRODUCTS) {
+          i++;
+          toast('正在生成 300dpi 印刷稿 ' + i + ' / ' + total + '：' + pr.name + ' · 套系 ' + sk);
+          await yieldUI();
+          const blob = await renderExportBlob(theme, sk, pr.key);
+          files.push({ name: fileName(theme, sk, pr), data: new Uint8Array(await blob.arrayBuffer()) });
+          await yieldUI();
+        }
+      }
+      const enc = new TextEncoder();
+      files.push({ name: '素材来源表.csv', data: enc.encode(sourceCSV(theme)) });
+      files.push({ name: '印刷规格表.csv', data: enc.encode(specCSV()) });
+      files.push({ name: '打样说明.txt', data: enc.encode(printNotesText(theme)) });
+      files.push({ name: '使用说明.txt', data: enc.encode(usageNotesText()) });
+      toast('正在打包 ZIP…');
+      await tick(20);
+      const zip = zipStore(files);
+      const blob = new Blob([zip], { type: 'application/zip' });
+      saveBlob(blob, 'SAIG22_' + theme.name + '_印刷稿_9张_300dpi_含来源表.zip');
+      logUsage('下载 ZIP', '9 张 300dpi PNG + 素材来源表 + 印刷规格表 + 打样说明 + 使用说明');
+      toast('已打包下载：9 张 PNG + 来源表 + 规格表 + 说明');
+    } catch (e) {
+      toast('打包遇到问题：' + (e && e.message ? e.message : e));
+    }
+    setBusy(false);
+  }
+
+  async function printCurrent() {
+    if (state.busy) return;
+    setBusy(true);
+    try {
+      const theme = state.theme;
+      const prod = product(state.product);
+      const W = prod.trimW + prod.bleed * 2, H = prod.trimH + prod.bleed * 2;
+      toast('正在准备 1:1 PDF 打印稿…');
+      await tick(30);
+      const blob = await renderExportBlob(theme, state.set, state.product);
+      const url = URL.createObjectURL(blob);
+      let st = document.getElementById('pageStyle');
+      if (!st) { st = document.createElement('style'); st.id = 'pageStyle'; document.head.appendChild(st); }
+      st.textContent = '@page { size: ' + W + 'mm ' + H + 'mm; margin: 0; }';
+      const root = document.getElementById('printRoot');
+      root.style.width = W + 'mm';
+      root.style.height = H + 'mm';
+      root.innerHTML = '<img src="' + url + '" alt="印刷稿 1:1 含出血 ' + W + '×' + H + 'mm">';
+      const img = root.querySelector('img');
+      await new Promise((res) => { if (img.complete) res(); else { img.onload = res; img.onerror = res; } });
+      logUsage('打印/存 PDF', prod.name + ' · 套系 ' + state.set + ' · ' + W + '×' + H + 'mm');
+      window.print();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+    } catch (e) {
+      toast('打印准备遇到问题：' + (e && e.message ? e.message : e));
+    }
+    setBusy(false);
+  }
+
+  function clearLogs() {
+    try { localStorage.removeItem(LOG_KEY); } catch (e) {}
+    renderUsage();
+    toast('已清空本机使用记录');
+  }
+  function exportLogsCSV() {
+    const logs = loadLogs();
+    const head = ['时间', '动作', '主题', '套系', '产品', '说明'];
+    const csv = csvOf(head, logs.map((l) => [l.t, l.kind, l.theme, l.set, l.product, l.detail]));
+    saveBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'SAIG22_使用记录.csv');
+    toast('已导出使用记录 CSV（' + logs.length + ' 条）');
+  }
+  function exportSourceCSV() {
+    const csv = sourceCSV(state.theme);
+    saveBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'SAIG22_素材来源表_' + state.theme.name + '.csv');
+    toast('已导出素材来源表 CSV（' + sourceRows(state.theme).length + ' 条）');
+  }
+
+  // 演示模式（供截图 / 评委复现；不改数据源）
+  function applyDemo(n) {
+    const map = {
+      '1': { theme: '黎黄陂路', tab: 'sets', product: 'postcard' },
+      '2': { theme: '巴公房子', tab: 'sets', product: 'postcard' },
+      '3': { theme: '黎黄陂路', tab: 'print', set: 'B', product: 'postcard', overlay: true },
+      '4': { theme: '巴公房子', tab: 'print', set: 'B', product: 'tote', overlay: false },
+      '5': { theme: '黎黄陂路', tab: 'print', set: 'C', product: 'magnet', overlay: true },
+      '6': { theme: '黎黄陂路', tab: 'sources' },
+      '7': { theme: '黎黄陂路', tab: 'spec' },
+      '8': { theme: '黎黄陂路', tab: 'usage', seed: true },
+    };
+    const d = map[String(n)];
+    if (!d) return;
+    state.input = d.theme;
+    const inp = $('#themeInput'); if (inp) inp.value = d.theme;
+    if (d.set) state.set = d.set;
+    if (d.product) state.product = d.product;
+    if (d.tab) state.tab = d.tab;
+    if (d.overlay != null) state.overlay = !!d.overlay;
+    if (d.seed) {
+      // 演示数据：仅当本机还没有记录时预置 6 条示例记录
+      const logs = loadLogs();
+      if (!logs.length) {
+        const seed = [
+          { t: '12-18 09:41:06', kind: '生成', theme: '黎黄陂路', set: 'A', product: '明信片', detail: '3 套图案 · 演示数据' },
+          { t: '12-18 09:41:20', kind: '下载 PNG', theme: '黎黄陂路', set: 'A', product: '明信片', detail: '明信片 · 套系 A · 1819×1252px @300dpi' },
+          { t: '12-18 09:42:02', kind: '生成', theme: '巴公房子', set: 'B', product: '帆布袋', detail: '3 套图案 · 演示数据' },
+          { t: '12-18 09:42:36', kind: '下载 PNG', theme: '巴公房子', set: 'B', product: '帆布袋', detail: '帆布袋 · 套系 B · 3614×3614px @300dpi' },
+          { t: '12-18 09:44:10', kind: '下载 ZIP', theme: '黎黄陂路', set: 'C', product: '冰箱贴', detail: '9 张 300dpi PNG + 素材来源表 + 规格表 · 演示数据' },
+          { t: '12-18 09:45:55', kind: '打印/存 PDF', theme: '黎黄陂路', set: 'C', product: '冰箱贴', detail: '冰箱贴 · 套系 C · 66×86mm' },
+        ];
+        saveLogs(seed);
+      }
+    }
+  }
+
+  // =====================================================================
+  // 11. 事件绑定 / 启动
+  // =====================================================================
+  async function loadFonts() {
+    try {
+      const probes = [
+        ['900 40px B', '黎黄陂路巴公房子江岸老街 1910 · BAGONG HOUSE'],
+        ['700 40px B', '武汉江岸 老街文创'],
+        ['900 40px T', 'SAIG22 黎黄陂路'],
+        ['700 40px T', 'LIHUANGPI RD. 武汉 · 江岸'],
+        ['500 40px T', '老街文创图案设计助手'],
+      ];
+      let count = 0;
+      for (const pr of probes) {
+        const r = await document.fonts.load(pr[0], pr[1]);
+        if (r && r.length) count++;
+      }
+      await document.fonts.ready;
+      state.fontOk = count >= 3;
+    } catch (e) { state.fontOk = false; }
+    if (!state.fontOk) toast('字体加载异常：请确认 fonts/ 目录与 index.html 在同级目录');
+  }
+
+  function bindEvents() {
+    const inp = $('#themeInput');
+    if (inp) {
+      inp.addEventListener('input', () => {
+        state.input = inp.value;
+        if (inp._t) clearTimeout(inp._t);
+        inp._t = setTimeout(() => { if (state.input === inp.value) regenerate(); }, 260);
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); state.input = inp.value; doGenerate(); }
+      });
+    }
+    const chips = $('#themeChips');
+    if (chips) chips.addEventListener('click', (e) => {
+      const b = e.target.closest('.cbtn'); if (!b) return;
+      setThemeInput(b.dataset.theme, true);
+    });
+    const genBtn = $('#genBtn');
+    if (genBtn) genBtn.addEventListener('click', doGenerate);
+
+    ['#productSeg', '#productSeg2'].forEach((sel) => {
+      const seg = $(sel);
+      if (seg) seg.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b || !b.dataset.product) return;
+        state.product = b.dataset.product;
+        refreshSetLabels();
+        state.previews = {};
+        SET_KEYS.forEach((k) => { state.previews[k] = previewURL(state.theme, k, state.product, 1000); });
+        renderSets();
+        if (state.tab === 'print') renderPrint();
+        updateStatus();
+      });
+    });
+    ['#setSeg', '#setSeg2'].forEach((sel) => {
+      const seg = $(sel);
+      if (seg) seg.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b || !b.dataset.set) return;
+        state.set = b.dataset.set;
+        refreshSetLabels();
+        if (state.tab === 'print') renderPrint();
+        updateStatus();
+      });
+    });
+    const tabs = $('#tabs');
+    if (tabs) tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || !b.dataset.tab) return;
+      switchTab(b.dataset.tab);
+    });
+    const grid = $('#setsGrid');
+    if (grid) grid.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-open]'); if (!b) return;
+      state.set = b.dataset.open;
+      refreshSetLabels();
+      switchTab('print');
+      updateStatus();
+    });
+    const goPrint = $('#goPrintBtn');
+    if (goPrint) goPrint.addEventListener('click', () => switchTab('print'));
+    const chk = $('#overlayChk');
+    if (chk) chk.addEventListener('change', () => { state.overlay = chk.checked; syncOverlay(); });
+    const zipBtn = $('#zipBtn'); if (zipBtn) zipBtn.addEventListener('click', downloadZip);
+    const curBtn = $('#curBtn'); if (curBtn) curBtn.addEventListener('click', downloadCurrent);
+    const dlCur = $('#dlCurBtn'); if (dlCur) dlCur.addEventListener('click', downloadCurrent);
+    const pdfBtn = $('#pdfBtn'); if (pdfBtn) pdfBtn.addEventListener('click', printCurrent);
+    const csvBtn = $('#csvBtn'); if (csvBtn) csvBtn.addEventListener('click', exportSourceCSV);
+    const logCsv = $('#logCsvBtn'); if (logCsv) logCsv.addEventListener('click', exportLogsCSV);
+    const logClear = $('#logClearBtn'); if (logClear) logClear.addEventListener('click', clearLogs);
+  }
+
+  async function init() {
+    await loadFonts();
+    bindEvents();
+    const url = new URLSearchParams(location.search);
+    if (url.get('demo')) {
+      applyDemo(url.get('demo'));
+    } else {
+      if (url.get('theme')) { state.input = url.get('theme'); const inp = $('#themeInput'); if (inp) inp.value = state.input; }
+      if (url.get('set') && SET_KEYS.indexOf(url.get('set')) >= 0) state.set = url.get('set');
+      if (url.get('product') && PRODUCTS.some((p) => p.key === url.get('product'))) state.product = url.get('product');
+      if (url.get('tab')) state.tab = ['sets', 'print', 'sources', 'spec', 'usage'].indexOf(url.get('tab')) >= 0 ? url.get('tab') : 'sets';
+      if (url.get('overlay') === '0') state.overlay = false;
+    }
+    refreshThemeUI();
+    refreshSetLabels();
+    regenerate();
+    switchTab(state.tab);
+    updateStatus();
+    document.documentElement.setAttribute('data-saig22', 'ready');
+  }
+
+  // =====================================================================
+  // 12. 自测（返回结构化报告，CDP 脚本会把它落到 工具自测报告.md）
+  // =====================================================================
+  async function selftest() {
+    const out = { at: new Date().toISOString(), version: APP.version, checks: [], pass: 0, fail: 0 };
+    const ok = (name, cond, detail) => {
+      out.checks.push({ name: name, pass: !!cond, detail: detail || '' });
+      if (cond) out.pass++; else out.fail++;
+    };
+    // 1) 尺寸
+    const exp = { postcard: [1819, 1252], tote: [3614, 3614], magnet: [780, 1016] };
+    PRODUCTS.forEach((p) => {
+      const d = pxDims(p);
+      ok('尺寸 ' + p.name + ' ' + (p.trimW + 6) + '×' + (p.trimH + 6) + 'mm = ' + d.w + '×' + d.h + 'px', d.w === exp[p.key][0] && d.h === exp[p.key][1], JSON.stringify(d));
+    });
+    // 2) 主题解析
+    let t = resolveTheme('黎黄陂路'); ok('主题 黎黄陂路 → motif lihuangpi', t.motif === 'lihuangpi', t.name + '/' + t.motif);
+    t = resolveTheme('巴公房子'); ok('主题 巴公房子 → motif bagong', t.motif === 'bagong', t.name + '/' + t.motif);
+    t = resolveTheme(''); ok('空主题 → 默认黎黄陂路（empty=true）', t.name === '黎黄陂路' && t.empty === true, t.name + '/' + t.empty);
+    t = resolveTheme('一二三四五六七八九十'); ok('超长主题 → 截取前 8 字（truncated=true）', t.truncated === true && Array.from(t.name).length === 8, t.name);
+    t = resolveTheme('汉口江滩'); ok('自定义主题 → 套老街底款 + custom=true', t.motif === 'oldstreet' && t.custom === true && t.name === '汉口江滩', t.name + '/' + t.motif);
+    // 3) 确定性
+    const a1 = previewURL(resolveTheme('黎黄陂路'), 'A', 'magnet', 400);
+    const a2 = previewURL(resolveTheme('黎黄陂路'), 'A', 'magnet', 400);
+    ok('确定性：同主题两次渲染 dataURL 相等', a1 === a2, 'len=' + a1.length);
+    // 4) 导出元数据
+    const e = await exportDataURL('巴公房子', 'B', 'magnet');
+    const bytes = new Uint8Array(await e.blob.arrayBuffer());
+    ok('导出 PNG 签名', bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71, 'size=' + bytes.length);
+    const dv = new DataView(bytes.buffer);
+    const w = dv.getUint32(16, false), hh = dv.getUint32(20, false);
+    ok('导出 PNG 尺寸 780×1016', w === 780 && hh === 1016, w + '×' + hh);
+    let hasPhys = false, hasITxt = false, hasAI = false;
+    let pos = 8;
+    while (pos + 12 <= bytes.length) {
+      const len = dv.getUint32(pos, false);
+      const type = String.fromCharCode(bytes[pos + 4], bytes[pos + 5], bytes[pos + 6], bytes[pos + 7]);
+      const data = bytes.subarray(pos + 8, pos + 8 + len);
+      if (type === 'pHYs') { const p = data; hasPhys = (p[0] === 0 && p[1] === 0 && p[2] === 0x2E && p[3] === 0x23 && p[8] === 1); }
+      if (type === 'iTXt') { hasITxt = true; const txt = new TextDecoder().decode(data); if (txt.indexOf('AI 辅助生成') >= 0) hasAI = true; }
+      pos += 12 + len;
+      if (type === 'IEND') break;
+    }
+    ok('导出 PNG 含 pHYs=11811px/m（300dpi）', hasPhys, hasPhys ? '11811' : '缺失');
+    ok('导出 PNG 含 iTXt 元数据', hasITxt, '');
+    ok('导出 PNG iTXt 含「AI 辅助生成」', hasAI, '');
+    ok('文件命名', /^SAIG22_巴公房子_B_冰箱贴_66x86mm_300dpi\.png$/.test(e.name), e.name);
+    // 5) 来源表
+    const rows = sourceRows(resolveTheme('黎黄陂路'));
+    ok('来源表条目 ≥ 9', rows.length >= 9, rows.length + ' 条');
+    ok('来源表含 OFL 1.1 字体', rows.some((r) => r.license.indexOf('OFL') >= 0), '');
+    ok('来源表含 0 张第三方图片', rows.some((r) => r.id === 'S-09' && r.source.indexOf('无') >= 0), '');
+    const csv = sourceCSV(resolveTheme('黎黄陂路'));
+    ok('来源表 CSV：BOM + 表头 + 行数', csv.charCodeAt(0) === 0xFEFF && csv.split('\r\n').filter(Boolean).length === rows.length + 1, 'lines=' + csv.split('\r\n').filter(Boolean).length);
+    // 6) ZIP 签名
+    const one = new TextEncoder().encode('hello');
+    const z = zipStore([{ name: 'a.txt', data: one }]);
+    ok('ZIP 签名 PK\\x03\\x04', z[0] === 0x50 && z[1] === 0x4B && z[2] === 0x03 && z[3] === 0x04, 'len=' + z.length);
+    // 7) 3 套 × 3 产品 渲染不报错（小尺寸预览）
+    try {
+      let n = 0;
+      for (const sk of SET_KEYS) for (const pr of PRODUCTS) { const u = previewURL(resolveTheme('黎黄陂路'), sk, pr.key, 300); if (u.indexOf('data:image/png') !== 0) throw new Error('bad'); n++; }
+      ok('3 套 × 3 产品 = 9 张均可渲染', n === 9, 'n=' + n);
+    } catch (err) { ok('3 套 × 3 产品 = 9 张均可渲染', false, String(err)); }
+    out.total = out.checks.length;
+    return out;
+  }
+
+  window.SAIG22 = {
+    version: APP.version,
+    PRODUCTS: PRODUCTS,
+    THEME_PRESETS: THEME_PRESETS,
+    pxDims: pxDims,
+    pxOfMm: pxOfMm,
+    resolveTheme: resolveTheme,
+    setMeta: setMeta,
+    sourceRows: sourceRows,
+    sourceCSV: sourceCSV,
+    specCSV: specCSV,
+    printNotesText: printNotesText,
+    usageNotesText: usageNotesText,
+    renderSheet: renderSheet,
+    previewURL: previewURL,
+    exportDataURL: exportDataURL,
+    exportBlob: renderExportBlob,
+    downloadExport: async function (themeInput, setKey, productKey) {
+      const th = resolveTheme(themeInput);
+      const pr = product(productKey);
+      const blob = await renderExportBlob(th, setKey, productKey);
+      const name = fileName(th, setKey, pr);
+      saveBlob(blob, name);
+      return name;
+    },
+    fileName: fileName,
+    zipStore: zipStore,
+    selftest: selftest,
+    applyDemo: applyDemo,
+    state: state,
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

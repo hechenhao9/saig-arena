@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>#22 老街文创图案设计助手 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#a8392b;--bg:#f7f2e7}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f3efe3;border:1px solid #e6dcc4;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  pre{background:#0f1829;color:#e6edf7;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f4ecdc}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fafcfe}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./?demo=1">打开演示（黎黄陂路）</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+<h1>#22 老街文创图案设计助手 · 一页使用说明</h1>
+<p><strong>一句话</strong>：输入一个江岸老街主题（如「黎黄陂路」「巴公房子」），立刻得到 3 套结构不同的文创图案，并自动套到明信片 / 帆布袋 / 冰箱贴，下载 300dpi、带 3mm 出血和裁切角线的印刷尺寸稿，附素材来源表。</p>
+<h2>一、怎么打开</h2>
+<ul>
+<li><strong>线上直接看</strong>：<a href="https://hechenhao9.github.io/saig-arena/SAIG22-pattern/">https://hechenhao9.github.io/saig-arena/SAIG22-pattern/</a> （GitHub Pages，纯静态，与离线版同一份 <code>index.html</code>）。</li>
+<li>双击 <code>index.html</code>（Edge / Chrome 均可），<strong>全离线</strong>，不需要服务器；<code>fonts/</code> 要和 <code>index.html</code> 放在同一目录。</li>
+<li>也可 <code>python -m http.server 8000</code> 后访问 <code><a href="http://localhost:8000/index.html">http://localhost:8000/index.html</a></code>。</li>
+<li>预渲染样稿在 <code>output/</code>：黎黄陂路 + 巴公房子 × A/B/C 三套 × 3 产品 = <strong>18 张 300dpi PNG</strong>，外加 9 张打包 ZIP（含来源表/规格表/打样说明）、素材来源表 CSV、3 份 1:1 含出血 PDF（154×106 / 306×306 / 66×86mm）。</li>
+</ul>
+<h2>二、怎么用（3 步，≤3 次点击拿到成品）</h2>
+<ol>
+<li>左栏 ① 输入主题（2–8 字；预设「黎黄陂路」「巴公房子」「江岸老街」，点标签即可）。</li>
+<li>② 选预览产品（明信片 / 帆布袋 / 冰箱贴）；③ 选套系切换默认查看的 A/B/C。</li>
+<li>点「生成 3 套图案」→ 看 3 张套样 → 点某套的「看印刷稿 →」→ 下载本稿 PNG（300dpi）/ 下载 9 张印刷稿（ZIP）/ 打印·存 PDF（1:1 实际尺寸）。</li>
+</ol>
+<ul>
+<li>五个页签：① 图案与套样｜② 印刷稿与尺寸（可开/关出血·裁切线·安全区）｜③ 素材来源表（可导 CSV）｜④ 打样说明｜⑤ 使用记录（本机 localStorage，可导 CSV / 清空）。</li>
+</ul>
+<h2>三、5 分钟演示直达</h2>
+<ul>
+<li>打开 <code>index.html?demo=1</code>；输入「黎黄陂路」→「生成 3 套图案」→ 展示 A 满印几何纹样 / B 主图徽章 / C 字景印章。</li>
+<li>「看印刷稿」→ 打开出血·裁切线·安全区叠加，讲 300dpi 与 3mm 出血。</li>
+<li>下载 PNG 或 ZIP；切到「素材来源表」讲来源与「公开资料常识性归纳，未联网复核」；「使用记录」演示计数。</li>
+<li>产品规格：明信片 148×100mm（含出血 154×106，1819×1252px，安全区 4mm）；帆布袋印花区 300×300mm（306×306，3614×3614，5mm）；冰箱贴 60×80mm（66×86，780×1016，3mm）。</li>
+<li>收尾：Canvas 2D 程序化绘制，不调用外部图像模型；每张稿按「AI 辅助生成」加显式+隐式标识。</li>
+</ul>
+<h2>四、可核对数字</h2>
+<ul>
+<li>工具内自测 <strong>21/21</strong>；交互测试 <strong>29/29</strong>（空输入/超长/自定义主题/连点/回车/断网/手机一键下载）</li>
+<li>18 张导出 PNG × 12 项检查 <strong>216/216</strong>；1:1 PDF <strong>3/3</strong>；外部请求 0；控制台报错 0</li>
+<li>复跑：<code>node scripts/cdp_run.mjs all</code>、<code>node scripts/ui_test.mjs</code>、<code>node scripts/pdf_test.mjs</code>、<code>python scripts/verify_png.py</code></li>
+<li>截图 11 张（8×1440×900 + 3×390×844）</li>
+<li>独立 QA：<strong>100/100</strong>（提交清单）</li>
+</ul>
+<h2>五、可改位置</h2>
+<table>
+<tr><th>想改什么</th><th>位置</th></tr>
+<tr><td>主题预设 / 色板 / 纹样图标</td><td><code>scripts/src/app.js</code> 顶部 <code>THEME_PRESETS</code>、<code>PALETTES</code>、<code>TILE_ICONS</code>（改完 <code>node scripts/build.mjs</code>）</td></tr>
+<tr><td>产品尺寸 / 出血 / 安全区</td><td><code>PRODUCTS</code>（<code>trimW / trimH / bleed / safe</code>）</td></tr>
+<tr><td>字体</td><td>替换 <code>fonts/title.ttf</code>、<code>fonts/body.ttf</code>（OFL 1.1）</td></tr>
+<tr><td>演示入口</td><td><code>index.html?demo=1..8</code></td></tr>
+</table>
+<h2>六、边界与红线</h2>
+<ul>
+<li>图形由 Canvas 2D 代码按主题规则程序化绘制，<strong>不调用外部图像模型</strong>；仍按「AI 辅助生成」加显式（画面文字）+ 隐式（PNG iTXt）标识。</li>
+<li>历史建筑只取公开外观要点做几何化表达（巴公房子：船头转角、红砖清水墙、连续拱券窗、坡屋顶、1910 年），<strong>非测绘图</strong>；正式发布前请以文保公开资料核对。</li>
+<li>帆布袋尺寸指<strong>印花区</strong>；袋身 340×400mm 为假设值；材质/工艺为建议，以印厂为准。</li>
+<li>色值 sRGB；印前由印厂转 CMYK；荧光色、亮蓝、亮绿印出来会发灰，建议避开。</li>
+<li>使用记录只写本机 <code>localStorage</code>（最多 200 条），不联网、不上传、不收集个人信息；单文件约 126KB，外部请求 0。</li>
+</ul>
+<h2>七、文件清单</h2>
+<ul>
+<li>入口：<code>index.html</code>；<code>fonts/</code>（OFL 1.1）；<code>output/</code>（18 PNG + 3 PDF + ZIP + CSV）；<code>screenshots/</code>（11）；<code>scripts/</code>（源码与自测）。</li>
+<li>文档：<code>README.md</code>、<code>demo-script.md</code>（5 分钟演示）、<code>验收自查.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>来源与许可.md</code>、<code>工具自测报告.md</code>。</li>
+</ul>
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+<figure class="shot"><a href="screenshots/01-sets-lihuangpi.png"><img src="screenshots/01-sets-lihuangpi.png" alt="01 黎黄陂路 → 3 套结构互斥图案（A 满印几何纹样 / B 主图徽章 / C 字景印章）" loading="lazy"></a><figcaption>01 · 黎黄陂路 → 3 套结构互斥图案（A 满印几何纹样 / B 主图徽章 / C 字景印章）</figcaption></figure>
+<figure class="shot"><a href="screenshots/03-print-postcard-B.png"><img src="screenshots/03-print-postcard-B.png" alt="03 明信片 148×100mm 印刷稿（B 街角徽章 · 含出血 154×106 · 1819×1252px @300dpi）" loading="lazy"></a><figcaption>03 · 明信片 148×100mm 印刷稿（B 街角徽章 · 含出血 154×106 · 1819×1252px @300dpi）</figcaption></figure>
+<figure class="shot"><a href="screenshots/04-print-tote-B-bagong.png"><img src="screenshots/04-print-tote-B-bagong.png" alt="04 帆布袋印花区 300×300mm 印刷稿（巴公房子 · B 套 · 含出血 306×306 · 3614×3614px）" loading="lazy"></a><figcaption>04 · 帆布袋印花区 300×300mm 印刷稿（巴公房子 · B 套 · 含出血 306×306 · 3614×3614px）</figcaption></figure>
+<figure class="shot"><a href="screenshots/05-print-magnet-C.png"><img src="screenshots/05-print-magnet-C.png" alt="05 冰箱贴 60×80mm 印刷稿（C 字景印章 · 含出血 66×86 · 780×1016px）" loading="lazy"></a><figcaption>05 · 冰箱贴 60×80mm 印刷稿（C 字景印章 · 含出血 66×86 · 780×1016px）</figcaption></figure>
+<figure class="shot"><a href="screenshots/06-sources.png"><img src="screenshots/06-sources.png" alt="06 素材来源表（9 条来源 · 默认 0 张第三方图片 · 可导 CSV）" loading="lazy"></a><figcaption>06 · 素材来源表（9 条来源 · 默认 0 张第三方图片 · 可导 CSV）</figcaption></figure>
+  </div>
+  <footer>SAIG #22 · 老街文创图案设计助手 · 江岸区墨以文化 · 图形由 Canvas 2D 程序化绘制，不调用外部图像模型</footer>
+</div>
+</body>
+</html>
