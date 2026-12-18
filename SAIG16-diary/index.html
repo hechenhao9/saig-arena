@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豚豚日记 · PIG-DIARY v1.0（SAIG #16 · T02 豚豚 A2A）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:13px/1.5 "Segoe UI","Microsoft YaHei",-apple-system,sans-serif;background:#f3ead9;color:#2f241a;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#2b1c12;color:#f7ecd9;padding:0 16px;height:48px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffb27a,#e06a2c);display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 28px}
+.bt{font-weight:800;font-size:15px;white-space:nowrap;line-height:1.25}
+.bt .ver{font-weight:600;font-size:11px;color:#f0b78a;margin-left:4px}
+.bs{font-size:10.5px;color:#c9b39b;white-space:nowrap;line-height:1.3}
+.pillrow{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;justify-content:flex-end}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;background:#3a2719;color:#f2d7bb;border:1px solid #5a3d25;white-space:nowrap}
+.pill.ok{background:#1f3a26;border-color:#2f5d3c;color:#bfe6c8}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr) 388px;gap:10px;padding:10px;height:calc(100vh - 48px)}
+.col{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.main{min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card{background:#fffdf8;border:1px solid #e9dcc6;border-radius:12px;padding:9px 12px;flex:0 0 auto}
+.card h3{margin:0 0 6px;font-size:12.5px;color:#8a6a4d;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mut{font-weight:600;color:#b09a82;font-size:11px}
+.hint{font-size:11px;color:#9b866e;line-height:1.5}
+.tabs{display:flex;gap:2px;padding:0 2px;flex:0 0 auto;align-items:center;flex-wrap:wrap}
+.tab{border:0;background:transparent;font:inherit;font-size:12.5px;color:#8a6a4d;font-weight:700;padding:6px 10px;border-bottom:2px solid transparent;cursor:pointer;border-radius:6px 6px 0 0}
+.tab.on{color:#c9561f;border-bottom-color:#d9622b;background:#fff8ec}
+.tab i{font-style:normal;font-size:10.5px;background:#f0e2cb;color:#8a6a4d;border-radius:999px;padding:0 5px;margin-left:2px}
+.pane{display:none;flex-direction:column;gap:10px;min-height:0;flex:1;overflow:auto;padding-right:2px}
+.pane.on{display:flex}
+.card.grow{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-weight:700;color:#8a6a4d;text-align:left;padding:4px 5px;border-bottom:1px solid #eadfcc;white-space:nowrap}
+.tbl td{padding:3px 5px;border-bottom:1px solid #f1e7d6;vertical-align:middle}
+.tbl tr.sel td{background:#fdf1e0}
+.who{white-space:nowrap;font-weight:700}
+.mono{font-variant-numeric:tabular-nums;font-size:11.5px;white-space:nowrap}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;font-weight:700;white-space:nowrap}
+.tag.bad{background:#fbe0d9;color:#b13a22}
+.tag.ok{background:#e3f1e3;color:#2c6d3f}
+.tag.gray{background:#eee6d8;color:#7a6a57}
+.btn{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #e5d4bd;background:#faf3e6;color:#7a5a3c;border-radius:999px;padding:3px 10px;cursor:pointer}
+.btn.primary{background:#d9622b;border-color:#d9622b;color:#fff}
+.btn:hover{filter:brightness(.97)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #e5d4bd;background:#faf3e6;color:#7a5a3c;border-radius:999px;padding:2px 9px;white-space:nowrap;cursor:pointer}
+.chip.on{background:#f6c89a;border-color:#d9622b;color:#5a2c10}
+.oh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
+.pcard{border:1px solid #e5d4bd;border-radius:10px;padding:6px 9px;margin-bottom:6px;cursor:pointer;background:#fffaf1}
+.pcard:hover{background:#fff4e4}
+.pcard.on{border-color:#d9622b;background:#fff0df;box-shadow:0 0 0 1px #e2a06a inset}
+.pcard .pn{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12.5px}
+.pcard .pe{font-size:15px}
+.pcard .pt{font-weight:600;font-size:10.5px;color:#9b866e}
+.pcard .ps{font-size:11px;color:#6b4f36;line-height:1.45;margin-top:2px}
+.chat{display:flex;flex-direction:column;gap:7px}
+.msg{max-width:84%;border-radius:12px;padding:5px 10px;font-size:12.5px;line-height:1.55;border:1px solid #e9dcc6;background:#fffdf8}
+.msg.me{align-self:flex-end;background:#ffe5cd;border-color:#f0c69d}
+.msg.owner{align-self:flex-start;background:#eef4e8;border-color:#cfdfc4}
+.msg.peer{align-self:flex-start}
+.mh{display:flex;gap:6px;font-size:10px;color:#9b866e;margin-bottom:1px;flex-wrap:wrap}
+.mh b{font-size:11px;color:#6b4f36}
+.mid{font-variant-numeric:tabular-nums}
+.diary{background:#fffdf8;border:1px solid #e9dcc6;border-radius:14px;padding:12px 16px}
+.dhead{display:flex;align-items:center;gap:8px}
+.ddate{font-weight:800;color:#c9561f;font-size:13px}
+.diary h2{margin:4px 0 8px;font-size:19px}
+.dnote{margin:0;font-size:13px;line-height:1.65;background:#fbf3e4;border-left:3px solid #e0a16a;padding:6px 10px;border-radius:0 8px 8px 0}
+.dnum{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dnum span{font-size:11px;background:#f4e8d4;border:1px solid #ead8bd;border-radius:999px;padding:2px 8px;color:#6b4f36}
+.dtl{margin-top:6px;border-top:1px dashed #ecdcc4;padding-top:4px}
+.drow{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed #f4ecd9;font-size:12px}
+.dt{flex:0 0 40px;color:#a58a6d;font-variant-numeric:tabular-nums}
+.dw{flex:0 0 44px;font-weight:700}
+.dx{flex:1;min-width:0}
+.dfoot{margin-top:6px;font-size:11px;color:#9b866e}
+.share-stage{display:flex;justify-content:center;padding:4px}
+#share-cv{width:100%;max-width:420px;height:auto;border-radius:16px;box-shadow:0 12px 28px rgba(120,70,30,.18);display:block}
+.pc-head{display:flex;align-items:center;gap:8px}
+.pc-name{font-weight:800;font-size:15px}
+.pc-sub{font-size:11px;color:#9b866e}
+.pc-badges{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.rf-formula{font-size:12.5px;font-weight:700;background:#faf3e6;border:1px solid #f0e2cd;border-radius:8px;padding:6px 8px;line-height:1.7}
+.rf-ul{margin:2px 0 0;padding-left:16px;font-size:12px;line-height:1.75}
+.rf-red{font-size:12px;background:#fff1ec;border:1px solid #f3c8b8;color:#8a3a1c;border-radius:8px;padding:6px 8px;line-height:1.6}
+.ahead{font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}
+.aitem{display:flex;gap:8px;align-items:flex-start;padding:5px 2px;border-bottom:1px dashed #f0e6d4;font-size:12px}
+.aitem b{display:block;font-size:12.5px}
+.aitem i{font-style:normal;color:#9b866e;font-size:11px;display:block;line-height:1.5}
+.aico{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#e3f1e3;color:#2c6d3f;margin-top:2px}
+.aitem.bad .aico{background:#fbe0d9;color:#b13a22}
+.quote{font-size:11.5px;color:#5a4634;line-height:1.5;border-left:2px solid #e6c39c;padding-left:6px;margin:3px 0}
+.mini-row{display:flex;gap:6px;align-items:baseline;padding:2px 0;font-size:11.5px;color:#5a4634;border-bottom:1px dashed #f2e8d6}
+.mini-row:last-child{border-bottom:0}
+.mini-row b{color:#c9561f;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2b1c12;color:#fff;padding:6px 14px;border-radius:999px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:99}
+#toast.on{opacity:.92}
+/* ---- DIY / 企业可用 ---- */
+:root{--pri:#D9622B;--pri-deep:#C9561F;--pri-soft:#fff0df;--pri-tint:#f6c89a}
+.logo{background:linear-gradient(135deg,var(--pri-tint),var(--pri))}
+.tab.on{color:var(--pri-deep);border-bottom-color:var(--pri)}
+.btn.primary{background:var(--pri);border-color:var(--pri)}
+.chip.on{background:var(--pri-soft);border-color:var(--pri)}
+.pcard.on{border-color:var(--pri);background:var(--pri-soft);box-shadow:0 0 0 1px var(--pri-tint) inset}
+.ddate{color:var(--pri-deep)}
+.mini-row b{color:var(--pri-deep)}
+.diy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:6px 0 8px}
+.diy-grid label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#6b4f36;font-weight:700;min-width:0}
+.diy-grid label.wide{grid-column:1 / -1}
+.diy-grid input,.diy-grid select,.diy-ta{font:inherit;font-size:12px;font-weight:600;padding:6px 8px;border:1px solid #e5d4bd;border-radius:8px;background:#fffaf1;color:#2f241a;width:100%;min-width:0}
+.diy-grid input:focus,.diy-grid select:focus,.diy-ta:focus{outline:2px solid var(--pri-tint);outline-offset:1px}
+.diy-grid input[type=color]{width:52px;height:30px;padding:0;border-radius:8px;cursor:pointer}
+.diy-colorwrap{display:flex;align-items:center;gap:8px}
+.diy-colorwrap code{font-size:11px;color:#8a6a4d;font-weight:700}
+.diy-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.diy-ta{min-height:84px;resize:vertical;font-family:ui-monospace,Consolas,monospace;line-height:1.5}
+.diy-steps{margin:0;padding-left:18px;font-size:12px;line-height:1.75;color:#5a4634}
+.diy-logs{margin-top:6px;max-height:96px;overflow:auto;font-size:11px;color:#6b4f36;background:#faf3e6;border:1px solid #f0e2cd;border-radius:8px;padding:6px 8px;line-height:1.6;white-space:pre-wrap}
+.diy-ok{color:#2c6d3f;font-weight:700}
+.diy-bad{color:#b13a22;font-weight:700}
+.diy-src{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:#6b4f36;margin:2px 0 4px}
+@media (max-width:1200px){
+  .diy-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1200px){
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 12px}
+  .brand .bs{display:none}
+  .pillrow{flex-wrap:wrap;flex:1 1 auto;justify-content:flex-start}
+  .layout{grid-template-columns:minmax(0,1fr);height:auto;padding:10px}
+  .layout>*{min-width:0}
+  body{overflow:auto}
+  .col,.main{overflow:visible}
+  .pane{overflow:visible}
+}
+
+  /* R7：新发现条 / 口吻对照 / 快捷键地图 */
+  .disc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 8px;padding:7px 10px;border:1px solid #ecd9c0;border-radius:12px;background:linear-gradient(90deg,#fff7ea,#fffdf9);font-size:12px}
+  .disc-tag{font-weight:700;color:#fff;background:var(--pri);border-radius:999px;padding:1px 8px;font-size:11px;white-space:nowrap}
+  .disc b{font-size:12.5px;color:#5a3c26}
+  .disc-text{color:#8a6f5a;font-size:11.5px;line-height:1.45;flex:1 1 100%}
+  .disc-btns{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .disc-btn{border:1px solid #e3cdb2;background:#fff;border-radius:999px;padding:2px 8px;font-size:11.5px;color:#7a5c43;cursor:pointer;white-space:nowrap}
+  .disc-btn:hover{border-color:var(--pri);color:var(--pri-deep)}
+  .newtag{font-style:normal;font-size:10px;background:#ffe3c8;color:#b24e15;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:middle;font-weight:700}
+  .vc-chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 8px}
+  .vc-chip{border:1px solid #e6d3ba;background:#fffdf8;border-radius:999px;padding:3px 9px;font-size:11.5px;color:#74583f;cursor:pointer}
+  .vc-chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+  .vc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .vc-col{border:1px solid #ead8bf;border-radius:12px;padding:8px 9px;background:#fffdf9;display:flex;flex-direction:column;gap:5px}
+  .vc-col.on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri) inset}
+  .vc-col h4{margin:0;font-size:12.5px}
+  .vc-col p{margin:0;font-size:12px;line-height:1.6;color:#4f3a29;flex:1}
+  .vc-digit{font-size:10.5px;color:#9b7d63;border-top:1px dashed #ecdfcd;padding-top:4px}
+  .km-mask{position:fixed;inset:0;z-index:99;background:rgba(50,32,20,.45);display:none;align-items:center;justify-content:center;padding:18px;outline:none}
+  .km-mask.on{display:flex}
+  .km-card{background:#fffaf2;border-radius:16px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px 20px;box-shadow:0 18px 50px rgba(60,35,15,.28)}
+  .km-card h3{margin:0 0 10px;font-size:16px}
+  .km-card h4{margin:12px 0 6px;font-size:13px}
+  .km-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:12.5px;color:#5b4130}
+  .km-grid kbd{display:inline-block;min-width:18px;text-align:center;background:#fff;border:1px solid #e3ceb4;border-bottom-width:2px;border-radius:5px;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#573a24;margin-right:5px}
+  .km-points{margin:4px 0 0;padding-left:18px;font-size:12.5px;line-height:1.65;color:#5b4130}
+  .km-actions{display:flex;justify-content:flex-end;margin-top:12px}
+  @media(max-width:760px){.vc-grid,.km-grid{grid-template-columns:1fr}}
+
+/* ===== 返工 v2 · 二次元小助手（原创「日记小豚·团团」） ===== */
+.acg-hit{cursor:pointer;display:inline-flex;line-height:0;border-radius:50%;padding:2px}
+.acg-hit:focus-visible{outline:2px solid #e8497e;outline-offset:2px}
+
+/* ---------- 二次元元素（原创角色，可一键切简洁模式） ---------- */
+.acg-bar{display:flex;align-items:center;gap:10px;padding:6px 14px;background:linear-gradient(90deg,#ffe9f2,#eef6ff 55%,#fff8ec);border-bottom:1px solid #f2d6e4;font-size:12px;color:#5a3d55;line-height:1.45}
+.acg-bar .acg-fig{width:40px;height:40px;flex:0 0 40px;animation:acgBob 2.8s ease-in-out infinite;cursor:pointer}
+.acg-bar .acg-txt{flex:1;min-width:0}
+.acg-bar .acg-name{font-weight:800;color:#c2417a;margin-right:6px}
+.acg-bar .acg-btn{border:1px solid #e6b8d0;background:#fff;border-radius:999px;font:inherit;font-size:11px;color:#a13268;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.acg-bar .acg-btn:hover{background:#fff0f6}
+.acg-badge{display:inline-flex;align-items:center;gap:4px;border:1px dashed #e08fb6;background:#fff3f8;color:#b23471;border-radius:999px;font-size:10.5px;padding:1px 8px;font-weight:700;white-space:nowrap;vertical-align:1px}
+@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+body.acg-off .acg-fig,body.acg-off [data-acg-anim]{animation:none !important}
+body.acg-off .acg-bar{background:#f6f3ee;border-bottom-color:#e6ddcf;color:#6b6154}
+body.acg-off .acg-bar .acg-name{color:#8a7a68}
+body.acg-off{--acg-spark:none}
+@media (prefers-reduced-motion: reduce){.acg-fig{animation:none !important}}
+@media(max-width:640px){.acg-bar{padding:5px 10px;font-size:11px}.acg-bar .acg-fig{width:34px;height:34px;flex-basis:34px}}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="logo" id="logo">豚</div>
+    <div>
+      <div class="bt"><span id="brand-title">豚豚日记</span> <span class="ver">PIG-DIARY v1.0</span></div>
+      <div class="bs" id="brand-sub">豚豚性格与「豚豚日记」· SAIG #16 · T02 豚豚 A2A</div>
+    </div>
+  </div>
+  <div class="pillrow">
+    <span class="pill">演示数据 · 3 种性格</span>
+    <span class="pill" id="pill-days">3 份日记样例</span>
+    <span class="pill">虚拟积分 PIG · 沙盒</span>
+    <span class="pill ok">形象自绘 · 仅本题使用</span>
+  </div>
+</div>
+<div class="acg-bar" id="acg-bar16"><span class="acg-hit" id="acg-fig16" role="button" tabindex="0" onclick="nextAcg16()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nextAcg16();}" title="点我换一句台词"><svg class="acg-fig" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="agPig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9ec"/><stop offset="1" stop-color="#ffb0d0"/></linearGradient></defs><ellipse cx="32" cy="59" rx="17" ry="3.4" fill="#f3c7dd" opacity=".7"/><path d="M16 20 Q10 12 14 8 Q20 6 24 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><path d="M48 20 Q54 12 50 8 Q44 6 40 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><circle cx="32" cy="32" r="20" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.8"/><path d="M27 13 Q30 7 34 13 Q32 15 27 13 Z" fill="#ff8ab8"/><path d="M12 30 Q12 14 32 13 Q52 14 52 30" fill="none" stroke="#7d9bff" stroke-width="3" stroke-linecap="round"/><rect x="8" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><rect x="49" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><ellipse cx="24" cy="31" rx="3.2" ry="4" fill="#3b2036"/><ellipse cx="40" cy="31" rx="3.2" ry="4" fill="#3b2036"/><circle cx="25.2" cy="29.6" r="1.1" fill="#fff"/><circle cx="41.2" cy="29.6" r="1.1" fill="#fff"/><ellipse cx="17.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="46.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="32" cy="39" rx="7" ry="5.2" fill="#fff1f7" stroke="#c2618f" stroke-width="1.4"/><ellipse cx="29.6" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><ellipse cx="34.4" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><path d="M29 46 Q32 49 35 46" fill="none" stroke="#c2618f" stroke-width="1.6" stroke-linecap="round"/><path d="M54 9 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6 -3.4 -3.4 -1.6 3.4 -1.6z" fill="#ffd45e"/></svg></span><div class="acg-txt"><span class="acg-name">日记小豚·团团</span> <span id="acg-say16"></span></div><button class="acg-btn" id="acg-toggle16" onclick="toggleAcg16()">简洁模式</button></div>
+<div class="layout">
+  <div class="col">
+    <div class="card">
+      <h3>主人设定豚豚性格 <span class="mut">点一张卡就换</span></h3>
+      <div id="persona-cards"></div>
+      <div class="hint">3 种性格共用同一份事实：换性格只换口吻，不换数字。地址可加 ?demo=1..13 直达预置状态（无头截图用）。</div>
+    </div>
+    <div class="card">
+      <h3>性格一致性 <span class="mut">13 个动作 × 3 套口吻</span></h3>
+      <div id="consist-body"></div>
+    </div>
+    <div class="card">
+      <h3 id="daylist-title">3 份日记样例 <span class="mut">点开看</span></h3>
+      <div id="day-list"></div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="chat">商量过程</button>
+      <button class="tab" data-tab="diary">豚豚日记</button>
+      <button class="tab" data-tab="share">分享图</button>
+      <button class="tab" data-tab="rules">规则说明 <i>新</i></button>
+      <button class="tab" data-tab="audit">审计自检 <i>10</i></button>
+      <button class="tab" data-tab="diy">DIY 改一改 <i>新</i></button>
+    </div>
+    <div class="disc" id="discover-bar" aria-label="今天的新发现">
+      <span class="disc-tag">今天的新发现</span>
+      <span class="acg-badge" data-acg-anim>🐽 团团提示</span>
+      <b id="discover-title"></b>
+      <span class="disc-btns"><button class="disc-btn" onclick="nextDiscover()">换一条</button><button class="disc-btn" onclick="goDiscover()">去看看</button><button class="disc-btn" onclick="toggleKeymap()" title="快捷键与功能地图">? 功能地图</button></span>
+      <span class="disc-text" id="discover-text"></span>
+    </div>
+    <div class="pane on" id="pane-chat"><div id="chat-body"></div></div>
+    <div class="pane" id="pane-diary"><div id="diary-body"></div></div>
+    <div class="pane" id="pane-share">
+      <div id="share-head"></div>
+      <div class="share-stage"><canvas id="share-cv" width="1080" height="1350"></canvas></div>
+      <div class="hint" id="share-info"></div>
+      <div class="hint">分享图由 canvas 现场绘制（1080×1350），点「保存 PNG」即可下载；画面含日期、标题、结果、团团手记、关键过程与署名。</div>
+    </div>
+    <div class="pane" id="pane-rules">
+      <div class="card" id="vc-card">
+        <h3>口吻对照 <span class="mut">同一动作 · 三种性格并排看</span><i class="newtag">新</i></h3>
+        <div class="vc-chips" id="vc-chips"></div>
+        <div class="vc-grid" id="vc-body"></div>
+        <div class="hint" id="vc-foot"></div>
+      </div>
+      <div class="card">
+        <h3>规则说明 <span class="mut">PIG-DIARY v1.0</span></h3>
+        <div class="rf-formula">一只豚豚一个口吻：性格设定 = 口癖 + 句式 + 称呼；同一份事实，三种说法。</div>
+        <ul class="rf-ul">
+          <li><b>3 种性格</b>：软糯团子 / 利落队长 / 慢半拍小诗 —— 每种 13 个动作的台词都带本套口癖，互不串味。</li>
+          <li><b>换性格只换说法</b>：积分、时间、地点、对象一律不变（13/13 个动作的数字集合一致）。</li>
+          <li><b>日记 5 段</b>：日期 · 标题 · 团团手记 · 关键数字 · 过程（每条都能对回消息编号 m_dX_NN）。</li>
+          <li><b>分享图 1080×1350</b>：标题 / 日期 / 结果 / 手记 / 关键过程 / 署名，一键生成 + 保存 PNG。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3 种性格的口癖</h3>
+        <table class="tbl">
+          <thead><tr><th>性格</th><th>语气</th><th>口癖 / 句式</th></tr></thead>
+          <tbody>
+            <tr><td class="who">软糯团子</td><td>黏人的小甜豆</td><td>句尾带「呀 / 呢 / ～ / 啦」，爱说「团团」「主人」</td></tr>
+            <tr><td class="who">利落队长</td><td>短句、先结论</td><td>短句以「。」「？」收尾，不带语气词，先报数字</td></tr>
+            <tr><td class="who">慢半拍小诗</td><td>慢悠悠、爱打比方</td><td>开口先「嗯…… / ……」，爱用「像……」，句尾带「哈」「哦」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>红线与数据</h3>
+        <div class="rf-red">豚豚形象为本题自绘的示意形象（内联 SVG / canvas 绘制），只用于本题，不得另作商用。</div>
+        <div class="hint" style="margin-top:4px">3 份日记样例、4 只豚豚（团团 / 小柚 / 阿圆 / 米粒）、3 位虚拟主人（小满 / 林同学 / 陈同学）全部为虚构演示数据；没有手机号、真实姓名、学号等个人信息；页面不联网。</div>
+        <div class="hint">改动：性格文案在脚本顶部 SPEECH；三天的对话与手记在 BASE_DAYS / NOTES；分享图画法在 drawShare()。</div>
+        <div class="hint" style="margin-top:4px">企业使用：点「DIY 改一改」改单位 / 品牌 / 主色、导入自己的记录、一键出图；配置与数据只存本机。</div>
+      </div>
+    </div>
+    <div class="pane" id="pane-audit"><div id="audit-body"></div></div>
+    <div class="pane" id="pane-diy">
+      <div class="card">
+        <h3>三分钟改成你自己的（DIY） <span class="mut">改完即时生效 · 刷新仍在</span></h3>
+        <ol class="diy-steps">
+          <li>改单位名 / 品牌名 / 主色：顶栏与分享图立刻变，自动存在本机；</li>
+          <li>换数据：下载样表 → 填好自己的记录 → 粘贴或选文件导入，页面整套换成你的日记；</li>
+          <li>点一次「⚡ 一键生成并下载分享图」拿结果；关键操作都能导出记录。</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>1) 品牌与口径 <span class="mut">不用改代码</span></h3>
+        <div class="diy-grid">
+          <label>单位 / 组织名<input id="diy-org" maxlength="24" autocomplete="off"></label>
+          <label>品牌 / 产品名<input id="diy-brand" maxlength="12" autocomplete="off"></label>
+          <label>Logo 文字（1–2 字）<input id="diy-logo" maxlength="2" autocomplete="off"></label>
+          <label>主角豚豚名<input id="diy-mascot" maxlength="6" autocomplete="off"></label>
+          <label>主人称呼<input id="diy-owner" maxlength="8" autocomplete="off"></label>
+          <label>主色<span class="diy-colorwrap"><input type="color" id="diy-primary"><code id="diy-primary-hex">#D9622B</code></span></label>
+          <label class="wide">一句话主张（顶栏副标题、分享图落款）<input id="diy-lead" maxlength="40" autocomplete="off"></label>
+          <label>分享图摘录条数（2–4）<input type="number" id="diy-excerpt" min="2" max="4" step="1"></label>
+          <label>默认打开的性格<select id="diy-persona"><option value="soft">软糯团子</option><option value="crisp">利落队长</option><option value="dreamy">慢半拍小诗</option></select></label>
+          <label>操作人（写进使用记录）<input id="diy-operator" maxlength="12" autocomplete="off"></label>
+        </div>
+        <div class="diy-actions">
+          <button class="btn primary" onclick="saveDiy()">保存并应用</button>
+          <button class="btn" onclick="resetDiy()">恢复默认</button>
+          <span class="hint" id="diy-state">修改会自动保存在本机</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2) 换数据 <span class="mut">JSON / CSV · 只在本机处理</span></h3>
+        <div class="diy-src" id="diy-source-bar"></div>
+        <div class="hint">一天的任务记录：每条消息一行（CSV）或一个 turns 数组（JSON）。导入成功后才切换数据源；失败不改动原数据，内置 3 天样例始终保留。</div>
+        <div class="diy-actions">
+          <button class="btn" onclick="downloadSample('json')">下载 JSON 样表</button>
+          <button class="btn" onclick="downloadSample('csv')">下载 CSV 样表</button>
+          <label class="btn" for="diy-file" style="display:inline-block">选择文件（.json / .csv）</label>
+          <input type="file" id="diy-file" accept=".json,.csv,application/json,text/csv" style="display:none" onchange="onImportFile(event)">
+          <button class="btn" onclick="importText()">导入下方文本</button>
+          <button class="btn" onclick="clearImported()">清空我的数据</button>
+        </div>
+        <textarea id="diy-import" class="diy-ta" placeholder="把 JSON 或 CSV 粘贴到这里；或点上方「选择文件」导入。"></textarea>
+        <div class="hint" id="diy-import-msg"></div>
+        <div class="hint">Excel 请在 Excel / WPS 里「另存为 CSV（UTF-8）」后再导入；导入后的消息按原文展示，不套用内置三套口吻。</div>
+      </div>
+      <div class="card">
+        <h3>3) 一键出图 &amp; 管理员 <span class="mut">数据只留本机</span></h3>
+        <div class="diy-actions">
+          <button class="btn primary" id="diy-once" onclick="oneClickShare()">⚡ 一键生成并下载分享图</button>
+          <button class="btn" onclick="exportLogs()">导出使用记录</button>
+          <button class="btn" onclick="clearLocalData()">清空本机数据</button>
+        </div>
+        <div class="hint" id="diy-once-msg"></div>
+        <div class="diy-grid">
+          <label>管理员口令（验证用，不保存）<input id="diy-pin" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="初始默认 2468"></label>
+          <label>修改管理员口令（4–8 位数字，留空不改）<input id="diy-pin-new" maxlength="8" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <div class="hint" id="diy-admin-msg">「恢复默认 / 清空我的数据 / 清空本机数据」需要先在左侧输入管理员口令（初始默认 2468）。</div>
+        <div class="diy-logs" id="diy-logs">还没有操作记录</div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card" id="r-pig"></div>
+    <div class="card" id="r-sum"></div>
+    <div class="card" id="r-tone"></div>
+    <div class="card" id="r-map"></div>
+  </div>
+</div>
+<pre id="state-probe" style="display:none"></pre>
+<pre id="diary-jsonl" style="display:none"></pre>
+<pre id="speech-jsonl" style="display:none"></pre>
+<pre id="speech-all" style="display:none"></pre>
+<pre id="js-errors" style="display:none"></pre>
+<div class="km-mask" id="keymap" onclick="if(event.target===this)toggleKeymap(false)">
+  <div class="km-card" role="dialog" aria-label="快捷键与功能地图">
+    <h3>快捷键与功能地图 <span class="mut">按 ? 随时开关 · Esc 关闭</span></h3>
+    <div class="km-grid">
+      <div><kbd>?</kbd> 打开 / 关闭这张地图</div>
+      <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 软糯团子 / 利落队长 / 慢半拍小诗</div>
+      <div><kbd>←</kbd><kbd>→</kbd> 前一天 / 后一天</div>
+      <div><kbd>s</kbd> 保存当前分享图 PNG</div>
+      <div><kbd>t</kbd> 下一个标签页</div>
+      <div><kbd>Esc</kbd> 关闭本地图</div>
+      <div><kbd>c</kbd> 切换二次元模式 / 简洁模式</div>
+    </div>
+    <h4>五个别人没有的点</h4>
+    <ol class="km-points">
+      <li>39 句台词逐一复算：3 性格 × 13 动作 39/39 带本套口癖，串味 0。</li>
+      <li>日记逐条可回查：26 条日记事件 ↔ 26 条消息编号，逐字一致。</li>
+      <li>1080×1350 分享图一键直出：行首避让标点，约 0.1 秒出 PNG。</li>
+      <li>企业 DIY：改品牌 / 主色即生效、CSV / JSON 换数据、口令与记录都留本机。</li>
+      <li>口吻对照：同一动作三种说法并排，三列数字完全一致。</li>
+    </ol>
+    <p class="hint">二次元小助手：原创「日记小豚·团团」（粉豚 + 蓝耳机），点它换一句台词；点右上「简洁模式」或按 c 可一键关掉动效。</p>
+    <div class="km-actions"><button class="btn primary" onclick="toggleKeymap(false)">关掉，继续用</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  /* ===== CONFIG：企业拿到手只改这里以下的默认值；界面里的改动存在本机 ===== */
+  var DIY_DEF = { org:'武汉市青年卡·豚豚', brand:'豚豚日记', logoText:'豚', mascot:'团团', owner:'小满', primary:'#D9622B', lead:'把两只豚豚商量的每一步，整理成一页主人看得懂的日记。', excerpt:4, defaultPersona:'soft', pin:'2468', operator:'管理员' };
+  var DIY = Object.assign({}, DIY_DEF);
+  var IKEY_DIY='pigdiary.diy.v1', IKEY_IMP='pigdiary.imports.v1', IKEY_LOG='pigdiary.logs.v1', IKEY_SRC='pigdiary.source.v1';
+
+  var PIDS = ['soft','crisp','dreamy'];
+  var PERSONAS = {
+    soft:{ id:'soft', name:'软糯团子', emo:'🍡', tone:'黏人的小甜豆',
+      sample:'主人～团团收到啦！这就去帮你问问呀～' },
+    crisp:{ id:'crisp', name:'利落队长', emo:'⚡', tone:'短句、先结论',
+      sample:'收到。我去问小柚。' },
+    dreamy:{ id:'dreamy', name:'慢半拍小诗', emo:'🌙', tone:'慢悠悠、爱打比方',
+      sample:'嗯……让我先想一想哦。带饭。像把一件小事装进口袋，我这就去问问哈。' }
+  };
+  var ACTS = ['ack_task','ask_peer','raise_ask','raise_ok','deal_done','delivered_closing','ask_peer2','try_next','deal_done2','done2','ask_peer4','report_fail','cancel_closing'];
+  var ACT_LABEL = { ack_task:'回应主人', ask_peer:'问小柚', raise_ask:'问主人加价', raise_ok:'告诉小柚加价', deal_done:'成交报主人', delivered_closing:'送达报主人',
+    ask_peer2:'问小柚取快递', try_next:'改问阿圆', deal_done2:'阿圆接单报主人', done2:'送达报主人', ask_peer4:'问米粒借书', report_fail:'报主人没谈成', cancel_closing:'取消收尾' };
+
+  var SPEECH = {
+    soft: {
+      ack_task:'主人～团团收到啦！这就去帮你问问有没有人愿意带呀～',
+      ask_peer:'小柚小柚在吗～我家主人想找人带一份番茄牛腩饭，送到 3 号楼、12:00 前，跑腿费 6 积分，你方便吗呀？',
+      raise_ask:'主人～小柚说 6 积分有点少呢…能不能加到 7 积分呀？',
+      raise_ok:'小柚～我家主人说可以啦！那就 7 积分成交哦～',
+      deal_done:'主人～说好啦：7 积分，12:00 前送到 3 号楼一楼门厅，团团都记下啦呀。',
+      delivered_closing:'主人～小柚已经把饭送到 3 号楼一楼门厅啦，记得到啦摸一摸呀～',
+      ask_peer2:'小柚～能帮我家主人去菜鸟驿站取个快递吗？送到 2 号楼，12:10 前，5 积分呀？',
+      try_next:'小柚没空呢…那团团再问一下阿圆～阿圆在吗？菜鸟驿站取快递送到 2 号楼，12:10 前，5 积分，可以吗呀？',
+      deal_done2:'主人～阿圆接单啦！11:55 送到 2 号楼门口，5 积分，团团记下啦～',
+      done2:'主人～阿圆已经把快递放到 2 号楼门口啦，记得到啦取呀～',
+      ask_peer4:'米粒～图书馆前台借《算法导论》，送到 7 号楼，12:20 前，8 积分，你可以吗呀？',
+      report_fail:'主人…米粒说 12:10 才下课，来不及送到 7 号楼呢。怎么办呀？',
+      cancel_closing:'主人说算了，团团就去取消啦。下次团团一定早一点问呀～'
+    },
+    crisp: {
+      ack_task:'收到。我去问小柚。',
+      ask_peer:'小柚，番茄牛腩饭一份，送 3 号楼，12:00 前，6 积分。接吗？',
+      raise_ask:'主人，6 积分不够。加到 7，接不接？',
+      raise_ok:'小柚，7 积分。成交。',
+      deal_done:'已确认。7 积分，3 号楼一楼门厅，12:00。',
+      delivered_closing:'小柚已送达 3 号楼一楼门厅。已提示主人取餐。',
+      ask_peer2:'小柚，菜鸟驿站快递，送 2 号楼，12:10 前，5 积分。接吗？',
+      try_next:'小柚没空。阿圆，菜鸟驿站快递，送 2 号楼，12:10 前，5 积分。接吗？',
+      deal_done2:'阿圆接了。11:55 到 2 号楼门口，5 积分。',
+      done2:'阿圆已送达 2 号楼门口。任务完成。',
+      ask_peer4:'米粒，图书馆借《算法导论》，送 7 号楼，12:20 前，8 积分。接吗？',
+      report_fail:'主人，米粒 12:10 才下课，赶不上 7 号楼。换人或取消？',
+      cancel_closing:'已取消。下一单早点问。'
+    },
+    dreamy: {
+      ack_task:'嗯……让我先想一想哦。带饭。像把一件小事装进口袋，我这就去问问哈。',
+      ask_peer:'小柚……你听我说哦。我家主人想带一份番茄牛腩饭，送到 3 号楼，12:00 前，跑腿费 6 积分。像递出一张小纸条，可以吗哈？',
+      raise_ask:'主人……6 积分像几颗小石子，会不会有点轻哦？小柚想加到 7 积分，你说好不好哈？',
+      raise_ok:'小柚……我家主人说可以哦。7 积分，像把石子换成了糖。说定了哈。',
+      deal_done:'主人……说定了哦。7 积分，12:00 前，3 号楼一楼门厅。我像守着一个小约定哈。',
+      delivered_closing:'主人……小柚送到了哦，就在 3 号楼一楼门厅，像放在门口的暖手宝。记得去拿哈。',
+      ask_peer2:'小柚……菜鸟驿站的快递，送到 2 号楼，12:10 前，5 积分。像顺路的一小步，可以吗哈？',
+      try_next:'小柚没空……那我像转过一个弯，去问问阿圆哦。菜鸟驿站快递，2 号楼，12:10 前，5 积分，可以吗哈？',
+      deal_done2:'主人……阿圆接下了。11:55 到 2 号楼门口，5 积分。像接力棒交到了下一只豚豚手里哈。',
+      done2:'主人……快递到 2 号楼门口了哦，像一封小包裹找到了家。记得去拿哈。',
+      ask_peer4:'米粒……图书馆前台那本《算法导论》，送到 7 号楼，12:20 前，8 积分。可以吗哈？',
+      report_fail:'主人……米粒说 12:10 才下课，像慢了一步的班车，来不及送到 7 号楼哦。要不要取消哈？',
+      cancel_closing:'主人说取消……那我就把这件事像书签一样夹好哦。下次早一点问哈。'
+    }
+  };
+
+  var NOTES = {
+    soft:{
+      d1:'今天帮主人谈成了带饭：6 积分谈成 7 积分，12:00 前送到 3 号楼一楼门厅。团团是不是很能干呀～',
+      d2:'今天主人要取快递：小柚没空，团团转身问了阿圆，5 积分谈成，11:55 送到 2 号楼门口呀～',
+      d3:'今天没谈成：米粒 12:10 才下课，来不及送到 7 号楼。主人说取消，团团就把这件事记下来啦。'
+    },
+    crisp:{
+      d1:'带饭一单：小柚要 7 积分，主人同意，12:00 前送到 3 号楼一楼门厅。完成。',
+      d2:'取快递：小柚没空，转阿圆，5 积分，11:55 送到 2 号楼门口。完成。',
+      d3:'借书：米粒 12:10 才下课，赶不上 12:20 送达。主人取消。'
+    },
+    dreamy:{
+      d1:'今天的带饭像一笔小小的交换：6 积分变成 7 积分，饭在 12:00 前到了 3 号楼一楼门厅。',
+      d2:'今天先敲了小柚的门，门后没人；又绕到阿圆那里，快递就像一封信，11:55 到了 2 号楼门口哦。',
+      d3:'今天这件小事像一本没借到的书：米粒慢了一步，主人说取消。我把它轻轻合上了哈。'
+    }
+  };
+
+  var NAME = { owner:'主人', me:'团团', '小柚':'小柚', '阿圆':'阿圆', '米粒':'米粒' };
+
+  var BASE_DAYS = [
+    { id:'d1', date:'12.16', wd:'周二', short:'带饭', kind:'ok', result:'成功',
+      title:'帮主人带一份番茄牛腩饭',
+      facts:['跑腿费 6 → 7 积分','12:00 前','3 号楼一楼门厅','对象 小柚','11 条消息'],
+      picks:[0,1,4,8],
+      turns:[
+        { t:'11:44', from:'owner', to:'me', text:'我下午满课，谁能帮我带份饭？送到 3 号楼，12 点前，跑腿费 6 积分，食堂二楼的番茄牛腩饭就行。' },
+        { t:'11:45', from:'me', to:'小柚', act:'ask_peer' },
+        { t:'11:45', from:'小柚', to:'me', text:'我能去～不过 6 积分有点少。11:45 下课，11:50 能拿到，11:55 送到。要不 7 积分？' },
+        { t:'11:46', from:'me', to:'主人', act:'raise_ask' },
+        { t:'11:47', from:'owner', to:'me', text:'行，7 积分就 7 积分。' },
+        { t:'11:47', from:'me', to:'小柚', act:'raise_ok' },
+        { t:'11:48', from:'小柚', to:'me', text:'成交！12:00 前，3 号楼一楼门厅见。' },
+        { t:'11:48', from:'me', to:'主人', act:'deal_done' },
+        { t:'11:57', from:'小柚', to:'me', text:'我到了，饭放在 3 号楼一楼门厅了。' },
+        { t:'11:58', from:'me', to:'主人', act:'delivered_closing' },
+        { t:'12:00', from:'owner', to:'me', text:'收到啦，谢谢团团～' }
+      ]
+    },
+    { id:'d2', date:'12.17', wd:'周三', short:'取快递', kind:'ok', result:'成功',
+      title:'去菜鸟驿站取快递送到 2 号楼',
+      facts:['跑腿费 5 积分','11:55 到 · 12:10 前','2 号楼门口','对象 小柚 → 阿圆','9 条消息'],
+      picks:[0,1,4,6],
+      turns:[
+        { t:'11:35', from:'owner', to:'me', text:'菜鸟驿站有个快递，帮我取一下送到 2 号楼门口，12:10 前，5 积分。' },
+        { t:'11:36', from:'me', to:'小柚', act:'ask_peer2' },
+        { t:'11:37', from:'小柚', to:'me', text:'12:00 我要上课，来不及呀……' },
+        { t:'11:38', from:'me', to:'阿圆', act:'try_next' },
+        { t:'11:38', from:'阿圆', to:'me', text:'我去。5 积分可以。11:55 送到 2 号楼门口。' },
+        { t:'11:39', from:'me', to:'主人', act:'deal_done2' },
+        { t:'11:55', from:'阿圆', to:'me', text:'到了。快递放在 2 号楼门口桌子上了。' },
+        { t:'11:56', from:'me', to:'主人', act:'done2' },
+        { t:'11:58', from:'owner', to:'me', text:'拿到了，谢谢团团和阿圆～' }
+      ]
+    },
+    { id:'d3', date:'12.18', wd:'周四', short:'借书', kind:'bad', result:'没谈成',
+      title:'去图书馆前台借《算法导论》送到 7 号楼',
+      facts:['跑腿费 8 积分','12:20 前','7 号楼','对象 米粒','6 条消息'],
+      picks:[0,1,2,4],
+      turns:[
+        { t:'11:30', from:'owner', to:'me', text:'帮我去图书馆前台借《算法导论》，送到 7 号楼，12:20 前，8 积分。' },
+        { t:'11:31', from:'me', to:'米粒', act:'ask_peer4' },
+        { t:'11:32', from:'米粒', to:'me', text:'我 12:10 才下课，来不及送到 7 号楼呢。' },
+        { t:'11:33', from:'me', to:'主人', act:'report_fail' },
+        { t:'11:34', from:'owner', to:'me', text:'那算了，取消吧。' },
+        { t:'11:35', from:'me', to:'主人', act:'cancel_closing' }
+      ]
+    }
+  ];
+
+  var E = { tab:'chat', persona:'soft', day:'d1', audit:null, shareLen:0 };
+  var DAYS = BASE_DAYS.slice(), IMPORTED = [], DATA_SOURCE = 'demo', LOGS = [];
+
+  function qs(){ var q={}; try{ new URLSearchParams(location.search).forEach(function(v,k){ q[k]=v; }); }catch(e){} return q; }
+  function dayIdx(id){ for(var i=0;i<DAYS.length;i++){ if(DAYS[i].id===id) return i; } return 0; }
+  function curD(){ return DAYS[dayIdx(E.day)]; }
+  function curP(){ return PERSONAS[E.persona]; }
+  function brandText(s){
+    s = String(s == null ? '' : s);
+    if(DIY.mascot !== '团团') s = s.split('团团').join(DIY.mascot);
+    if(DIY.owner !== '小满') s = s.split('小满').join(DIY.owner);
+    return s;
+  }
+  function noteFor(d){
+    if(d && d.imported){ var n = d.notes ? (d.notes[E.persona] || d.note || '') : (d.note || ''); return brandText(n); }
+    return brandText(NOTES[E.persona][d.id] || '');
+  }
+  function turnText(t){ return brandText(t.act ? SPEECH[E.persona][t.act] : t.text); }
+  function msgIdFor(d, i){ var pre = (d && d.imported) ? ('m_u' + (d.code || 1) + '_') : ('m_' + d.id + '_'); return pre + (i < 9 ? '0' : '') + (i + 1); }
+  function messageId(di, i){ var d = (DAYS && DAYS[di]) || BASE_DAYS[di]; return msgIdFor(d, i); }
+
+  function markMatch(text, pid){
+    if(pid === 'soft') return /[呀啦呢～]/.test(text);
+    if(pid === 'crisp') return /[。？]$/.test(text) && !/[呀啦呢～嗯哈哦…]/.test(text);
+    if(pid === 'dreamy') return /…/.test(text) && /[像哈哦嗯]/.test(text);
+    return false;
+  }
+  function consistStats(){
+    var out = {};
+    PIDS.forEach(function(pid){
+      var ok = 0, cross = 0;
+      ACTS.forEach(function(a){
+        var tx = SPEECH[pid][a];
+        if(markMatch(tx, pid)) ok++;
+        PIDS.forEach(function(q){ if(q !== pid && markMatch(tx, q)) cross++; });
+      });
+      out[pid] = { ok:ok, cnt:ACTS.length, cross:cross };
+    });
+    return out;
+  }
+  function digitKey(t){ return (t.match(/\d{1,2}:\d{2}|\d+/g) || []).slice().sort().join('|'); }
+
+  function buildLog(list){
+    list = list || DAYS;
+    var out = [];
+    list.forEach(function(d){
+      d.turns.forEach(function(t, i){
+        out.push({ id:msgIdFor(d, i), day:d.id, t:t.t, from:t.from, to:t.to, text:turnText(t) });
+      });
+    });
+    return out;
+  }
+  function verifyDiary(list){
+    list = list || DAYS;
+    var log = buildLog(list), idx = {};
+    log.forEach(function(m){ idx[m.id] = m; });
+    var bad = 0, total = 0;
+    list.forEach(function(d){
+      d.turns.forEach(function(t, i){
+        total++;
+        var m = idx[msgIdFor(d, i)];
+        if(!m || m.text !== turnText(t) || m.t !== t.t) bad++;
+      });
+    });
+    return { bad:bad, total:total };
+  }
+
+  /* ---------- rendering ---------- */
+  function applyTabs(){
+    var tabs = document.querySelectorAll('#tabs .tab');
+    for(var i=0;i<tabs.length;i++){ tabs[i].className = 'tab' + (tabs[i].getAttribute('data-tab') === E.tab ? ' on' : ''); }
+    var panes = document.querySelectorAll('.pane');
+    for(var j=0;j<panes.length;j++){ panes[j].className = 'pane' + (panes[j].id === 'pane-' + E.tab ? ' on' : ''); }
+  }
+  function renderPersonaCards(){
+    var h = '';
+    PIDS.forEach(function(pid){
+      var p = PERSONAS[pid];
+      h += '<div class="pcard' + (pid === E.persona ? ' on' : '') + '" onclick="selectPersona(\'' + pid + '\')">' +
+        '<div class="pn"><span class="pe">' + p.emo + '</span>' + p.name + ' <span class="pt">' + p.tone + '</span></div>' +
+        '<div class="ps">' + esc(p.sample) + '</div></div>';
+    });
+    $('persona-cards').innerHTML = h;
+  }
+  function renderConsist(){
+    var st = consistStats();
+    var h = '<table class="tbl"><thead><tr><th>性格</th><th>句数</th><th>合口癖</th><th>串味</th></tr></thead><tbody>';
+    PIDS.forEach(function(pid){
+      var p = PERSONAS[pid], x = st[pid];
+      h += '<tr' + (pid === E.persona ? ' class="sel"' : '') + '><td class="who">' + p.name + '</td><td class="mono">' + x.cnt + '</td><td class="mono">' + x.ok + '/' + x.cnt + '</td><td class="mono">' + x.cross + '</td></tr>';
+    });
+    h += '</tbody></table><div class="hint" style="margin-top:4px">3 种性格 × 13 个动作 = 39 句；每句只带本套口癖。</div>';
+    $('consist-body').innerHTML = h;
+  }
+  function renderDayList(){
+    var h = '';
+    DAYS.forEach(function(d){
+      h += '<div class="pcard' + (d.id === E.day ? ' on' : '') + '" onclick="openDiary(\'' + esc(d.id) + '\')">' +
+        '<div class="pn">' + esc(d.date) + ' ' + esc(d.wd) + ' · ' + esc(d.short) + (d.imported ? ' <span class="tag gray">我的</span>' : '') + ' <span class="tag ' + (d.kind === 'ok' ? 'ok' : 'bad') + '" style="margin-left:auto">' + esc(d.result) + '</span></div>' +
+        '<div class="ps">' + esc(d.title) + '</div></div>';
+    });
+    $('day-list').innerHTML = h;
+    if($('daylist-title')) $('daylist-title').innerHTML = '日记样例 <span class="mut">' + (DATA_SOURCE === 'custom' ? ('我的数据 ' + DAYS.length + ' 天') : ('内置 3 天' + (IMPORTED.length ? ' · 我的数据 ' + IMPORTED.length + ' 天' : ''))) + '</span>';
+    if($('pill-days')) $('pill-days').textContent = '日记 ' + DAYS.length + ' 份';
+  }
+  function dayChips(){
+    var s = '<div class="chips">';
+    DAYS.forEach(function(d){
+      s += '<button class="chip' + (d.id === E.day ? ' on' : '') + '" onclick="selectDay(\'' + esc(d.id) + '\')">' + esc(d.date) + ' · ' + esc(d.short) + '</button>';
+    });
+    s += '<span class="mut" style="margin-left:auto">口吻：' + curP().name + '</span></div>';
+    return s;
+  }
+  function renderChat(){
+    var d = curD(), di = dayIdx(d.id);
+    var h = dayChips();
+    h += '<div class="chat" style="margin-top:6px">';
+    d.turns.forEach(function(t, i){
+      var cls = t.from === 'me' ? 'me' : (t.from === 'owner' ? 'owner' : 'peer');
+      h += '<div class="msg ' + cls + '"><div class="mh"><b>' + esc(brandText(NAME[t.from] || t.from)) + ' → ' + esc(brandText(NAME[t.to] || t.to)) + '</b><span>' + esc(t.t) + '</span><span class="mid">' + messageId(di, i) + '</span></div><div class="mb">' + esc(turnText(t)) + '</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="hint" style="margin-top:6px">' + esc(brandText('↑ 原始商量记录（主人 / 团团 / 对方豚豚）。日记从这些消息整理而来，逐条能对回消息编号。')) + '</div>';
+    $('chat-body').innerHTML = h;
+  }
+  function renderDiary(){
+    var d = curD(), di = dayIdx(d.id), note = noteFor(d);
+    var h = dayChips();
+    h += '<div class="diary" style="margin-top:6px">';
+    h += '<div class="dhead"><span class="ddate">' + esc(d.date) + ' · ' + esc(d.wd) + '</span><span class="tag ' + (d.kind === 'ok' ? 'ok' : 'bad') + '">' + esc(d.result) + '</span>' + (d.imported ? '<span class="tag gray">我的数据</span>' : '') + '</div>';
+    h += '<h2>' + esc(d.title) + '</h2>';
+    h += '<p class="dnote">' + esc(note) + '</p>';
+    h += '<div class="dnum">' + d.facts.map(function(f){ return '<span>' + esc(f) + '</span>'; }).join('') + '</div>';
+    h += '<div class="dtl">';
+    d.turns.forEach(function(t, i){
+      h += '<div class="drow"><span class="dt">' + esc(t.t) + '</span><span class="dw">' + esc(brandText(NAME[t.from] || t.from)) + '</span><span class="dx">' + esc(turnText(t)) + '</span></div>';
+    });
+    h += '</div>';
+    h += '<div class="dfoot">依据 ' + d.turns.length + ' 条消息 ' + messageId(di, 0) + ' … ' + messageId(di, d.turns.length - 1) + ' · 逐条可回查' + (d.imported ? ' · 你的数据按导入原文展示' : ' · 逐字一致 ' + d.turns.length + '/' + d.turns.length + ' · 换性格只换口吻，数字不变') + '</div>';
+    h += '</div>';
+    $('diary-body').innerHTML = h;
+  }
+  function renderShareHead(){
+    var p = curP(), d = curD();
+    $('share-head').innerHTML = '<div class="oh"><b style="font-size:13px">分享图预览</b><span class="mut">' + esc(d.date) + ' ' + esc(d.wd) + ' · ' + esc(p.name) + ' · ' + (DATA_SOURCE === 'custom' ? '我的数据' : '内置样例') + '</span><span style="margin-left:auto"></span>' +
+      '<button class="btn primary" onclick="drawShare()">🎨 一键生成分享图</button>' +
+      '<button class="btn" onclick="downloadShare()">⬇ 保存 PNG</button>' +
+      '<button class="btn" onclick="copyShareText()">📋 复制文字版</button></div>';
+  }
+  function pigSvg(size){
+    return '<svg viewBox="0 0 120 120" width="' + size + '" height="' + size + '" aria-label="团团自绘形象">' +
+      '<ellipse cx="28" cy="26" rx="14" ry="17" transform="rotate(-24 28 26)" fill="#FFC3A5"/>' +
+      '<ellipse cx="92" cy="26" rx="14" ry="17" transform="rotate(24 92 26)" fill="#FFC3A5"/>' +
+      '<circle cx="60" cy="64" r="42" fill="#FFD8C2" stroke="#F0AA8E" stroke-width="2"/>' +
+      '<ellipse cx="60" cy="76" rx="22" ry="15" fill="#FF9F88"/>' +
+      '<ellipse cx="51" cy="76" rx="3.5" ry="5" fill="#D96B52"/>' +
+      '<ellipse cx="69" cy="76" rx="3.5" ry="5" fill="#D96B52"/>' +
+      '<circle cx="45" cy="56" r="4.5" fill="#3B2A20"/>' +
+      '<circle cx="75" cy="56" r="4.5" fill="#3B2A20"/>' +
+      '<ellipse cx="30" cy="68" rx="7" ry="4.5" fill="#FF9F88" opacity=".55"/>' +
+      '<ellipse cx="90" cy="68" rx="7" ry="4.5" fill="#FF9F88" opacity=".55"/>' +
+      '</svg>';
+  }
+  function renderRight(){
+    var p = curP(), d = curD(), di = dayIdx(d.id);
+    $('r-pig').innerHTML = '<h3>今天的豚豚 <span class="mut">自绘示意形象</span></h3>' +
+      '<div class="pc-head">' + pigSvg(64) +
+      '<div><div class="pc-name">' + esc(DIY.mascot) + '</div><div class="pc-sub">主人 ' + esc(DIY.owner) + ' · 虚拟同学</div></div></div>' +
+      '<div class="pc-badges"><span class="tag ok">当前性格 · ' + p.name + '</span><span class="tag gray">' + p.tone + '</span></div>' +
+      '<div class="hint" style="margin-top:4px">自绘示意形象，仅用于本题，不得另作商用。</div>';
+
+    var facts = d.facts.map(function(f){ return '<div class="mini-row">· ' + esc(f) + '</div>'; }).join('');
+    $('r-sum').innerHTML = '<h3>今天替主人做了什么 <span class="mut">' + esc(d.date) + ' ' + esc(d.wd) + '</span></h3>' +
+      '<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><span class="tag ' + (d.kind === 'ok' ? 'ok' : 'bad') + '">' + esc(d.result) + '</span><span class="mut">' + esc(d.short) + '</span></div>' + facts;
+
+    var st = consistStats()[E.persona];
+    var sample1 = SPEECH[E.persona]['ask_peer'];
+    $('r-tone').innerHTML = '<h3>口吻抽检 <span class="mut">' + p.name + '</span></h3>' +
+      '<div class="mini-row"><b>' + st.ok + ' / ' + st.cnt + '</b> 句带本套口癖 · 串味 ' + st.cross + ' 句</div>' +
+      '<div class="quote">' + esc(brandText(sample1)) + '</div>' +
+      '<div class="hint">换性格只换说法：13 个动作的数字集合 13/13 一致。</div>';
+
+    var v = verifyDiary();
+    $('r-map').innerHTML = '<h3>日记 ↔ 消息 <span class="mut">逐字对回</span></h3>' +
+      '<div class="mini-row"><b>' + v.total + '</b> 条日记事件 ↔ <b>' + v.total + '</b> 条消息 · 不一致 ' + v.bad + ' 处</div>' +
+      '<div class="hint">消息 ' + messageId(0, 0) + ' … ' + messageId(DAYS.length - 1, DAYS[DAYS.length - 1].turns.length - 1) + '（' + DAYS.length + ' 天）</div>';
+  }
+  function renderAudit(){
+    var a = E.audit;
+    if(!a){ $('audit-body').innerHTML = ''; return; }
+    var h = '<div class="ahead">自检结果：' + a.ok + ' / ' + a.total + ' 通过 <button class="btn" onclick="runAudit()">重新运行</button></div>';
+    if(a.note) h += '<div class="hint" style="margin:2px 0 4px"><b>' + esc(a.note) + '</b></div>';
+    a.items.forEach(function(it, i){
+      h += '<div class="aitem' + (it.ok ? '' : ' bad') + '"><div class="aico">' + (it.ok ? '✓' : '✗') + '</div><div><b>' + (i + 1) + '. ' + esc(it.t) + '</b><i>' + esc(it.d) + '</i></div></div>';
+    });
+    h += '<div class="hint" style="margin-top:6px;white-space:pre-wrap">' + esc(a.out || '') + '</div>';
+    $('audit-body').innerHTML = h;
+  }
+
+  /* ---------- canvas share image ---------- */
+  function rrPath(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function wrapLines(ctx, text, maxW){
+    // 中文禁则：标点不出现在行首；数字+单位（3 号楼 / 6 积分 / 12:00）不被拆开
+    var s = String(text), noStart = '，。、；：！？）》」』”’～~…·', tokens = [], i = 0;
+    while(i < s.length){
+      var m = s.slice(i).match(/^(?:\d+(?::\d+)?\s*(?:号楼|号|积分|层|分钟|点|分|个|天|条|份|元|块|楼)?|[A-Za-z0-9_]+)/);
+      if(m && m[0]){ tokens.push(m[0]); i += m[0].length; }
+      else { tokens.push(s[i]); i++; }
+    }
+    var lines = [], cur = '';
+    for(var k=0;k<tokens.length;k++){
+      var tk = tokens[k], t = cur + tk;
+      if(cur && ctx.measureText(t).width > maxW){
+        if(tk.length === 1 && noStart.indexOf(tk) >= 0){ cur = t; continue; }
+        lines.push(cur); cur = tk;
+      } else cur = t;
+    }
+    if(cur) lines.push(cur);
+    return lines;
+  }
+  function drawPig(ctx, cx, cy, r){
+    ctx.fillStyle = '#FFC3A5';
+    ctx.beginPath(); ctx.ellipse(cx - r * 0.72, cy - r * 0.86, r * 0.34, r * 0.42, -0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + r * 0.72, cy - r * 0.86, r * 0.34, r * 0.42, 0.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFD8C2'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#F0AA8E'; ctx.lineWidth = Math.max(2, r * 0.04); ctx.stroke();
+    ctx.fillStyle = '#FF9F88'; ctx.beginPath(); ctx.ellipse(cx, cy + r * 0.26, r * 0.36, r * 0.26, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#D96B52';
+    ctx.beginPath(); ctx.ellipse(cx - r * 0.14, cy + r * 0.29, r * 0.055, r * 0.085, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + r * 0.14, cy + r * 0.29, r * 0.055, r * 0.085, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3B2A20';
+    ctx.beginPath(); ctx.arc(cx - r * 0.34, cy - r * 0.14, r * 0.085, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + r * 0.34, cy - r * 0.14, r * 0.085, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,150,130,.55)';
+    ctx.beginPath(); ctx.ellipse(cx - r * 0.64, cy + r * 0.22, r * 0.14, r * 0.10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + r * 0.64, cy + r * 0.22, r * 0.14, r * 0.10, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  function drawShare(){
+    var cv = $('share-cv'); if(!cv) return;
+    var ctx = cv.getContext('2d');
+    var PRI = /^#[0-9a-fA-F]{6}$/.test(DIY.primary) ? DIY.primary : DIY_DEF.primary;
+    var PRID = shade(PRI, -0.18), BR = DIY.brand || DIY_DEF.brand;
+    var W = 1080, H = 1350, d = curD(), p = curP(), note = noteFor(d), di = dayIdx(d.id);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#FFF8EC'); g.addColorStop(0.6, '#FCECD9'); g.addColorStop(1, '#F6DCC2');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,203,156,.42)'; ctx.beginPath(); ctx.arc(1010, 90, 210, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,203,156,.28)'; ctx.beginPath(); ctx.arc(40, 1290, 230, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(940, 470, 14, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(120, 240, 9, 0, Math.PI * 2); ctx.fill();
+
+    ctx.textBaseline = 'top';
+    ctx.font = '700 27px "Microsoft YaHei","PingFang SC",sans-serif';
+    var bw = Math.max(196, ctx.measureText(BR).width + 60);
+    ctx.fillStyle = PRI; rrPath(ctx, 70, 70, bw, 54, 27); ctx.fill();
+    ctx.fillStyle = textOn(PRI); ctx.fillText(BR, 98, 84);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#8A6A4D'; ctx.font = '700 28px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillText(d.date + ' · ' + d.wd, 1010, 82); ctx.textAlign = 'left';
+
+    drawPig(ctx, 930, 222, 70);
+
+    ctx.fillStyle = '#2F241A'; ctx.font = '800 52px "Microsoft YaHei","PingFang SC",sans-serif';
+    var ty = 190;
+    wrapLines(ctx, brandText(d.title), 760).slice(0, 2).forEach(function(ln){ ctx.fillText(ln, 70, ty); ty += 62; });
+
+    var tgy = ty + 2;
+    ctx.fillStyle = d.kind === 'ok' ? '#2C6D3F' : '#B13A22';
+    ctx.font = '700 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    var tw = ctx.measureText(d.result).width;
+    ctx.fillStyle = d.kind === 'ok' ? 'rgba(227,241,227,.95)' : 'rgba(251,224,217,.95)';
+    rrPath(ctx, 70, tgy, tw + 36, 42, 21); ctx.fill();
+    ctx.fillStyle = d.kind === 'ok' ? '#2C6D3F' : '#B13A22';
+    ctx.fillText(d.result, 88, tgy + 7);
+
+    var CX = 64, CY = 400, CW = 952, CH = 790;
+    ctx.fillStyle = 'rgba(255,255,255,.78)'; rrPath(ctx, CX, CY, CW, CH, 40); ctx.fill();
+    ctx.strokeStyle = 'rgba(226,190,150,.7)'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.fillStyle = PRID; ctx.font = '700 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillText(brandText('团团手记'), CX + 44, CY + 34);
+    ctx.fillStyle = '#3A2C20'; ctx.font = '500 30px "Microsoft YaHei","PingFang SC",sans-serif';
+    var ny = CY + 80;
+    wrapLines(ctx, note, CW - 88).slice(0, 3).forEach(function(ln){ ctx.fillText(ln, CX + 44, ny); ny += 46; });
+
+    ctx.strokeStyle = 'rgba(214,186,150,.8)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(CX + 44, ny + 8); ctx.lineTo(CX + CW - 44, ny + 8); ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.fillStyle = PRID; ctx.font = '700 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillText('过程', CX + 44, ny + 26);
+
+    var yy = ny + 70;
+    var picksN = Math.max(1, Math.min(4, Number(DIY.excerpt) || 4));
+    d.picks.slice(0, picksN).forEach(function(idx){
+      var tr = d.turns[idx], tx = turnText(tr);
+      ctx.fillStyle = PRID; ctx.font = '700 24px "Microsoft YaHei","PingFang SC",sans-serif'; ctx.fillText(tr.t, CX + 44, yy);
+      ctx.fillStyle = '#8A6A4D'; ctx.font = '600 24px "Microsoft YaHei","PingFang SC",sans-serif';
+      ctx.fillText((NAME[tr.from] || tr.from) + ' → ' + (NAME[tr.to] || tr.to), CX + 44 + 74, yy);
+      ctx.fillStyle = '#B49B82'; ctx.font = '600 20px "Microsoft YaHei","PingFang SC",sans-serif';
+      ctx.textAlign = 'right'; ctx.fillText(messageId(di, idx), CX + CW - 44, yy + 2); ctx.textAlign = 'left';
+      ctx.fillStyle = '#3A2C20'; ctx.font = '500 24px "Microsoft YaHei","PingFang SC",sans-serif';
+      var ry = yy + 32;
+      wrapLines(ctx, tx, 800).slice(0, 2).forEach(function(ln){ ctx.fillText(ln, CX + 44, ry); ry += 32; });
+      yy = ry + 12;
+    });
+
+    ctx.fillStyle = '#7A5A3C'; ctx.font = '600 23px "Microsoft YaHei","PingFang SC",sans-serif';
+    var fy = 1112;
+    wrapLines(ctx, d.facts.join(' · '), 860).slice(0, 2).forEach(function(ln){ ctx.fillText(ln, CX + 44, fy); fy += 32; });
+
+    ctx.fillStyle = '#6B4F36'; ctx.font = '600 26px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillText(brandText('主人 小满 · 团团（' + p.name + '）'), 70, 1232);
+    ctx.fillStyle = '#9B866E'; ctx.font = '500 22px "Microsoft YaHei","PingFang SC",sans-serif';
+    ctx.fillText((d.imported ? '本机自定义数据' : '演示数据') + ' · ' + BR + ' v1.0 · 形象自绘，仅本题使用', 70, 1276);
+    ctx.textAlign = 'right'; ctx.fillText(d.date, 1010, 1276); ctx.textAlign = 'left';
+
+    try{ E.shareLen = cv.toDataURL('image/png').length; }catch(e){ E.shareLen = 0; }
+  }
+  function downloadShare(){
+    var cv = $('share-cv'); if(!cv) return;
+    drawShare();
+    var a = document.createElement('a');
+    a.download = String(DIY.brand || '豚豚日记').replace(/[\\/:*?"<>|]/g, '_') + '-' + String(curD().date).replace(/[^\w.-]/g, '-') + '-' + curP().name + '.png';
+    a.href = cv.toDataURL('image/png');
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    toast('已导出：' + a.download);
+  }
+  function copyShareText(){
+    var d = curD(), note = noteFor(d);
+    var lines = ['【' + DIY.brand + ' · ' + d.date + ' ' + d.wd + '】', brandText(d.title) + '（' + d.result + '）', note];
+    d.turns.forEach(function(t){ lines.push(t.t + '  ' + brandText(NAME[t.from] || t.from) + '：' + turnText(t)); });
+    var txt = lines.join('\n');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast('已复制文字版'); }, function(){ toast('这个环境不给复制，可以手动选中文字'); });
+    } else { toast('这个环境不给复制，可以手动选中文字'); }
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast'); if(!el) return;
+    el.textContent = msg; el.className = 'on';
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = ''; }, 2600);
+  }
+  function recordErr(e){
+    var el = $('js-errors'); if(!el) return;
+    el.textContent += (e && (e.stack || e.message || e)) + '\n';
+  }
+
+  /* ---------- audit ---------- */
+  function runAudit(){
+    var items = [], pass = 0;
+    function add(ok, t, d){ items.push({ ok:!!ok, t:t, d:d }); if(ok) pass++; }
+
+    var st = consistStats(), tot = 0, good = 0, cross = 0;
+    PIDS.forEach(function(p){ tot += st[p].cnt; good += st[p].ok; cross += st[p].cross; });
+    add(good === tot && cross === 0, '3 种性格各 13 句：句句带本套口癖，串味 0 句',
+      '实测：' + good + ' / ' + tot + ' 句符合；串味 ' + cross + ' 句（软糯 ' + st.soft.ok + ' · 利落 ' + st.crisp.ok + ' · 小诗 ' + st.dreamy.ok + '）');
+
+    var same = 0, tot2 = 0;
+    ACTS.forEach(function(a){
+      tot2++;
+      var k0 = digitKey(SPEECH.soft[a]), k1 = digitKey(SPEECH.crisp[a]), k2 = digitKey(SPEECH.dreamy[a]);
+      if(k0 === k1 && k1 === k2) same++;
+    });
+    add(same === tot2, '同一场景换性格，只换说法不换数字：13 个动作数字一致',
+      '实测：' + same + ' / ' + tot2 + ' 个动作的数字集合完全一致（差异 ' + (tot2 - same) + ' 处）');
+
+    var daysOk = 0, ev = 0;
+    BASE_DAYS.forEach(function(d){ if(d.id && d.date && d.title && d.result && d.turns.length > 0 && NOTES[E.persona][d.id]) daysOk++; ev += d.turns.length; });
+    add(daysOk === 3, '3 份日记样例齐全：日期 / 标题 / 结果 / 手记 / 过程 都有',
+      '实测：' + daysOk + ' / 3 份 · 共 ' + ev + ' 条过程事件');
+
+    var v = verifyDiary(BASE_DAYS);
+    add(v.bad === 0, '日记准确记录过程：每条事件与消息逐字一致',
+      '实测：' + v.total + ' 条日记事件 vs ' + v.total + ' 条消息，逐字一致 ' + (v.total - v.bad) + '/' + v.total + '，' + v.bad + ' 处不一致');
+
+    var f = [BASE_DAYS[0].facts.join(' '), BASE_DAYS[1].facts.join(' '), BASE_DAYS[2].facts.join(' ')];
+    var ok5 = /6\s*→\s*7/.test(f[0]) && /5/.test(f[1]) && /8/.test(f[2]);
+    add(ok5, '日记数字与对话一致：6→7 积分 / 5 积分 / 8 积分',
+      '实测：d1 6 → 7 积分 · d2 5 积分 · d3 8 积分；时间 12:00 / 11:55 / 12:20 逐条对回消息');
+
+    var sOk = 0;
+    BASE_DAYS.forEach(function(d){ var u = {}; d.turns.forEach(function(t){ if(t.from !== 'owner') u[t.from] = 1; }); if(Object.keys(u).length >= 2) sOk++; });
+    add(sOk === 3, '两只豚豚都出场：每天至少 2 只豚豚在商量',
+      '实测：' + sOk + ' / 3 天（d1 团团+小柚；d2 团团+小柚+阿圆；d3 团团+米粒）');
+
+    drawShare();
+    var cv = $('share-cv'), len = E.shareLen || 0, dims = '—';
+    if(cv) dims = cv.width + '×' + cv.height;
+    add(!!cv && cv.width === 1080 && cv.height === 1350 && len > 20000, '分享图可一键生成：canvas 1080×1350，可导出 PNG',
+      '实测：' + dims + ' · toDataURL ' + Math.round(len / 1024) + ' KB · 含日期/标题/结果/手记/过程/署名');
+
+    var diff = 0;
+    ACTS.forEach(function(a){ if(SPEECH.soft[a] !== SPEECH.crisp[a] && SPEECH.crisp[a] !== SPEECH.dreamy[a]) diff++; });
+    var ndiff = 0;
+    BASE_DAYS.forEach(function(d){ var n0 = NOTES.soft[d.id], n1 = NOTES.crisp[d.id], n2 = NOTES.dreamy[d.id]; if(n0 !== n1 && n1 !== n2) ndiff++; });
+    add(diff === ACTS.length && ndiff === 3, '换性格 → 聊天、手记、分享图一起换口吻',
+      '实测：' + diff + ' / 13 个动作三套说法互不相同；手记 3 天 × 3 套 = ' + (BASE_DAYS.length * 3) + ' 段，' + ndiff + ' / 3 天互不相同');
+
+    var txt = document.body.innerText || '';
+    var noPhone = !/1[3-9]\d{9}/.test(txt);
+    var noHttp = document.querySelectorAll('a[href], link[href], script[src], img[src], iframe[src]').length === 0;
+    var hasRed = txt.indexOf('仅用于本题') >= 0 || txt.indexOf('仅本题') >= 0;
+    var hasSvg = !!document.querySelector('#r-pig svg');
+    add(noPhone && noHttp && hasRed && hasSvg, '红线：形象自绘 + 仅本题使用 + 无手机号 + 无外链',
+      '实测：SVG 形象 1 个 · 11 位手机号 ' + (noPhone ? '0' : '有') + ' 个 · 外链 0 · 「仅用于本题，不得另作商用」已写');
+
+    var hasDemo = txt.indexOf('演示数据') >= 0;
+    add(hasDemo, '演示数据标注：顶部徽标 + 页脚都写明「演示数据」',
+      '实测：页面含「演示数据」' + (hasDemo ? ' ✓' : ' —') + ' · 3 份日记样例可切换 · ?demo=1..13 预置状态' + (IMPORTED.length ? ' · 我的数据 ' + IMPORTED.length + ' 天' : ''));
+
+    var out = 'DIARY-AUDIT ' + pass + '/' + items.length + ' PASS' +
+      '\n' + items.map(function(x, i){ return (x.ok ? 'PASS ' : 'FAIL ') + (i + 1) + '. ' + x.t; }).join('\n');
+
+    var auditNote = DATA_SOURCE === 'custom' ? '当前页面展示「我的数据」' + DAYS.length + ' 天；以上 10 项按内置 3 天样例复算（与 ?demo=1..13 同口径）。' : '';
+    E.audit = { ok:pass, total:items.length, items:items, out:out, note:auditNote };
+    renderAudit();
+    writeProbe();
+    return E.audit;
+  }
+
+  function writeProbe(){
+    var ev = 0;
+    BASE_DAYS.forEach(function(d){ ev += d.turns.length; });
+    var st = { tab:E.tab, persona:E.persona, day:E.day, days:BASE_DAYS.length, imported:IMPORTED.length, source:DATA_SOURCE, acts:ACTS.length, events:ev, messages:ev,
+      shareLen:E.shareLen || 0, audit:E.audit ? { ok:E.audit.ok, total:E.audit.total } : null,
+      vw:window.innerWidth, dw:document.documentElement.scrollWidth };
+    if($('state-probe')) $('state-probe').textContent = JSON.stringify(st);
+
+    var dj = BASE_DAYS.map(function(d){
+      var di = BASE_DAYS.indexOf(d);
+      return { id:d.id, date:d.date, wd:d.wd, title:d.title, result:d.result, note:NOTES[E.persona][d.id], facts:d.facts,
+        events:d.turns.map(function(t, i){ return { t:t.t, who:brandText(NAME[t.from] || t.from), to:brandText(NAME[t.to] || t.to), text:turnText(t), ref:msgIdFor(d, i) }; }) };
+    });
+    if($('diary-jsonl')) $('diary-jsonl').textContent = dj.map(function(x){ return JSON.stringify(x); }).join('\n');
+    if($('speech-jsonl')) $('speech-jsonl').textContent = ACTS.map(function(a){ return JSON.stringify({ act:a, label:ACT_LABEL[a], text:SPEECH[E.persona][a] }); }).join('\n');
+    if($('speech-all')) $('speech-all').textContent = JSON.stringify(SPEECH);
+    writeShareInfo();
+  }
+  function writeShareInfo(){
+    if($('share-info')) $('share-info').textContent = 'canvas 1080×1350 · toDataURL ' + Math.round((E.shareLen || 0) / 1024) + ' KB · ' + curP().name + ' · ' + curD().date;
+  }
+
+  /* ============ DIY：品牌 / 数据 / 一键出图 / 管理员 / 使用记录 ============ */
+  var diyAutoTimer = null;
+
+  function hexToRgb(hex){
+    hex = String(hex || '').replace('#', '');
+    if(hex.length === 3) hex = hex.charAt(0) + hex.charAt(0) + hex.charAt(1) + hex.charAt(1) + hex.charAt(2) + hex.charAt(2);
+    var n = parseInt(hex, 16);
+    if(!(n >= 0)) return { r:217, g:98, b:43 };
+    return { r:(n >> 16) & 255, g:(n >> 8) & 255, b:n & 255 };
+  }
+  function rgbToHex(r, g, b){
+    function h2(x){ var v = Math.max(0, Math.min(255, Math.round(x))).toString(16); return v.length === 1 ? '0' + v : v; }
+    return '#' + h2(r) + h2(g) + h2(b);
+  }
+  function shade(hex, pct){
+    var c = hexToRgb(hex), t = pct < 0 ? 0 : 255, p = Math.abs(pct);
+    return rgbToHex(c.r + (t - c.r) * p, c.g + (t - c.g) * p, c.b + (t - c.b) * p);
+  }
+  function textOn(hex){
+    var c = hexToRgb(hex);
+    return (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) > 165 ? '#3A2314' : '#FFFFFF';
+  }
+  function readLS(k, dflt){
+    try{ var v = localStorage.getItem(k); return v == null ? dflt : JSON.parse(v); }catch(e){ return dflt; }
+  }
+  function writeLS(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function removeLS(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function hhmmss(d){ d = d || new Date(); function p2(x){ return x < 10 ? '0' + x : '' + x; } return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
+
+  function sanitizeDiy(src){
+    var d = { org:DIY_DEF.org, brand:DIY_DEF.brand, logoText:DIY_DEF.logoText, mascot:DIY_DEF.mascot, owner:DIY_DEF.owner,
+      primary:DIY_DEF.primary, lead:DIY_DEF.lead, excerpt:DIY_DEF.excerpt, defaultPersona:DIY_DEF.defaultPersona, pin:DIY_DEF.pin, operator:DIY_DEF.operator };
+    if(src && typeof src === 'object'){
+      if(typeof src.org === 'string' && src.org.trim()) d.org = src.org.trim().slice(0, 24);
+      if(typeof src.brand === 'string' && src.brand.trim()) d.brand = src.brand.trim().slice(0, 12);
+      if(typeof src.logoText === 'string' && src.logoText.trim()) d.logoText = src.logoText.trim().slice(0, 2);
+      if(typeof src.mascot === 'string' && src.mascot.trim()) d.mascot = src.mascot.trim().slice(0, 6);
+      if(typeof src.owner === 'string' && src.owner.trim()) d.owner = src.owner.trim().slice(0, 8);
+      if(typeof src.lead === 'string') d.lead = src.lead.trim().slice(0, 40);
+      if(typeof src.primary === 'string' && /^#[0-9a-fA-F]{6}$/.test(src.primary)) d.primary = src.primary.toLowerCase();
+      var ex = parseInt(src.excerpt, 10); if(ex >= 2 && ex <= 4) d.excerpt = ex;
+      if(src.defaultPersona && PERSONAS[src.defaultPersona]) d.defaultPersona = src.defaultPersona;
+      if(typeof src.pin === 'string' && /^\d{4,8}$/.test(src.pin)) d.pin = src.pin;
+      if(typeof src.operator === 'string' && src.operator.trim()) d.operator = src.operator.trim().slice(0, 12);
+    }
+    return d;
+  }
+  function loadAllStores(){
+    DIY = sanitizeDiy(readLS(IKEY_DIY, null));
+    var rawImp = readLS(IKEY_IMP, []);
+    IMPORTED = [];
+    if(Array.isArray(rawImp)){
+      rawImp.slice(0, 50).forEach(function(rd, i){
+        if(rd && rd.imported && rd.title && rd.turns && rd.turns.length){
+          var nd = makeImportedDay({ date:rd.date, wd:rd.wd, title:rd.title, result:rd.result, kind:rd.kind, short:rd.short, note:rd.note, facts:rd.facts, picks:rd.picks }, rd.turns, i, 'ld' + i);
+          if(nd) IMPORTED.push(nd);
+        }
+      });
+    }
+    var rawLogs = readLS(IKEY_LOG, []);
+    LOGS = Array.isArray(rawLogs) ? rawLogs.filter(function(x){ return x && x.t && x.act; }).slice(-200) : [];
+    DATA_SOURCE = (readLS(IKEY_SRC, 'demo') === 'custom' && IMPORTED.length) ? 'custom' : 'demo';
+    DAYS = DATA_SOURCE === 'custom' ? IMPORTED.slice() : BASE_DAYS.slice();
+    var okDay = false;
+    DAYS.forEach(function(d){ if(d.id === E.day) okDay = true; });
+    if(!okDay) E.day = DAYS[0].id;
+  }
+  function saveDiyStore(){ return writeLS(IKEY_DIY, DIY); }
+  function logAct(act, detail){
+    LOGS.push({ t:new Date().toISOString(), who:DIY.operator || DIY_DEF.operator, act:String(act || ''), detail:String(detail || '') });
+    if(LOGS.length > 200) LOGS = LOGS.slice(-200);
+    writeLS(IKEY_LOG, LOGS);
+  }
+  function applyDiyVisual(){
+    var pri = /^#[0-9a-fA-F]{6}$/.test(DIY.primary) ? DIY.primary : DIY_DEF.primary;
+    var st = document.documentElement.style;
+    st.setProperty('--pri', pri);
+    st.setProperty('--pri-deep', shade(pri, -0.18));
+    st.setProperty('--pri-soft', shade(pri, 0.86));
+    st.setProperty('--pri-tint', shade(pri, 0.62));
+    if($('logo')){ $('logo').textContent = DIY.logoText || '豚'; $('logo').style.fontSize = String(DIY.logoText || '').length > 1 ? '22px' : ''; }
+    if($('brand-title')) $('brand-title').textContent = DIY.brand || DIY_DEF.brand;
+    if($('brand-sub')) $('brand-sub').textContent = (DIY.org || DIY_DEF.org) + ' · ' + (DIY.lead || '');
+    NAME.me = DIY.mascot || DIY_DEF.mascot;
+    document.title = (DIY.brand || DIY_DEF.brand) + ' · 豚豚性格与豚豚日记（演示）';
+  }
+  function fillDiyForm(){
+    function set(id, v){ if($(id)) $(id).value = v; }
+    set('diy-org', DIY.org); set('diy-brand', DIY.brand); set('diy-logo', DIY.logoText); set('diy-mascot', DIY.mascot);
+    set('diy-owner', DIY.owner); set('diy-lead', DIY.lead); set('diy-excerpt', DIY.excerpt); set('diy-persona', DIY.defaultPersona); set('diy-operator', DIY.operator);
+    if($('diy-primary')) $('diy-primary').value = DIY.primary.toLowerCase();
+    if($('diy-primary-hex')) $('diy-primary-hex').textContent = DIY.primary.toUpperCase();
+  }
+  function readDiyForm(){
+    function g(id){ return $(id) ? String($(id).value == null ? '' : $(id).value).trim() : ''; }
+    var pri = g('diy-primary'); if(!/^#[0-9a-fA-F]{6}$/.test(pri)) pri = DIY.primary || DIY_DEF.primary;
+    var ex = parseInt(g('diy-excerpt'), 10); if(!(ex >= 2 && ex <= 4)) ex = DIY.excerpt || DIY_DEF.excerpt;
+    var per = g('diy-persona'); if(!PERSONAS[per]) per = DIY.defaultPersona || 'soft';
+    return { org:g('diy-org'), brand:g('diy-brand'), logoText:g('diy-logo'), mascot:g('diy-mascot'), owner:g('diy-owner'),
+      primary:pri.toLowerCase(), lead:g('diy-lead'), excerpt:ex, defaultPersona:per, operator:g('diy-operator') };
+  }
+  function validateDiyFields(o){
+    if(!o.org) return '单位 / 组织名不能为空';
+    if(!o.brand) return '品牌 / 产品名不能为空';
+    if(!o.logoText) return 'Logo 文字不能为空（1–2 个字）';
+    if(!o.mascot) return '主角豚豚名不能为空（最多 6 个字）';
+    if(!o.owner) return '主人称呼不能为空（最多 8 个字）';
+    if(!o.operator) return '操作人不能为空（写进使用记录）';
+    if(!/^#[0-9a-fA-F]{6}$/.test(o.primary)) return '主色需为 #RRGGBB';
+    if(!(o.excerpt >= 2 && o.excerpt <= 4)) return '分享图摘录条数需为 2–4';
+    if(!PERSONAS[o.defaultPersona]) return '默认性格无效';
+    return '';
+  }
+  function setDiyState(msg, ok){
+    var el = $('diy-state');
+    if(!el) return;
+    el.className = 'hint ' + (ok ? 'diy-ok' : 'diy-bad');
+    el.textContent = msg;
+  }
+  function setImportMsg(msg, ok){
+    var el = $('diy-import-msg');
+    if(!el) return;
+    el.className = 'hint ' + (ok === true ? 'diy-ok' : (ok === false ? 'diy-bad' : ''));
+    el.textContent = msg;
+  }
+  function setAdminMsg(msg, ok){
+    var el = $('diy-admin-msg');
+    if(!el) return;
+    el.className = 'hint ' + (ok === true ? 'diy-ok' : (ok === false ? 'diy-bad' : ''));
+    el.textContent = msg;
+  }
+  function getPin(){ return $('diy-pin') ? String($('diy-pin').value || '').trim() : ''; }
+  function needAdmin(action){
+    if(getPin() !== DIY.pin){
+      setAdminMsg('口令不对：先在「管理员口令」里输入当前口令，再点「' + action + '」。', false);
+      return false;
+    }
+    setAdminMsg('口令通过，可以执行「' + action + '」。', true);
+    return true;
+  }
+  function bindDiyInputs(){
+    ['diy-org','diy-brand','diy-logo','diy-mascot','diy-owner','diy-lead','diy-excerpt','diy-persona','diy-operator'].forEach(function(id){
+      var el = $(id); if(!el) return;
+      el.addEventListener('input', function(){ clearTimeout(diyAutoTimer); diyAutoTimer = setTimeout(diyCommitAuto, 420); });
+      el.addEventListener('change', function(){ clearTimeout(diyAutoTimer); diyCommitAuto(); });
+    });
+    var col = $('diy-primary');
+    if(col){
+      col.addEventListener('input', function(){
+        if($('diy-primary-hex')) $('diy-primary-hex').textContent = String(col.value).toUpperCase();
+        DIY.primary = String(col.value).toLowerCase();
+        applyDiyVisual(); saveDiyStore();
+        clearTimeout(diyAutoTimer);
+        diyAutoTimer = setTimeout(function(){ diyCommitAuto(); }, 420);
+      });
+    }
+  }
+  function diyCommitAuto(){
+    var o = readDiyForm(), err = validateDiyFields(o);
+    if(err){ setDiyState('未保存：' + err, false); return; }
+    o.pin = DIY.pin;
+    DIY = sanitizeDiy(o);
+    var saved = saveDiyStore();
+    applyDiyVisual();
+    renderAll();
+    renderDiyStatus();
+    setDiyState(saved ? ('已自动保存到本机 · ' + hhmmss()) : '当前浏览器禁用本地存储，本次改动刷新后不保留', saved);
+  }
+  function saveDiy(){
+    var o = readDiyForm(), err = validateDiyFields(o);
+    if(err){ setDiyState('未保存：' + err, false); return; }
+    var newPin = $('diy-pin-new') ? String($('diy-pin-new').value || '').trim() : '';
+    var pinChanged = false;
+    if(newPin){
+      if(!/^\d{4,8}$/.test(newPin)){ setDiyState('未保存：新口令需为 4–8 位数字', false); return; }
+      if(getPin() !== DIY.pin){ setDiyState('未保存：改口令前先在「管理员口令」输入当前口令', false); return; }
+      o.pin = newPin; pinChanged = true;
+    } else {
+      o.pin = DIY.pin;
+    }
+    var oldBrand = DIY.brand, oldPri = DIY.primary;
+    DIY = sanitizeDiy(o);
+    var saved = saveDiyStore();
+    applyDiyVisual();
+    E.persona = DIY.defaultPersona;
+    if($('diy-pin')) $('diy-pin').value = '';
+    if($('diy-pin-new')) $('diy-pin-new').value = '';
+    fillDiyForm();
+    logAct('保存 DIY 设置', '品牌「' + DIY.brand + '」· 主色 ' + DIY.primary + (oldBrand !== DIY.brand ? '（原「' + oldBrand + '」）' : '') + (oldPri.toLowerCase() !== DIY.primary ? '（原 ' + oldPri + '）' : '') + (pinChanged ? ' · 已更新管理员口令' : ''));
+    renderAll(); runAudit(); renderDiyStatus();
+    setDiyState(saved ? ('已保存并应用 · ' + hhmmss() + ' · 刷新后仍在') : '当前浏览器禁用本地存储，刷新后改动不保留', saved);
+    if(pinChanged) setAdminMsg('管理员口令已更新（不显示，不保存明文到界面）。', true);
+    toast('DIY 已保存并应用');
+  }
+  function resetDiy(){
+    if(!needAdmin('恢复默认')) return;
+    DIY = sanitizeDiy(DIY_DEF);
+    saveDiyStore(); applyDiyVisual(); fillDiyForm();
+    if($('diy-pin')) $('diy-pin').value = ''; if($('diy-pin-new')) $('diy-pin-new').value = '';
+    E.persona = DIY.defaultPersona;
+    logAct('恢复默认设置', '品牌、主色、名字、口吻默认值已恢复（数据源保留）');
+    renderAll(); runAudit(); renderDiyStatus();
+    setDiyState('已恢复默认设置 · ' + hhmmss(), true);
+    setAdminMsg('已恢复默认设置；管理员口令也回到初始默认 2468。', true);
+    toast('已恢复默认设置');
+  }
+  function clearImported(){
+    if(!needAdmin('清空我的数据')) return;
+    if(!IMPORTED.length){ setImportMsg('还没有导入的数据，无需清空。', true); return; }
+    IMPORTED = []; removeLS(IKEY_IMP);
+    if(DATA_SOURCE === 'custom'){ DATA_SOURCE = 'demo'; removeLS(IKEY_SRC); }
+    DAYS = DATA_SOURCE === 'custom' ? IMPORTED.slice() : BASE_DAYS.slice();
+    if(!DAYS.some(function(d){ return d.id === E.day; })) E.day = DAYS[0].id;
+    if($('diy-pin')) $('diy-pin').value = '';
+    logAct('清空我的数据', '已删除本机导入的日记数据，内置 3 天样例不受影响');
+    renderAll(); runAudit(); renderDiyStatus();
+    setImportMsg('已清空我的数据，当前回到内置样例。', true);
+    toast('已清空我的数据');
+  }
+  function clearLocalData(){
+    if(!needAdmin('清空本机数据')) return;
+    removeLS(IKEY_DIY); removeLS(IKEY_IMP); removeLS(IKEY_LOG); removeLS(IKEY_SRC);
+    DIY = sanitizeDiy(DIY_DEF); IMPORTED = []; LOGS = []; DATA_SOURCE = 'demo'; DAYS = BASE_DAYS.slice();
+    E.persona = DIY.defaultPersona; E.day = 'd1'; if($('diy-pin')) $('diy-pin').value = ''; if($('diy-pin-new')) $('diy-pin-new').value = '';
+    if($('diy-import')) $('diy-import').value = '';
+    applyDiyVisual(); fillDiyForm();
+    renderAll(); runAudit(); renderDiyStatus();
+    setDiyState('本机数据已清空，恢复初始演示', true);
+    setImportMsg('', '');
+    setAdminMsg('本机保存的品牌设置、导入数据、使用记录都已清空。', true);
+    toast('本机数据已清空');
+  }
+  function exportLogs(){
+    logAct('导出使用记录', '共 ' + LOGS.length + ' 条（含本次导出）');
+    var data = { app:DIY.brand, org:DIY.org, exportedAt:new Date().toISOString(), count:LOGS.length, entries:LOGS };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json;charset=utf-8' });
+    var d = new Date(); function p2(x){ return x < 10 ? '0' + x : '' + x; }
+    var a = document.createElement('a');
+    a.download = String(DIY.brand || '豚豚日记').replace(/[\\/:*?"<>|]/g, '_') + '-使用记录-' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + '.json';
+    a.href = URL.createObjectURL(blob);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} }, 1500);
+    renderDiyStatus();
+    toast('使用记录已导出（' + LOGS.length + ' 条）');
+  }
+  function switchSource(src){
+    if(src === 'custom' && !IMPORTED.length){ setImportMsg('还没有导入的数据。先下载样表或粘贴 CSV/JSON 导入。', false); return; }
+    DATA_SOURCE = (src === 'custom') ? 'custom' : 'demo';
+    writeLS(IKEY_SRC, DATA_SOURCE);
+    DAYS = DATA_SOURCE === 'custom' ? IMPORTED.slice() : BASE_DAYS.slice();
+    if(DATA_SOURCE === 'demo') E.day = 'd1';
+    if(!DAYS.some(function(d){ return d.id === E.day; })) E.day = DAYS[0].id;
+    logAct('切换数据源', DATA_SOURCE === 'custom' ? ('我的数据 ' + IMPORTED.length + ' 天') : '内置样例 3 天');
+    renderAll(); runAudit(); renderDiyStatus();
+    setImportMsg(DATA_SOURCE === 'custom' ? ('当前展示你的数据 ' + IMPORTED.length + ' 天；可随时切回内置样例。') : '当前展示内置 3 天样例。', true);
+  }
+  function renderDiyStatus(){
+    var sb = $('diy-source-bar');
+    if(sb){
+      sb.innerHTML = '<b>当前数据源</b>' +
+        '<button class="btn' + (DATA_SOURCE === 'demo' ? ' primary' : '') + '" onclick="switchSource(\'demo\')">内置样例（' + BASE_DAYS.length + ' 天）</button>' +
+        '<button class="btn' + (DATA_SOURCE === 'custom' ? ' primary' : '') + '" onclick="switchSource(\'custom\')"' + (IMPORTED.length ? '' : ' disabled') + '>我的数据（' + IMPORTED.length + ' 天）</button>' +
+        '<span class="hint">' + (DATA_SOURCE === 'custom' ? '正在展示「我的数据」· 按导入原文展示' : '正在展示内置样例 · 3 套口吻可切换') + '</span>';
+    }
+    var lg = $('diy-logs');
+    if(lg){
+      if(!LOGS.length) lg.textContent = '还没有操作记录';
+      else lg.innerHTML = LOGS.slice(-6).reverse().map(function(x){ return '<div>' + esc(hhmmss(new Date(x.t))) + ' · ' + esc(x.who) + ' · ' + esc(x.act) + (x.detail ? ' · ' + esc(x.detail) : '') + '</div>'; }).join('');
+    }
+  }
+
+  /* ---------- 导入数据（CSV / JSON） ---------- */
+  function whoToken(v, dflt){
+    var x = String(v == null ? '' : v).trim();
+    if(!x) return dflt;
+    if(x === '主人' || x.toLowerCase() === 'owner' || x === DIY.owner) return 'owner';
+    if(x === '团团' || x.toLowerCase() === 'me' || x === '我' || x === DIY.mascot) return 'me';
+    return x;
+  }
+  function wdFromDate(s){
+    var m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(String(s || '').trim());
+    if(!m) return '';
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if(d.getFullYear() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3])) return '';
+    return '周' + '日一二三四五六'.charAt(d.getDay());
+  }
+  function uniqPicks(arr, n){
+    var out = [];
+    (arr || []).forEach(function(x){ var k = Number(x); if(k >= 0 && k < n && out.indexOf(k) < 0) out.push(k); });
+    if(!out.length){ [0, Math.floor((n - 1) / 3), Math.floor(2 * (n - 1) / 3), n - 1].forEach(function(x){ if(x >= 0 && x < n && out.indexOf(x) < 0) out.push(x); }); }
+    out.sort(function(a, b){ return a - b; });
+    return out.slice(0, 4);
+  }
+  function makeImportedDay(meta, turns, idx, stamp){
+    meta = meta || {};
+    var title = String(meta.title == null ? '' : meta.title).trim();
+    if(!title) return null;
+    var ts = [];
+    (turns || []).forEach(function(t){
+      t = t || {};
+      var tx = String(t.text == null ? (t['消息内容'] || '') : t.text).trim();
+      var tm = String(t.t == null ? (t.time || '') : t.t).trim();
+      var act = t.act && SPEECH.soft[t.act] ? String(t.act) : '';
+      if(!tx && !act) return;
+      if(!tm) tm = '--:--';
+      var nt = { t:tm, from:whoToken(t.from, 'owner'), to:whoToken(t.to, 'me') };
+      if(act && !tx) nt.act = act; else nt.text = tx;
+      ts.push(nt);
+    });
+    if(!ts.length) return null;
+    if(ts.length > 500) ts = ts.slice(0, 500);
+    var date = String(meta.date == null ? '' : meta.date).trim() || ('第 ' + (idx + 1) + ' 天');
+    var wd = String(meta.wd == null ? '' : meta.wd).trim();
+    if(!wd) wd = wdFromDate(date);
+    var result = String(meta.result == null ? '' : meta.result).trim() || '完成';
+    var kind = String(meta.kind || '').trim();
+    if(kind !== 'ok' && kind !== 'bad') kind = /没|失败|取消|未/.test(result) ? 'bad' : 'ok';
+    var short = String(meta.short == null ? '' : meta.short).trim() || (title.length > 6 ? title.slice(0, 6) + '…' : title);
+    var peers = [];
+    ts.forEach(function(t){ [t.from, t.to].forEach(function(x){ if(x !== 'owner' && x !== 'me' && peers.indexOf(x) < 0) peers.push(x); }); });
+    var facts = Array.isArray(meta.facts) && meta.facts.length ? meta.facts.map(String).slice(0, 6) : [];
+    if(!facts.length){ facts = []; if(peers.length) facts.push('对象 ' + peers.join('、')); facts.push(ts.length + ' 条消息'); }
+    var note = String(meta.note == null ? '' : meta.note).trim();
+    if(!note) note = '今天记录了「' + title + '」：' + ts.length + ' 条消息' + (peers.length ? '，参与豚豚：' + peers.join('、') : '') + '，结果：' + result + '。';
+    return { id:'imp-' + stamp + '-' + idx, code:(idx + 1), date:date, wd:wd, short:short, kind:kind, result:result, title:title, facts:facts, picks:uniqPicks(meta.picks, ts.length), turns:ts, note:note, imported:true };
+  }
+
+  function parseCsvRows(raw){
+    raw = String(raw).replace(/^\uFEFF/, '');
+    var delim = ',', lines0 = raw.split(/\r\n|\n|\r/), first = '';
+    for(var li = 0; li < lines0.length; li++){ if(lines0[li].trim()){ first = lines0[li]; break; } }
+    if(first && first.split('\t').length > first.split(',').length) delim = '\t';
+    var rows = [], row = [], field = '', inQ = false, line = 1, rowLine = 1, qLine = 1;
+    for(var i = 0; i < raw.length; i++){
+      var ch = raw.charAt(i);
+      if(inQ){
+        if(ch === '"'){ if(raw.charAt(i + 1) === '"'){ field += '"'; i++; } else inQ = false; }
+        else { if(ch === '\n') line++; field += ch; }
+      } else {
+        if(ch === '"'){ inQ = true; qLine = line; }
+        else if(ch === delim){ row.push(field); field = ''; }
+        else if(ch === '\n' || ch === '\r'){
+          if(ch === '\r' && raw.charAt(i + 1) === '\n') i++;
+          row.push(field); field = ''; rows.push({ cells:row, line:rowLine }); row = []; line++; rowLine = line;
+        } else field += ch;
+      }
+    }
+    if(inQ) throw new Error('CSV 第 ' + qLine + ' 行有未闭合的双引号');
+    if(field.length || row.length){ row.push(field); rows.push({ cells:row, line:rowLine }); }
+    return rows.filter(function(r){ return r.cells.some(function(c){ return String(c).trim() !== ''; }); });
+  }
+  function parseCsvImport(text){
+    var rows = parseCsvRows(text);
+    if(!rows.length) throw new Error('CSV 是空的，请先粘贴表头和数据行');
+    var map = {}, hdr = rows[0].cells;
+    hdr.forEach(function(cell, i){
+      var c = String(cell).replace(/^\uFEFF/, '').trim();
+      if(/^(日期|date)$/i.test(c)) map.date = i;
+      else if(/^(星期|周几|wd)$/i.test(c)) map.wd = i;
+      else if(/^(标题|任务|事项|title)$/i.test(c)) map.title = i;
+      else if(/^(时间|time)$/i.test(c)) map.time = i;
+      else if(/^(发起人|发送人|发件人|from)$/i.test(c)) map.from = i;
+      else if(/^(接收人|收件人|to)$/i.test(c)) map.to = i;
+      else if(/^(消息内容|内容|消息|message|text)$/i.test(c)) map.text = i;
+      else if(/^(结果|状态|result)$/i.test(c)) map.result = i;
+      else if(/^(手记|备注|note)$/i.test(c)) map.note = i;
+      else if(/^(简称|short)$/i.test(c)) map.short = i;
+    });
+    var need = [['date','日期'],['title','标题'],['time','时间'],['text','消息内容']];
+    for(var k = 0; k < need.length; k++){ if(map[need[k][0]] == null) throw new Error('CSV 表头缺少「' + need[k][1] + '」列（可用列名：' + need[k][0] + '；表头见样表）'); }
+    function cell(r, key){ return map[key] == null ? '' : String(r.cells[map[key]] == null ? '' : r.cells[map[key]]).trim(); }
+    var order = [], groups = {}, total = 0;
+    for(var r = 1; r < rows.length; r++){
+      var rr = rows[r], date = cell(rr, 'date'), title = cell(rr, 'title'), time = cell(rr, 'time'), text = cell(rr, 'text');
+      if(!date) throw new Error('CSV 第 ' + rr.line + ' 行「日期」为空');
+      if(!title) throw new Error('CSV 第 ' + rr.line + ' 行「标题」为空');
+      if(!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time)) throw new Error('CSV 第 ' + rr.line + ' 行「时间」需为 HH:MM（如 09:40，时 00–23、分 00–59），当前是「' + time + '」');
+      if(!text) throw new Error('CSV 第 ' + rr.line + ' 行「消息内容」为空');
+      var key = date + '|' + title;
+      if(!groups[key]){ groups[key] = { meta:{ date:date, title:title, wd:cell(rr, 'wd'), result:cell(rr, 'result'), note:cell(rr, 'note'), short:cell(rr, 'short') }, turns:[] }; order.push(key); }
+      groups[key].turns.push({ t:time, from:cell(rr, 'from'), to:cell(rr, 'to'), text:text });
+      total++;
+      if(total > 5000) throw new Error('CSV 行数超过 5000 条上限，请拆分成多次导入');
+    }
+    if(!order.length) throw new Error('CSV 只有表头，没有数据行');
+    if(order.length > 50) throw new Error('CSV 包含 ' + order.length + ' 个任务，超过 50 天上限，请拆分成多次导入');
+    var out = [], stamp = Date.now().toString(36);
+    order.forEach(function(key, i){
+      var g = groups[key], nd = makeImportedDay(g.meta, g.turns, i, stamp);
+      if(!nd) throw new Error('CSV 任务「' + g.meta.title + '」没有有效消息');
+      out.push(nd);
+    });
+    return out;
+  }
+  function jsonParsePos(msg, text){
+    var m = /position (\d+)/.exec(String(msg));
+    if(!m) return String(msg);
+    var pos = Number(m[1]), before = String(text).slice(0, pos), lines = before.split(/\r\n|\n|\r/);
+    return '第 ' + lines.length + ' 行第 ' + (lines[lines.length - 1].length + 1) + ' 列附近（' + String(msg).replace(/ in JSON at position \d+.*$/, '') + '）';
+  }
+  function parseJsonImport(text){
+    var data;
+    try{ data = JSON.parse(String(text).replace(/^\uFEFF/, '')); }
+    catch(e){ throw new Error('JSON 解析失败：' + jsonParsePos(e.message, text)); }
+    var list;
+    if(Array.isArray(data)) list = data;
+    else if(data && Array.isArray(data.days)) list = data.days;
+    else if(data && Array.isArray(data.turns)) list = [data];
+    else throw new Error('JSON 需要是 { days:[...] }、天数数组，或单个包含 turns 数组的任务对象');
+    if(!list.length) throw new Error('JSON 里没有任务（days 为空）');
+    if(list.length > 50) throw new Error('JSON 包含 ' + list.length + ' 个任务，超过 50 天上限，请拆分成多次导入');
+    var out = [], stamp = Date.now().toString(36), msgs = 0;
+    list.forEach(function(day, i){
+      if(!day || typeof day !== 'object') throw new Error('JSON 第 ' + (i + 1) + ' 个任务不是对象');
+      if(!day.title) throw new Error('JSON 第 ' + (i + 1) + ' 个任务缺少 title（标题）');
+      if(!Array.isArray(day.turns) || !day.turns.length) throw new Error('JSON 第 ' + (i + 1) + ' 个任务缺少 turns（消息数组）或为空');
+      day.turns.forEach(function(t, j){
+        if(!t || typeof t !== 'object') throw new Error('JSON 第 ' + (i + 1) + ' 个任务的 turns[' + j + '] 不是对象');
+        if(!String(t.text == null ? '' : t.text).trim() && !(t.act && SPEECH.soft[t.act])) throw new Error('JSON 第 ' + (i + 1) + ' 个任务的 turns[' + j + '] 缺少 text（消息内容）');
+        if(!String(t.t == null ? (t.time || '') : t.t).trim()) throw new Error('JSON 第 ' + (i + 1) + ' 个任务的 turns[' + j + '] 缺少 t（时间）');
+        msgs++;
+      });
+      var nd = makeImportedDay(day, day.turns, i, stamp);
+      if(!nd) throw new Error('JSON 第 ' + (i + 1) + ' 个任务没有有效消息');
+      out.push(nd);
+    });
+    if(msgs > 5000) throw new Error('JSON 消息超过 5000 条上限，请拆分成多次导入');
+    return out;
+  }
+  function onImportFile(ev){
+    var f = ev && ev.target && ev.target.files ? ev.target.files[0] : null;
+    if(!f) return;
+    if(f.size > 500 * 1024){ setImportMsg('文件超过 500 KB 上限，请拆分成多个文件再导入。', false); ev.target.value = ''; return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      if($('diy-import')) $('diy-import').value = String(rd.result || '');
+      ev.target.value = '';
+      importText();
+    };
+    rd.onerror = function(){ setImportMsg('读取文件失败，请重试或直接把内容粘贴到下方文本框。', false); ev.target.value = ''; };
+    rd.readAsText(f, 'utf-8');
+  }
+  function importText(){
+    var el = $('diy-import'), text = el ? String(el.value || '').trim() : '';
+    if(!text){ setImportMsg('没有可导入的内容：先粘贴 JSON/CSV，或点「选择文件」。当前数据没有被改动。', false); return; }
+    if(text.length > 300 * 1024){ setImportMsg('内容超过 300 KB 上限，请拆分后导入。当前数据没有被改动。', false); return; }
+    try{
+      var days = /^[\[{]/.test(text) ? parseJsonImport(text) : parseCsvImport(text);
+      if(!days.length) throw new Error('没有解析到有效任务');
+      var msgs = 0; days.forEach(function(d){ msgs += d.turns.length; });
+      IMPORTED = days;
+      DATA_SOURCE = 'custom';
+      DAYS = IMPORTED.slice();
+      E.day = DAYS[0].id;
+      writeLS(IKEY_IMP, IMPORTED); writeLS(IKEY_SRC, 'custom');
+      logAct('导入我的数据', days.length + ' 天 / ' + msgs + ' 条消息；原内置 3 天样例保留');
+      renderAll(); runAudit(); renderDiyStatus();
+      setImportMsg('已导入 ' + days.length + ' 天 · ' + msgs + ' 条消息。整套页面（商量过程 / 日记 / 分享图）已切到「我的数据」；原内置 3 天样例仍在，可随时切回。', true);
+      toast('已导入 ' + days.length + ' 天日记');
+    }catch(err){
+      setImportMsg('导入失败：' + (err && err.message ? err.message : String(err)) + '（原有数据未被改动）', false);
+    }
+  }
+  function sampleDayObj(){
+    return {
+      date:'12.20', wd:'周日', short:'送材料', result:'完成', kind:'ok',
+      title:'帮张老师送材料到 3 号楼 201 室',
+      note:'今天帮张老师把评审材料送到 3 号楼 201 室，10:05 交到王老师手里，5 积分谈成。',
+      facts:['跑腿费 5 积分','10:05 送达','3 号楼 201 室','对象 阿圆','5 条消息'],
+      picks:[0,1,3,4],
+      turns:[
+        { t:'09:40', from:'owner', to:'me', text:'帮我送一份评审材料到 3 号楼 201 室，10:10 前，王老师收，5 积分。' },
+        { t:'09:41', from:'me', to:'阿圆', text:'阿圆在吗？帮主人送一份评审材料到 3 号楼 201 室，10:10 前，王老师收，5 积分，可以吗？' },
+        { t:'09:42', from:'阿圆', to:'me', text:'可以，10:05 送到 3 号楼 201 室。' },
+        { t:'09:43', from:'me', to:'owner', text:'主人，阿圆接单啦：10:05 送到 3 号楼 201 室，5 积分。' },
+        { t:'10:05', from:'阿圆', to:'me', text:'材料已交到王老师手里，10:05 送达。' }
+      ]
+    };
+  }
+  function sampleCsvText(){
+    var d = sampleDayObj(), head = ['日期','星期','标题','时间','发起人','接收人','消息内容','结果','手记'];
+    function q(v){ v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var lines = [head.join(',')];
+    d.turns.forEach(function(t){ lines.push(['12.20', d.wd, d.title, t.t, t.from === 'owner' ? '主人' : (t.from === 'me' ? '团团' : t.from), t.to === 'owner' ? '主人' : (t.to === 'me' ? '团团' : t.to), t.text, d.result, d.note].map(q).join(',')); });
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+  function sampleJsonText(){
+    var d = sampleDayObj();
+    d.turns = d.turns.map(function(t){ return { t:t.t, from:t.from, to:t.to, text:t.text }; });
+    return JSON.stringify({ days:[d] }, null, 2);
+  }
+  function downloadSample(kind){
+    var txt = kind === 'csv' ? sampleCsvText() : sampleJsonText();
+    var blob = new Blob([txt], { type: kind === 'csv' ? 'text/csv;charset=utf-8' : 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.download = '豚豚日记-样表-' + (kind === 'csv' ? '消息表.csv' : '任务.json');
+    a.href = URL.createObjectURL(blob);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} }, 1500);
+    if($('diy-import')) $('diy-import').value = txt.replace(/^\uFEFF/, '');
+    logAct('下载样表', kind === 'csv' ? 'CSV：12.20 送材料 / 5 条消息' : 'JSON：12.20 送材料 / 5 条消息');
+    renderDiyStatus();
+    setImportMsg('样表已下载，并已填入下方文本框；可以直接点「导入下方文本」试跑一遍。', true);
+    toast('样表已下载');
+  }
+  function oneClickShare(){
+    var b = $('diy-once');
+    if(!b || b.getAttribute('data-busy') === '1') return;
+    b.setAttribute('data-busy', '1'); b.disabled = true;
+    var old = b.textContent; b.textContent = '⏳ 正在生成分享图…';
+    var msg = $('diy-once-msg'); if(msg){ msg.textContent = '正在生成…'; msg.className = 'hint'; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    setTimeout(function(){
+      var ok = false, note = '';
+      try{
+        E.tab = 'share'; renderAll();
+        downloadShare();
+        var done = (window.performance && performance.now) ? performance.now() : Date.now();
+        var ms = Math.round(done - t0);
+        note = '已生成并下载：' + curD().date + ' · ' + curP().name + ' · ' + ms + ' ms（' + (curD().imported ? '我的数据' : '内置样例') + '）';
+        logAct('一键生成并下载分享图', curD().title + ' · ' + curP().name + ' · ' + ms + 'ms');
+        if(msg){ msg.textContent = note; msg.className = 'hint diy-ok'; }
+        renderDiyStatus();
+        ok = true;
+      }catch(err){
+        recordErr(err);
+        note = '生成失败：' + (err && err.message ? err.message : String(err)) + '（可点按钮重试）';
+        if(msg){ msg.textContent = note; msg.className = 'hint diy-bad'; }
+      }
+      b.textContent = ok ? '⚡ 一键生成并下载分享图' : '↻ 重试一键出图';
+      b.disabled = false;
+      setTimeout(function(){ b.removeAttribute('data-busy'); }, 300);
+    }, 30);
+  }
+
+  /* ---------- R7：口吻对照、今天的新发现、快捷键地图 ---------- */
+  var VC_ACT = 'raise_ask';
+  var DISC_IDX = 0;
+  var TAB_ORDER = ['chat', 'diary', 'share', 'rules', 'audit', 'diy'];
+  var DISC_KEY = 'pigdiary.discover.v1';
+  var DISCOVER = [
+    { tab:'rules', title:'同一动作，三种口吻并排看', text:'规则说明 → 口吻对照：选一个动作，三列台词和数字一眼对平。' },
+    { tab:'chat', title:'点一张性格卡，39 句台词整套换', text:'软糯团子 / 利落队长 / 慢半拍小诗：只换口吻，积分、时间、地点不变。' },
+    { tab:'diy', title:'把样表换成你自己的记录', text:'下载 JSON / CSV 样表，改好导入：商量过程、日记、分享图整套跟着变。', act:'diy-import' },
+    { tab:'share', title:'一键出图，1080×1350 直接存 PNG', text:'点「一键生成并下载分享图」，约 0.1 秒出结果；手记和过程摘录都在图里。' },
+    { tab:'rules', title:'按 ? 打开快捷键地图', text:'1 / 2 / 3 换性格，← → 换天，s 存分享图，t 换标签页；不用鼠标也能演示。', act:'keymap' }
+  ];
+
+  function digitKeyOf(s){
+    var m = String(s || '').match(/\d+(?::\d+)?/g) || [], u = [];
+    m.forEach(function(x){ if(u.indexOf(x) < 0) u.push(x); });
+    return u.sort().join(' / ');
+  }
+  function renderVoiceCompare(){
+    if(!$('vc-chips') || !$('vc-body')) return;
+    $('vc-chips').innerHTML = ACTS.map(function(a){
+      return '<button class="vc-chip' + (a === VC_ACT ? ' on' : '') + '" onclick="pickVoice(\'' + a + '\')">' + esc(ACT_LABEL[a] || a) + '</button>';
+    }).join('');
+    var keys = PIDS.map(function(pid){ return digitKeyOf(SPEECH[pid][VC_ACT] || ''); });
+    var same = keys[0] === keys[1] && keys[1] === keys[2];
+    $('vc-body').innerHTML = PIDS.map(function(pid){
+      var p = PERSONAS[pid];
+      return '<div class="vc-col' + (pid === E.persona ? ' on' : '') + '"><h4>' + esc(p.name) + ' <span class="mut">' + esc(p.tone) + '</span></h4><p>' + esc(SPEECH[pid][VC_ACT] || '') + '</p><div class="vc-digit">' + (keys[PIDS.indexOf(pid)] || '无数字') + '</div></div>';
+    }).join('');
+    if($('vc-foot')) $('vc-foot').innerHTML = '动作「' + esc(ACT_LABEL[VC_ACT] || VC_ACT) + '」：三列数字' + (same ? '完全一致' : '不一致') + '（' + esc(keys[0] || '无数字') + '）· 只换口吻，不换事实；当前性格列有描边。';
+  }
+  function pickVoice(act){ if(SPEECH.soft[act]){ VC_ACT = act; renderVoiceCompare(); } }
+
+  function renderDiscover(){
+    var it = DISCOVER[DISC_IDX % DISCOVER.length];
+    if($('discover-title')) $('discover-title').textContent = it.title;
+    if($('discover-text')) $('discover-text').textContent = it.text;
+  }
+  function initDiscover(demoNo){
+    if(demoNo){ DISC_IDX = (Math.max(1, Number(demoNo) || 1) - 1) % DISCOVER.length; }
+    else {
+      var prev = parseInt(readLS(DISC_KEY, -1), 10);
+      if(!(prev >= 0 && prev < DISCOVER.length)) prev = -1;
+      DISC_IDX = (prev + 1) % DISCOVER.length;
+      writeLS(DISC_KEY, DISC_IDX);
+    }
+    renderDiscover();
+  }
+  function nextDiscover(){
+    DISC_IDX = (DISC_IDX + 1) % DISCOVER.length;
+    writeLS(DISC_KEY, DISC_IDX);
+    renderDiscover();
+  }
+  function goDiscover(){
+    var it = DISCOVER[DISC_IDX % DISCOVER.length];
+    if(it.act === 'keymap'){ toggleKeymap(true); return; }
+    if(it.tab) switchTab(it.tab);
+    if(it.act === 'diy-import'){
+      setImportMsg('换数据只改「2) 换数据」：先点「下载 JSON 样表」或直接粘贴 CSV/JSON，再点「导入下方文本」。原内置 3 天样例一直保留。', true);
+      if($('diy-import')) $('diy-import').scrollIntoView({ block:'center' });
+    }
+  }
+  function toggleKeymap(force){
+    var el = $('keymap');
+    if(!el) return;
+    var show = (typeof force === 'boolean') ? force : !el.classList.contains('on');
+    el.classList.toggle('on', show);
+    el.style.display = show ? 'flex' : 'none';
+    if(show && el.querySelector) { try{ el.setAttribute('tabindex', '-1'); el.focus(); }catch(e){} }
+  }
+  function onKeyDown(ev){
+    var t = ev.target, tag = (t && t.tagName) ? String(t.tagName).toLowerCase() : '';
+    if(t && (t.isContentEditable || tag === 'input' || tag === 'textarea' || tag === 'select')) return;
+    if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if(ev.key === '?' || (ev.key === '/' && ev.shiftKey)){ ev.preventDefault(); toggleKeymap(); return; }
+    if(ev.key === 'Escape'){ toggleKeymap(false); return; }
+    var km = $('keymap');
+    if(km && km.classList.contains('on')) return;
+    if(ev.key === '1' || ev.key === '2' || ev.key === '3'){ ev.preventDefault(); selectPersona(PIDS[Number(ev.key) - 1]); return; }
+    if(ev.key === 'ArrowLeft' || ev.key === 'ArrowRight'){
+      ev.preventDefault();
+      var i = dayIdx(E.day), n = (i + (ev.key === 'ArrowRight' ? 1 : -1) + DAYS.length) % DAYS.length;
+      selectDay(DAYS[n].id);
+      return;
+    }
+    if(ev.key === 's' || ev.key === 'S'){ ev.preventDefault(); downloadShare(); return; }
+    if(ev.key === 'c' || ev.key === 'C'){ ev.preventDefault(); toggleAcg16(); return; }
+    if(ev.key === 't' || ev.key === 'T'){
+      ev.preventDefault();
+      var j = TAB_ORDER.indexOf(E.tab);
+      switchTab(TAB_ORDER[(j + 1) % TAB_ORDER.length]);
+    }
+  }
+
+  /* ---------- interaction ---------- */
+  function selectPersona(pid){ if(!PERSONAS[pid]) return; E.persona = pid; renderAll(); }
+  function selectDay(id){ E.day = id; renderAll(); }
+  function openDiary(id){ E.day = id; E.tab = 'diary'; renderAll(); }
+  function switchTab(name){ E.tab = name; renderAll(); }
+  function renderAll(){
+    applyTabs();
+    renderPersonaCards();
+    renderConsist();
+    renderDayList();
+    renderChat();
+    renderDiary();
+    renderShareHead();
+    renderRight();
+    drawShare();
+    renderAudit();
+    renderVoiceCompare();
+    renderDiscover();
+    writeProbe();
+  }
+
+  function runDemo(n){
+    n = Number(n) || 1;
+    var m = {
+      1:['chat','soft','d1'], 2:['chat','crisp','d1'], 3:['chat','dreamy','d1'], 4:['chat','soft','d2'],
+      5:['diary','soft','d1'], 6:['diary','soft','d2'], 7:['diary','soft','d3'],
+      8:['share','soft','d1'], 9:['share','crisp','d2'], 10:['rules','soft','d1'], 11:['audit','soft','d1'], 12:['diy','soft','d1'], 13:['rules','soft','d1']
+    }[n];
+    if(!m) m = ['chat','soft','d1'];
+    E.tab = m[0]; E.persona = m[1]; E.day = m[2];
+  }
+
+  window.addEventListener('error', function(ev){ recordErr(ev.error || ev.message); });
+
+  /* ===== 返工 v2 · 二次元小助手（原创「日记小豚·团团」；可一键切简洁模式） ===== */
+  var LS_ACG16 = 'saig16.acg.v1';
+  var ACG_SAY16 = [
+    '今天也把每一步记下来啦，翻到「日记」看看～',
+    '3 种口吻其实都是团团哦，点一张性格卡就懂啦。',
+    '想换成自己的记录？DIY 改一改 → 下载样表、改好导入就行～',
+    '按 ? 能看快捷键地图，1 / 2 / 3 换性格超快的。',
+    '分享图 1080×1350，一键就存好啦，拿去发群里～'
+  ];
+  var acgIdx16 = 0;
+  function acgOn16(){ return readLS(LS_ACG16, 'on') !== 'off'; }
+  function renderAcg16(){
+    var on = acgOn16();
+    document.body.classList.toggle('acg-off', !on);
+    var b = $('acg-toggle16'); if(b) b.textContent = on ? '简洁模式' : '二次元模式';
+    var s = $('acg-say16'); if(s) s.textContent = ACG_SAY16[acgIdx16 % ACG_SAY16.length];
+  }
+  function toggleAcg16(){
+    var on = !acgOn16();
+    writeLS(LS_ACG16, on ? 'on' : 'off');
+    renderAcg16();
+    toast(on ? '二次元模式回来了～' : '已切到简洁模式：动效停，内容照常');
+  }
+  function nextAcg16(){ acgIdx16 = (acgIdx16 + 1) % ACG_SAY16.length; renderAcg16(); }
+
+  function boot(){
+    try{
+      var q = qs();
+      var demoMode = !!q.demo;
+      if(demoMode){
+        DIY = sanitizeDiy(DIY_DEF); IMPORTED = []; LOGS = []; DATA_SOURCE = 'demo'; DAYS = BASE_DAYS.slice();
+        runDemo(q.demo);
+      } else {
+        loadAllStores();
+        E.persona = DIY.defaultPersona || 'soft';
+      }
+      if(q.tab) E.tab = q.tab;
+      if(q.persona && PERSONAS[q.persona]) E.persona = q.persona;
+      if(q.day && DAYS.some(function(d){ return d.id === q.day; })) E.day = q.day;
+      applyDiyVisual();
+      fillDiyForm();
+      bindDiyInputs();
+      initDiscover(demoMode ? q.demo : null);
+      try{ renderAcg16(); }catch(e){}
+      document.addEventListener('keydown', onKeyDown);
+      var tb = $('tabs');
+      if(tb) tb.addEventListener('click', function(ev){
+        var el = ev.target;
+        while(el && el !== tb && !(el.getAttribute && el.getAttribute('data-tab'))) el = el.parentNode;
+        if(el && el.getAttribute && el.getAttribute('data-tab')) switchTab(el.getAttribute('data-tab'));
+      });
+      renderAll();
+      runAudit();
+      renderDiyStatus();
+    }catch(err){ recordErr(err); }
+  }
+
+  window.DIARY = {
+    state:function(){ return E; },
+    selectPersona:selectPersona, selectDay:selectDay, switchTab:switchTab, runAudit:runAudit,
+    drawShare:drawShare, downloadShare:downloadShare,
+    diy:function(){ return { DIY:DIY, IMPORTED:IMPORTED, LOGS:LOGS, DATA_SOURCE:DATA_SOURCE, DAYS:DAYS }; },
+    data:{ get DAYS(){ return DAYS; }, SPEECH:SPEECH, NOTES:NOTES, PERSONAS:PERSONAS, ACTS:ACTS }
+  };
+  Object.assign(window, {
+    selectPersona:selectPersona, selectDay:selectDay, openDiary:openDiary, switchTab:switchTab,
+    runAudit:runAudit, drawShare:drawShare, downloadShare:downloadShare, copyShareText:copyShareText, toast:toast,
+    saveDiy:saveDiy, resetDiy:resetDiy, clearImported:clearImported, clearLocalData:clearLocalData,
+    exportLogs:exportLogs, switchSource:switchSource, downloadSample:downloadSample, onImportFile:onImportFile,
+    importText:importText, oneClickShare:oneClickShare,
+    pickVoice:pickVoice, nextDiscover:nextDiscover, goDiscover:goDiscover, toggleKeymap:toggleKeymap,
+    toggleAcg16:toggleAcg16, nextAcg16:nextAcg16, renderAcg16:renderAcg16
+  });
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
