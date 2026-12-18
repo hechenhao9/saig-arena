@@ -89,6 +89,47 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
 .aitem i{font-style:normal;color:#9b866e;font-size:11px;display:block;line-height:1.5}
 .aico{flex:0 0 18px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#e3f1e3;color:#2c6d3f;margin-top:2px}
 .aitem.bad .aico{background:#fbe0d9;color:#b13a22}
+
+:root{--accent:#d9622b}
+.btn.primary{background:var(--accent);border-color:var(--accent)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.rq-id,.rd-h,.pc-score{color:var(--accent)}
+.bar i{background:var(--accent)}
+.diy-sec{border-top:1px dashed #ecdcc2;padding:8px 0 4px;font-size:12px}
+.diy-sec>b{display:block;font-size:12.5px;margin-bottom:4px}
+.diy-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:4px}
+.diy-f{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.diy-f label{font-size:11px;color:#8a6a4d;font-weight:700}
+.diy-f input,.diy-f select,.diy-f textarea{border:1px solid #e6d5bb;border-radius:8px;padding:5px 7px;font:inherit;font-size:12px;background:#fffdf8;color:#3a2a1a;width:100%}
+.diy-row{display:flex;align-items:center;gap:6px}
+.diy-row input[type=color]{padding:0;height:30px;width:52px}
+.diy-msg{font-size:12px;background:#eef7ee;border:1px solid #cfe6cf;color:#245c33;border-radius:8px;padding:6px 8px;margin:5px 0;line-height:1.55}
+.diy-msg.bad{background:#fff1ec;border-color:#f3c8b8;color:#8a3a1c}
+.diy-msg:empty{display:none}
+.diy-log{margin-top:6px;font-size:11px;color:#7a6550;background:#faf4e8;border-radius:8px;padding:5px 8px;max-height:170px;overflow:auto;line-height:1.65}
+.disc{display:flex;align-items:center;gap:8px;background:#fff8ec;border-bottom:1px solid #f0dcbf;padding:5px 16px;font-size:12px;color:#6b4a2a;cursor:pointer;line-height:1.5}
+.disc:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.disc b{flex:none;color:#c9561f;white-space:nowrap}
+.disc .dt{flex:1;min-width:0}
+.disc .dn{flex:none;font-size:11px;color:#9a7a5a;white-space:nowrap}
+.disc .nw{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;line-height:15px;font-style:normal;vertical-align:1px}
+.tab .nw{background:var(--accent);color:#fff;border-radius:999px;font-size:9px;padding:0 4px;margin-left:3px;font-style:normal;vertical-align:1px}
+.hbtn{border:1px solid #e6d5bb;background:#fffdf8;border-radius:999px;font:inherit;font-size:11px;color:#8a6a4d;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{border-color:var(--accent);color:#c9561f}
+.pill.stat{background:#f3f7ee;border-color:#cfe0c0;color:#4a6b2f}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(40,25,10,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fffdf8;border:1px solid #ecd9bd;border-radius:14px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:16px 18px;box-shadow:0 18px 50px rgba(80,45,10,.28)}
+.modal h3{margin:0 0 6px;font-size:13px}
+.modal h3 .mut{font-weight:400;font-size:11px;color:#a08a70}
+.modal table{width:100%;border-collapse:collapse;font-size:12px}
+.modal td{padding:4px 6px;border-bottom:1px dashed #ecd9bd;vertical-align:top;color:#4a3622}
+.modal .kbd{display:inline-block;border:1px solid #dcc6a6;border-bottom-width:2px;border-radius:5px;background:#fff;padding:0 5px;font:600 11px/18px ui-monospace,Consolas,monospace;color:#5a4228}
+.modal .feat div{font-size:12px;color:#4a3622}
+.modal .feat b{color:#c9561f}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#3a2a1a;color:#fff;font-size:12px;padding:7px 14px;border-radius:999px;opacity:0;transition:all .18s;pointer-events:none;z-index:60;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.diy-grid{grid-template-columns:1fr}.disc{padding:4px 10px;font-size:11px}.disc .dn{display:none}}
 @media (max-width:1200px){
   .topbar{height:auto;flex-wrap:wrap;padding:8px 12px}
   .brand .bs{display:none}
@@ -99,6 +140,22 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   .col,.main{overflow:visible}
   .pane{overflow:visible}
 }
+
+/* ---------- 二次元元素（原创角色，可一键切简洁模式） ---------- */
+.acg-bar{display:flex;align-items:center;gap:10px;padding:6px 14px;background:linear-gradient(90deg,#ffe9f2,#eef6ff 55%,#fff8ec);border-bottom:1px solid #f2d6e4;font-size:12px;color:#5a3d55;line-height:1.45}
+.acg-bar .acg-fig{width:40px;height:40px;flex:0 0 40px;animation:acgBob 2.8s ease-in-out infinite;cursor:pointer}
+.acg-bar .acg-txt{flex:1;min-width:0}
+.acg-bar .acg-name{font-weight:800;color:#c2417a;margin-right:6px}
+.acg-bar .acg-btn{border:1px solid #e6b8d0;background:#fff;border-radius:999px;font:inherit;font-size:11px;color:#a13268;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.acg-bar .acg-btn:hover{background:#fff0f6}
+.acg-badge{display:inline-flex;align-items:center;gap:4px;border:1px dashed #e08fb6;background:#fff3f8;color:#b23471;border-radius:999px;font-size:10.5px;padding:1px 8px;font-weight:700;white-space:nowrap;vertical-align:1px}
+@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+body.acg-off .acg-fig,body.acg-off [data-acg-anim]{animation:none !important}
+body.acg-off .acg-bar{background:#f6f3ee;border-bottom-color:#e6ddcf;color:#6b6154}
+body.acg-off .acg-bar .acg-name{color:#8a7a68}
+body.acg-off{--acg-spark:none}
+@media (prefers-reduced-motion: reduce){.acg-fig{animation:none !important}}
+@media(max-width:640px){.acg-bar{padding:5px 10px;font-size:11px}.acg-bar .acg-fig{width:34px;height:34px;flex-basis:34px}}
 </style>
 </head>
 <body>
@@ -111,12 +168,17 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     </div>
   </div>
   <div class="pillrow">
-    <span class="pill">演示数据 · 24 位虚构同学</span>
-    <span class="pill">可派单 17 位（#14 信用分）</span>
-    <span class="pill ok">每轮最多 3 个豚豚</span>
+    <span class="pill" id="pill-data">演示数据 · 24 位虚构同学</span>
+    <span class="pill" id="pill-avail">可派单 17 位（#14 信用分）</span>
+    <span class="pill ok" id="pill-round">每轮最多 3 个豚豚</span>
     <span class="pill">虚拟积分 PIG · 沙盒</span>
+    <button class="hbtn" id="help-btn" onclick="toggleHelp()" title="打开快捷键与功能地图（按 ?）">？快捷键 <b class="nw" style="background:var(--accent);color:#fff;border-radius:999px;font-size:9px;padding:0 4px;font-style:normal">新</b></button>
+    <button class="hbtn" id="undo-btn" onclick="undoLast()" title="撤销上一步（Ctrl+Z）">↶ 撤销</button>
+    <span class="pill stat" id="pill-stat" title="只记在这台电脑的浏览器里，不上传">本地使用 0 次 · 连续 0 天</span>
   </div>
 </header>
+<div class="disc" id="discover" role="button" tabindex="0" onclick="nextDiscover()" title="点一下换一条新发现 · 按 ? 看全部"></div>
+<div class="acg-bar" id="acg-bar" aria-label="二次元小助手团团"><svg class="acg-fig" id="acg-fig" onclick="nextAcg()" title="点我换一句台词" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="agPig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9ec"/><stop offset="1" stop-color="#ffb0d0"/></linearGradient></defs><ellipse cx="32" cy="59" rx="17" ry="3.4" fill="#f3c7dd" opacity=".7"/><path d="M16 20 Q10 12 14 8 Q20 6 24 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><path d="M48 20 Q54 12 50 8 Q44 6 40 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><circle cx="32" cy="32" r="20" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.8"/><path d="M27 13 Q30 7 34 13 Q32 15 27 13 Z" fill="#ff8ab8"/><path d="M12 30 Q12 14 32 13 Q52 14 52 30" fill="none" stroke="#7d9bff" stroke-width="3" stroke-linecap="round"/><rect x="8" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><rect x="49" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><ellipse cx="24" cy="31" rx="3.2" ry="4" fill="#3b2036"/><ellipse cx="40" cy="31" rx="3.2" ry="4" fill="#3b2036"/><circle cx="25.2" cy="29.6" r="1.1" fill="#fff"/><circle cx="41.2" cy="29.6" r="1.1" fill="#fff"/><ellipse cx="17.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="46.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="32" cy="39" rx="7" ry="5.2" fill="#fff1f7" stroke="#c2618f" stroke-width="1.4"/><ellipse cx="29.6" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><ellipse cx="34.4" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><path d="M29 46 Q32 49 35 46" fill="none" stroke="#c2618f" stroke-width="1.6" stroke-linecap="round"/><path d="M54 9 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6 -3.4 -3.4 -1.6 3.4 -1.6z" fill="#ffd45e"/></svg><div class="acg-txt"><span class="acg-name">豚豚·团团</span><span id="acg-say"></span></div><button class="acg-btn" id="acg-toggle" onclick="toggleAcg()" title="一键切到简洁模式，关掉动效与台词">简洁模式</button></div>
 
 <div class="layout">
   <aside class="col">
@@ -132,7 +194,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     <div class="card">
       <h3>排序四因子 <span class="mut">权重合计 100</span></h3>
       <div id="w-brief"></div>
-      <div class="hint" style="margin-top:4px">排序高的先问；每次最多问 3 个豚豚，都婉拒就下一轮从没问过的人里再取 3 个。</div>
+      <div class="hint" id="w-hint" style="margin-top:4px">排序高的先问；每次最多问 3 个豚豚，都婉拒就下一轮从没问过的人里再取 3 个。</div>
     </div>
     <div class="card grow">
       <h3>求助列表 <span class="mut" id="req-sum"></span></h3>
@@ -147,6 +209,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
       <button class="tab" data-tab="rows">10 条复盘 <i>10</i></button>
       <button class="tab" data-tab="rules">规则说明</button>
       <button class="tab" data-tab="audit">审计自检 <i>10</i></button>
+      <button class="tab" data-tab="diy">DIY 设置 <i>可改</i><b class="nw">新</b></button>
     </div>
     <div class="pane on" id="pane-dispatch">
       <div class="card" id="d-req"></div>
@@ -167,6 +230,9 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     <div class="pane" id="pane-audit">
       <div class="card grow" id="audit-body"></div>
     </div>
+    <div class="pane" id="pane-diy">
+      <div class="card grow" id="diy-body"></div>
+    </div>
   </section>
 
   <aside class="col">
@@ -177,6 +243,10 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   </aside>
 </div>
 
+<div class="modal" id="help-modal" role="dialog" aria-modal="true" aria-label="快捷键与功能地图" onclick="if(event.target===this) toggleHelp(false)">
+  <div class="box" id="help-box"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <pre id="state-probe" style="display:none"></pre>
 <pre id="js-errors" style="display:none"></pre>
 
@@ -843,6 +913,12 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     PL = pj.people; BLDG = pj.buildings;
     RQ = JSON.parse($('data-requests').textContent).requests;
     CFG = JSON.parse($('data-config').textContent);
+    var sv=readSave(); var dt=sv&&sv.data;
+    if(dt){
+      if(dt.people && dt.people.length){ PL=dt.people; }
+      if(dt.requests && dt.requests.length){ RQ=dt.requests; }
+      if(dt.buildings && typeof dt.buildings==='object'){ BLDG=dt.buildings; }
+    }
   }
   function toMin(s){ var a=String(s).split(':'); return (+a[0])*60+(+a[1]); }
   function freeCover(p,r){
@@ -924,7 +1000,8 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     return {rows:rs.length, accepted:acc, avg: acc? sum/acc : 0, maxR:maxR, maxPer:maxPer};
   }
   function simAll(){ var rs=RQ.map(function(r){ return runToEnd(mkReq(r)); }); return {rows:rs, st:statsOf(rs)}; }
-  function curStats(){ return statsOf(E.reqs.filter(function(r){ return r.id.indexOf('r_')===0; })); }
+  function isBaseId(id){ for(var k=0;k<RQ.length;k++) if(RQ[k].id===id) return true; return false; }
+  function curStats(){ return statsOf(E.reqs.filter(function(r){ return isBaseId(r.id); })); }
 
   /* ---------- 现场解析 ---------- */
   var PICKUP = {'带饭':['食堂（1 号楼旁）',60],'买水':['校内超市（3 号楼旁）',240],'取快递':['菜鸟驿站（2 号楼旁）',100],'打印':['图书馆打印店',400],'奶茶':['南门奶茶店',800],'充电宝':['校内超市（3 号楼旁）',240],'早餐':['早餐铺（1 号楼旁）',60],'借书':['图书馆前台',400],'水果':['水果店（南门）',800],'咖啡':['咖啡店（教学楼）',400]};
@@ -951,6 +1028,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     var el=$('ask-text'); var t=(el.value||'').trim();
     if(!t){ $('ask-hint').textContent='先写一句求助（例：帮带一杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 积分）。'; el.focus(); return; }
     var p=parseAsk(t);
+    snap('现场发求助');
     var id='x_'+('0'+(++E.xseq)).slice(-2);
     var rr=mkReq({id:id,text:p.text,item:p.item,pickup:p.pickup,pk:p.pk,to:p.to,deadline:p.deadline,fee:p.fee});
     E.reqs.push(rr); E.cur=id; E.sel=null; E.tab='dispatch';
@@ -958,7 +1036,8 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     for(var k in p.guess){ if(p.guess[k]) g.push(names[k]); }
     $('ask-hint').textContent='已拆解：'+p.item+' · 送到 '+p.to+' 号楼 · '+p.deadline+' 前 · 跑腿费 '+p.fee+' 积分'+(g.length?('（'+g.join('、')+' 用了默认值）'):'');
     el.value='';
-    applyTabs(); renderAll();
+    logAct('现场发求助：'+p.item+' → '+p.to+' 号楼 '+p.deadline+' · 跑腿费 '+p.fee+' 积分');
+    applyTabs(); renderAll(); toast('已拆解并新建 '+id+'：'+p.item+' → '+p.to+' 号楼');
   }
 
   /* ---------- 渲染：左栏 ---------- */
@@ -969,7 +1048,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
       return '<div class="frow"><b>'+x[0]+'</b><span class="bar"><i style="width:'+Math.round(x[1]/40*100)+'%"></i></span><span class="fv">'+x[1]+'</span></div><div class="fnote" style="margin-left:0">'+x[2]+'</div>';
     }).join('');
     var st=curStats();
-    $('req-sum').textContent = st.accepted+' / 10 已接';
+    $('req-sum').textContent = st.accepted+' / '+st.rows+' 已接';
     var h='';
     E.reqs.forEach(function(r){
       var stx=stOf(r);
@@ -980,7 +1059,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   function stOf(r){
     if(r.status==='accepted'){ var n=(pById(r.acceptedBy)||{}).name||''; return {t:'已接单 · '+n+'（第 '+r.acceptRound+' 轮）', c:'ok', short:'✓'+n}; }
     if(r.status==='waiting') return {t:'第 '+r.round+' 轮都婉拒 · 待扩大', c:'bad', short:'待扩大'};
-    if(r.status==='exhausted') return {t:'17 位问完，没人接', c:'bad', short:'无人接'};
+    if(r.status==='exhausted') return {t:visible().length+' 位问完，没人接', c:'bad', short:'无人接'};
     return {t:'未派单', c:'gray', short:'未派'};
   }
 
@@ -995,19 +1074,19 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     h+='<div class="hint">排序高的先问：每次只问不超过 '+CFG.maxPerRound+' 位；都婉拒 → 下一轮从没问过的人里再取 '+CFG.maxPerRound+' 位（扩大一圈），绝不群发。</div>';
     h+='<div class="chips" style="margin-top:6px">';
     if(r.status==='open'||r.status==='waiting'){
-      h+='<button class="btn primary" onclick="askRound()">'+(r.status==='open'?'发第 1 轮 · 问不超过 3 个豚豚':'下一轮 · 扩大（再问 3 个）')+'</button>';
+      h+='<button class="btn primary" onclick="askRound()">'+(r.status==='open'?('发第 1 轮 · 问不超过 '+CFG.maxPerRound+' 个豚豚'):('下一轮 · 扩大（再问 '+CFG.maxPerRound+' 个）'))+'</button>';
       h+='<button class="btn" onclick="runCur()">▶ 一键跑完这单</button>';
     } else if(r.status==='accepted'){
       h+='<span class="tag ok">已接单 · '+esc((pById(r.acceptedBy)||{}).name)+' · 第 '+r.acceptRound+' 轮</span>';
       h+='<button class="btn" onclick="nextReq()">换下一单 →</button>';
     } else {
-      h+='<span class="tag bad">17 位问完，没人接</span>';
+      h+='<span class="tag bad">'+visible().length+' 位问完，没人接</span>';
     }
     if(r.round>0) h+='<button class="btn" onclick="resetCur()">⟲ 重置本单</button>';
     h+='</div>';
     $('d-ctrl').innerHTML=h;
     var lg='<h3>轮次记录 <span class="mut">'+(r.round?('已问 '+r.asked.length+' 人 · '+r.round+' 轮'):'还没发过')+'</span></h3>';
-    if(!r.log.length) lg+='<div class="hint">还没人收到求助。点「发第 1 轮」——只问排在最前面的 3 位豚豚，不会群发。</div>';
+    if(!r.log.length) lg+='<div class="hint">还没人收到求助。点「发第 1 轮」——只问排在最前面的 '+CFG.maxPerRound+' 位豚豚，不会群发。</div>';
     r.log.forEach(function(L){
       var win = L.winner ? ('已有人接单：'+(pById(L.winner)||{}).name) : '都婉拒，可扩大一轮';
       lg+='<div class="rd"><div class="rd-h">第 '+L.round+' 轮 · 问了 '+L.size+' 人 · '+esc(win)+'</div>';
@@ -1055,15 +1134,15 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   /* ---------- 渲染：10 条复盘 tab ---------- */
   function renderRows(){
     var st=curStats();
-    var h='<div class="oh"><b>10 条求助：'+(st.accepted?(st.avg.toFixed(2)+' 轮'):'未全量跑')+'平均有人接</b>'
-      +'<span class="tag '+(st.accepted===10?'ok':'gray')+'">'+st.accepted+' / 10 已接</span>'
+    var h='<div class="oh"><b>'+RQ.length+' 条求助：'+(st.accepted?(st.avg.toFixed(2)+' 轮'):'未全量跑')+'平均有人接</b>'
+      +'<span class="tag '+(st.accepted===RQ.length?'ok':'gray')+'">'+st.accepted+' / '+RQ.length+' 已接</span>'
       +'<span class="tag gray">最大一轮 '+st.maxPer+' 人（上限 '+CFG.maxPerRound+'）</span>'
       +'<span class="tag gray">最慢 '+st.maxR+' 轮</span>'
-      +'<button class="btn primary" onclick="runAll()">▶ 一键跑 10 条</button>'
-      +'<button class="btn" onclick="resetAll()">⟲ 重置 10 条</button></div>'
-      +'<div class="hint">口径：轮次从第 1 批 3 人开始数，到有人接单为止；平均轮次 = 各单轮次之和 ÷ 已接单数。点任意一行跳到那一单的派单现场。</div>';
+      +'<button class="btn primary" onclick="runAll()">▶ 一键跑 '+RQ.length+' 条</button>'
+      +'<button class="btn" onclick="resetAll()">⟲ 重置 '+RQ.length+' 条</button></div>'
+      +'<div class="hint">口径：轮次从第 1 批 '+CFG.maxPerRound+' 人开始数，到有人接单为止；平均轮次 = 各单轮次之和 ÷ 已接单数。点任意一行跳到那一单的派单现场。</div>';
     $('rows-head').innerHTML=h;
-    var rows=E.reqs.filter(function(r){ return r.id.indexOf('r_')===0; });
+    var rows=E.reqs.filter(function(r){ return isBaseId(r.id); });
     var t='<table class="tbl"><thead><tr><th>求助</th><th>拆解</th><th>每轮人数</th><th>轮次</th><th>接单豚豚</th><th>状态</th></tr></thead><tbody>';
     rows.forEach(function(r){
       var stx=stOf(r);
@@ -1083,17 +1162,25 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   /* ---------- 渲染：规则说明 tab ---------- */
   function renderRules(){
     var W=CFG.weights;
+    var vis=visible(); var fl=PL.filter(function(p){return p.flagged;});
+    var isDemo=(PL.length===24 && RQ.length===10 && vis.length===17);
     var h='<h3>信用之外，这次看的是「这单该问谁」 <span class="mut">pig-match-v1 · 公开规则，一页</span></h3>';
     h+='<div class="rf-formula">总分 = '+W.dist+' × 距离分 + '+W.free+' × 空闲分 + '+W.willing+' × 意愿分 + '+W.credit+' × 信用分（四项相加 = 100 分，高者先问）</div>';
     h+='<div class="hint">所有分数都从同一份公开参数（data/config.json）算出来；页面上每一行的 4 个分项相加都等于总分。</div>';
     h+='<div class="rf-ul"><b>① 距离分（0–'+W.dist+'）</b> = '+W.dist+' × (1 − 路线米数 ÷ '+CFG.distSpan+')，下限 0。路线 = 跑腿同学楼栋 → 取货点 → 送达楼栋；楼栋坐标：1 号楼 0m、2 号楼 120m、3 号楼 220m、4 号楼 320m、5 号楼 440m、6 号楼 520m、7 号楼 640m、8 号楼 760m。</div>';
     h+='<div class="rf-ul"><b>② 空闲分（0–'+W.free+'）</b> = '+W.free+' × 覆盖比：从 '+CFG.now+' 到截止时间，跑腿同学「有空」的时段占多少。覆盖比不到 1（有课时段撞上）的人不会接这单。</div>';
     h+='<div class="rf-ul"><b>③ 意愿分（0–'+W.willing+'）</b> = '+W.willing+' × w；w = '+CFG.w.base+' 基础 + '+CFG.w.pref+' 常接这类单 + 跑腿费档（≥8 加 '+CFG.w.fee8+' / ≥6 加 '+CFG.w.fee6+' / ≥5 加 '+CFG.w.fee5+'）+ 今日负载（没接加 '+CFG.w.load0+' / 接了 1 单加 '+CFG.w.load1+'）+ 热心性格加 '+CFG.w.warm+'。w ≥ '+CFG.acceptThreshold+' 且全时段有空才会接单，否则婉拒并给出理由。</div>';
-    h+='<div class="rf-ul"><b>④ 信用分（0–'+W.credit+'）</b> = '+W.credit+' × (信用分 − 600) ÷ 200（截断 0–15）。信用分取自 #14 互评与信用规则；7 位刷分嫌疑（u01–u06、u08，信用分 630）直接不进入候选池，不会被派单。</div>';
-    h+='<div class="rf-ul"><b>轮次机制：每次最多问 '+CFG.maxPerRound+' 个豚豚。</b>按总分从高到低排队；第 1 轮只问前 3 位；3 位都婉拒 → 第 2 轮从没问过的人里再取 3 位（「扩大一圈」）；最多问完 17 位。绝不群发、不会重复问同一个人。</div>';
+    h+='<div class="rf-ul"><b>④ 信用分（0–'+W.credit+'）</b> = '+W.credit+' × (信用分 − '+CFG.creditBase+') ÷ '+CFG.creditSpan+'（截断 0–15）。'+(isDemo?'信用分取自 #14 互评与信用规则；7 位刷分嫌疑（u01–u06、u08，信用分 630）直接不进入候选池，不会被派单。':('信用分由导入数据给出；'+fl.length+' 位标记为排除（flagged）不进入候选池。'))+'</div>';
+    h+='<div class="rf-ul"><b>轮次机制：每次最多问 '+CFG.maxPerRound+' 个豚豚。</b>按总分从高到低排队；第 1 轮只问前 '+CFG.maxPerRound+' 位；'+CFG.maxPerRound+' 位都婉拒 → 第 2 轮从没问过的人里再取 '+CFG.maxPerRound+' 位（「扩大一圈」）；最多问完 '+vis.length+' 位。绝不群发、不会重复问同一个人。</div>';
     h+='<div class="rf-ul"><b>并列时：</b>先比路线米数（近者在前），再比信用分（高者在前），再比编号（小者在前）。</div>';
-    h+='<div class="rf-ex"><b>算例（r_01 · 带饭 → 3 号楼 · 12:00 前 · 6 分）：</b>郑同学 距离 '+f1(scoreOf(pById('u07'), curReq()).dS)+' + 空闲 '+f1(scoreOf(pById('u07'), curReq()).fS)+' + 意愿 '+f1(scoreOf(pById('u07'), curReq()).wS)+' + 信用 '+f1(scoreOf(pById('u07'), curReq()).cS)+' = '+f1(scoreOf(pById('u07'), curReq()).total)+'（第 1 轮第 1 位被问，接单）。</div>';
-    h+='<div class="rf-red"><b>红线：</b>24 位同学、17 条可派单信用分、10 条求助全部为虚构演示数据，不含任何真实学生信息；虚拟积分 PIG 仅演示，不接真实支付。</div>';
+    var exP=pById('u07'), exR=curReq();
+    if(exP && exR && vis.indexOf(exP)>=0){
+      var exS=scoreOf(exP, exR);
+      h+='<div class="rf-ex"><b>算例（'+esc(exR.id)+' · '+esc(exR.item)+' → '+exR.to+' 号楼 · '+esc(exR.deadline)+' 前 · '+exR.fee+' 分）：</b>'+esc(exP.name)+' 距离 '+f1(exS.dS)+' + 空闲 '+f1(exS.fS)+' + 意愿 '+f1(exS.wS)+' + 信用 '+f1(exS.cS)+' = '+f1(exS.total)+'（'+(isDemo?'第 1 轮第 1 位被问，接单':'按总分排队，轮到时被问')+'）。</div>';
+    } else {
+      h+='<div class="rf-ex"><b>算例：</b>在「候选排序」页点任意一位，右侧会逐项列出 距离/'+W.dist+'、空闲/'+W.free+'、意愿/'+W.willing+'、信用/'+W.credit+' 四个分项与合计。</div>';
+    }
+    h+='<div class="rf-red"><b>红线：</b>'+(isDemo?'24 位同学、17 条可派单信用分、10 条求助全部为虚构演示数据，不含任何真实学生信息；虚拟积分 PIG 仅演示，不接真实支付。':('当前导入的 '+PL.length+' 位同学 / '+vis.length+' 位可派 / '+RQ.length+' 条求助只保存在本机浏览器、不上传；不含真实学生信息由导入方负责确认。'))+'</div>';
     $('rules-body').innerHTML=h;
   }
 
@@ -1106,7 +1193,8 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     $('right-req').innerHTML='<h3>当前求助 <span class="mut">'+esc(r.id)+'</span></h3>'
       +'<div class="oh"><span class="tag gray">'+esc(r.item)+'</span><span class="tag '+stx.c+'">'+esc(stx.t)+'</span></div>'
       +'<div style="font-size:12.5px;font-weight:700;margin-top:5px;line-height:1.5">'+esc(r.text)+'</div>'
-      +'<div class="chips" style="margin-top:6px"><span class="chip">送到 '+r.to+' 号楼</span><span class="chip">截止 '+esc(r.deadline)+'</span><span class="chip">跑腿费 '+r.fee+' 积分</span></div>';
+      +'<div class="chips" style="margin-top:6px"><span class="chip">送到 '+r.to+' 号楼</span><span class="chip">截止 '+esc(r.deadline)+'</span><span class="chip">跑腿费 '+r.fee+' 积分</span></div>'
+      +'<div class="chips" style="margin-top:6px"><button class="btn" id="copy-card" onclick="copyCard()">📋 复制派单卡</button></div>';
     // person
     var rk=rankList(r);
     var pi=-1;
@@ -1114,7 +1202,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     if(pi<0) pi=0;
     var x=rk[pi], p=x.p, s=x.s;
     var match=p.prefs.indexOf(r.item)>=0;
-    var h='<h3>选中豚豚 · 排序理由 <span class="mut">第 '+(pi+1)+' 名 / 17</span></h3>';
+    var h='<h3>选中豚豚 · 排序理由 <span class="mut">第 '+(pi+1)+' 名 / '+visible().length+'</span></h3>';
     h+='<div class="pc-head"><span class="av big">'+esc(p.name.charAt(0))+'</span><div><div class="pc-name">'+esc(p.name)+'<span class="pc-bldg">'+p.b+' 号楼</span></div><div class="pc-sub">'+esc(p.persona)+' · 今日已接 '+p.load+' 单</div></div><div class="pc-score">'+f1(s.total)+'<span>总分 / 100</span></div></div>';
     h+='<div class="pc-badges"><span class="tag gray">常接：'+esc(p.prefs.join('、'))+'</span><span class="tag ok">信用分 '+p.credit+'</span><span class="tag '+(s.accept?'ok':'bad')+'">'+(s.accept?'这单会接':'这单不会接')+'</span></div>';
     h+='<div style="margin-top:6px">';
@@ -1127,7 +1215,7 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     $('right-person').innerHTML=h;
     // round asked
     var h2='<h3>本轮问了谁 <span class="mut">'+(r.round?('第 '+r.round+' 轮'):'还没发')+'</span></h3>';
-    if(!r.round) h2+='<div class="hint">还没发。点「发第 1 轮」，只问排序最前的 3 位。</div>';
+    if(!r.round) h2+='<div class="hint">还没发。点「发第 1 轮」，只问排序最前的 '+CFG.maxPerRound+' 位。</div>';
     else {
       var L=r.log[r.log.length-1];
       L.entries.forEach(function(e){
@@ -1159,22 +1247,24 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   function runAudit(){
     var vis=visible(); var flagged=PL.filter(function(p){return p.flagged;});
     var sim=simAll(); var st=sim.st;
+    var isDemo=(PL.length===24 && RQ.length===10 && vis.length===17);
+    var creds=PL.map(function(p){return p.credit;}); var cmin=Math.min.apply(null,creds), cmax=Math.max.apply(null,creds);
     var items=[];
-    var ok1 = PL.length===24 && vis.length===17 && flagged.length===7 && PL.every(function(p){return p.b>=1&&p.b<=8&&p.credit>=0&&p.credit<=1000;});
-    items.push({t:'数据合法：24 位虚构同学 = 17 可派 + 7 排除（来自 #14 信用规则）', d:'实测：'+PL.length+' 位 · 可派 '+vis.length+' · 排除 '+flagged.length+'（'+flagged.map(function(p){return p.id;}).join(',')+'）· 楼栋 1–8 · 信用分 630–798', ok:ok1});
+    var ok1 = PL.length>=1 && vis.length>=1 && PL.every(function(p){return p.b>=1&&p.b<=8&&p.credit>=0&&p.credit<=1000;});
+    items.push({t:'数据合法：'+PL.length+' 位'+(isDemo?'虚构':'')+'同学 = '+vis.length+' 可派 + '+flagged.length+' 排除'+(isDemo?'（来自 #14 信用规则）':''), d:'实测：'+PL.length+' 位 · 可派 '+vis.length+' · 排除 '+flagged.length+'（'+(flagged.map(function(p){return p.id;}).join(',')||'无')+'）· 楼栋 1–8 · 信用分 '+cmin+'–'+cmax, ok:ok1});
     var ws=CFG.weights.dist+CFG.weights.free+CFG.weights.willing+CFG.weights.credit;
     items.push({t:'四因子权重相加 = 100（距离 '+CFG.weights.dist+' + 空闲 '+CFG.weights.free+' + 意愿 '+CFG.weights.willing+' + 信用 '+CFG.weights.credit+'）', d:'实测：'+CFG.weights.dist+' + '+CFG.weights.free+' + '+CFG.weights.willing+' + '+CFG.weights.credit+' = '+ws, ok:ws===100});
-    items.push({t:'每轮不超过 3 人（10 条求助实跑，最大一轮人数 ≤ 3）', d:'实测：最大一轮 '+st.maxPer+' 人 · 上限 '+CFG.maxPerRound+' 人', ok: st.maxPer===CFG.maxPerRound});
-    items.push({t:'10 条求助全部有人接，平均不超过 3 轮', d:'实测：'+st.accepted+' / '+st.rows+' 有人接 · 平均 '+st.avg.toFixed(2)+' 轮 · 最慢 '+st.maxR+' 轮', ok: st.accepted===RQ.length && st.avg<=3});
+    items.push({t:'每轮不超过 '+CFG.maxPerRound+' 人（'+RQ.length+' 条求助实跑，最大一轮人数 ≤ '+CFG.maxPerRound+'）', d:'实测：最大一轮 '+st.maxPer+' 人 · 上限 '+CFG.maxPerRound+' 人', ok: st.maxPer<=CFG.maxPerRound});
+    items.push({t:RQ.length+' 条求助全部有人接，平均不超过 3 轮', d:'实测：'+st.accepted+' / '+st.rows+' 有人接 · 平均 '+st.avg.toFixed(2)+' 轮 · 最慢 '+st.maxR+' 轮', ok: st.accepted===RQ.length && st.avg<=3});
     var inv=0;
     RQ.forEach(function(rr){ var rk=rankList(mkReq(rr)); for(var i=1;i<rk.length;i++){ if(rk[i].s.total > rk[i-1].s.total + 1e-9) inv++; } });
-    items.push({t:'排序无逆序：每条求助 17 位候选按总分降序排列', d:'实测：10 条 × 17 位 = 170 个位置，逆序 '+inv+' 处', ok: inv===0});
+    items.push({t:'排序无逆序：每条求助 '+vis.length+' 位候选按总分降序排列', d:'实测：'+RQ.length+' 条 × '+vis.length+' 位 = '+(RQ.length*vis.length)+' 个位置，逆序 '+inv+' 处', ok: inv===0});
     var dif=0, cnt=0;
     RQ.forEach(function(rr){ vis.forEach(function(p){ var s=scoreOf(p,rr); cnt++; if(Math.abs((s.dS+s.fS+s.wS+s.cS)-s.total)>1e-9) dif++; }); });
-    items.push({t:'分项相加 = 总分（10 条 × 17 位逐人验算）', d:'实测：'+cnt+' 人次，差异 '+dif+' 处', ok: dif===0});
+    items.push({t:'分项相加 = 总分（'+RQ.length+' 条 × '+vis.length+' 位逐人验算）', d:'实测：'+cnt+' 人次，差异 '+dif+' 处', ok: dif===0});
     var bad=0;
     sim.rows.forEach(function(r){ r.asked.forEach(function(a){ if(flagged.some(function(f){return f.id===a.id;})) bad++; }); });
-    items.push({t:'刷分嫌疑 7 位（u01–u06、u08）不被派单', d:'实测：10 条求助被问 '+sim.rows.reduce(function(n,r){return n+r.asked.length;},0)+' 人次，其中刷分嫌疑 '+bad+' 次', ok: bad===0});
+    items.push({t:'刷分嫌疑 '+flagged.length+' 位'+(isDemo?'（u01–u06、u08）':'')+'不被派单', d:'实测：'+RQ.length+' 条求助被问 '+sim.rows.reduce(function(n,r){return n+r.asked.length;},0)+' 人次，其中刷分嫌疑 '+bad+' 次', ok: bad===0});
     var pt=parseSelfTests();
     var ok8 = pt.a.item==='带饭'&&pt.a.to===3&&pt.a.deadline==='12:00'&&pt.a.fee===6
         && pt.b.item==='取快递'&&pt.b.to===2&&pt.b.deadline==='12:10'&&pt.b.fee===5
@@ -1182,11 +1272,11 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     items.push({t:'现场拆解：3 条样例（带饭 / 取快递 / 只说「带杯奶茶」→ 缺的项走默认并标出）', d:'实测：'+pt.a.item+' '+pt.a.to+'号楼 '+pt.a.deadline+' '+pt.a.fee+' 分；'+pt.b.item+' '+pt.b.to+'号楼 '+pt.b.deadline+' '+pt.b.fee+' 分；'+pt.c.item+'（默认 '+pt.c.to+'号楼 '+pt.c.deadline+' '+pt.c.fee+' 分）', ok:ok8});
     var dup=0;
     sim.rows.forEach(function(r){ var seen={}; r.asked.forEach(function(a){ if(seen[a.id]) dup++; seen[a.id]=1; }); });
-    items.push({t:'同一单不会重复问同一位豚豚（17 位问完即止）', d:'实测：10 条 asked 合计 '+sim.rows.reduce(function(n,r){return n+r.asked.length;},0)+' 人次，重复 '+dup+' 次', ok: dup===0});
+    items.push({t:'同一单不会重复问同一位豚豚（'+vis.length+' 位问完即止）', d:'实测：'+RQ.length+' 条 asked 合计 '+sim.rows.reduce(function(n,r){return n+r.asked.length;},0)+' 人次，重复 '+dup+' 次', ok: dup===0});
     var txt=document.body.innerText||'';
     var phones=(txt.match(/(^|\D)1[3-9]\d{9}(\D|$)/g)||[]).length;
     var links=(txt.match(/https?:\/\//g)||[]).length;
-    items.push({t:'红线：24 位虚构同学，不含真实学生信息；页面无手机号、无外链', d:'实测：虚构同学 '+PL.length+' 位 · 页面 11 位手机号 '+phones+' 个 · 外链 '+links+' 个', ok: (PL.length===24 && phones===0 && links===0)});
+    items.push({t:'红线：'+PL.length+' 位虚构同学，不含真实学生信息；页面无手机号、无外链', d:'实测：虚构同学 '+PL.length+' 位 · 页面 11 位手机号 '+phones+' 个 · 外链 '+links+' 个', ok: (PL.length>=1 && phones===0 && links===0)});
     var ok=0; items.forEach(function(it){ if(it.ok) ok++; });
     return {ok:ok, total:items.length, items:items};
   }
@@ -1214,16 +1304,16 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
       var on=tabs[i].getAttribute('data-tab')===E.tab;
       tabs[i].className='tab'+(on?' on':'');
     }
-    var panes=['dispatch','rank','rows','rules','audit'];
+    var panes=['dispatch','rank','rows','rules','audit','diy'];
     panes.forEach(function(p){ $('pane-'+p).className='pane'+(p===E.tab?' on':''); });
   }
   function switchTab(t){ E.tab=t; applyTabs(); renderAll(); }
   function gotoReq(id){ E.cur=id; E.sel=null; E.tab='dispatch'; applyTabs(); renderAll(); }
   function selectPerson(id){ E.sel=id; renderAll(); }
-  function askRound(){ var r=curReq(); doRound(r); renderAll(); }
-  function runCur(){ var r=curReq(); runToEnd(r); renderAll(); }
+  function askRound(){ snap('逐轮派单'); var r=curReq(); doRound(r); logAct('逐轮派单：'+r.id+' 第 '+r.round+' 轮（累计问 '+r.asked.length+' 人）'); renderAll(); toast('第 '+r.round+' 轮：'+(r.status==='accepted'?'有人接单 ✓':(r.status==='waiting'?'都婉拒，可扩大一轮':r.status==='exhausted'?'没人接了':'已发出'))); }
+  function runCur(){ snap('一键跑完本单'); var r=curReq(); runToEnd(r); logAct('一键跑完本单：'+r.id+' → '+r.status); renderAll(); toast('本单跑完：'+r.id+' · '+(r.status==='accepted'?('第 '+r.acceptRound+' 轮 '+((pById(r.acceptedBy)||{}).name)+' 接单'):'没人接')); }
   function resetCur(){
-    var r=curReq(); if(r.id.indexOf('r_')===0){ var fresh=mkReq(RQ.filter(function(q){return q.id===r.id;})[0]); var i=E.reqs.indexOf(r); E.reqs[i]=fresh; }
+    snap('重置本单'); var r=curReq(); if(isBaseId(r.id)){ var fresh=mkReq(RQ.filter(function(q){return q.id===r.id;})[0]); var i=E.reqs.indexOf(r); E.reqs[i]=fresh; }
     else { var i2=E.reqs.indexOf(r); E.reqs.splice(i2,1); E.cur='r_01'; }
     E.sel=null; renderAll();
   }
@@ -1231,9 +1321,9 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     var ids=RQ.map(function(q){return q.id;}); var i=ids.indexOf(E.cur);
     gotoReq(ids[(i+1)%ids.length]);
   }
-  function resetAll(){ E.reqs=freshReqs(); E.xseq=0; E.cur='r_01'; E.sel=null; E.tab='dispatch'; applyTabs(); renderAll(); }
-  function runAll(){ E.reqs=freshReqs(); E.reqs.forEach(function(r){ runToEnd(r); }); E.tab='rows'; applyTabs(); renderAll(); }
-  function doAudit(){ E.audit=runAudit(); E.tab='audit'; applyTabs(); renderAll(); }
+  function resetAll(){ snap('重置全部'); E.reqs=freshReqs(); E.xseq=0; E.cur='r_01'; E.sel=null; E.tab='dispatch'; applyTabs(); renderAll(); }
+  function runAll(){ snap('一键跑完 '+RQ.length+' 条'); E.reqs=freshReqs(); E.reqs.forEach(function(r){ runToEnd(r); }); E.tab='rows'; applyTabs(); renderAll(); logAct('一键跑完 '+RQ.length+' 条'); var st=curStats(); toast('一键跑完：'+st.accepted+' / '+st.rows+' 条有人接 · 平均 '+st.avg.toFixed(2)+' 轮'); }
+  function doAudit(){ E.audit=runAudit(); E.tab='audit'; applyTabs(); renderAll(); logAct('重新运行审计自检：'+E.audit.ok+' / '+E.audit.total); }
 
   function writeProbe(){
     try{
@@ -1248,20 +1338,296 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     }catch(e){ $('js-errors').textContent += 'probe:'+e.message+'\n'; }
   }
   function renderAll(){
+    updatePills();
+    renderDiscover();
     renderLeft();
     if(E.tab==='dispatch') renderDispatch();
     else if(E.tab==='rank') renderRank();
     else if(E.tab==='rows') renderRows();
     else if(E.tab==='rules') renderRules();
     else if(E.tab==='audit') renderAuditView();
+    else if(E.tab==='diy') renderDiy();
     renderRight();
     writeProbe();
+  }
+
+
+  /* ---------- DIY / 一键 / 企业可用（R1–R4） ---------- */
+  var LS_DIY='saig15.diy.v1', LS_LOG='saig15.log.v1';
+  var DEF_BRAND={name:'豚豚派单', logo:'🐷', sub:'需求匹配 · 派给最合适的几个豚豚 · SAIG #15 · T02 豚豚 A2A', color:'#d9622b', maxPer:3, thr:0.75,
+    hint:'说得越全越好：要什么 / 送到哪 / 几点前 / 跑腿费。没说到的用默认值，会在提示里标明。', pin:'0515'};
+  var DIY_MSG='', DIY_BAD=false, DIY_SHOWLOG=false;
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+  function readSave(){ try{ var s=lsGet(LS_DIY); var o=s?JSON.parse(s):null; return (o&&typeof o==='object')?o:null; }catch(e){ return null; } }
+  function writeSave(o){ return lsSet(LS_DIY, JSON.stringify(o)); }
+  function readLog(){ try{ var s=lsGet(LS_LOG); var a=s?JSON.parse(s):[]; return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function saveLog(a){ lsSet(LS_LOG, JSON.stringify(a.slice(-300))); }
+  function logAct(act){ try{ var s=readSave(); var log=readLog(); log.push({t:new Date().toISOString(), who:(s&&s.brand&&s.brand.name)||DEF_BRAND.name, act:String(act)}); saveLog(log); touchStat(); renderStat(); }catch(e){} }
+  function readCfg(){
+    var s=readSave(); var b=(s&&s.brand)||{}; var o={};
+    o.name=String(b.name||DEF_BRAND.name); o.logo=String(b.logo||DEF_BRAND.logo); o.sub=String(b.sub||DEF_BRAND.sub);
+    o.color=/^#[0-9a-fA-F]{6}$/.test(String(b.color||''))?b.color:DEF_BRAND.color;
+    o.maxPer=Math.max(1,Math.min(8,Math.round(+(b.maxPer||DEF_BRAND.maxPer))));
+    var th=+((b.thr==null||b.thr==='')?DEF_BRAND.thr:b.thr); if(isNaN(th)) th=DEF_BRAND.thr;
+    o.thr=Math.max(0.3,Math.min(0.99,th));
+    o.hint=String(b.hint||DEF_BRAND.hint); o.pin=String(b.pin||DEF_BRAND.pin);
+    return o;
+  }
+  function applyBrand(b){
+    var bt=document.querySelector('.bt'); if(bt) bt.innerHTML=esc(b.name)+'<span class="ver">PIG-MATCH v1.0</span>';
+    var bs=document.querySelector('.bs'); if(bs) bs.textContent=b.sub;
+    var lg=document.querySelector('.logo'); if(lg) lg.textContent=b.logo||'🐷';
+    document.documentElement.style.setProperty('--accent', b.color||'#d9622b');
+    document.title=b.name+' · PIG-MATCH v1.0（SAIG #15 · T02 豚豚 A2A）';
+    var ah=$('ask-hint'); if(ah) ah.textContent=b.hint;
+  }
+  function applyCfg(b){
+    CFG.maxPerRound=Math.max(1,Math.min(8,Math.round(+b.maxPer||3)));
+    CFG.acceptThreshold=Math.max(0.3,Math.min(0.99,+(b.thr==null?0.75:b.thr)));
+  }
+  function updatePills(){
+    var vis=visible(); var fl=PL.filter(function(p){return p.flagged;}).length;
+    var isDemo=(PL.length===24 && vis.length===17 && fl===7);
+    var p1=$('pill-data'); if(p1) p1.textContent=(isDemo?'演示数据 · ':'企业数据 · ')+PL.length+' 位'+(isDemo?'虚构同学':'同学（排除 '+fl+'）');
+    var p2=$('pill-avail'); if(p2) p2.textContent='可派单 '+vis.length+' 位（#14 信用分）';
+    var p3=$('pill-round'); if(p3) p3.textContent='每轮最多 '+CFG.maxPerRound+' 个豚豚';
+    var tr=document.querySelector('#tabs .tab[data-tab="rows"]'); if(tr) tr.innerHTML=RQ.length+' 条复盘 <i>'+RQ.length+'</i>';
+    var tk=document.querySelector('#tabs .tab[data-tab="rank"]'); if(tk) tk.innerHTML='候选排序 <i>'+vis.length+'</i>';
+    var wh=$('w-hint'); if(wh) wh.textContent='排序高的先问；每次最多问 '+CFG.maxPerRound+' 个豚豚，都婉拒就下一轮从没问过的人里再取 '+CFG.maxPerRound+' 个。';
+    renderStat();
+  }
+  function diyVal(id){ var e=$(id); return e?String(e.value||'').trim():''; }
+  function diyFld(id,label,value,ph,type){ return '<div class="diy-f"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(value)+'" placeholder="'+esc(ph||'')+'"></div>'; }
+  function diySel(id,label,value,opts){ var h='<div class="diy-f"><label for="'+id+'">'+esc(label)+'</label><select id="'+id+'">'; opts.forEach(function(o){ h+='<option value="'+o+'"'+(+o===+value?' selected':'')+'>'+o+' 位</option>'; }); return h+'</select></div>'; }
+  function csvCell(v){ v=String(v==null?'':v); return /[",\r\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+  function toCSV(head,rows){ var out=[head.join(',')]; rows.forEach(function(r){ out.push(r.map(csvCell).join(',')); }); return '\ufeff'+out.join('\r\n')+'\r\n'; }
+  function parseCSV(text){
+    text=String(text||'').replace(/^\ufeff/,'');
+    var rows=[], row=[], cur='', q=false;
+    for(var i=0;i<text.length;i++){
+      var c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){ row.push(cur); cur=''; }
+      else if(c==='\n'){ row.push(cur); cur=''; if(row.some(function(x){return String(x).trim()!=='';})) rows.push(row); row=[]; }
+      else if(c!=='\r') cur+=c;
+    }
+    if(cur!==''||row.length){ row.push(cur); if(row.some(function(x){return String(x).trim()!=='';})) rows.push(row); }
+    return rows;
+  }
+  function hmOk(s){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(s)); }
+  function boolOf(v){ var s=String(v==null?'':v).trim().toLowerCase(); return s==='1'||s==='true'||s==='是'||s==='yes'||s==='y'; }
+  function downloadText(name, text){
+    try{
+      var blob=new Blob([text], {type:'text/csv;charset=utf-8'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+      setTimeout(function(){ try{ URL.revokeObjectURL(a.href); if(a.parentNode) a.parentNode.removeChild(a); }catch(e){} }, 400);
+      DIY_BAD=false; DIY_MSG='已生成 '+name+'（在下载文件夹）'; renderDiy();
+    }catch(e){ DIY_BAD=true; DIY_MSG='下载失败：'+e.message; renderDiy(); }
+  }
+  function importPeople(arr){
+    var errs=[], out=[], seen={};
+    if(!Array.isArray(arr)||!arr.length) return {errs:['人员数据为空（至少 1 位）'],out:[]};
+    arr.forEach(function(o,i){
+      var tag='第 '+(i+1)+' 条'+(o&&o.__row?'（第 '+o.__row+' 行）':'');
+      if(!o||typeof o!=='object'){ errs.push(tag+'：不是一条有效记录'); return; }
+      var id=String(o.id==null?'':o.id).trim(); var nm=String(o.name==null?'':o.name).trim();
+      if(!id) errs.push(tag+'：缺少 id');
+      if(!nm) errs.push(tag+'：缺少 name');
+      if(id && seen[id]) errs.push(tag+'：id 重复（'+id+'）');
+      var b=+o.b; if(!(b>=1&&b<=8)||Math.round(b)!==b) errs.push(tag+'：b 必须是 1–8 的整数');
+      var cr=(o.credit===''||o.credit==null)?NaN:+o.credit; if(!(cr>=0&&cr<=1000)) errs.push(tag+'：credit 必须在 0–1000');
+      var free=[]; var fs=String(o.free==null?'':o.free).trim();
+      if(fs){ fs.split(/[;；]/).forEach(function(seg){ seg=seg.trim(); if(!seg) return; var mm=seg.split('-'); if(mm.length!==2||!hmOk(String(mm[0]).trim())||!hmOk(String(mm[1]).trim())||toMin(mm[1])<=toMin(mm[0])) errs.push(tag+'：free 时段「'+seg+'」格式要像 11:30-12:30，多个用分号隔开'); else free.push([String(mm[0]).trim(),String(mm[1]).trim()]); }); }
+      if(!free.length) free=[['11:30','12:30']];
+      var prefs=[]; if(o.prefs){ if(Array.isArray(o.prefs)) prefs=o.prefs.map(String); else prefs=String(o.prefs).split(/[;；、\/|]/).map(function(x){return x.trim();}).filter(Boolean); }
+      var ld=(o.load===''||o.load==null)?0:+o.load; if(!(ld>=0&&ld<=20)) errs.push(tag+'：load 必须在 0–20');
+      if(id) seen[id]=1;
+      out.push({id:id,name:nm,b:b,credit:cr,persona:String(o.persona||'同学'),warm:(typeof o.warm==='boolean'?o.warm:boolOf(o.warm)),prefs:prefs,free:free,load:Math.round(ld),flagged:(typeof o.flagged==='boolean'?o.flagged:boolOf(o.flagged))});
+    });
+    return {errs:errs,out:out};
+  }
+  function importRequests(arr){
+    var errs=[], out=[], seen={};
+    if(!Array.isArray(arr)||!arr.length) return {errs:['求助数据为空（至少 1 条）'],out:[]};
+    arr.forEach(function(o,i){
+      var tag='第 '+(i+1)+' 条'+(o&&o.__row?'（第 '+o.__row+' 行）':'');
+      if(!o||typeof o!=='object'){ errs.push(tag+'：不是一条有效记录'); return; }
+      var id=String(o.id==null?'':o.id).trim(); var tx=String(o.text==null?'':o.text).trim();
+      if(!id) errs.push(tag+'：缺少 id');
+      if(!tx) errs.push(tag+'：缺少 text');
+      if(id && seen[id]) errs.push(tag+'：id 重复（'+id+'）');
+      var item=String(o.item||'带饭').trim()||'带饭';
+      var to=+o.to; if(!(to>=1&&to<=8)||Math.round(to)!==to) errs.push(tag+'：to 必须是 1–8 的楼栋号');
+      var dl=String(o.deadline==null?'':o.deadline).trim(); if(!hmOk(dl)) errs.push(tag+'：deadline 要像 12:10');
+      var fee=(o.fee===''||o.fee==null)?NaN:+o.fee; if(!(fee>=0&&fee<=50)) errs.push(tag+'：fee 必须在 0–50');
+      var defp=PICKUP[item]||['自定义取货点',400];
+      var pu=o.pickup?String(o.pickup):defp[0];
+      var pk=(o.pk===''||o.pk==null)?defp[1]:+o.pk; if(!(pk>=0&&pk<=900)) errs.push(tag+'：pk 必须在 0–900');
+      if(id) seen[id]=1;
+      out.push({id:id,text:tx,item:item,pickup:pu,pk:pk,to:to,deadline:dl,fee:Math.round(fee)});
+    });
+    return {errs:errs,out:out};
+  }
+  function importData(kind, text){
+    try{
+      text=String(text==null?'':text).replace(/^\ufeff/,'').trim();
+      if(!text){ DIY_BAD=true; DIY_MSG='导入失败：文件是空的'; renderAll(); return {ok:false,errors:['文件是空的']}; }
+      var s=readSave()||{}; var data=s.data||{}; var done=[]; var errs=[];
+      if(text[0]==='{'||text[0]==='['){
+        var j=JSON.parse(text);
+        if(Array.isArray(j)){ if(kind==='people') j={people:j}; else if(kind==='requests') j={requests:j}; else { DIY_BAD=true; DIY_MSG='导入失败：JSON 是数组时要选导入类型（人员 / 求助）'; renderAll(); return {ok:false,errors:['JSON 是数组时要选导入类型']}; } }
+        else if(j && j.data && typeof j.data==='object'){ j=j.data; }
+        if(j && j.people!==undefined){
+          var rp=importPeople(j.people); if(rp.errs.length) errs=errs.concat(rp.errs); else { data.people=rp.out; if(j.buildings && typeof j.buildings==='object') data.buildings=j.buildings; done.push('人员 '+rp.out.length+' 位'); }
+        }
+        if(j && j.requests!==undefined){
+          var rq2=importRequests(j.requests); if(rq2.errs.length) errs=errs.concat(rq2.errs); else { data.requests=rq2.out; done.push('求助 '+rq2.out.length+' 条'); }
+        }
+        if(!j || (j.people===undefined && j.requests===undefined)){ DIY_BAD=true; DIY_MSG='导入失败：JSON 里没有 people 或 requests 字段'; renderAll(); return {ok:false,errors:['JSON 里没有 people 或 requests 字段']}; }
+      } else {
+        var rows=parseCSV(text);
+        if(rows.length<2){ DIY_BAD=true; DIY_MSG='导入失败：CSV 里没有数据行（至少要有表头 + 1 行）'; renderAll(); return {ok:false,errors:['CSV 里没有数据行']}; }
+        var head=rows[0].map(function(x){return String(x).trim().toLowerCase();});
+        var k2=(kind==='auto'||!kind)?(head.indexOf('deadline')>=0||head.indexOf('fee')>=0?'requests':((head.indexOf('credit')>=0||head.indexOf('b')>=0)?'people':'')):kind;
+        if(!k2){ DIY_BAD=true; DIY_MSG='导入失败：认不出是人员表还是求助表，请在导入类型里选一下'; renderAll(); return {ok:false,errors:['认不出表类型']}; }
+        var need=(k2==='requests')?['id','text','to','deadline','fee']:['id','name','b','credit'];
+        var miss=need.filter(function(c){ return head.indexOf(c)<0; });
+        if(miss.length){ DIY_BAD=true; DIY_MSG='导入失败：表头缺少列 '+miss.join('、')+'（实际列：'+head.join(',')+'）'; renderAll(); return {ok:false,errors:['表头缺少列：'+miss.join('、')]}; }
+        var objs=rows.slice(1).map(function(r,i){ var o={__row:i+2}; head.forEach(function(c,j){ o[c]=r[j]==null?'':String(r[j]).trim(); }); return o; });
+        if(k2==='people'){ var rp2=importPeople(objs); if(rp2.errs.length) errs=errs.concat(rp2.errs); else { data.people=rp2.out; done.push('人员 '+rp2.out.length+' 位'); } }
+        else { var rq3=importRequests(objs); if(rq3.errs.length) errs=errs.concat(rq3.errs); else { data.requests=rq3.out; done.push('求助 '+rq3.out.length+' 条'); } }
+      }
+      if(errs.length){ DIY_BAD=true; DIY_MSG='导入失败，原数据没动：'+errs.slice(0,3).join('；')+(errs.length>3?(' 等 '+errs.length+' 处'):''); renderAll(); return {ok:false,errors:errs}; }
+      s.data=data; writeSave(s); loadData(); applyBrand(readCfg()); applyCfg(readCfg());
+      E.reqs=freshReqs(); E.xseq=0; E.sel=null; E.cur=(RQ[0]||{id:'r_01'}).id;
+      E.audit=runAudit(); logAct('导入数据：'+done.join('，')); DIY_BAD=false; DIY_MSG='已导入并换用新数据：'+done.join('，')+'（刷新后仍在）';
+      applyTabs(); renderAll();
+      return {ok:true, msg:DIY_MSG};
+    }catch(e){ DIY_BAD=true; DIY_MSG='导入失败：'+String(e && e.message || e); renderAll(); return {ok:false,errors:[String(e && e.message || e)]}; }
+  }
+  function bindDiyFile(){
+    var f=$('diy-file'); if(!f) return;
+    f.addEventListener('change', function(){
+      var file=f.files && f.files[0]; if(!file) return;
+      var reader=new FileReader();
+      reader.onload=function(){ importData(diyVal('diy-kind')||'auto', String(reader.result||'')); renderAll(); };
+      reader.onerror=function(){ DIY_BAD=true; DIY_MSG='读文件失败，换个文件再试'; renderDiy(); };
+      reader.readAsText(file, 'utf-8');
+    });
+  }
+  function doDiySave(){
+    var name=diyVal('diy-name'), color=diyVal('diy-color'), maxp=+diyVal('diy-maxper'), thr=+diyVal('diy-thr'), pin=diyVal('diy-pin');
+    var errs=[];
+    if(!name) errs.push('单位/品牌名不能为空');
+    if(name.length>24) errs.push('单位/品牌名最长 24 字');
+    if(!/^#[0-9a-fA-F]{6}$/.test(color)) errs.push('主色要是 #RRGGBB');
+    if(!(maxp>=1&&maxp<=8)) errs.push('每轮人数 1–8');
+    if(isNaN(thr)||thr<0.3||thr>0.99) errs.push('接单阈值 0.30–0.99');
+    if(!pin || pin.length>12) errs.push('管理口令 1–12 位');
+    if(errs.length){ DIY_BAD=true; DIY_MSG='未保存：'+errs.join('；'); renderDiy(); return {ok:false,errors:errs}; }
+    var b={name:name, logo:diyVal('diy-logo')||'🐷', sub:diyVal('diy-sub')||DEF_BRAND.sub, color:color, maxPer:Math.round(maxp), thr:Math.round(thr*100)/100, hint:diyVal('diy-hint')||DEF_BRAND.hint, pin:pin};
+    var s=readSave()||{}; s.brand=b; var okStore=writeSave(s);
+    applyBrand(readCfg()); applyCfg(readCfg());
+    logAct('DIY 保存：'+b.name+' / 主色 '+b.color+' / 每轮 '+b.maxPer+' 人 / 阈值 '+b.thr);
+    DIY_BAD=false; DIY_MSG='已保存并生效：'+b.name+'（刷新后仍在'+(okStore?'':'；本机存储被禁用，仅本次有效')+'）';
+    E.audit=runAudit(); renderAll();
+    return {ok:true};
+  }
+  function pinOk(){ var p=readCfg().pin; if(diyVal('diy-pin2')!==p){ DIY_BAD=true; DIY_MSG='口令不对：恢复默认 / 清空要填对管理口令（默认 '+p+'，可在①里改）'; return false; } return true; }
+  function diyResetBrand(){
+    if(!pinOk()){ renderDiy(); return; }
+    var s=readSave()||{}; delete s.brand; writeSave(s);
+    applyBrand(readCfg()); applyCfg(readCfg()); logAct('恢复默认品牌与规则'); DIY_BAD=false; DIY_MSG='已恢复默认品牌、主色与规则（导入的数据保留）'; E.audit=runAudit(); renderAll();
+  }
+  function diyOneClick(){
+    if(window.__diyBusy) return;
+    window.__diyBusy=true; var btn=$('diy-oneclick'); if(btn){ btn.disabled=true; btn.textContent='正在跑…'; }
+    try{
+      runAll(); var st=curStats();
+      logAct('一键体验：跑完 '+RQ.length+' 条');
+      DIY_BAD=false; DIY_MSG='一键完成：'+st.accepted+' / '+st.rows+' 条有人接 · 平均 '+st.avg.toFixed(2)+' 轮 · 最慢 '+st.maxR+' 轮 · 每轮最多 '+st.maxPer+' 人';
+    }catch(e){ DIY_BAD=true; DIY_MSG='一键失败：'+e.message; }
+    window.__diyBusy=false;
+    renderAll();
+    return DIY_MSG;
+  }
+  function diyClearData(){
+    var s=readSave()||{}; if(!s.data){ DIY_BAD=false; DIY_MSG='现在用的是内置样表，没有可清除的导入数据'; renderDiy(); return; }
+    delete s.data; writeSave(s); loadData(); applyCfg(readCfg()); E.reqs=freshReqs(); E.xseq=0; E.sel=null; E.cur=(RQ[0]||{id:'r_01'}).id;
+    E.audit=runAudit(); logAct('清除导入数据，回内置样表'); DIY_BAD=false; DIY_MSG='已清除导入数据，回到内置样表（'+PL.length+' 位 · '+RQ.length+' 条）'; renderAll();
+  }
+  function diyWipe(){
+    if(!pinOk()){ renderDiy(); return; }
+    try{ localStorage.removeItem(LS_DIY); localStorage.removeItem(LS_LOG); }catch(e){}
+    loadData(); applyBrand(readCfg()); applyCfg(readCfg()); E.reqs=freshReqs(); E.xseq=0; E.cur='r_01'; E.sel=null; E.audit=runAudit();
+    DIY_BAD=false; DIY_MSG='已清空本机数据（DIY 设置 + 使用记录），回到出厂默认'; renderAll();
+  }
+  function diyToggleLog(){ DIY_SHOWLOG=!DIY_SHOWLOG; renderDiy(); }
+  function diyExportLog(){
+    var log=readLog();
+    if(!log.length){ DIY_BAD=false; DIY_MSG='还没有使用记录，先点几个操作再来导出'; renderDiy(); return; }
+    var rows=log.map(function(x){ return [x.t, x.who, x.act]; });
+    logAct('导出使用记录（'+log.length+' 条）');
+    downloadText('SAIG15-使用记录.csv', toCSV(['时间','单位/操作人','操作'], rows));
+  }
+  function diySamplePeople(){
+    var rows=[
+      ['p01','王小明',3,700,'细心 · 常接带饭', '是','带饭;取快递','11:30-12:30;14:00-15:00',0,'否'],
+      ['p02','李小红',5,640,'安静 · 不爱跑远路','否','奶茶;买水','11:40-12:30',1,'否'],
+      ['p03','赵小刚',2,520,'刷分嫌疑 · 请勿派单','否','','11:30-13:00',0,'是']
+    ];
+    downloadText('SAIG15-人员样表.csv', toCSV(['id','name','b','credit','persona','warm','prefs','free','load','flagged'], rows));
+  }
+  function diySampleReq(){
+    var rows=[
+      ['w01','帮带一份早餐，送到 2 号楼，12:10 前，跑腿费 6 积分','早餐',2,'12:10',6,'食堂',300],
+      ['w02','帮取一个快递，送到 4 号楼，12:20 前，跑腿费 8 积分','取快递',4,'12:20',8,'菜鸟驿站',0],
+      ['w03','帮买一杯奶茶，送到 3 号楼，12:15 前，跑腿费 5 积分','奶茶',3,'12:15',5,'奶茶店',220]
+    ];
+    downloadText('SAIG15-求助样表.csv', toCSV(['id','text','item','to','deadline','fee','pickup','pk'], rows));
+  }
+  function renderDiy(){
+    var b=readCfg(); var s=readSave(); var dat=(s&&s.data)||{};
+    var custom=(dat.people||dat.requests)?true:false;
+    var h='<h3>DIY 设置 <span class="mut">不写代码改单位名 / 主色 / 规则；数据只存本机</span></h3>';
+    h+='<div class="diy-sec"><b>① 品牌与规则（改完点保存，立即生效）</b>';
+    h+='<div class="diy-msg'+(DIY_BAD?' bad':'')+'" id="diy-msg">'+(DIY_MSG?esc(DIY_MSG):'')+'</div>';
+    h+='<div class="diy-grid">'
+      +diyFld('diy-name','单位 / 品牌名', b.name, '≤24 字')
+      +diyFld('diy-logo','Logo 文字 / 符号', b.logo, '一个符号或 1–2 字')
+      +diyFld('diy-sub','副标题', b.sub, '')
+      +'<div class="diy-f"><label for="diy-color">主色</label><div class="diy-row"><input id="diy-color" type="color" value="'+esc(b.color)+'"><span class="mono" id="diy-color-t">'+esc(b.color)+'</span></div></div>'
+      +diySel('diy-maxper','每轮最多问', b.maxPer, [1,2,3,4,5,6,7,8])
+      +diyFld('diy-thr','接单意愿阈值（0.30–0.99）', b.thr, '', 'number')
+      +diyFld('diy-pin','管理口令（恢复默认 / 清空时用）', b.pin, '1–12 位，默认 0515')
+      +'</div>'
+      +'<div class="diy-f"><label for="diy-hint">左栏提示语</label><textarea id="diy-hint" rows="2">'+esc(b.hint)+'</textarea></div>'
+      +'<div class="chips" style="margin-top:8px"><button class="btn primary" id="diy-save" onclick="doDiySave()">保存并应用</button><button class="btn" id="diy-oneclick" onclick="diyOneClick()">⚡ 一键体验（重置并跑完 '+RQ.length+' 条）</button><button class="btn" onclick="diyResetBrand()">恢复默认品牌</button></div>'
+      +'<div class="hint">保存后可刷新页面验证仍在；恢复默认品牌、清空本机数据要填下面的管理口令。</div></div>';
+    h+='<div class="diy-sec"><b>② 换自己的数据（CSV 或 JSON，导入后全页换用新数据）</b>';
+    h+='<div class="hint">当前使用：'+(custom?('已导入'+(dat.people?' · 同学/成员 '+PL.length+' 位':'')+(dat.requests?' · 求助/订单 '+RQ.length+' 条':'')):'内置演示数据（24 位同学 · 10 条求助）')+'</div>';
+    h+='<div class="chips" style="margin-top:6px"><button class="btn" id="diy-sample-people" onclick="diySamplePeople()">下载人员样表 CSV</button><button class="btn" id="diy-sample-req" onclick="diySampleReq()">下载求助样表 CSV</button><button class="btn" onclick="diyClearData()">清除导入数据（回样表）</button></div>';
+    h+='<div class="diy-grid" style="margin-top:8px"><div class="diy-f"><label for="diy-kind">导入类型</label><select id="diy-kind"><option value="auto">自动识别</option><option value="people">人员（people）</option><option value="requests">求助/订单（requests）</option></select></div><div class="diy-f"><label for="diy-file">选择 CSV / JSON 文件</label><input id="diy-file" type="file" accept=".csv,.json,text/csv,application/json"></div></div>';
+    h+='<div class="hint">列名不对会指名第几行哪个字段；校验不过不覆盖现在的数据。人员列：id,name,b,credit,persona,warm,prefs,free,load,flagged；求助列：id,text,item,to,deadline,fee,pickup,pk。</div></div>';
+    h+='<div class="diy-sec"><b>③ 使用记录与清空（数据只留本机）</b>';
+    var log=readLog();
+    h+='<div class="hint">已记 '+log.length+' 条关键操作（本机 localStorage，最多 300 条）。</div>';
+    h+='<div class="chips" style="margin-top:6px"><button class="btn" onclick="diyExportLog()">导出使用记录 CSV</button><button class="btn" onclick="diyToggleLog()">'+(DIY_SHOWLOG?'收起记录':'查看最近记录')+'</button></div>';
+    if(DIY_SHOWLOG){
+      h+='<div class="diy-log">'+(log.length?log.slice(-20).reverse().map(function(x){ return '<div>'+esc(x.t)+' · '+esc(x.who)+' · '+esc(x.act)+'</div>'; }).join(''):'<div>还没有记录</div>')+'</div>';
+    }
+    h+='<div class="diy-grid" style="margin-top:8px"><div class="diy-f"><label for="diy-pin2">管理口令（恢复默认 / 清空时填）</label><input id="diy-pin2" type="password" placeholder="默认 0515"></div><div class="diy-f" style="justify-content:flex-end"><button class="btn" id="diy-wipe" style="border-color:#b13a22;color:#b13a22" onclick="diyWipe()">清空本机数据（恢复出厂）</button></div></div></div>';
+    $('diy-body').innerHTML=h;
+    bindDiyFile();
   }
 
   /* ---------- 预置状态 ---------- */
   function req(id){ for(var i=0;i<E.reqs.length;i++) if(E.reqs[i].id===id) return E.reqs[i]; return null; }
   function runDemo(n){
     n=+n||0;
+    if(!req('r_01')||!req('r_02')||!req('r_08')||!req('r_09')||!req('r_10')) return;
     if(n===2){ doRound(req('r_01')); E.cur='r_01'; E.tab='dispatch'; }
     else if(n===3){ doRound(req('r_08')); E.cur='r_08'; E.tab='dispatch'; }
     else if(n===4){ doRound(req('r_08')); doRound(req('r_08')); E.cur='r_08'; E.tab='dispatch'; }
@@ -1275,6 +1641,153 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
     else if(n===12){ doRound(req('r_02')); doRound(req('r_02')); E.cur='r_02'; E.tab='dispatch'; }
   }
 
+  /* ---------- 五亮点（R7）：新发现 / 快捷键地图 / 撤销 / 派单卡片 / 本地小账本 ---------- */
+  var LS_DISC='saig15.disc.v1', LS_STAT='saig15.stat.v1';
+  var DISCOVER=[
+    '按 <b>1–6</b> 切换标签：派单 / 候选排序 / 复盘 / 规则 / 审计 / DIY 设置。',
+    '按 <b>?</b> 打开快捷键与功能地图；按 <b>Esc</b> 关闭。',
+    '错点了？按 <b>Ctrl+Z</b>（或顶栏「↶ 撤销」）退回上一步，最多 20 步。',
+    '在「DIY 设置」里改单位名、Logo、主色、每轮人数、接单阈值和口令，刷新后还在。',
+    '「DIY 设置 → 换数据」可下载样表，导入自己的同学 / 求助 CSV，页面、复盘和审计立刻换新数据。',
+    '「⚡ 一键体验」约 15 毫秒跑完全部求助，10 条里 10 条有人接、平均 1.20 轮。',
+    '「📋 复制派单卡」把这条求助和前 3 位候选连理由复制成一段话，直接发给同学。'
+  ];
+  function discCur(){ var s=lsGet(LS_DISC); var i=+s; if(isNaN(i)||i<0||i>=DISCOVER.length) i=0; return i; }
+  function renderDiscover(){
+    var el=$('discover'); if(!el) return;
+    var i=discCur();
+    el.innerHTML='<span class="acg-badge" data-acg-anim>🐽 团团提示</span><b>今天的新发现 <i class="nw">新</i></b><span class="dt">'+DISCOVER[i]+'</span><span class="dn">第 '+(i+1)+' / '+DISCOVER.length+' 条 · 点一下换一条 · 按 ? 看全部</span>';
+  }
+  function nextDiscover(){
+    var i=(discCur()+1)%DISCOVER.length; lsSet(LS_DISC, String(i)); renderDiscover();
+    toast('新发现 '+(i+1)+' / '+DISCOVER.length);
+  }
+  function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function readStat(){ try{ var o=JSON.parse(lsGet(LS_STAT)||'{}'); return {days:Array.isArray(o.days)?o.days:[], count:(+o.count)||0}; }catch(e){ return {days:[], count:0}; } }
+  function dayBefore(str){ var p=str.split('-'); var d=new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+  function streakOf(days){
+    var set={}; (days||[]).forEach(function(d){ set[d]=1; });
+    var cur=todayStr(); if(!set[cur]) cur=dayBefore(cur);
+    var n=0; while(set[cur]){ n++; cur=dayBefore(cur); }
+    return n;
+  }
+  function touchStat(){ try{ var st=readStat(); var t=todayStr(); if(st.days.indexOf(t)<0) st.days.push(t); st.days=st.days.slice(-60); st.count++; lsSet(LS_STAT, JSON.stringify(st)); return st; }catch(e){ return {days:[], count:0}; } }
+  function renderStat(){ var el=$('pill-stat'); if(!el) return; var st=readStat(); el.textContent='本地使用 '+(st.count||0)+' 次 · 连续 '+streakOf(st.days)+' 天'; }
+  function toast(msg){
+    var el=$('toast'); if(!el) return;
+    el.textContent=String(msg||''); el.className='on';
+    try{ clearTimeout(window.__toastT); }catch(e){}
+    window.__toastT=setTimeout(function(){ try{ var t=$('toast'); if(t) t.className=''; }catch(e){} }, 2200);
+  }
+  var UNDO=[];
+  function snap(label){
+    try{ UNDO.push({label:label, reqs:JSON.parse(JSON.stringify(E.reqs)), cur:E.cur, sel:E.sel, tab:E.tab, xseq:E.xseq, audit:E.audit}); if(UNDO.length>20) UNDO.shift(); }catch(e){}
+  }
+  function undoDepth(){ return UNDO.length; }
+  function undoLast(){
+    if(!UNDO.length){ toast('没有可撤销的操作'); return; }
+    var s=UNDO.pop();
+    E.reqs=s.reqs; E.cur=s.cur; E.sel=s.sel; E.tab=s.tab; E.xseq=s.xseq; E.audit=s.audit;
+    applyTabs(); renderAll(); logAct('撤销：'+s.label); toast('已撤销：'+s.label);
+  }
+  function cardText(){
+    var r=curReq(); var rk=rankList(r); var lines=[];
+    lines.push('【豚豚派单】'+r.id+' '+r.item+' · 送到 '+r.to+' 号楼 · '+r.deadline+' 前 · 跑腿费 '+r.fee+' 积分');
+    lines.push('原话：'+r.text);
+    if(r.acceptedBy){
+      var p=pById(r.acceptedBy)||{}; var hit=rk.filter(function(x){return x.p.id===r.acceptedBy;})[0];
+      lines.push('已接单：'+p.name+'（第 '+r.acceptRound+' 轮'+(hit?('，排序分 '+f1(hit.s.total)):'')+'）');
+    } else {
+      lines.push('按排序先问（每轮最多 '+CFG.maxPerRound+' 位）：');
+      for(var i=0;i<Math.min(CFG.maxPerRound, rk.length); i++){
+        var x=rk[i]; lines.push((i+1)+'. '+x.p.name+' '+f1(x.s.total)+' 分 —— '+shortWhy(x.p,r,x.s));
+      }
+    }
+    return lines.join('\n');
+  }
+  function fallbackCopy(t){
+    try{
+      var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select();
+      var ok=document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
+    }catch(e){ return false; }
+  }
+  function copyCard(){
+    var t=cardText();
+    var done=function(ok){ toast(ok?'派单卡片已复制，可直接粘贴发给同学':'复制没成功：浏览器没放行剪贴板'); };
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(fallbackCopy(t)); });
+      } else done(fallbackCopy(t));
+    }catch(e){ done(fallbackCopy(t)); }
+  }
+  function helpOpen(){ var m=$('help-modal'); return !!(m && m.className.indexOf('on')>=0); }
+  function helpHtml(){
+    var rows=[
+      ['<span class="kbd">?</span>','打开 / 关闭这张快捷键与功能地图'],
+      ['<span class="kbd">Esc</span>','关闭地图'],
+      ['<span class="kbd">1</span> … <span class="kbd">6</span>','切标签：派单 / 候选排序 / 10 条复盘 / 规则说明 / 审计自检 / DIY 设置'],
+      ['<span class="kbd">Ctrl</span>+<span class="kbd">Enter</span>','在求助输入框里发求助（拆解并派单）'],
+      ['<span class="kbd">Ctrl</span>+<span class="kbd">Z</span>','撤销上一步（发求助 / 逐轮派单 / 一键跑完 / 重置），最多 20 步'],
+      ['顶栏「↶ 撤销」','鼠标版撤销，效果相同'],
+      ['<span class="acg-badge">🐽 团团</span>','原创二次元小助手：点它换台词；点「简洁模式」一键收起动效和台词，功能不受影响']
+    ];
+    var h='<h3>快捷键与功能地图 <span class="mut">按 ? 或 Esc 关闭</span></h3><table>';
+    rows.forEach(function(r){ h+='<tr><td style="white-space:nowrap">'+r[0]+'</td><td>'+r[1]+'</td></tr>'; });
+    h+='</table><h3 style="margin-top:12px">五个别人没有的点</h3><div class="feat">';
+    [
+      '<b>① 一句话发求助</b>：写「帮带杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 积分」，自动拆出 品类 / 楼栋 / 截止 / 跑腿费；没写的给默认并标注「用了默认值」。（刚需）',
+      '<b>② 逐轮扩容 + 一键跑完</b>：每轮最多 3 人、先问排序最高的；10 条求助 10 条有人接、平均 1.20 轮；没人接也不群发。（刚需）',
+      '<b>③ 今天的新发现 + 快捷键地图</b>：首屏提示条每次打开自动轮换一条，点一下换下一条；按 ? 看全部快捷键和功能。（发现）',
+      '<b>④ 键盘流 + Ctrl+Z 撤销</b>：1–6 切标签、Ctrl+Enter 发求助、Ctrl+Z 退回上一步，错点不烧心。（现代化）',
+      '<b>⑤ 派单卡片一键复制 + 本地小账本</b>：把求助和前 3 位候选连同理由复制成一段话发群里；顶栏记累计次数与连续天数，只存本机、不上传。（惊喜）'
+    ].forEach(function(x){ h+='<div style="margin:4px 0;line-height:1.6">'+x+'</div>'; });
+    h+='</div>';
+    return h;
+  }
+  function toggleHelp(force){
+    var m=$('help-modal'); if(!m) return;
+    var on=(force===false)?false:((force===true)?true:!helpOpen());
+    if(on){ var b=$('help-box'); if(b) b.innerHTML=helpHtml(); m.className='modal on'; }
+    else m.className='modal';
+  }
+  function onKey(ev){
+    var t=ev.target; var tg=(t&&t.tagName)||'';
+    var typing=/INPUT|TEXTAREA|SELECT/.test(tg) || !!(t && t.isContentEditable);
+    if(ev.key==='Escape'){ if(helpOpen()) toggleHelp(false); return; }
+    if(t && t.id==='discover' && ev.key==='Enter'){ ev.preventDefault(); nextDiscover(); return; }
+    if(typing) return;
+    if(ev.key==='?' && !ev.ctrlKey && !ev.metaKey && !ev.altKey){ ev.preventDefault(); toggleHelp(); return; }
+    if((ev.ctrlKey||ev.metaKey) && (ev.key==='z'||ev.key==='Z')){ ev.preventDefault(); undoLast(); return; }
+    if(!ev.ctrlKey && !ev.metaKey && !ev.altKey && ev.key>='1' && ev.key<='6'){
+      var order=['dispatch','rank','rows','rules','audit','diy']; switchTab(order[+ev.key-1]); return;
+    }
+  }
+
+
+  /* ---------- 二次元小助手（原创角色「豚豚·团团」，可一键切简洁模式） ---------- */
+  var LS_ACG='saig15.acg.v1';
+  var ACG_SAY=[
+    '今天的派单也别急，团团帮你把合适的人排好队～',
+    '有人婉拒不是你的问题，换下一轮继续问就好。',
+    '按 ? 可以打开整张功能地图，迷路了就来问我。',
+    '小声说：改完单位名记得点保存，团团的耳机里都听见啦。',
+    '连续来用的天数只记在这台电脑，不上传，放心。'
+  ];
+  var acgIdx=0;
+  function acgOn(){ try{ return localStorage.getItem(LS_ACG)!=='off'; }catch(e){ return true; } }
+  function renderAcg(){
+    var bar=$('acg-bar'), t=$('acg-toggle'); if(!bar) return;
+    try{ document.body.classList[acgOn()?'remove':'add']('acg-off'); }catch(e){}
+    if(t) t.textContent = acgOn()?'简洁模式':'二次元模式';
+    var s=$('acg-say'); if(s) s.textContent = ACG_SAY[acgIdx % ACG_SAY.length];
+  }
+  function toggleAcg(){
+    var to = acgOn()?'off':'on';
+    try{ localStorage.setItem(LS_ACG, to); }catch(e){}
+    renderAcg(); toast(to==='off'?'已切到简洁模式：动效和台词收起，功能一样用':'二次元小助手回来啦');
+  }
+  function nextAcg(){ acgIdx++; renderAcg(); }
   /* ---------- 启动 ---------- */
   function qs(){
     var q={};
@@ -1285,6 +1798,8 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
   function boot(){
     try{
       loadData();
+      applyBrand(readCfg()); applyCfg(readCfg());
+      lsSet(LS_DISC, String((discCur()+1)%DISCOVER.length));
       E.reqs=freshReqs();
       var q=qs();
       if(q.tab) E.tab=q.tab;
@@ -1293,20 +1808,25 @@ textarea{width:100%;font:inherit;font-size:12px;border:1px solid #e5d4bd;border-
       E.audit=runAudit();
       applyTabs();
       renderAll();
+      renderAcg();
       if(q.ask){ $('ask-text').value=q.ask; submitAsk(); }
       document.getElementById('tabs').addEventListener('click', function(ev){
         var t=ev.target; while(t && t!==this && !(t.getAttribute && t.getAttribute('data-tab'))) t=t.parentNode;
         if(t && t!==this && t.getAttribute) switchTab(t.getAttribute('data-tab'));
       });
       $('ask-text').addEventListener('keydown', function(ev){ if(ev.key==='Enter' && (ev.ctrlKey||ev.metaKey)) submitAsk(); });
+      document.addEventListener('keydown', onKey);
     }catch(e){ $('js-errors').textContent += (e && e.stack ? e.stack : e) + '\n'; }
   }
   window.addEventListener('error', function(ev){
     var p=document.getElementById('js-errors'); if(p) p.textContent += (ev.message||'error')+(ev.lineno?(' @'+ev.lineno):'')+'\n';
   });
-  window.PIGMATCH = { state:function(){return E;}, parseAsk:parseAsk, rankList:rankList, runAudit:runAudit, doRound:doRound, runAll:runAll, simAll:simAll };
+  window.PIGMATCH = { state:function(){return E;}, parseAsk:parseAsk, rankList:rankList, runAudit:runAudit, doRound:doRound, runAll:runAll, simAll:simAll, importData:importData, readCfg:readCfg, readLog:readLog, doDiySave:doDiySave, diyOneClick:diyOneClick, undoLast:undoLast, undoDepth:undoDepth, cardText:cardText, toggleHelp:toggleHelp, helpOpen:helpOpen, nextDiscover:nextDiscover, readStat:readStat, streakOf:streakOf, toast:toast };
   window.gotoReq=gotoReq; window.selectPerson=selectPerson; window.askRound=askRound; window.runCur=runCur; window.resetCur=resetCur;
   window.nextReq=nextReq; window.resetAll=resetAll; window.runAll=runAll; window.doAudit=doAudit; window.submitAsk=submitAsk; window.fillAsk=fillAsk; window.switchTab=switchTab;
+  window.doDiySave=doDiySave; window.diyOneClick=diyOneClick; window.diyResetBrand=diyResetBrand; window.diyWipe=diyWipe; window.diyClearData=diyClearData; window.diyExportLog=diyExportLog; window.diyToggleLog=diyToggleLog;
+  window.undoLast=undoLast; window.toggleHelp=toggleHelp; window.nextDiscover=nextDiscover; window.copyCard=copyCard;
+  window.toggleAcg=toggleAcg; window.nextAcg=nextAcg; window.renderAcg=renderAcg;
   boot();
 })();
 </script>

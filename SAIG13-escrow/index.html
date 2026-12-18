@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:#2a231b;font-size:13.5px;background:radial-gradient(circle at 12px 12px, rgba(190,170,135,.16) 1px, transparent 1.3px) 0 0/24px 24px,#f6f0e4;overflow:hidden}
+body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:#2a231b;font-size:13.5px;background:radial-gradient(circle at 12px 12px, rgba(190,170,135,.16) 1px, transparent 1.3px) 0 0/24px 24px,#f6f0e4;overflow:hidden;display:flex;flex-direction:column}
 button{font-family:inherit}
 .topbar{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#221c17;color:#fff6e7;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -18,7 +18,7 @@ button{font-family:inherit}
 .pill{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#e9dcc6;border:1px solid rgba(255,255,255,.14);white-space:nowrap}
 .pill.warn{background:#4a2d1f;color:#ffd2b8;border-color:#6b3a26}
 .pill.ok{background:#1e3a2c;color:#bfe9d1;border-color:#2c5640}
-.layout{height:calc(100vh - 54px);display:grid;grid-template-columns:292px minmax(0,1fr) 386px;gap:12px;padding:12px 14px}
+.layout{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:292px minmax(0,1fr) 386px;gap:12px;padding:12px 14px}
 .col{min-height:0;display:flex;flex-direction:column;gap:10px}
 .card{background:#fffdf8;border:1px solid #e9dcc6;border-radius:16px;box-shadow:0 6px 18px rgba(70,50,20,.06);overflow:hidden}
 .sec-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:#7d6c55}
@@ -163,21 +163,81 @@ button{font-family:inherit}
   .center{height:78vh}
   .clockchip{display:none}
 }
+
+/* ---------- 返工 v2：DIY / 新发现 / 快捷键 / 二次元 ---------- */
+:root{--accent:#e8592a}
+.btn.primary{background:var(--accent)}
+.logo-txt{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:var(--accent);color:#fff;font-weight:800;font-size:13px;flex:none}
+.hbtn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e9dcc6;border-radius:999px;font:inherit;font-size:11.5px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.16)}
+.pill.stat{background:#1e3a2c;color:#bfe9d1;border-color:#2c5640}
+.disc{display:flex;align-items:center;gap:8px;background:#fff8ec;border-bottom:1px solid #f0dcbf;padding:5px 16px;font-size:12px;color:#6b4a2a;cursor:pointer;line-height:1.5;flex:none}
+.disc b{flex:none;color:#c9561f;white-space:nowrap}
+.disc .dt{flex:1;min-width:0}
+.disc .dn{flex:none;font-size:11px;color:#9a7a5a;white-space:nowrap}
+.disc .nw{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font-size:10px;padding:0 5px;line-height:15px;font-style:normal}
+.tab .nw{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font-size:9px;padding:0 4px;line-height:14px;font-style:normal;margin-left:3px}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(30,20,10,.5);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fffdf8;border:1px solid #ecd9bd;border-radius:14px;max-width:660px;width:100%;max-height:86vh;overflow:auto;padding:16px 18px;box-shadow:0 18px 50px rgba(80,45,10,.28);color:#2a231b}
+.modal h3{margin:0 0 6px;font-size:13.5px}
+.modal h3 .mut{font-weight:400;font-size:11px;color:#a08a70}
+.modal table{width:100%;border-collapse:collapse;font-size:12px}
+.modal td{padding:4px 6px;border-bottom:1px dashed #ecd9bd;vertical-align:top;color:#4a3622}
+.modal .kbd{display:inline-block;border:1px solid #dcc6a6;border-bottom-width:2px;border-radius:5px;background:#fff;padding:0 5px;font:600 11px/18px ui-monospace,Consolas,monospace;color:#5a4228}
+.modal .feat div{font-size:12px;color:#4a3622;margin:4px 0;line-height:1.6}
+.modal .feat b{color:#c9561f}
+.quick13{display:flex;gap:6px;align-items:center;background:#fff8ec;border:1px dashed #e8c9a4;border-radius:10px;padding:6px 8px;margin-bottom:8px}
+.quick13 input{flex:1;min-width:0;border:1px solid #dcc9ac;border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;background:#fff;color:#2a231b}
+.diy-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:2px 12px 8px}
+.diy-fld{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#6a5a45}
+.diy-fld input{width:100%;border:1px solid #d9c7aa;border-radius:8px;padding:5px 7px;font:inherit;font-size:12px;background:#fff;color:#2a231b}
+.diy-actions{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.diy-msg{font-size:11.5px;padding:0 12px 8px;color:#1f7a51;line-height:1.6}
+.diy-msg .bad{color:#b1501b}
+.diy-block{border-top:1px dashed #e6d7bd;padding:8px 12px;font-size:12px;line-height:1.65;color:#4a3622}
+.diy-block b{color:#2a231b}
+.diy-block .hint{font-size:11px;color:#9a8a72;margin:2px 0 4px}
+.diy-block textarea{width:100%;border:1px solid #d9c7aa;border-radius:8px;padding:6px 8px;font:inherit;font-size:12px;background:#fffaf1;color:#2a231b;resize:vertical;margin:4px 0}
+.diy-log{margin-top:5px;font-size:11px;color:#7a6550;background:#faf4e8;border-radius:8px;padding:5px 8px;max-height:140px;overflow:auto;line-height:1.7}
+@media(max-width:640px){.diy-grid{grid-template-columns:1fr}.disc{padding:4px 10px;font-size:11px}.disc .dn{display:none}.quick13{flex-wrap:wrap}}
+
+/* ---------- 二次元元素（原创角色，可一键切简洁模式） ---------- */
+.acg-bar{display:flex;align-items:center;gap:10px;padding:6px 14px;background:linear-gradient(90deg,#ffe9f2,#eef6ff 55%,#fff8ec);border-bottom:1px solid #f2d6e4;font-size:12px;color:#5a3d55;line-height:1.45}
+.acg-hit{cursor:pointer;display:inline-flex;line-height:0;border-radius:50%;padding:2px}.acg-hit:focus-visible{outline:2px solid #e8592a;outline-offset:2px}
+.acg-bar .acg-fig{width:40px;height:40px;flex:0 0 40px;animation:acgBob 2.8s ease-in-out infinite;cursor:pointer}
+.acg-bar .acg-txt{flex:1;min-width:0}
+.acg-bar .acg-name{font-weight:800;color:#c2417a;margin-right:6px}
+.acg-bar .acg-btn{border:1px solid #e6b8d0;background:#fff;border-radius:999px;font:inherit;font-size:11px;color:#a13268;padding:2px 9px;cursor:pointer;white-space:nowrap}
+.acg-bar .acg-btn:hover{background:#fff0f6}
+.acg-badge{display:inline-flex;align-items:center;gap:4px;border:1px dashed #e08fb6;background:#fff3f8;color:#b23471;border-radius:999px;font-size:10.5px;padding:1px 8px;font-weight:700;white-space:nowrap;vertical-align:1px}
+@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+body.acg-off .acg-fig,body.acg-off [data-acg-anim]{animation:none !important}
+body.acg-off .acg-bar{background:#f6f3ee;border-bottom-color:#e6ddcf;color:#6b6154}
+body.acg-off .acg-bar .acg-name{color:#8a7a68}
+body.acg-off{--acg-spark:none}
+@media (prefers-reduced-motion: reduce){.acg-fig{animation:none !important}}
+@media(max-width:640px){.acg-bar{padding:5px 10px;font-size:11px}.acg-bar .acg-fig{width:34px;height:34px;flex-basis:34px}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <svg viewBox="0 0 48 48" aria-label="豚豚"><circle cx="24" cy="24" r="22" fill="#ffd9c9"/><ellipse cx="24" cy="27" rx="15" ry="13" fill="#f6a58f"/><ellipse cx="24" cy="29" rx="7" ry="5.5" fill="#ffd9c9"/><circle cx="20" cy="24" r="2.1" fill="#2b2320"/><circle cx="28" cy="24" r="2.1" fill="#2b2320"/><ellipse cx="24" cy="29" rx="2.8" ry="1.9" fill="#c9563c"/><path d="M13 15l4 5 5-7z" fill="#e8836c"/><path d="M35 15l-4 5-5-7z" fill="#e8836c"/><circle cx="24" cy="24" r="22" fill="none" stroke="#221c17" stroke-width="2"/></svg>
-    <div><b>豚豚担保</b> <span class="sub">PIG-ESCROW v1.0 · 互助单担保结算（沙盒）· SAIG #13 · T02 豚豚 A2A</span></div>
+    <div><span class="logo-txt" id="brand-logo">豚</span> <b>豚豚担保</b> <span class="sub">PIG-ESCROW v1.0 · 互助单担保结算（沙盒）· SAIG #13 · T02 豚豚 A2A</span></div>
   </div>
   <div class="pillrow">
     <span class="pill warn">演示数据 · 4 位虚构同学</span>
     <span class="pill">虚拟余额（元）· 沙盒记账</span>
     <span class="pill">不接真实支付</span>
     <span class="pill ok">默认单笔 50 元 · 每日 150 元</span>
+    <button class="hbtn" id="help-btn" onclick="toggleHelp13()" title="快捷键与功能地图（按 ?）">？快捷键</button>
+    <button class="hbtn" id="undo-btn" onclick="undoLast13()" title="撤销上一步（Ctrl+Z）">↶ 撤销</button>
+    <span class="pill stat" id="pill-stat13" title="只记在这台电脑的浏览器里，不上传">本地使用 0 次 · 连续 0 天</span>
   </div>
 </header>
+<div class="acg-bar" id="acg-bar" aria-label="二次元小助手团团"><span class="acg-hit" id="acg-fig" role="button" tabindex="0" onclick="nextAcg13()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nextAcg13();}" title="点我换一句台词"><svg class="acg-fig" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="agPig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9ec"/><stop offset="1" stop-color="#ffb0d0"/></linearGradient></defs><ellipse cx="32" cy="59" rx="17" ry="3.4" fill="#f3c7dd" opacity=".7"/><path d="M16 20 Q10 12 14 8 Q20 6 24 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><path d="M48 20 Q54 12 50 8 Q44 6 40 14 Z" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.6"/><circle cx="32" cy="32" r="20" fill="url(#agPig)" stroke="#c2618f" stroke-width="1.8"/><path d="M27 13 Q30 7 34 13 Q32 15 27 13 Z" fill="#ff8ab8"/><path d="M12 30 Q12 14 32 13 Q52 14 52 30" fill="none" stroke="#7d9bff" stroke-width="3" stroke-linecap="round"/><rect x="8" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><rect x="49" y="28" width="7" height="11" rx="3.5" fill="#7d9bff" stroke="#4e69c9" stroke-width="1.2"/><ellipse cx="24" cy="31" rx="3.2" ry="4" fill="#3b2036"/><ellipse cx="40" cy="31" rx="3.2" ry="4" fill="#3b2036"/><circle cx="25.2" cy="29.6" r="1.1" fill="#fff"/><circle cx="41.2" cy="29.6" r="1.1" fill="#fff"/><ellipse cx="17.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="46.5" cy="37" rx="3.6" ry="2.2" fill="#ff8fb3" opacity=".65"/><ellipse cx="32" cy="39" rx="7" ry="5.2" fill="#fff1f7" stroke="#c2618f" stroke-width="1.4"/><ellipse cx="29.6" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><ellipse cx="34.4" cy="39" rx="1.3" ry="1.7" fill="#c2618f"/><path d="M29 46 Q32 49 35 46" fill="none" stroke="#c2618f" stroke-width="1.6" stroke-linecap="round"/><path d="M54 9 l1.6 3.4 3.4 1.6 -3.4 1.6 -1.6 3.4 -1.6 -3.4 -3.4 -1.6 3.4 -1.6z" fill="#ffd45e"/></svg></span><div class="acg-txt"><span class="acg-name">担保小豚·团团</span><span id="acg-say"></span></div><button class="acg-btn" id="acg-toggle" onclick="toggleAcg13()" title="一键切到简洁模式">简洁模式</button></div>
+<div class="disc" id="discover13" role="button" tabindex="0" onclick="nextDiscover13()" title="点一下换一条新发现"></div>
 
 <div class="layout">
   <aside class="col left">
@@ -204,11 +264,13 @@ button{font-family:inherit}
       <button class="tab" data-tab="ledger" onclick="switchTab('ledger')">账目流水 <span class="n" id="n-ledger">0</span></button>
       <button class="tab" data-tab="flow" onclick="switchTab('flow')">状态流转</button>
       <button class="tab" data-tab="audit" onclick="switchTab('audit')">审计与自检</button>
+      <button class="tab" data-tab="diy" onclick="switchTab('diy')">DIY 设置 <b class="nw">新</b></button>
       <span class="clockchip" id="clock-chip">🕐 12:00:00</span>
     </div>
 
     <section class="pane active" id="pane-order">
       <div class="pane-scroll">
+        <div class="quick13"><input id="f-quick13" type="text" maxlength="80" placeholder="一句话下单：帮带一杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 元" onkeydown="if(event.key==='Enter'){event.preventDefault();fillFromText13();}"><button class="btn primary small" id="btn-quick13" onclick="fillFromText13()">✨ 拆成 3 格</button></div>
         <div class="oform">
           <div class="fr">
             <div class="field grow"><label>帮什么</label><input id="f-item" type="text" maxlength="40" value="带一份番茄牛腩饭（食堂二楼）"></div>
@@ -284,6 +346,7 @@ button{font-family:inherit}
     <section class="pane" id="pane-audit">
       <div class="pane-scroll" id="audit-pane"></div>
     </section>
+    <section class="pane" id="pane-diy"><div class="pane-scroll" id="diy-pane"></div></section>
   </main>
 
   <aside class="col right">
@@ -302,6 +365,7 @@ button{font-family:inherit}
   </aside>
 </div>
 
+<div class="modal" id="help-modal13" role="dialog" aria-modal="true" aria-label="快捷键与功能地图" onclick="if(event.target===this) toggleHelp13(false)"><div class="box" id="help-box13"></div></div>
 <pre id="state-probe" style="display:none"></pre>
 <pre id="ledger-jsonl" style="display:none"></pre>
 <pre id="js-errors" style="display:none"></pre>
@@ -938,13 +1002,312 @@ function runDemo(n) {
   applyForm();
 }
 
+/* ============ 返工 v2：DIY / 新发现 / 撤销 / 快捷键 / 二次元（2026-12-18） ============ */
+var LS_DIY13='saig13.diy.v1', LS_LOG13='saig13.log.v1', LS_DISC13='saig13.disc.v1', LS_STAT13='saig13.stat.v1', LS_ACG13='saig13.acg.v1';
+var DEF_CFG13={brand:'豚豚担保',logo:'豚',accent:'#e8592a',sub:'PIG-ESCROW v1.0 · 互助单担保结算（沙盒）· SAIG #13 · T02 豚豚 A2A',hint:'演示数据 · 虚拟余额（元）· 不接真实支付',perOrder:50,daily:150,pin:'1313'};
+var UNDO13=[];
+function lsGet13(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}}
+function lsSet13(k,v){try{localStorage.setItem(k,String(v));}catch(e){}}
+function cfg13(){var c=JSON.parse(JSON.stringify(DEF_CFG13));try{var o=JSON.parse(lsGet13(LS_DIY13)||'{}');if(o&&typeof o==='object'){for(var k in c){if(o.hasOwnProperty(k))c[k]=o[k];}}}catch(e){}return c;}
+function applyBrand13(){
+  var c=cfg13();
+  try{ document.documentElement.style.setProperty('--accent', c.accent); }catch(e){}
+  document.title=c.brand+' · 互助单担保结算（沙盒）';
+  var b=document.querySelector('.brand b'); if(b) b.textContent=c.brand;
+  var lg=document.getElementById('brand-logo'); if(lg) lg.textContent=c.logo;
+  var sb=document.querySelector('.brand .sub'); if(sb) sb.textContent=c.sub;
+  var lh=document.querySelector('.left-hint'); if(lh) lh.innerHTML=esc(c.hint)+'<br>改上限 → 试一笔大额，立刻被引擎拒绝';
+}
+function applyCfgLimits13(){ try{ var c=cfg13(); var p=Math.round(Number(c.perOrder)*100), d=Math.round(Number(c.daily)*100); if(p>0&&d>0){ E.limits.perOrder=p; E.limits.daily=d; } }catch(e){} }
+function log13(a){ try{ var arr=JSON.parse(lsGet13(LS_LOG13)||'[]'); if(!Array.isArray(arr)) arr=[]; arr.push({t:new Date().toLocaleString('zh-CN'),a:String(a)}); if(arr.length>300) arr=arr.slice(-300); lsSet13(LS_LOG13, JSON.stringify(arr)); }catch(e){} }
+function readLog13(){ try{ var arr=JSON.parse(lsGet13(LS_LOG13)||'[]'); return Array.isArray(arr)?arr:[]; }catch(e){ return []; } }
+function renderLog13(){ var el=document.getElementById('diy-log13'); if(!el) return; var a=readLog13().slice(-12).reverse(); el.innerHTML = a.length ? a.map(function(x){return '<div><span style="color:#a3927a">'+esc(x.t)+'</span> · '+esc(x.a)+'</div>';}).join('') : '<div style="color:#a3927a">还没有记录。保存一次 DIY、导入一次数据或点一键，都会记在这里（只存本机）。</div>'; }
+function today13(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function readStat13(){ try{ var o=JSON.parse(lsGet13(LS_STAT13)||'{}'); return {days:Array.isArray(o.days)?o.days:[],count:+o.count||0}; }catch(e){ return {days:[],count:0}; } }
+function dayBefore13(str){ var p=str.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function streak13(days){ var set={}; (days||[]).forEach(function(d){set[d]=1;}); var cur=today13(); if(!set[cur]) cur=dayBefore13(cur); var n=0; while(set[cur]){n++; cur=dayBefore13(cur);} return n; }
+function touchStat13(){ try{ var st=readStat13(); var t=today13(); if(st.days.indexOf(t)<0) st.days.push(t); st.days=st.days.slice(-60); st.count++; lsSet13(LS_STAT13, JSON.stringify(st)); renderStat13(); }catch(e){} }
+function renderStat13(){ var el=document.getElementById('pill-stat13'); if(!el) return; var st=readStat13(); el.textContent='本地使用 '+(st.count||0)+' 次 · 连续 '+streak13(st.days)+' 天'; }
+function snap13(label){ try{ UNDO13.push({label:String(label||'操作'), E:JSON.stringify(E)}); if(UNDO13.length>20) UNDO13.shift(); }catch(e){} }
+function undoLast13(){ if(!UNDO13.length){ toast('没有可撤销的操作'); return; } var x=UNDO13.pop(); try{ E=JSON.parse(x.E); }catch(e){} applyTabUi(); renderAll(); applyForm(); renderDiy13(); toast('已撤销：'+x.label); log13('撤销：'+x.label); }
+
+var DISCOVER13=[
+ '超时没人接，钱会自动退回：先下单，再点右上「⏩ 快进 10 分钟」，看托管池的钱回到下单人钱包（退回流水单独一条）。',
+ '有争议不用吵：转人工后由管理员在「争议」里选 放款 / 退回 / 各半，三种裁定都会写进账本，事后查得清。',
+ '上限不是摆设：默认单笔 ¥50、每天 ¥150；把上限改小再试一笔大额，引擎会当场拒绝并留下 limit 记录。',
+ '口语一句话就能下单：在「一句话下单」框里写「帮带一杯奶茶，12:10 前，跑腿费 6 元」，点 ✨ 只拆不提交，3 格自己再核对。',
+ '每单都有证据链：点任一订单卡片，右侧「当前订单」里按时间列出冻结 → 接单 → 送达 → 确认/裁定，每一步带钟点。',
+ '一键跑完 4 条主线（放款 / 超时退回 / 争议各半 / 争议放款），跑完自动重跑 10 项审计，约 1 秒。',
+ '按 ? 打开快捷键地图：1–5 切页、Ctrl+Z 撤销上一步（最多 20 步）、Esc 关弹窗。'
+];
+function discCur13(){ var v=parseInt(lsGet13(LS_DISC13),10); if(!(v>=0)) v=0; return v%DISCOVER13.length; }
+function renderDiscover13(){ var el=document.getElementById('discover13'); if(!el) return; var i=discCur13(); el.innerHTML='<span class="acg-badge" data-acg-anim>🐽 团团提示</span><b>今天的新发现 <i class="nw">新</i></b><span class="dt">'+esc(DISCOVER13[i])+'</span><span class="dn">第 '+(i+1)+' / '+DISCOVER13.length+' 条 · 点一下换一条 · 按 ? 看全部</span>'; }
+function nextDiscover13(){ var i=(discCur13()+1)%DISCOVER13.length; lsSet13(LS_DISC13, String(i)); renderDiscover13(); toast('新发现 '+(i+1)+' / '+DISCOVER13.length); }
+
+var ACG_SAY13=['今天先看一条：钱在托管池里谁都动不了，确认收货才放款～','点我换一句台词；右上角「简洁模式」一键收起动效。','托管 ≠ 打款：确认收货、超时退回、争议裁定，三条路都记流水。','按住 Ctrl 再按 Z，刚才点错的那一步就回来了。','按键盘上的 ? 有一张功能地图，新人照着按就行。'];
+var acgIdx13=0;
+function acgOn13(){ return lsGet13(LS_ACG13)!=='off'; }
+function renderAcg13(){
+  try{ document.body.classList[acgOn13()?'remove':'add']('acg-off'); }catch(e){}
+  var t=document.getElementById('acg-toggle'); if(t) t.textContent=acgOn13()?'简洁模式':'二次元模式';
+  var s=document.getElementById('acg-say'); if(s) s.textContent=ACG_SAY13[acgIdx13%ACG_SAY13.length];
+}
+function toggleAcg13(){ var to=acgOn13()?'off':'on'; lsSet13(LS_ACG13,to); renderAcg13(); toast(to==='off'?'已切到简洁模式：动效和台词收起，功能一样用':'二次元小助手回来啦'); }
+function nextAcg13(){ acgIdx13++; renderAcg13(); }
+
+function fillFromText13(){
+  var el=document.getElementById('f-quick13'); var t=(el?el.value:'').trim();
+  if(!t){ toast('先写一句：帮带一杯奶茶，12:10 前，跑腿费 6 元'); return false; }
+  var m=t.match(/跑腿费\s*([0-9]+(?:\.[0-9]{1,2})?)/)||t.match(/([0-9]+(?:\.[0-9]{1,2})?)\s*(?:元|块)/);
+  var amt=m?m[1]:'6';
+  var item=t.replace(/[，,]?\s*(?:送到|送|到)\s*[^，,。]*/g,'').replace(/[，,]?\s*(?:跑腿费)?\s*[0-9]+(?:\.[0-9]{1,2})?\s*(?:元|块)/g,'').replace(/[，,]?\s*[0-9]{1,2}:[0-9]{2}\s*前?/g,'').replace(/[，,]?\s*(?:麻烦|请)/g,'').replace(/^[，,。\s]+|[，,。\s]+$/g,'').replace(/^帮我/,'').replace(/^帮(?!什么)/,'').trim();
+  if(!item) item='帮个忙';
+  var from=(t.indexOf('林')>=0)?'lin':'xiaoman';
+  var fi=document.getElementById('f-item'), fa=document.getElementById('f-amt'), ff=document.getElementById('f-from');
+  if(fi) fi.value=item.slice(0,40);
+  if(fa) fa.value=amt;
+  if(ff) ff.value=from;
+  try{ syncForm(); }catch(e){}
+  toast('已拆好 3 格：'+item.slice(0,40)+' · '+(from==='lin'?'林同学':'小满')+' · ¥'+amt+'（没下单，核对后再点「冻结并发布」）');
+  log13('一句话拆单：'+item.slice(0,20)+' ¥'+amt);
+  return true;
+}
+
+function fld13(id,label,val,ph){ return '<label class="diy-fld"><span>'+label+'</span><input id="'+id+'" value="'+esc(val)+'" placeholder="'+esc(ph)+'"></label>'; }
+function msg13(id,html){ var el=document.getElementById(id); if(el){ el.innerHTML=html; } }
+var DIY13_STATE={text:''};
+function renderDiy13(){
+  var el=document.getElementById('diy-pane'); if(!el) return;
+  var c=cfg13();
+  var ta=document.getElementById('diy-text13');
+  var keepText=ta?ta.value:(DIY13_STATE.text||'');
+  var h='<div class="card" style="overflow:auto">'
+   +'<div class="sec-head"><span>三分钟改成你自己的（DIY）</span><span class="cnt">不改代码 · 只存本机</span></div>'
+   +'<div class="diy-grid">'
+   + fld13('diy-brand','① 单位 / 品牌名', c.brand, '例：青柠互助社')
+   + fld13('diy-logo','③ Logo 文字（1–2 个字）', c.logo, '例：柠')
+   + fld13('diy-accent','② 主色（#RRGGBB）', c.accent, '#2f6fdb')
+   + fld13('diy-per','④ 单笔上限（元）', c.perOrder, '默认 50')
+   + fld13('diy-day','⑤ 每日上限（元）', c.daily, '默认 150')
+   + fld13('diy-sub','副标题', c.sub, '一句话说明')
+   + fld13('diy-hint','页脚提示文案', c.hint, '一句话提示')
+   + fld13('diy-pin','管理员口令（4 位数字）', c.pin, '默认 1313')
+   +'</div>'
+   +'<div class="diy-actions">'
+   +'<button class="btn primary small" id="diy-save" onclick="doDiySave13()">保存并应用</button>'
+   +'<button class="btn ghost small" id="diy-reset" onclick="diyResetBrand13()">恢复默认品牌（需口令）</button>'
+   +'<button class="btn ghost small" id="diy-copy" onclick="copyCard13()">📋 复制对账卡</button>'
+   +'<button class="btn ghost small" id="diy-logx" onclick="exportLog13()">导出使用记录 CSV</button>'
+   +'<button class="btn ghost small" id="diy-clear" onclick="diyWipe13()">一键清空本机数据（需口令）</button>'
+   +'</div><div class="diy-msg" id="diy-msg"></div>'
+   +'<div class="diy-block"><b>② 换数据：导入你自己的互助单</b>'
+   +'<div class="hint">CSV（.csv/.txt）或 JSON：列 = 帮什么,下单人,跑腿费（元）。下单人写 小满 / 阿土 / 林同学 / 阿圆，或 xiaoman / atu / lin / ayuan。导入是「追加」；任何一行不对就整批不生效、原数据不动。</div>'
+   +'<div class="diy-actions" style="padding:0">'
+   +'<button class="btn ghost small" id="diy-sample" onclick="diySample13()">下载样表 CSV</button>'
+   +'<label class="btn ghost small" style="display:inline-block">选择文件…<input type="file" id="diy-file13" accept=".csv,.json,.txt" style="display:none" onchange="diyFile13(this)"></label>'
+   +'<button class="btn ghost small" id="diy-fill" onclick="diyDemoData13()">填 3 条示例</button>'
+   +'</div>'
+   +'<textarea id="diy-text13" rows="4" placeholder="帮什么,下单人,跑腿费（元）&#10;带一杯奶茶（少糖）,小满,5&#10;帮取菜鸟驿站快递（1 号柜）,林同学,8"></textarea>'
+   +'<button class="btn primary small" id="diy-import" onclick="diyImport13()">一键导入并重算</button>'
+   +'<div class="diy-msg" id="diy-msg2" style="padding:4px 0 0"></div></div>'
+   +'<div class="diy-block"><b>③ 一键功能</b> '
+   +'<button class="btn primary small" id="diy-one" onclick="diyOneClick13()">⚡ 一键跑完 4 条主线</button>'
+   +'<div class="hint">一次跑完：正常放款 / 超时退回 / 争议各半 / 争议放款，并自动重跑 10 项审计；防连点、可重试（点错了按 Ctrl+Z 撤销）。</div>'
+   +'<div class="diy-msg" id="diy-msg3" style="padding:4px 0 0"></div></div>'
+   +'<div class="diy-block"><b>④ 使用记录（只在本机，可导出）</b><div class="diy-log" id="diy-log13"></div></div>'
+   +'</div>';
+  el.innerHTML=h;
+  var nta=document.getElementById('diy-text13'); if(nta&&keepText) nta.value=keepText;
+  try{ if(nta) nta.addEventListener('input',function(){DIY13_STATE.text=nta.value;}); }catch(e){}
+  renderLog13();
+}
+function doDiySave13(){
+  var v=function(id){ var e=document.getElementById(id); return e?String(e.value).trim():''; };
+  var c=cfg13();
+  var brand=v('diy-brand'), logo=v('diy-logo'), accent=v('diy-accent'), sub=v('diy-sub'), hint=v('diy-hint'), pin=v('diy-pin');
+  var per=parseYuan(v('diy-per')), day=parseYuan(v('diy-day'));
+  var errs=[];
+  if(!brand) errs.push('品牌名不能为空');
+  if(brand.length>24) errs.push('品牌名最多 24 个字');
+  if(!logo) errs.push('Logo 文字至少 1 个字');
+  if(logo.length>2) errs.push('Logo 文字最多 2 个字');
+  if(!/^#[0-9a-fA-F]{6}$/.test(accent)) errs.push('主色要写 #RRGGBB，例如 #2f6fdb');
+  if(!/^\d{4}$/.test(pin)) errs.push('管理员口令要 4 位数字');
+  if(per===null||per<100||per>50000) errs.push('单笔上限要在 ¥1 – ¥500 之间');
+  if(day===null||day<100||day>500000) errs.push('每日上限要在 ¥1 – ¥5000 之间');
+  if(per!==null&&day!==null&&day<per) errs.push('每日上限要 ≥ 单笔上限');
+  if(errs.length){ msg13('diy-msg','<span class="bad">✗ '+esc(errs.join('；'))+'</span>'); toast('没有保存：'+errs[0]); return false; }
+  snap13('DIY 保存');
+  c.brand=brand; c.logo=logo; c.accent=accent.toLowerCase(); c.sub=sub||DEF_CFG13.sub; c.hint=hint||DEF_CFG13.hint;
+  c.perOrder=+(per/100).toFixed(2); c.daily=+(day/100).toFixed(2); c.pin=pin;
+  lsSet13(LS_DIY13, JSON.stringify(c));
+  applyBrand13(); applyCfgLimits13(); runAudit();
+  E.tab='diy'; renderAll(); renderDiy13();
+  msg13('diy-msg','✓ 已保存并应用：'+esc(brand)+' · 主色 '+esc(c.accent)+' · 单笔 ≤¥'+(per/100).toFixed(2)+' / 每日 ≤¥'+(day/100).toFixed(2)+'（刷新后仍在）');
+  log13('DIY 保存：品牌「'+brand+'」 主色 '+c.accent+' 上限 '+c.perOrder+'/'+c.daily);
+  touchStat13(); toast('已保存并应用 ✓'); return true;
+}
+function diyResetBrand13(){
+  var c=cfg13(); var el=document.getElementById('diy-pin'); var pin=(el?el.value:'').trim();
+  if(pin!==c.pin){ msg13('diy-msg','<span class="bad">✗ 口令不对（默认 1313）</span>'); toast('口令不对，默认 1313'); return false; }
+  try{ localStorage.removeItem(LS_DIY13); }catch(e){}
+  applyBrand13(); applyCfgLimits13(); runAudit(); E.tab='diy'; renderAll(); renderDiy13();
+  msg13('diy-msg','✓ 品牌与上限已恢复默认（已导入的订单保留）'); log13('恢复默认品牌'); toast('已恢复默认品牌'); return true;
+}
+function diyWipe13(){
+  var c=cfg13(); var el=document.getElementById('diy-pin'); var pin=(el?el.value:'').trim();
+  if(pin!==c.pin){ msg13('diy-msg','<span class="bad">✗ 口令不对（默认 1313）</span>'); toast('口令不对，默认 1313'); return false; }
+  try{ [LS_DIY13,LS_LOG13,LS_DISC13,LS_STAT13,LS_ACG13].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+  UNDO13.length=0; resetState(); E.tab='diy'; applyBrand13(); runAudit(); renderAll(); renderDiy13(); renderAcg13(); renderStat13();
+  msg13('diy-msg','✓ 已清空本机数据：品牌 / 口令 / 使用记录 / 连续天数 / 导入的订单都回到初始（4 位同学、0 笔订单、¥560.00）');
+  toast('本机数据已清空'); return true;
+}
+function csvEsc13(s){ s=String(s==null?'':s); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+function download13(name, text, mime){ try{ var b=new Blob([text],{type:(mime||'text/csv')+';charset=utf-8'}); var u=URL.createObjectURL(b); var a=document.createElement('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ try{ document.body.removeChild(a); }catch(e){} URL.revokeObjectURL(u); }, 400); return true; }catch(e){ toast('下载失败：'+e.message); return false; } }
+function diyCsv13(){ return '\uFEFF帮什么,下单人,跑腿费（元）\n带一杯奶茶（少糖）,小满,5\n帮取菜鸟驿站快递（1 号柜）,林同学,8\n带一份番茄牛腩饭（食堂二楼）,阿土,6\n'; }
+function diySample13(){ download13('saig13-互助单样表.csv', diyCsv13(), 'text/csv'); toast('样表已下载：saig13-互助单样表.csv'); log13('下载样表 CSV'); }
+function diyDemoData13(){ var t=document.getElementById('diy-text13'); if(t){ t.value=diyCsv13().replace(/^\uFEFF/,''); DIY13_STATE.text=t.value; } toast('已填 3 条示例，点「一键导入并重算」'); }
+function splitCsv13(l){ var out=[],cur='',q=false; for(var i=0;i<l.length;i++){ var ch=l[i]; if(ch==='"'){ if(q&&l[i+1]==='"'){cur+='"';i++;}else q=!q; } else if(ch===','&&!q){ out.push(cur); cur=''; } else cur+=ch; } out.push(cur); return out.map(function(x){return String(x).trim();}); }
+var ACCT_ALIAS13={'小满':'xiaoman','xiaoman':'xiaoman','阿土':'atu','atu':'atu','林同学':'lin','lin':'lin','阿圆':'ayuan','ayuan':'ayuan'};
+function parseRows13(text){
+  text=String(text||'').replace(/^\uFEFF/,'').trim();
+  if(!text) return {err:'没有内容：把 CSV / JSON 贴进输入框，或先下载样表、填 3 条示例'};
+  var rows=[];
+  if(text[0]==='['||text[0]==='{'){ try{ var j=JSON.parse(text); var arr=Array.isArray(j)?j:(j.orders||j.items||j.rows||null); if(!arr||!arr.length) return {err:'JSON 里要有订单数组（或 {orders:[...]}）'}; arr.forEach(function(o,i){ var a=(o.amount!=null)?o.amount:((o['跑腿费（元）']!=null)?o['跑腿费（元）']:(o.fee!=null?o.fee:'')); rows.push({n:i+1,item:String(o.item||o.title||o['帮什么']||''),from:String(o.from||o['下单人']||''),amount:a}); }); }catch(e){ return {err:'JSON 解析失败：'+e.message}; } }
+  else { var lines=text.split(/\r?\n/).map(function(x){return x.trim();}).filter(function(x){return x;});
+    if(!lines.length) return {err:'没有内容'};
+    var head=splitCsv13(lines[0]); var start=0; var mi=0,mf=1,ma=2;
+    var hasHead=head.some(function(x){return /帮什么|item|title|金额|跑腿|amount|fee|下单/.test(x);});
+    if(hasHead){ start=1; var fi=-1,ff=-1,fa=-1; for(var k=0;k<head.length;k++){ var h=head[k]; if(fi<0&&/帮什么|item|title/i.test(h)) fi=k; if(ff<0&&/下单人|from/i.test(h)) ff=k; if(fa<0&&/跑腿|金额|amount|fee/i.test(h)) fa=k; } if(fi>=0) mi=fi; if(ff>=0) mf=ff; if(fa>=0) ma=fa; }
+    for(var i=start;i<lines.length;i++){ var c=splitCsv13(lines[i]); rows.push({n:i+1,item:String(c[mi]||''),from:String(c[mf]||''),amount:(c[ma]==null?'':String(c[ma]))}); }
+  }
+  return {rows:rows};
+}
+function diyImport13(){
+  var ta=document.getElementById('diy-text13'); var txt=ta?ta.value:'';
+  var p=parseRows13(txt);
+  if(p.err){ msg13('diy-msg2','<span class="bad">✗ '+esc(p.err)+'</span>'); toast('导入没有生效'); return false; }
+  var rows=p.rows; if(!rows.length){ msg13('diy-msg2','<span class="bad">✗ 没读到数据行</span>'); return false; }
+  var prep=[], errs=[];
+  rows.forEach(function(r){
+    var item=String(r.item||'').trim(); var from=ACCT_ALIAS13[String(r.from||'').trim()]||''; var amt=null; var a=String(r.amount==null?'':r.amount).trim();
+    if(typeof r.amount==='number'){ amt=Math.round(r.amount*100); if(!(amt>0)) amt=null; } else { amt=parseYuan(a); }
+    if(!item) errs.push('第 '+r.n+' 行「帮什么」是空的');
+    if(!from) errs.push('第 '+r.n+' 行「下单人」写的是「'+String(r.from||'')+'」，只认 小满/阿土/林同学/阿圆（或 xiaoman/atu/lin/ayuan）');
+    if(amt===null) errs.push('第 '+r.n+' 行「跑腿费（元）」写得不对：「'+a+'」，要是大于 0 的数字，最多两位小数');
+    if(item&&from&&amt!==null) prep.push({n:r.n,item:item,from:from,amount:amt});
+  });
+  if(errs.length){ msg13('diy-msg2','<span class="bad">✗ 有 '+errs.length+' 处不对，整批没有导入，原数据一分没动：<br>'+errs.slice(0,8).map(function(x){return esc(x);}).join('<br>')+'</span>'); toast('导入没有生效：'+errs[0]); return false; }
+  var backup=JSON.stringify(E); var errs2=[];
+  prep.forEach(function(x){ var r=createOrder(x.item, x.from, x.amount); if(!r.ok) errs2.push('第 '+x.n+' 行：'+r.text); });
+  if(errs2.length){ E=JSON.parse(backup); renderAll(); msg13('diy-msg2','<span class="bad">✗ 有 '+errs2.length+' 处被引擎拒绝，整批没有导入，原数据一分没动：<br>'+errs2.slice(0,8).map(function(x){return esc(x);}).join('<br>')+'</span>'); toast('导入没有生效：'+errs2[0]); return false; }
+  snap13('导入 '+prep.length+' 条订单'); var a=runAudit(); renderAll(); renderDiy13();
+  msg13('diy-msg2','✓ 已导入 '+prep.length+' 条订单并重算（追加，旧单保留）：审计 '+a.ok+' / '+a.total+' 通过');
+  log13('导入订单 '+prep.length+' 条'); touchStat13(); toast('已导入 '+prep.length+' 条订单'); return true;
+}
+function diyFile13(input){ var f=(input&&input.files)?input.files[0]:null; if(!f) return; var rd=new FileReader(); rd.onload=function(){ var t=document.getElementById('diy-text13'); if(t){ t.value=String(rd.result||''); DIY13_STATE.text=t.value; } toast('已载入 '+f.name+'，点「一键导入并重算」'); }; rd.onerror=function(){ toast('读文件失败，请再试一次'); }; rd.readAsText(f,'utf-8'); }
+function diyOneClick13(){
+  if(window.__diyBusy13) return false;
+  window.__diyBusy13=true;
+  var btn=document.getElementById('diy-one'); if(btn){ btn.disabled=true; btn.textContent='⏳ 正在跑 4 条主线…'; }
+  var t0=(window.performance&&performance.now)?performance.now():Date.now();
+  try{
+    snap13('一键跑完 4 条主线');
+    resetState(); applyCfgLimits13();
+    var r1=createOrder('带一份番茄牛腩饭（食堂二楼）','xiaoman',600); acceptOrder(r1.order.id,'atu'); deliverOrder(r1.order.id); confirmOrder(r1.order.id);
+    var r2=createOrder('帮取菜鸟驿站快递（1 号柜）','lin',800); advanceClock(601);
+    var r3=createOrder('带一杯奶茶（少糖）','xiaoman',500); acceptOrder(r3.order.id,'ayuan'); deliverOrder(r3.order.id); disputeOrder(r3.order.id,'xiaoman'); resolveDispute(r3.order.id,'split');
+    var r4=createOrder('帮带一份早餐','lin',700); acceptOrder(r4.order.id,'ayuan'); deliverOrder(r4.order.id); disputeOrder(r4.order.id,'lin'); resolveDispute(r4.order.id,'release');
+    E.tab='order'; E.sel=r4.order.id;
+    var a=runAudit(); renderAll(); applyForm();
+    var ms=Math.round(((window.performance&&performance.now)?performance.now():Date.now())-t0);
+    var txt='⚡ 一键完成：4 条主线跑完（放款 1 · 退回 1 · 各半 1 · 争议放款 1） · 自检 '+a.ok+' / '+a.total+' · 用时 '+ms+' ms';
+    toast(txt); log13('一键跑完 4 条主线：'+a.ok+'/'+a.total+' · '+ms+'ms'); touchStat13();
+    try{ renderDiy13(); msg13('diy-msg3','✓ '+esc(txt)); }catch(e){}
+    return true;
+  }catch(e){
+    toast('一键没跑完：'+e.message); log13('一键出错：'+e.message); return false;
+  }finally{
+    setTimeout(function(){ window.__diyBusy13=false; var b=document.getElementById('diy-one'); if(b){ b.disabled=false; b.textContent='⚡ 一键跑完 4 条主线'; } }, 600);
+  }
+}
+function copyText13(t, done){ function fb(){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); done(ok); }catch(e){ done(false); } } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){done(true);}, function(){ fb(); }); } else fb(); }catch(e){ fb(); } }
+function card13(){
+  var st=readStat13(); var kinds={}; E.ledger.forEach(function(l){ kinds[l.kind]=(kinds[l.kind]||0)+1; });
+  var kt=Object.keys(kinds).map(function(k){return k+' ×'+kinds[k];}).join(' · ')||'暂无';
+  var tot=sumBal()+E.escrow; var open=E.orders.filter(isOpen).length;
+  return ['【'+cfg13().brand+' · 对账卡】'+new Date().toLocaleString('zh-CN'),
+    '订单 '+E.orders.length+' 笔（冻结中 '+open+' 笔） · 账本流水 '+E.ledger.length+' 笔',
+    '钱包合计 ¥'+yuan(sumBal())+' ＋ 托管池 ¥'+yuan(E.escrow)+' ＝ ¥'+yuan(tot)+'（期初 ¥'+yuan(INIT_TOTAL)+' '+(tot===INIT_TOTAL?'✓ 平':'✗ 不平')+'）',
+    '流水种类：'+kt,
+    '本地使用 '+(st.count||0)+' 次 · 连续 '+streak13(st.days)+' 天','—— 由「'+cfg13().brand+'」本机生成，未上传任何数据'].join('\n');
+}
+function copyCard13(){
+  var t=card13();
+  copyText13(t, function(ok){ toast(ok?'对账卡已复制到剪贴板（可直接贴到群里）':'复制没有成功，请手动核对页面上的数字'); });
+  log13('复制对账卡：'+E.orders.length+' 单 / '+E.ledger.length+' 流水'); touchStat13();
+}
+function exportLog13(){
+  var a=readLog13(); var lines=['时间,动作'].concat(a.map(function(x){ return csvEsc13(x.t)+','+csvEsc13(x.a); })).join('\n');
+  download13('saig13-使用记录.csv', '\uFEFF'+lines, 'text/csv'); toast('使用记录已导出：saig13-使用记录.csv（'+a.length+' 条）'); log13('导出使用记录 '+a.length+' 条');
+}
+function helpOpen13(){ var m=document.getElementById('help-modal13'); return !!(m&&m.className.indexOf('on')>=0); }
+function helpHtml13(){
+  var rows=[['?','打开 / 关闭这张功能地图'],['1 – 5','切页：订单 / 账本 / 流转图 / 审计 / DIY 设置'],['Ctrl + Z','撤销上一步（最多 20 步，含 DIY 保存、导入、一键）'],['Esc','关掉弹窗'],['点「今天的新发现」','换下一条小发现（首次进入自动轮换）'],['点小豚「团团」','换一句台词']];
+  var tb=rows.map(function(r){return '<tr><td><span class="kbd">'+esc(r[0])+'</span></td><td>'+esc(r[1])+'</td></tr>';}).join('');
+  var feat=['<b>① 口语一句话下单</b>：写「帮带一杯奶茶，12:10 前，跑腿费 6 元」→ 点 ✨ 拆成 3 格，只填不提交，自己核对。',
+    '<b>② ⚡ 一键跑完 4 条主线</b>：放款 / 超时退回 / 争议各半 / 争议放款，约 1 秒，跑完自动重跑 10 项审计。',
+    '<b>③ 今天的新发现</b>：首屏轮流给 7 条「这里还能这么用」，记住看到第几条。',
+    '<b>④ 键盘流 + 撤销</b>：1–5 切页、Ctrl+Z 撤销上一步、Esc 关窗；点错了不用刷新。',
+    '<b>⑤ 对账卡片 + 本地小账本</b>：一键复制一张「钱包＋托管池＝期初」的对账卡，贴到群里；右上角记本地使用次数与连续天数。'].map(function(x){return '<div>'+x+'</div>';}).join('');
+  return '<h3>快捷键与功能地图 <span class="mut">（Esc 关闭）</span></h3><table>'+tb+'</table><h3 style="margin-top:10px">五个别人没有的点</h3><div class="feat">'+feat+'</div><div class="feat" style="margin-top:8px"><div style="color:#9a8a72">数据只存这台电脑的浏览器：右上角切换「简洁模式」可收起二次元动效（也能在 DIY 里一键清空）。</div></div>';
+}
+function toggleHelp13(force){
+  var m=document.getElementById('help-modal13'); if(!m) return;
+  var on=(typeof force==='boolean')?force:!helpOpen13();
+  if(on){ var box=document.getElementById('help-box13'); if(box) box.innerHTML=helpHtml13(); m.className='modal on'; } else m.className='modal';
+}
+function onKey13(ev){
+  var t=ev.target||{}; var tg=String(t.tagName||'').toUpperCase();
+  if(ev.key==='Escape'){ if(helpOpen13()){ toggleHelp13(false); return; } }
+  if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||t.isContentEditable) return;
+  if(ev.key==='?'){ ev.preventDefault(); toggleHelp13(); return; }
+  if((ev.ctrlKey||ev.metaKey)&&(ev.key==='z'||ev.key==='Z')){ ev.preventDefault(); undoLast13(); return; }
+  if(!ev.ctrlKey&&!ev.metaKey&&!ev.altKey&&ev.key>='1'&&ev.key<='5'){
+    var tabs=['order','ledger','flow','audit','diy']; var tab=tabs[+ev.key-1];
+    switchTab(tab); if(tab==='diy') renderDiy13();
+    toast('切到：'+({order:'订单',ledger:'账本',flow:'流转图',audit:'审计与自检',diy:'DIY 设置'})[tab]);
+    return;
+  }
+}
+/* 记录撤销点：包住原有 UI 动作 */
+(function(){
+  ['submitOrder','doAccept','doCancel','doDeliver','doConfirm','doDispute','doResolve','saveLimits','doFastForward'].forEach(function(n){
+    var f=window[n];
+    if(typeof f==='function'){
+      window[n]=function(){ snap13(n); return f.apply(this,arguments); };
+    }
+  });
+})();
+window.toggleHelp13=toggleHelp13; window.undoLast13=undoLast13; window.nextDiscover13=nextDiscover13;
+window.toggleAcg13=toggleAcg13; window.nextAcg13=nextAcg13;
+window.doDiySave13=doDiySave13; window.diyResetBrand13=diyResetBrand13; window.diyWipe13=diyWipe13;
+window.diyOneClick13=diyOneClick13; window.diyImport13=diyImport13; window.diySample13=diySample13;
+window.diyDemoData13=diyDemoData13; window.diyFile13=diyFile13; window.copyCard13=copyCard13;
+window.exportLog13=exportLog13; window.fillFromText13=fillFromText13; window.renderDiy13=renderDiy13;
+window.card13=card13;
+
 /* ============ 启动 ============ */
 (function boot() {
   resetState();
   applyTabUi();
   applyForm();
   runAudit();
+  applyCfgLimits13();
+  applyBrand13();
   renderAll();
+  try { lsSet13(LS_DISC13, String((discCur13()+1)%DISCOVER13.length)); } catch (e) { }
+  try { renderAcg13(); renderDiy13(); renderStat13(); renderDiscover13(); document.addEventListener('keydown', onKey13); } catch (e) { }
   try {
     var q = new URLSearchParams(location.search);
     var d = parseInt(q.get('demo') || '0', 10);

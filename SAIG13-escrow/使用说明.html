@@ -47,7 +47,7 @@
 <h2>三、5 分钟演示直达</h2>
 <ul><li>地址后加 <code>?demo=N</code>：1 首屏｜2 冻结待接单（托管 ¥6.00）｜3 接单配送中｜4 送达待确认｜5 确认收货放款｜6 超时未接单自动退回｜7 争议转人工（仍冻结）｜8 人工裁定放款｜9 人工裁定各半｜10 账目流水（3 单 5 流水）｜11 状态流转图｜12 审计自检 10 项｜13 单笔上限拒绝｜14 每日上限拒绝。</li><li>主线：创建订单冻结 → 接单 → 送达 → 确认收货放款；再走一次「发起争议 → 人工裁定」；最后快进演示超时退回。</li><li>对账：钱包合计 + 托管池 = 期初 ¥560.00；托管池 = 冻结中订单合计。</li><li>限额：改小上限再下一单超限的单即被拒，错误条写明原因。</li><li>收尾：沙盒记账、虚拟余额，不接真实支付。</li></ul>
 <h2>四、可核对数字</h2>
-<ul><li><code>node tools/flow_probe.mjs</code> → 五条资金流 + 限额 + 状态机 + 审计，真页面实测</li><li><code>node tools/ledger_check.mjs tools\_sweep\dom10.html</code> → 逐笔重放 5 笔流水（RESULT: PASS）</li><li><code>node tools/mobile_shot.mjs 1 390 844</code> → 390×844 手机视口（CDP）</li><li>默认限额：单笔 50 元（5000 分）、每日 150 元（15000 分）；期初合计 ¥560.00</li><li>截图 15 张（14×1440×900 + 1×390×844）；实测输出在 <code>verification/</code>（7 份）</li><li>独立 QA：待 QA（提交清单排队中）</li></ul>
+<ul><li><code>node tools/flow_probe.mjs</code> → 五条资金流 + 限额 + 状态机 + 审计，真页面实测</li><li><code>node tools/ledger_check.mjs tools\_sweep\dom10.html</code> → 逐笔重放 5 笔流水（RESULT: PASS）</li><li><code>node tools/mobile_shot.mjs 1 390 844</code> → 390×844 手机视口（CDP）</li><li>默认限额：单笔 50 元（5000 分）、每日 150 元（15000 分）；期初合计 ¥560.00</li><li>截图 21 张（19×1440×900 + 1×390×844 + 1 张功能地图）；实测输出在 <code>verification/</code>（9 份，含 <code>08-diy-three-tests.txt</code>、<code>09-highlights-acg.txt</code>）</li><li>独立 QA：待 QA（提交清单排队中）</li></ul>
 <h2>五、可改位置（都在 index.html 内）</h2>
 <table>
 <tr><th>想改什么</th><th>位置</th></tr>
@@ -60,7 +60,31 @@
 <h2>六、边界与红线</h2>
 <ul><li>全部虚构：4 位虚构同学 小满 / 阿土 / 林同学 / 阿圆；无手机号、无证件号。</li><li>金额是虚拟余额（元）的沙盒记账（期初合计 ¥560.00）；无真实支付入口。</li><li>时间用相对计数器（从 12:00:00 起每步 +4 秒，快进 +601 秒做超时检查），不是真实时钟；订单数据刷新即重置。</li><li>页面只做单机演示：账户共享同一浏览器状态，不是真实多端并发；规则是硬编码状态机，不是大模型；微信内置浏览器未测。</li></ul>
 <h2>七、文件清单</h2>
-<ul><li>入口：<code>index.html</code>；<code>screenshots/</code>（15 张）；<code>verification/</code>（7 份实测输出）；<code>tools/</code>（截图、探针、统计脚本）。</li><li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li></ul>
+<ul><li>入口：<code>index.html</code>；<code>使用说明.html</code>（本页渲染版）；<code>screenshots/</code>（21 张，含 DIY / 一键 / 新发现 / 二次元三张）；<code>verification/</code>（9 份实测输出）；<code>tools/</code>（截图、探针、统计脚本）。</li><li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li></ul>
+<h2>八、三分钟改成你自己的（DIY）</h2>
+<p>&gt; 入口：中栏「DIY 设置 新」页签（快捷键 5）。全部改动只存本机浏览器，不上传；改完点「保存并应用」即生效，刷新后仍在。</p>
+<table>
+<tr><th>最常改的 5 项</th><th>在哪改（元素 id）</th><th>默认值</th><th>可以改成什么</th></tr>
+<tr><td>① 单位 / 品牌名</td><td>「DIY 设置」→ <code>#diy-brand</code></td><td>豚豚担保</td><td>任意 1–24 个字，如「青柠互助社」；顶栏标题、页面标题同步变</td></tr>
+<tr><td>② 主色</td><td><code>#diy-accent</code>（#RRGGBB）</td><td>#e8592a</td><td>如 #1f6feb；主按钮与主色变量立即换</td></tr>
+<tr><td>③ Logo 文字</td><td><code>#diy-logo</code></td><td>豚</td><td>1–2 个字，如「柠」</td></tr>
+<tr><td>④ 单笔上限（元）</td><td><code>#diy-per</code></td><td>50</td><td>¥1–¥500；保存后写进引擎限额，超限下单当场被拒</td></tr>
+<tr><td>⑤ 每日上限（元）</td><td><code>#diy-day</code></td><td>150</td><td>¥1–¥5000，须 ≥ 单笔上限</td></tr>
+</table>
+<ul><li>还可改：副标题 <code>#diy-sub</code>、页脚提示 <code>#diy-hint</code>、管理员口令 <code>#diy-pin</code>（4 位数字，默认 1313）。</li><li><strong>换数据（R2）</strong>：DIY 设置 →「② 换数据：导入你自己的互助单」→「下载样表 CSV」得到 3 行示例；或「填 3 条示例」/「选择文件…」载入 .csv/.json →「一键导入并重算」。CSV 列：<code>帮什么,下单人,跑腿费（元）</code>；下单人写 <code>小满 / 阿土 / 林同学 / 阿圆</code> 或 <code>xiaoman / atu / lin / ayuan</code>。<strong>任何一行不对：报「第 N 行 + 哪个字段」并整批不生效，原数据一分没动</strong>；导入是「追加」，旧单保留。</li><li><strong>一键按钮（R3）</strong>：「③ 一键功能 → ⚡ 一键跑完 4 条主线」——约 20 ms 跑完 放款 / 超时退回 / 争议各半 / 争议放款，并自动重跑 10 项审计；跑动时按钮锁定（防连点），可重复点；点错可按 Ctrl+Z 撤销。</li><li><strong>口令与清空（R4）</strong>：「恢复默认品牌」「一键清空本机数据」都要先输入管理员口令；清空只清本机 5 个 localStorage 键并回到出厂（4 位同学、0 单、¥560.00）。使用记录（最近 12 条）在「④ 使用记录」可见，「导出使用记录 CSV」一键下载。</li></ul>
+<h2>九、五个别人没有的点</h2>
+<table>
+<tr><th>#</th><th>名字</th><th>谁的什么痛点</th><th>怎么触发（≤2 步）</th><th>实测证据</th></tr>
+<tr><td>1</td><td>口语一句话下单</td><td>同学懒得逐格填单</td><td>在订单台顶部「一句话下单」写「帮带一杯奶茶，送到 3 号楼，12:10 前，跑腿费 6 元」→ 点「✨ 拆成 3 格」</td><td>拆出 帮什么=带一杯奶茶 / 跑腿费=6 / 下单人=小满，<strong>不会自动下单</strong>（<code>09-highlights-acg.txt</code> 第 19/22 步）</td></tr>
+<tr><td>2</td><td>⚡ 一键跑完 4 条主线 + 自动审计</td><td>演示、验收一条条点太慢</td><td>DIY 设置 → 点「⚡ 一键跑完 4 条主线」</td><td>4 单（放款 1 / 退回 1 / 各半 1 / 争议放款 1）· 审计 10/10 · 用时 16–17 ms（<code>08-diy-three-tests.txt</code> 第 26–28 步）</td></tr>
+<tr><td>3</td><td>今天的新发现（7 条轮换）</td><td>新人打开不知道还能这么用</td><td>首屏「今天的新发现」点一下换一条；每次打开自动换一条；按 <code>?</code> 看全部</td><td>第 2/7 → 点击 → 第 3/7 → 刷新 → 第 4/7（localStorage <code>saig13.disc.v1</code>）</td></tr>
+<tr><td>4</td><td>键盘流 + Ctrl+Z 撤销</td><td>点错一步只能刷新重来</td><td><code>1–5</code> 切页、<code>?</code> 功能地图、<code>Esc</code> 关窗、<code>Ctrl+Z</code> 撤销（最多 20 步）</td><td>冻结并发布 → Ctrl+Z → 0 单 / 托管 0 / ¥560.00；按 2 切账本、按 5 切 DIY</td></tr>
+<tr><td>5</td><td>对账卡片一键复制 + 本地小账本</td><td>群里对账要截图解释半天</td><td>DIY 设置 →「📋 复制对账卡」；右上角看「本地使用 N 次 · 连续 N 天」</td><td>卡片文本含「钱包合计 ¥560.00 ＋ 托管池 ¥0.00 ＝ ¥560.00（期初 ¥560.00 ✓ 平）」</td></tr>
+</table>
+<h2>十、二次元小助手（原创角色「豚豚·团团」· 可一键关）</h2>
+<ul><li><strong>3 处可见的二次元元素</strong>：</li></ul>
+<ol><li>顶栏下方的「担保小豚·团团」横条：原创 SVG 粉色小豚（蓝耳机 + 星星，<code>#acg-fig</code>），2.8 秒轻轻浮动；点它会换一句口语台词（5 句，存在 <code>ACG_SAY13</code>）。</li><li>「今天的新发现」前的「🐽 团团提示」小角标（<code>.acg-badge</code>）。</li><li>新功能上的「新」角标 + 订单台的「✨ 拆成 3 格」按钮；主色/配色沿用粉蓝渐变（<code>#ffe9f2 → #eef6ff → #fff8ec</code>）。</li></ol>
+<ul><li><strong>怎么关</strong>：横条最右「简洁模式」按钮（<code>#acg-toggle</code>）——一点全页动效停、台词收起，按钮文字变「二次元模式」，状态存 <code>saig13.acg.v1=&#x27;off&#x27;</code>，刷新后保持；再点一次恢复。系统开启「减少动态效果」时同样自动停（<code>prefers-reduced-motion</code>）。</li><li><strong>不挡主流程</strong>：只是顶栏下一条约 30px 的粉蓝细条，不动金额、限额、规则与按钮；不用任何已有动漫/游戏 IP、不用网络图与外部字体。</li></ul>
 
   <h2>附件 · 5 张关键截图</h2>
   <div class="shots">

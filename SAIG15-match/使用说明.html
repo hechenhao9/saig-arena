@@ -31,23 +31,25 @@
 <div class="page">
   <div class="top">
     <a href="../">← 作品站首页</a>
-    <span><a href="./?demo=8">打开演示（10 条复盘 1.20 轮）</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+    <span><a href="index.html?demo=8">打开演示（10 条复盘 1.20 轮）</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
   </div>
   <h1>#15 豚豚派单 · PIG-MATCH v1.0 · 一页使用说明</h1>
-  <p class="lead"><strong>一句话：</strong>一条求助不群发：按「距离 40 + 空闲 25 + 意愿 20 + 信用 15」给 17 位可派单的虚构同学排序，每轮最多问 3 个豚豚，都婉拒再取下一批 3 个，并逐条写出为什么问这几个人。<strong>10 条内置求助 10/10 有人接 · 平均 1.20 轮 · 最慢 2 轮 · 每轮 ≤3 人</strong>；全部虚构数据、虚拟积分 PIG（沙盒）、单文件无外链，<code>file://</code> 直接打开。</p>
+  <p class="lead"><strong>一句话：</strong>一条求助不群发：按「距离 40 + 空闲 25 + 意愿 20 + 信用 15」给 17 位可派单的虚构同学排序，每轮最多问 3 个豚豚，都婉拒再取下一批 3 个，并逐条写出为什么问这几个人。<strong>10 条内置求助 10/10 有人接 · 平均 1.20 轮 · 最慢 2 轮 · 每轮 ≤3 人</strong>；全部虚构数据、虚拟积分 PIG（沙盒）、单文件无外链，<code>file://</code> 直接打开。顶栏有「？快捷键」「↶ 撤销」「本地使用 N 次 · 连续 N 天」，下面一条「今天的新发现」；不改代码就能在「DIY 设置」里换单位名、主色、规则，或导入自己的 CSV 换掉全部数据。</p>
 
   <h2>一、怎么打开</h2>
   <ul>
-    <li>双击 <code>index.html</code>（Chrome / Edge，56,549 字节，无任何外部请求）。</li>
-    <li>顶栏固定口径：<code>演示数据 · 24 位虚构同学</code>｜<code>可派单 17 位（#14 信用分）</code>｜<code>每轮最多 3 个豚豚</code>｜<code>虚拟积分 PIG · 沙盒</code>。</li>
+    <li>双击 <code>index.html</code>（Chrome / Edge，96,746 字节，无任何外部请求）；或打开 <a href="https://hechenhao9.github.io/saig-arena/SAIG15-match/">hechenhao9.github.io/saig-arena/SAIG15-match</a>。</li>
+    <li>顶栏固定口径：<code>演示数据 · 24 位虚构同学</code>｜<code>可派单 17 位（#14 信用分）</code>｜<code>每轮最多 3 个豚豚</code>｜<code>虚拟积分 PIG · 沙盒</code>｜<code>？快捷键</code>｜<code>↶ 撤销</code>｜<code>本地使用 0 次 · 连续 0 天</code>。</li>
+    <li>顶栏下「今天的新发现」：7 条提示，每次打开自动轮换下一条（本机记住第几条），点一下换下一条。</li>
     <li>演示直达 <code>?demo=N</code>：1 首屏（r_01 未派）｜2 r_01 第 1 轮接单｜3 r_08 第 1 轮都婉拒·待扩大｜4 r_08 第 2 轮接单｜5 r_09 第 2 轮接单｜6 候选排序 17 位｜7 排序理由｜8 10 条复盘（平均 1.20 轮）｜9 规则说明｜10 审计自检 10 项｜11 现场输入拆解｜12 手机 390 宽。</li>
     <li>也能用 <code>?ask=帮我带杯奶茶</code> 直接发一句求助（缺项给默认值并在提示里标明）。</li>
+    <li>快捷键：<code>?</code> 打开 / 关闭快捷键与功能地图；<code>1–6</code> 切标签（派单 / 候选排序 / 10 条复盘 / 规则说明 / 审计自检 / DIY 设置）；<code>Ctrl+Enter</code> 在求助框里直接发求助；<code>Ctrl+Z</code>（或顶栏「↶ 撤销」）撤销上一步，最多 20 步；<code>Esc</code> 关闭地图。</li>
   </ul>
 
   <h2>二、怎么用（3 步）</h2>
   <ol>
     <li><strong>发求助</strong>：左栏写一句，例「帮我带一杯奶茶，送到 4 号楼，12:15 前，跑腿费 8 积分」→ 点「拆解并派单」；提示条会写清拆出的物品 / 楼栋 / 截止 / 跑腿费，用了默认值的会标明。</li>
-    <li><strong>逐轮派单</strong>：右栏当前求助下点「发第 1 轮 · 问不超过 3 个豚豚」；3 位都婉拒 → 按钮变「下一轮 · 扩大（再问 3 个）」；不想逐轮看就点「▶ 一键跑完这单」。</li>
+    <li><strong>逐轮派单</strong>：右栏当前求助下点「发第 1 轮 · 问不超过 3 个豚豚」；3 位都婉拒 → 按钮变「下一轮 · 扩大（再问 3 个）」；不想逐轮看就点「▶ 一键跑完这单」。想发群里，点右栏「📋 复制派单卡」。</li>
     <li><strong>看理由与复盘</strong>：切「候选排序」→ 点任一行 → 右栏 4 条理由（距离 / 空闲 / 意愿 / 信用，逐项代入数字）；切「10 条复盘」→ 点「▶ 一键跑 10 条」看 1.20 轮；切「审计自检」→ 点「重新运行」看 10 项。</li>
   </ol>
 
@@ -59,6 +61,8 @@
     <tr><td>3</td><td>打开 <code>?demo=6</code> / <code>?demo=7</code></td><td>17 位候选按总分降序；点行看四因子理由与代入式</td></tr>
     <tr><td>4</td><td>打开 <code>?demo=8</code> / <code>?demo=10</code></td><td>10 条复盘：1.20 轮平均有人接、10/10 已接、最慢 2 轮、每轮 3 人；审计 10/10 通过</td></tr>
     <tr><td>5</td><td>在左栏写一句 → 拆解并派单 → 一键跑完</td><td>拆解正确并有人接；现场连发 10 条不同楼栋 / 物品的句子，10/10 一轮内有人接</td></tr>
+    <tr><td>6</td><td>点「DIY 设置」→ 改单位名 + 主色 →「保存并应用」→ 刷新；点「⚡ 一键体验」</td><td>标题 / 主色 / 规则立刻变，刷新后还在；一键 3 秒内有结果（实测 15–24 ms）</td></tr>
+    <tr><td>7</td><td>按 <code>?</code> 看地图；发 1 轮后按 <code>Ctrl+Z</code>；点「📋 复制派单卡」；点「今天的新发现」</td><td>6 条快捷键 + 5 个亮点；撤销回到派单前；拿到 6 行可粘贴的派单卡；提示换下一条</td></tr>
   </table>
 
   <h2>四、可核对数字</h2>
@@ -66,37 +70,80 @@
     <li>数据：24 位虚构同学（17 位可派 + 7 位刷分嫌疑不进候选池）、10 条内置求助、10 个取货点；<code>data/</code> 下 3 份 JSON。</li>
     <li><code>node tools/match_check.mjs . --out verification/01-match-sim.txt</code> → <code>SUMMARY accepted=10/10 avgRounds=1.20 maxRound=2 maxPerRound=3</code>、<code>RESULT: PASS</code>。</li>
     <li><code>powershell -NoProfile -ExecutionPolicy Bypass -File 团队/qa-precheck.ps1 -Dir 订单/SAIG15-match</code> → <code>RESULT FAIL=0 WARN=0</code>。</li>
-    <li>点击级 QA 复测（<code>团队/qa-run.mjs</code>，本机 Edge 无头 CDP）8 个场景全过：core 15/15、dispatch 16/16、ask 17/17、demo 3/3、demo10 4/4、demo4 3/3、askurl 3/3、mobile 18/18 —— 合计 79 动作 0 失败、未捕获异常 0、http(s) 请求 0；证据见 <code>verification/08-qa-independent.txt</code>。</li>
-    <li>截图 12 张（11 张 1440×900 + 1 张 390×844）；<code>verification/</code> 8 份实测输出。</li>
+    <li>点击级 QA 复测（<code>团队/qa-run.mjs</code>，本机 Edge 无头 CDP）10 个场景全过：core 15/15、dispatch 16/16、ask 17/17、demo 3/3、demo10 4/4、demo4 3/3、askurl 3/3、mobile 18/18、diy 50/50、highlights 43/43 —— 合计 172 动作 0 失败、未捕获异常 0、http(s) 请求 0；证据见 <code>verification/08-qa-independent.txt</code> 与 <code>团队/qa-evidence/SAIG15/</code>。</li>
+    <li>DIY 三测（<code>SAIG15-diy.json</code>）：① 单位名「橙光跑腿社」+ 主色 <code>#1f6feb</code> + Logo 🍊 + 阈值 0.80 → 保存后标题、<code>--accent</code>、审计阈值立刻变，刷新后还在；② 坏 CSV 报「第 2 行 b 必须 1–8；第 3 行 credit 必须 0–1000；第 3 行 free 要求 HH:MM-HH:MM」，24 位原数据一点不动；好 CSV 5 人（t01–t05，1 位 flagged）→ 可派 4 位、候选 4 行；再导入 3 条求助 w01–w03 → 10 条复盘变 3 条；③ 点「⚡ 一键体验」→ 15–24 ms 出结果「3 / 3 条有人接 · 平均 1.00 轮 · 最慢 1 轮 · 每轮最多 3 人」。</li>
+    <li>截图 14 张（13 张 1440×900 + 1 张 390×844）；<code>verification/</code> 8 份实测输出。</li>
   </ul>
 
   <h2>五、可改位置</h2>
   <table>
     <tr><th>想改什么</th><th>改哪里</th></tr>
-    <tr><td>权重与阈值</td><td><code>data/config.json</code>：<code>weights</code> 40/25/20/15、<code>maxPerRound</code> 3、接单阈值 0.75、距离跨度 900、<code>now</code> 11:50</td></tr>
+    <tr><td>单位名 / Logo / 主色 / 每轮人数 / 阈值 / 口令 / 提示语</td><td>界面「DIY 设置」标签（不改代码，存本机 localStorage）</td></tr>
+    <tr><td>自己的同学和求助数据</td><td>「DIY 设置 → ② 换自己的数据」导入 CSV / JSON（可下载样表，随时可清除回样表）</td></tr>
+    <tr><td>权重与阈值（写进文件）</td><td><code>data/config.json</code>：<code>weights</code> 40/25/20/15、<code>maxPerRound</code> 3、接单阈值 0.75、距离跨度 900、<code>now</code> 11:50</td></tr>
     <tr><td>同学、信用分、空闲时段</td><td><code>data/people.json</code></td></tr>
     <tr><td>内置 10 条求助与取货点</td><td><code>data/requests.json</code>、<code>index.html</code> 的 <code>PICKUP</code></td></tr>
     <tr><td>物品关键词与默认值</td><td><code>index.html</code> 的 <code>ITEM_KEYS</code> 与 <code>parseAsk</code></td></tr>
     <tr><td>预置演示状态</td><td><code>index.html</code> 的 <code>runDemo</code>（<code>?demo=1..12</code>）</td></tr>
     <tr><td>排序 / 派单 / 审计规则</td><td><code>index.html</code> 的 <code>scoreOf</code>、<code>rankList</code>、<code>doRound</code>、<code>runAudit</code></td></tr>
   </table>
-  <p>改完数据后执行 <code>node tools/build.mjs .</code> 重新注入页面（幂等）。</p>
+  <p>改完数据文件后执行 <code>node tools/build.mjs .</code> 重新注入页面（幂等）。</p>
 
-  <h2>六、边界与红线</h2>
+  <h2>六、三分钟改成你自己的（DIY）</h2>
+  <p>打开「DIY 设置」标签（或按数字键 <code>6</code>），改完点「保存并应用」立即生效，刷新后还在；所有数据只存本机浏览器，不上传。</p>
+  <table>
+    <tr><th>项目</th><th>在哪改</th><th>默认值</th><th>改成什么</th></tr>
+    <tr><td>单位 / 品牌名</td><td>DIY 设置 → ① 品牌与规则 → 单位 / 品牌名</td><td>豚豚派单</td><td>你的单位或社团名，如「橙光跑腿社」</td></tr>
+    <tr><td>Logo 文字</td><td>同处 → Logo 文字 / 符号</td><td>🐷</td><td>1–2 个字符或 emoji，如 🍊</td></tr>
+    <tr><td>主色</td><td>同处 → 主色</td><td>#d9622b</td><td>任意 <code>#RRGGBB</code>，按钮 / 选中标签 / 进度条同步</td></tr>
+    <tr><td>每轮最多问几位</td><td>同处 → 每轮最多</td><td>3 位（1–8）</td><td>2–8 的整数，规则文字和派单按钮同步</td></tr>
+    <tr><td>接单意愿阈值</td><td>同处 → 接单意愿阈值</td><td>0.75（0.30–0.99）</td><td>越高越难接单，如 0.80</td></tr>
+    <tr><td>管理口令</td><td>同处 → 管理口令</td><td>0515</td><td>4 位以上；恢复默认品牌 / 清空本机数据要填它</td></tr>
+    <tr><td>副标题 / 左栏提示语</td><td>同处 → 副标题 / 左栏提示语</td><td>原文案</td><td>机构名、场景名、给同学的填写提示</td></tr>
+  </table>
+  <p><strong>换自己的数据</strong></p>
+  <ol>
+    <li>「DIY 设置 → ② 换自己的数据」→ 点「下载人员样表 CSV」或「下载求助样表 CSV」（带 BOM，Excel / WPS 可直接打开）。</li>
+    <li>填好后另存为 CSV（UTF-8），或直接写 JSON：人员必填列 <code>id,name,b,credit</code>，可选 <code>persona,warm,prefs,free,load,flagged</code>（<code>free</code> 写 <code>11:30-12:30</code>，多个用分号隔开）；求助必填列 <code>id,text,item,to,deadline,fee</code>，可选 <code>pickup,pk</code>；JSON 形如 <code>{"people":[...],"buildings":{"1":0,"2":120,…}}</code> 或 <code>{"requests":[...]}</code>。</li>
+    <li>在「选择 CSV / JSON 文件」里选中文件即导入。列名缺了、某行格式不对，会在红条里写明「第几行哪个字段」，原数据一点不动，不崩。导入成功后派单、候选排序、复盘、审计、规则页全部换成你的数据；点「清除导入数据（回样表）」一键还原。</li>
+  </ol>
+  <p><strong>一键功能在哪</strong>：①「⚡ 一键体验（重置并跑完 10 条）」在 DIY 设置 → ①，重置并跑完全部求助，结果显示在按钮下方（有防连点，可重试）；②「▶ 一键跑 10 条」在 10 条复盘页（当前数据有多少条就跑多少条）；③「▶ 一键跑完这单」在派单页，把当前求助一键跑到有人接。</p>
+  <p><strong>企业可用小件</strong>：恢复默认品牌 / 清空本机数据（恢复出厂）都要填管理口令；「导出使用记录 CSV」得到「时间,单位/操作人,操作」的操作台账；「查看最近记录」直接看最近动作。</p>
+
+  <h2>七、五个别人没有的点</h2>
+  <table>
+    <tr><th>名字</th><th>谁的什么痛点</th><th>怎么触发（≤2 步）</th><th>实测证据</th><th>为什么别人没有</th></tr>
+    <tr><td>① 一句话发求助</td><td>导师现场说不清格式，懒得填表</td><td>左栏写原话 → 点「拆解并派单」（或 <code>Ctrl+Enter</code>）</td><td><code>ask</code> 17/17：自动拆「物品 / 楼栋 / 截止 / 跑腿费」，缺项标「用了默认值」；空输入只提示；600 字超长正常；现场新发 10 条 10/10 一轮内有人接</td><td>别人做下拉表单；这里直接从口语拆出四项并保留「用了默认值」的诚实标记</td></tr>
+    <tr><td>② 逐轮扩容 + 一键跑完 + 10 条复盘</td><td>群里群发打扰所有人，又怕没人接</td><td>点「发第 1 轮」→「下一轮 · 扩大」或「▶ 一键跑完这单」</td><td><code>core</code> 15/15、<code>dispatch</code> 16/16：10/10 接单、平均 1.20 轮、每轮 ≤3 人、最慢 2 轮；一键复核同一套规则</td><td>别人只展示排序或只群发；这里把「每轮 ≤3、都婉拒才扩大」做成可验证规则 + 复盘 + 审计</td></tr>
+    <tr><td>③ 今天的新发现 + 「?」快捷键地图</td><td>用了第二回就忘了还有什么功能</td><td>顶栏发现条点一下；按 <code>?</code></td><td><code>highlights</code> 43/43：7 条轮换、刷新后按上次序号自动下一条；地图含 6 条快捷键 + 5 个亮点</td><td>功能藏在角落；这里每次打开自动推一条，一个 <code>?</code> 打开全图</td></tr>
+    <tr><td>④ 键盘流 + <code>Ctrl+Z</code> 撤销</td><td>误点重置 / 派错轮次要重来</td><td><code>1–6</code> 切标签；<code>Ctrl+Z</code> 或顶栏「↶ 撤销」</td><td><code>highlights</code> 43/43：发 1 轮（round=1）后 <code>Ctrl+Z</code> 回到 round=0，toast「已撤销」；最多 20 步</td><td>多数交付只认鼠标且没有历史；这里每步快照可回退，不烧心</td></tr>
+    <tr><td>⑤ 派单卡片一键复制 + 本地小账本</td><td>还要手打一段话发到群里；看不到自己用了多少次</td><td>右栏「📋 复制派单卡」；顶栏「本地使用 N 次 · 连续 N 天」</td><td><code>highlights</code> 43/43：卡片 6 行（求助 + 原话 + 排序前 3 位 + 理由），复制出 toast；<code>readStat().count≥3</code>、连续 1 天</td><td>别人只给结果；这里给一段能直接粘贴的话，并用本机计数正反馈（不上传）</td></tr>
+  </table>
+
+  <h2>十、二次元小助手（原创角色「豚豚·团团」· 可一键关）</h2>
+  <ul>
+    <li>位置 3 处，都在首屏 / 常驻，不挡主流程：① 顶栏下方 ACG 条：原创 SVG 吉祥物「豚豚·团团」（粉豚＋蓝色耳机）随页面加载呼吸摆动；② 吉祥物旁气泡台词 5 句轮换，点吉祥物换下一句；③「今天的新发现」前挂「🐽 团团提示」贴纸徽章；④ 快捷键地图里也能看到它。</li>
+    <li>一键切「简洁模式」：点 ACG 条右侧的「简洁模式」按钮（<code>#acg-toggle</code>）→ 动效停止、台词收起，功能完全不受影响；状态记在 <code>localStorage</code>（<code>saig15.acg.v1</code>），刷新仍记得；再点变回「二次元模式」。系统开启「减少动态效果」时自动不动。</li>
+    <li>形象为原创 SVG（<code>index.html</code> 内联，无外链、不引用任何动漫 / 游戏 IP、不用网络图片）；台词是中文口语，可以放心给同学看。</li>
+    <li>实测：<code>团队/scenarios/SAIG15-acg.json</code> 19 动作 0 失败；截图 <code>screenshots/15-acg-on.png</code>、<code>screenshots/15-acg-off.png</code>。</li>
+  </ul>
+
+  <h2>八、边界与红线</h2>
   <ul>
     <li>24 位同学、10 条求助、10 个取货点全部虚构：没有真实姓名、学号、手机号、宿舍号；页面顶栏与规则页都标了「演示数据」。</li>
-    <li>接单与否是确定性规则（意愿 w ≥ 0.75 且 11:50 到截止全时段有空才接），不是模型判断；改规则 = 改 <code>data/config.json</code>。</li>
+    <li>接单与否是确定性规则（意愿 w ≥ 0.75 且 11:50 到截止全时段有空才接），不是模型判断；改规则 = 改 <code>data/config.json</code> 或 DIY 设置。</li>
     <li>时间常量 <code>now=11:50</code> 是演示值，真实使用时需接入当前时间（待后续）。</li>
     <li>虚拟积分 PIG 仅演示，不接支付；不采集任何个人信息。</li>
+    <li>DIY 设置、导入数据和操作记录只存在本机浏览器（localStorage）；换电脑 / 清缓存会丢，可重新填或点「恢复默认品牌 / 清空本机数据」。管理口令只是本机防误操作的开关，不是账号系统。</li>
     <li>微信内置浏览器未测；正式演示用桌面 Chrome / Edge，手机 390×844 已用 CDP 实测。</li>
   </ul>
 
-  <h2>七、文件清单</h2>
+  <h2>九、文件清单</h2>
   <ul>
-    <li>成品：<code>index.html</code>（单文件 56,549 B）；<code>data/</code>（3 份）；<code>screenshots/</code>（12 张）；<code>tools/</code>（数据生成、复算、截图、探针）；<code>verification/</code>（8 份）。</li>
-    <li>文档：<code>一页使用说明.md</code>、<code>README.md</code>、<code>demo-script.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
+    <li>成品：<code>index.html</code>（单文件 96,746 B）；<code>data/</code>（3 份）；<code>screenshots/</code>（16 张）；<code>tools/</code>（数据生成、复算、截图、探针）；<code>verification/</code>（8 份）。</li>
+    <li>文档：<code>一页使用说明.md</code>、<code>使用说明.html</code>、<code>README.md</code>、<code>demo-script.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
   </ul>
-  <p class="status"><strong>状态</strong>：已过点击级 QA 复测（8 场景 · 79 动作 · 0 失败）并上线 GitHub 作品站。</p>
+  <p class="status"><strong>状态</strong>：已过点击级 QA 复测（10 场景 · 172 动作 · 0 失败）与 DIY 三测、五亮点实测，已上线 GitHub 作品站。</p>
   <footer>#15 豚豚派单 PIG-MATCH v1.0 · 作品站 <a href="https://hechenhao9.github.io/saig-arena/">hechenhao9.github.io/saig-arena</a> · 全部演示数据虚构，虚拟积分 PIG 不接支付。</footer>
 </div>
 </body>
