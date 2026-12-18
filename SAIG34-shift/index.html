@@ -1,0 +1,3395 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-font="std">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>同频 · 远程上岗台 — 助残机器人咖啡厅排班与计时</title>
+<style>/* 同频 · 远程上岗台 — 样式（无外链、系统字体栈） */
+:root {
+  --bg: #f4efe3;
+  --paper: #fbf8ef;
+  --card: #fffdf6;
+  --ink: #1c2b25;
+  --ink2: #3b4c44;
+  --muted: #68766e;
+  --line: #d5ccb7;
+  --line-soft: #e7dfce;
+  --accent: #b1542f;
+  --accent-deep: #8b3c1d;
+  --accent-soft: #f6e2d6;
+  --teal: #2c6b60;
+  --teal-deep: #1d4e46;
+  --teal-soft: #dfeae6;
+  --gold: #a47c28;
+  --gold-soft: #f5ebcc;
+  --red: #a23b2b;
+  --shadow: 0 16px 40px rgba(40, 35, 20, .08);
+  --r: 14px;
+  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: auto; }
+html[data-font="lg"] { font-size: 18px; }
+html[data-font="xl"] { font-size: 20px; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.65;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(28, 43, 37, .055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { margin-top: 0; }
+p { margin-top: 0; }
+::selection { background: #f0c7ac; }
+:focus-visible { outline: 3px solid #1f6f64; outline-offset: 2px; border-radius: 4px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: -999px; top: 8px; z-index: 300; background: var(--ink); color: #fbf6e8;
+  padding: .6rem 1rem; border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.skip:focus { left: 12px; }
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(244, 239, 227, .95);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  max-width: 1280px; margin: 0 auto; padding: 11px 28px;
+  display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 11px; background: none; border: 0; padding: 0;
+  color: var(--ink); text-align: left; flex: none;
+}
+.seal {
+  width: 40px; height: 40px; border-radius: 10px; background: var(--ink); color: #f7f0dc;
+  font-family: var(--serif); font-weight: 900; font-size: 24px; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18); flex: none;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.18; min-width: 0; }
+.brand-name { font-family: var(--serif); font-size: 1.08rem; font-weight: 900; letter-spacing: .02em; }
+.brand-sub { font-size: .66rem; color: var(--muted); letter-spacing: .03em; margin-top: 2px; white-space: nowrap; }
+.nav { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
+.nav-btn {
+  border: 1px solid transparent; background: transparent; color: var(--ink2); font-size: .9rem;
+  font-weight: 700; padding: .38rem .78rem; border-radius: 999px; white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.nav-btn:hover { background: rgba(28, 43, 37, .07); }
+.nav-btn[aria-current="page"] { background: var(--ink); color: #fbf5e6; }
+.tools { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.font-chip {
+  font-size: .7rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px;
+  padding: .22rem .48rem; white-space: nowrap; line-height: 1.4;
+}
+.tool {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink2); border-radius: 9px;
+  padding: .34rem .62rem; font-size: .8rem; font-weight: 700; line-height: 1.25; white-space: nowrap;
+  transition: border-color .15s, background .15s;
+}
+.tool:hover { border-color: var(--ink2); background: #fffaf0; }
+.tool-strong { background: var(--teal); color: #f8f3e5; border-color: var(--teal-deep); }
+.tool-strong:hover { background: var(--teal-deep); color: #fff; }
+
+main { max-width: 1280px; margin: 0 auto; padding: 32px 28px 56px; }
+main:focus { outline: none; }
+.view { display: none; }
+.view.on { display: block; }
+h1:focus { outline: none; }
+
+/* ---------- 页头 ---------- */
+.page-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  margin-bottom: 20px;
+}
+.page-head > div:first-child { min-width: 0; }
+.kicker {
+  display: flex; align-items: center; gap: 9px;
+  font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent-deep); margin: 0 0 8px;
+}
+.kicker::before { content: ""; width: 24px; height: 1px; background: var(--accent); display: inline-block; flex: none; }
+h1 {
+  font-family: var(--serif); font-weight: 900; font-size: clamp(1.9rem, 3.3vw, 2.85rem);
+  line-height: 1.16; letter-spacing: .01em; margin: 0 0 10px;
+}
+.lead { margin: 0; color: var(--ink2); font-size: .98rem; max-width: 62ch; line-height: 1.75; }
+.head-side { flex: none; }
+.week-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 10px 18px 11px; min-width: 210px; display: flex; flex-direction: column; gap: 1px;
+  box-shadow: 0 6px 16px rgba(40, 35, 20, .05);
+}
+.week-k { font-size: .66rem; font-weight: 800; letter-spacing: .12em; color: var(--accent-deep); }
+.week-card strong { font-family: var(--serif); font-size: 1.12rem; line-height: 1.35; }
+.week-sub { font-size: .7rem; color: var(--muted); }
+
+/* ---------- 按钮与分段 ---------- */
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg {
+  display: inline-flex; padding: 3px; gap: 2px; background: rgba(28, 43, 37, .06);
+  border: 1px solid var(--line-soft); border-radius: 12px;
+}
+.seg-btn {
+  border: 0; background: transparent; padding: .46rem .92rem; border-radius: 9px;
+  font-size: .85rem; font-weight: 700; color: var(--ink2); white-space: nowrap;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[aria-pressed="true"] { background: var(--ink); color: #fbf5e6; box-shadow: 0 3px 10px rgba(20, 30, 25, .2); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: .56rem .95rem; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); font-size: .86rem; font-weight: 700;
+  line-height: 1.35; transition: border-color .15s, background .15s, transform .1s;
+}
+.btn:hover:not(:disabled) { border-color: var(--ink2); background: #fffbf2; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .42; cursor: not-allowed; }
+.btn-primary { background: var(--ink); border-color: var(--ink); color: #fbf5e6; }
+.btn-primary:hover:not(:disabled) { background: #2c4037; border-color: #2c4037; }
+.btn-danger { background: var(--accent); border-color: var(--accent-deep); color: #fff8ef; }
+.btn-danger:hover:not(:disabled) { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-lg { padding: .82rem 1.2rem; font-size: .98rem; border-radius: 12px; min-width: 132px; }
+.btn-sm { padding: .36rem .7rem; font-size: .78rem; border-radius: 8px; }
+.alert {
+  background: #f8e2d8; border: 1px solid #e0b29e; color: #7a2f1c;
+  padding: .72rem 1rem; border-radius: 10px; margin-bottom: 13px; font-size: .88rem;
+}
+
+/* ---------- 统计条 ---------- */
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 14px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 15px 12px;
+  display: flex; flex-direction: column; min-width: 0;
+}
+.stat b { font-family: var(--serif); font-size: 1.55rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.stat .sk { font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--muted); margin-top: 1px; }
+.stat .sd { font-size: .74rem; color: var(--ink2); margin-top: 2px; line-height: 1.5; }
+.stat.good b { color: var(--teal-deep); }
+
+/* ---------- 排班表 ---------- */
+.legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 3px 0 9px; font-size: .76rem; color: var(--ink2); }
+.legend .lg-note { color: var(--muted); margin-left: 4px; }
+.rchip {
+  display: inline-block; font-size: .66rem; font-weight: 800; line-height: 1.5;
+  padding: .05rem .4rem; border-radius: 5px; letter-spacing: .02em; white-space: nowrap;
+  background: rgba(255, 255, 255, .6);
+}
+.r-order { background: #f4ddcf; color: #7c3a1a; }
+.r-robot { background: #d7e7e2; color: #1f5246; }
+.r-stock { background: #f2e7c3; color: #705514; }
+.table-wrap {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  box-shadow: 0 10px 28px rgba(40, 35, 20, .06); -webkit-overflow-scrolling: touch;
+}
+.table-wrap:focus-visible { outline: 3px solid #1f6f64; outline-offset: 2px; }
+table.roster { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1060px; table-layout: fixed; font-size: .8rem; }
+table.roster th, table.roster td { border-right: 1px solid rgba(213, 204, 183, .55); }
+table.roster th:last-child, table.roster td:last-child { border-right: 0; }
+thead th {
+  background: #efe7d4; color: var(--ink); padding: 9px 8px 8px; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); font-weight: 800; font-size: .86rem; line-height: 1.35;
+}
+thead th .d-date { display: block; font-size: .66rem; font-weight: 500; color: var(--muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
+thead th.is-today { background: #f1dbc9; color: var(--accent-deep); box-shadow: inset 0 -2px 0 var(--accent); }
+thead th.time-th { width: 100px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding-left: 12px; }
+tbody th.blk {
+  width: 100px; background: #f7f1e2; padding: 8px 10px; text-align: left; vertical-align: middle;
+  border-bottom: 1px solid var(--line-soft); font-weight: 700;
+}
+tbody tr:last-child th.blk, tbody tr:last-child td.cell { border-bottom: 0; }
+tbody th.blk .blk-n { display: block; font-family: var(--serif); font-size: .94rem; line-height: 1.35; }
+tbody th.blk .blk-t { display: block; font-size: .66rem; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+tbody td.cell { padding: 6px 7px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+tbody td.cell.is-today { background: rgba(241, 218, 204, .34); }
+.asg {
+  display: flex; align-items: center; gap: 5px; padding: 4px 5px; margin-bottom: 4px;
+  border-radius: 7px; line-height: 1.25; min-width: 0;
+}
+.asg:last-child { margin-bottom: 0; }
+.asg .who { font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.asg.r-order { background: #f8e5d9; }
+.asg.r-robot { background: #dcebe6; }
+.asg.r-stock { background: #f4eacb; }
+.asg.missing { opacity: .4; background: #f1ecdf; }
+.asg .rchip { background: rgba(255, 255, 255, .62); }
+.roster-note { margin: 9px 2px 0; font-size: .74rem; color: var(--muted); }
+
+/* 按伙伴 */
+.pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+.pcard {
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px;
+  display: flex; flex-direction: column; min-width: 0;
+}
+.pcard-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pcard h3 { font-family: var(--serif); font-size: 1.08rem; margin: 0; line-height: 1.35; }
+.pid { font-family: var(--mono); font-size: .66rem; color: var(--muted); letter-spacing: .02em; }
+.pcard-meta { font-size: .73rem; color: var(--ink2); margin: 3px 0 7px; line-height: 1.55; }
+.pcard-shifts { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.shift-chip {
+  display: inline-flex; align-items: center; gap: 4px; font-size: .7rem; line-height: 1.5;
+  background: #f4eede; border: 1px solid var(--line-soft); border-radius: 6px; padding: .05rem .35rem;
+  color: var(--ink2); white-space: nowrap;
+}
+.shift-chip b { font-weight: 700; color: var(--ink); }
+.pcard-avail { font-size: .7rem; color: var(--muted); line-height: 1.6; margin: 0; }
+.pcard .ok-line { font-size: .7rem; color: var(--teal-deep); margin-top: 4px; font-weight: 600; }
+
+.rule-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 16px; }
+.rule { background: rgba(251, 248, 239, .75); border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 15px; }
+.rule b { display: block; font-family: var(--serif); font-size: .98rem; margin-bottom: 3px; line-height: 1.4; }
+.rule p { margin: 0; font-size: .77rem; color: var(--ink2); line-height: 1.65; }
+
+/* ---------- 上岗计时 ---------- */
+.clock-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 15px; align-items: stretch; }
+.clock-card {
+  background: linear-gradient(140deg, #1c2e27 0%, #254238 62%, #2a4a3f 100%);
+  color: #f4eedc; border-radius: 18px; padding: 22px 26px 20px; box-shadow: 0 20px 45px rgba(20, 35, 28, .25);
+  position: relative; overflow: hidden;
+}
+.clock-card::after {
+  content: ""; position: absolute; right: -50px; bottom: -70px; width: 230px; height: 230px;
+  border-radius: 50%; border: 1px solid rgba(240, 224, 184, .16); pointer-events: none;
+}
+.clock-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.on-dark-label { font-size: .74rem; font-weight: 700; letter-spacing: .06em; color: #c9c0a9; }
+.select-dark {
+  background: #f7f0df; color: var(--ink); border: 1px solid #cabf9f; border-radius: 8px;
+  padding: .38rem .5rem; font-size: .86rem; font-weight: 700; max-width: 100%;
+}
+.clock-shift { flex-basis: 100%; margin: 4px 0 0; font-size: .84rem; color: #d9d0b8; min-height: 1.4em; line-height: 1.6; }
+.clock-shift strong { color: #fff8e6; }
+.clock-label { font-size: .8rem; letter-spacing: .08em; color: #c5bca5; margin: 16px 0 1px; }
+.clock-big {
+  font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(2.6rem, 5.4vw, 4.15rem);
+  font-weight: 700; letter-spacing: .01em; line-height: 1.1; color: #fdf6e2; margin: 2px 0 2px;
+}
+.clock-rate { margin: 4px 0 0; font-size: .82rem; color: #cfc6ae; }
+.clock-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 15px; }
+.clock-card .btn-primary { background: #f4e8cb; border-color: #f4e8cb; color: #1d2d26; }
+.clock-card .btn-primary:hover:not(:disabled) { background: #fff7e2; border-color: #fff7e2; }
+.clock-card .btn-danger { background: var(--accent); border-color: #d08258; }
+.clock-card .btn-danger:hover:not(:disabled) { background: #c9643e; }
+.clock-card .btn:disabled { opacity: .35; }
+.clock-state { margin: 11px 0 7px; font-size: .82rem; color: #e8ddc4; min-height: 1.4em; }
+.fine { font-size: .75rem; color: var(--muted); line-height: 1.65; margin: 7px 0 0; }
+.clock-card .fine { color: #b9b09a; }
+
+.today-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 16px;
+  display: flex; flex-direction: column; min-width: 0;
+}
+.today-card h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 2px; line-height: 1.35; }
+.today-sub { font-size: .75rem; color: var(--muted); margin: 0 0 9px; }
+.today-list { display: flex; flex-direction: column; gap: 5px; }
+.roster-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px;
+  text-align: left; border: 1px solid var(--line-soft); background: var(--paper);
+  border-radius: 9px; padding: .4rem .58rem; font-size: .78rem; color: var(--ink);
+}
+.roster-row:hover { border-color: var(--ink2); }
+.roster-row[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.roster-row .rr-who { font-weight: 700; font-size: .84rem; }
+.roster-row .rr-time { grid-column: 1 / 2; grid-row: 2; font-size: .68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.roster-row .rr-role { grid-column: 2; grid-row: 1 / 3; }
+
+/* 面板与数据表 */
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 18px;
+  margin-top: 16px; box-shadow: 0 8px 22px rgba(40, 35, 20, .045);
+}
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.panel-head h2, .panel-head h3 { font-family: var(--serif); font-size: 1.16rem; margin: 0; line-height: 1.4; }
+.panel-sub { font-size: .75rem; color: var(--muted); }
+.panel .table-wrap { box-shadow: none; border-radius: 11px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .79rem; }
+.data-table caption { text-align: left; }
+.data-table th {
+  text-align: left; padding: .55rem .52rem; border-bottom: 1px solid var(--line);
+  background: #f3ecdb; font-weight: 800; font-size: .74rem; letter-spacing: .01em; white-space: nowrap;
+}
+.data-table td { padding: .5rem .52rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.55; }
+.data-table tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.data-table tfoot td, .data-table tfoot th { border-top: 2px solid var(--ink); border-bottom: 0; background: #f8f2e2; font-weight: 800; padding-top: .55rem; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table .nowrap { white-space: nowrap; }
+.data-table .sub { color: var(--muted); font-size: .7rem; display: block; }
+.data-table .empty-cell { padding: 0; border: 0; }
+.empty {
+  padding: 24px 12px; text-align: center; color: var(--muted); font-size: .86rem;
+  border: 1px dashed var(--line); border-radius: 11px; background: rgba(255, 255, 255, .35);
+}
+.flag { display: inline-block; font-size: .68rem; font-weight: 700; padding: .05rem .4rem; border-radius: 5px; white-space: nowrap; margin: 1px 3px 1px 0; }
+.flag.ok { background: var(--teal-soft); color: var(--teal-deep); }
+.flag.warn { background: var(--gold-soft); color: #6e5316; }
+.flag.off { background: #eee3d4; color: #78522e; }
+.flag.late { background: #f8ddd4; color: #83301c; }
+
+/* 补录 */
+.manual-box { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 11px; }
+.manual-box summary { font-size: .86rem; font-weight: 700; color: var(--teal-deep); cursor: pointer; padding: 2px 0; }
+.form-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px 11px; margin-top: 11px; align-items: end; }
+.form-grid .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.form-grid label { font-size: .7rem; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.form-grid input, .form-grid select {
+  width: 100%; min-width: 0; padding: .42rem .48rem; font-size: .82rem; color: var(--ink);
+  background: #fffdf7; border: 1px solid var(--line); border-radius: 8px;
+}
+.span2 { grid-column: span 2; }
+.span4 { grid-column: span 4; }
+.form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.form-err { color: #8d2f1d; font-size: .76rem; margin: 0; min-height: 1.2em; }
+
+/* ---------- 培训 ---------- */
+.train-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 12px; }
+.train-top label { font-size: .82rem; font-weight: 700; color: var(--ink2); }
+.train-top select {
+  padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 9px; background: var(--card);
+  font-size: .86rem; font-weight: 700; color: var(--ink);
+}
+.train-summary { margin: 0; font-size: .8rem; color: var(--ink2); }
+.course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.course-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 15px;
+  display: flex; flex-direction: column; gap: 7px; min-width: 0;
+}
+.course-card.done { background: #f2f5eb; border-color: #c6d4bf; }
+.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cc-idx { font-size: .66rem; font-weight: 800; letter-spacing: .12em; color: var(--muted); }
+.chip { display: inline-block; font-size: .66rem; font-weight: 800; padding: .14rem .5rem; border-radius: 999px; background: #eee3cc; color: #685223; white-space: nowrap; }
+.chip.ok { background: var(--teal-soft); color: var(--teal-deep); }
+.chip.warn { background: var(--accent-soft); color: var(--accent-deep); }
+.course-card h3 { font-family: var(--serif); font-size: 1.16rem; margin: 0; line-height: 1.4; }
+.cc-desc { margin: 0; font-size: .8rem; color: var(--ink2); line-height: 1.6; min-height: 2.6em; }
+.bar { height: 8px; border-radius: 999px; background: #e8e0cc; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: var(--teal); }
+.course-card.done .bar i { background: var(--gold); }
+.cc-meta { margin: 0; font-size: .76rem; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.cc-meta span { color: var(--muted); margin-left: .35em; }
+.course-card .btn { margin-top: 2px; align-self: flex-start; }
+.active-train {
+  background: linear-gradient(120deg, #e4eee8, #f5eddb); border: 1px solid #b9cdc2; border-radius: 14px;
+  padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.active-train h3 { font-family: var(--serif); font-size: 1.14rem; margin: 2px 0; line-height: 1.4; }
+.active-train p { margin: 0; font-size: .82rem; color: var(--ink2); }
+.active-train .kicker { margin-bottom: 0; }
+.train-clock { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; font-size: .95rem; color: var(--ink); }
+
+/* ---------- 结算 ---------- */
+.settle-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin: 6px 0 12px; }
+.settle-head h2 { font-family: var(--serif); font-size: 1.4rem; margin: 0; line-height: 1.35; }
+.settle-head .kicker { margin-bottom: 3px; }
+.settle-sub { margin: 0; font-size: .78rem; color: var(--muted); }
+.pay-cards { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 11px; margin-bottom: 14px; }
+.pay-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px 12px;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.pay-card > span { font-size: .68rem; font-weight: 800; letter-spacing: .07em; color: var(--muted); }
+.pay-card strong { font-family: var(--serif); font-size: 1.46rem; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pay-card small { font-size: .7rem; color: var(--ink2); line-height: 1.5; }
+.pay-card.main { background: var(--ink); border-color: var(--ink); color: #f8f2e2; }
+.pay-card.main > span { color: #c8c2ae; }
+.pay-card.main small { color: #c8c2ae; }
+.formula-box { background: #f0e8d6; border: 1px solid var(--line); border-radius: 12px; padding: 13px 17px; margin-top: 14px; font-size: .8rem; color: var(--ink2); }
+.formula-box h3 { font-family: var(--serif); font-size: 1rem; margin: 0 0 5px; color: var(--ink); }
+.formula-box p { margin: 0 0 5px; line-height: 1.65; }
+.formula-box ul { margin: 4px 0 5px; padding-left: 1.15em; }
+.formula-box li { margin: .18em 0; }
+.formula-box code { font-family: var(--mono); font-size: .76rem; background: rgba(255, 255, 255, .55); padding: .08em .32em; border-radius: 5px; }
+
+/* ---------- 伙伴 ---------- */
+.fiction-note {
+  background: var(--gold-soft); border: 1px solid #dbc991; color: #5c4a22; border-radius: 11px;
+  padding: 10px 15px; font-size: .8rem; line-height: 1.65; margin-bottom: 13px;
+}
+.fiction-note strong { color: var(--ink); }
+.people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+.person { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 13px 15px 12px; min-width: 0; }
+.person-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.person h3 { font-family: var(--serif); font-size: 1.12rem; margin: 0; line-height: 1.35; }
+.person .pref { font-size: .72rem; color: var(--accent-deep); margin: 3px 0 7px; font-weight: 600; }
+.pmeta { display: flex; flex-wrap: wrap; gap: 4px 9px; margin: 0 0 7px; font-size: .76rem; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pmeta b { color: var(--ink); }
+.skill-chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; padding: .08rem .4rem; border-radius: 5px;
+  background: var(--teal-soft); color: var(--teal-deep); margin-right: 4px;
+}
+.person .avail { font-size: .72rem; color: var(--muted); margin: 7px 0 0; line-height: 1.65; }
+.person .avail b { color: var(--ink2); font-weight: 700; }
+
+/* ---------- 说明 ---------- */
+.guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+.guide-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 15px; min-width: 0; }
+.guide-card .gk { font-size: .66rem; font-weight: 800; letter-spacing: .12em; color: var(--accent-deep); }
+.guide-card h2 { font-family: var(--serif); font-size: 1.18rem; margin: 3px 0 6px; line-height: 1.4; }
+.guide-card p { font-size: .82rem; color: var(--ink2); line-height: 1.7; margin: 0 0 7px; }
+.guide-card ol, .guide-card ul { margin: 0 0 4px; padding-left: 1.2em; font-size: .82rem; color: var(--ink2); }
+.guide-card li { margin: .3em 0; line-height: 1.7; }
+.guide-card b { color: var(--ink); }
+.guide-card code { font-family: var(--mono); font-size: .74rem; background: #f1ead9; padding: .07em .32em; border-radius: 5px; }
+.guide-card .table-wrap { box-shadow: none; border-radius: 10px; }
+.guide-card .data-table { font-size: .78rem; }
+.guide-card .data-table th, .guide-card .data-table td { padding: .42rem .5rem; white-space: normal; }
+.guide-wide { grid-column: 1 / -1; }
+.log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 8px 0 4px; }
+.log-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+.log-list { list-style: none; padding: 0; margin: 0; max-height: 290px; overflow: auto; }
+.log-list li { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; padding: .38rem 0; border-bottom: 1px dashed var(--line-soft); font-size: .78rem; color: var(--ink2); }
+.log-list .lt { font-family: var(--mono); font-size: .68rem; color: var(--muted); white-space: nowrap; }
+.log-list .lk { font-size: .68rem; font-weight: 800; background: var(--teal-soft); color: var(--teal-deep); padding: .05rem .4rem; border-radius: 5px; white-space: nowrap; }
+.log-list .ln { word-break: break-word; }
+.log-list .empty-line { display: block; border-bottom: 0; color: var(--muted); font-size: .8rem; padding: 6px 0; }
+
+/* ---------- 页脚 ---------- */
+.site-foot {
+  max-width: 1280px; margin: 38px auto 0; padding: 17px 28px 30px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; font-size: .72rem; color: var(--muted); line-height: 1.7;
+}
+
+/* ---------- toast / modal ---------- */
+.toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 130; display: flex; flex-direction: column; gap: 7px; align-items: flex-end; pointer-events: none; }
+.toast {
+  background: #1c2e27; color: #f7f1dc; padding: .6rem .95rem; border-left: 4px solid var(--gold);
+  border-radius: 9px; font-size: .82rem; line-height: 1.5; max-width: min(360px, 86vw);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .25); animation: tin .22s ease;
+}
+@keyframes tin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.modal-mask {
+  position: fixed; inset: 0; z-index: 120; background: rgba(14, 23, 19, .58); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.voice-dialog {
+  position: relative; width: min(620px, 100%); max-height: 92vh; overflow: auto; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 20px; padding: 26px 30px 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+}
+.voice-dialog:focus { outline: none; }
+.modal-x {
+  position: absolute; right: 14px; top: 13px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink2); font-size: 1.35rem; line-height: 1;
+}
+.voice-dialog h2 { font-family: var(--serif); font-size: 1.8rem; line-height: 1.25; margin: 2px 0 7px; }
+.voice-desc { font-size: .82rem; color: var(--ink2); margin: 0 0 12px; line-height: 1.7; }
+.voice-live { background: var(--card); border: 1px dashed var(--line); border-radius: 11px; padding: 12px 14px; font-size: .86rem; min-height: 50px; color: var(--ink); margin-bottom: 10px; }
+.mic-btn {
+  display: block; width: 100%; padding: .95rem; font-size: .98rem; font-weight: 800; border-radius: 13px;
+  border: 1px solid var(--teal-deep); background: var(--teal); color: #f7f2e4; margin-bottom: 6px;
+}
+.mic-btn:hover { background: var(--teal-deep); }
+.mic-btn.listening { background: var(--accent); border-color: var(--accent-deep); animation: pulse 1.4s infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(177, 84, 47, .35); } 50% { box-shadow: 0 0 0 8px rgba(177, 84, 47, 0); } }
+.voice-err { color: #8d2f1d; font-size: .8rem; margin: 0 0 8px; min-height: 1.2em; }
+.voice-form label { display: block; font-size: .72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.voice-form .row { display: flex; gap: 8px; }
+.voice-form input { flex: 1; min-width: 0; padding: .52rem .62rem; border: 1px solid var(--line); border-radius: 9px; background: #fffdf7; font-size: .88rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0 9px; }
+.chips button { font-size: .76rem; padding: .32rem .64rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink2); }
+.chips button:hover { border-color: var(--ink2); background: #fffaf0; }
+.voice-hint { font-size: .73rem; color: var(--muted); margin: 0; line-height: 1.65; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1120px) {
+  .pgrid, .people-grid { grid-template-columns: repeat(3, 1fr); }
+  .rule-grid { grid-template-columns: repeat(2, 1fr); }
+  .pay-cards { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: repeat(3, 1fr); }
+  .form-grid .span2 { grid-column: span 2; }
+  .form-grid .span4 { grid-column: span 3; }
+}
+@media (max-width: 920px) {
+  .topbar-in { padding: 10px 18px; gap: 8px 12px; }
+  .nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; }
+  .tools { margin-left: auto; }
+  main { padding: 26px 18px 46px; }
+  .page-head { flex-direction: column; align-items: flex-start; gap: 11px; }
+  .head-side { align-self: stretch; }
+  .week-card { min-width: 0; width: 100%; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .clock-grid { grid-template-columns: 1fr; }
+  .today-card { order: 2; }
+  .course-grid { grid-template-columns: 1fr; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .pgrid, .people-grid { grid-template-columns: repeat(2, 1fr); }
+  .site-foot { padding: 15px 18px 26px; }
+}
+@media (max-width: 560px) {
+  html { font-size: 15px; }
+  .topbar-in { padding: 9px 12px; }
+  .brand .seal { width: 34px; height: 34px; font-size: 20px; border-radius: 8px; }
+  .brand-name { font-size: .98rem; }
+  .brand-sub { display: none; }
+  .font-chip { display: none; }
+  .tools { gap: 4px; }
+  .tool { padding: .3rem .48rem; font-size: .74rem; }
+  .nav-btn { font-size: .82rem; padding: .32rem .64rem; }
+  main { padding: 20px 13px 40px; }
+  h1 { font-size: 1.72rem; }
+  .lead { font-size: .92rem; }
+  .stat-strip { gap: 7px; }
+  .stat { padding: 9px 11px; }
+  .stat b { font-size: 1.3rem; }
+  .toolbar { align-items: flex-start; }
+  .toolbar-actions { width: 100%; }
+  .pgrid, .people-grid { grid-template-columns: 1fr; }
+  .rule-grid { grid-template-columns: 1fr; }
+  .clock-card { padding: 17px 15px 15px; border-radius: 15px; }
+  .clock-big { font-size: 2.75rem; }
+  .btn-lg { flex: 1 1 110px; min-width: 0; padding: .75rem .7rem; font-size: .9rem; }
+  .panel { padding: 14px 13px 15px; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .form-grid .span2, .form-grid .span4 { grid-column: span 2; }
+  .pay-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pay-card.main { grid-column: span 2; }
+  .pay-card strong { font-size: 1.25rem; }
+  .voice-dialog { padding: 22px 16px 16px; border-radius: 16px; }
+  .voice-dialog h2 { font-size: 1.45rem; }
+  .site-foot { padding: 14px 13px 24px; }
+  .toast-wrap { right: 10px; left: 10px; bottom: 10px; align-items: stretch; }
+  .toast { max-width: none; }
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+  html { font-size: 11px; }
+  body { background: #fff !important; background-image: none !important; color: #111; }
+  .topbar, .site-foot, .toast-wrap, .skip, .modal-mask, .toolbar, .seg, .btn, .chips, .manual-box summary { display: none !important; }
+  main { max-width: none; padding: 0; margin: 0; }
+  .view { display: none !important; }
+  .view.on { display: block !important; }
+  .page-head { margin-bottom: 8px; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .lead { font-size: 10px; max-width: none; line-height: 1.5; }
+  .week-card { box-shadow: none; border: 1px solid #bbb; padding: 5px 9px; min-width: 0; }
+  .stat-strip { grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+  .stat { border: 1px solid #bbb; padding: 4px 6px; break-inside: avoid; }
+  .stat b { font-size: 14px; }
+  .stat .sk, .stat .sd { font-size: 7px; }
+  .table-wrap { overflow: visible !important; border: 0 !important; box-shadow: none !important; background: transparent !important; border-radius: 0 !important; }
+  table.roster { min-width: 0 !important; width: 100% !important; table-layout: auto !important; font-size: 8px !important; }
+  table.roster th, table.roster td { border-color: #bbb !important; }
+  thead th { background: #eee !important; padding: 3px 2px !important; font-size: 8px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  thead th .d-date { font-size: 6.5px !important; }
+  tbody th.blk { background: #f5f5f5 !important; padding: 3px 4px !important; width: auto; }
+  tbody th.blk .blk-n { font-size: 9px !important; }
+  tbody th.blk .blk-t { font-size: 6.5px !important; }
+  tbody td.cell { padding: 2px !important; }
+  .asg { font-size: 7.5px !important; padding: 1.5px 2px !important; margin-bottom: 2px !important; gap: 2px !important; background: #f6f2e6 !important; }
+  .asg .who { font-size: 7.5px !important; }
+  .rchip { font-size: 6.5px !important; padding: 0 2px !important; }
+  .legend { font-size: 7px !important; margin: 2px 0 4px !important; }
+  .rule-grid { gap: 5px; margin-top: 7px; }
+  .rule { padding: 5px 7px; break-inside: avoid; }
+  .rule b { font-size: 10px; }
+  .rule p { font-size: 8px; }
+  .panel { break-inside: auto; box-shadow: none; border: 1px solid #bbb; padding: 6px 8px; margin-top: 8px; }
+  .panel-head h2, .panel-head h3 { font-size: 12px; }
+  .data-table { font-size: 8px; }
+  .data-table th, .data-table td { padding: 2px 3px !important; }
+  .pay-card { border: 1px solid #bbb; padding: 4px 6px; break-inside: avoid; }
+  .pay-card.main { background: #fff !important; color: #111 !important; }
+  .pay-card.main > span, .pay-card.main small { color: #444 !important; }
+  .pay-card strong { font-size: 14px; }
+  .pay-card > span, .pay-card small { font-size: 7px; }
+  .pay-cards { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .formula-box { background: #fff !important; border: 1px solid #bbb; padding: 6px 8px; font-size: 8px; break-inside: avoid; }
+  .guide-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .guide-card { border: 1px solid #bbb; padding: 6px 8px; break-inside: avoid; }
+  .guide-card h2 { font-size: 11px; }
+  .guide-card p, .guide-card li { font-size: 8px; }
+  .course-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .course-card { border: 1px solid #bbb; padding: 6px 8px; break-inside: avoid; }
+  .course-card h3 { font-size: 11px; }
+  .cc-desc, .cc-meta { font-size: 8px; }
+  .pgrid, .people-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .pcard, .person { border: 1px solid #bbb; padding: 5px 7px; break-inside: avoid; }
+  .pcard h3, .person h3 { font-size: 10px; }
+  .pcard-meta, .pcard-avail, .shift-chip, .person .pref, .pmeta, .person .avail, .skill-chip { font-size: 7px !important; }
+  .log-list { max-height: none; overflow: visible; }
+  .log-head .log-actions { display: none; }
+  .fiction-note { background: #f7f1d9 !important; border: 1px solid #bbb; font-size: 8px; padding: 4px 6px; break-inside: avoid; }
+  @page { size: A4; margin: 11mm; }
+}
+
+/* ---------- 设置（DIY）页 ---------- */
+.diy-grid { grid-template-columns: repeat(2, 1fr); }
+.diy-card { display: flex; flex-direction: column; }
+.diy-card .fine { font-size: .78rem; color: var(--muted); line-height: 1.65; margin: 0 0 8px; }
+.diy-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin: 4px 0 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > span { font-size: .72rem; font-weight: 700; color: var(--ink2); letter-spacing: .02em; }
+.field input[type="text"], .field input[type="number"] {
+  width: 100%; border: 1px solid var(--line); border-radius: 9px; background: var(--paper);
+  padding: .48rem .6rem; font-size: .86rem; color: var(--ink); min-height: 2.3rem;
+}
+.field input:focus { border-color: var(--teal); background: #fff; }
+.field-wide { grid-column: 1 / -1; }
+.field-sm input { max-width: 100%; }
+.diy-color { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.diy-color input[type="color"] { width: 44px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.swatch:hover { transform: scale(1.08); }
+.diy-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.diy-clear { margin-top: 2px; }
+.diy-clear .field { min-width: 150px; flex: 0 0 auto; }
+.diy-msg { margin: 0; font-size: .8rem; min-height: 1.2em; color: var(--teal-deep); font-weight: 700; }
+.diy-msg.bad { color: var(--red); }
+.diy-sum { font-size: .82rem; color: var(--ink2); background: var(--teal-soft); border-radius: 9px; padding: .45rem .65rem; margin: 0 0 8px; }
+.diy-err { margin: 8px 0 0; font-size: .8rem; background: #fbe9e3; border: 1px solid #e3b5a6; color: #7a2c1d; border-radius: 9px; padding: .55rem .7rem; line-height: 1.6; }
+.diy-err ul { margin: 4px 0 0; padding-left: 1.2em; }
+.diy-err li { margin: 2px 0; }
+.diy-chip-card { text-align: center; align-items: center; }
+.diy-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 118px; padding: .5rem .9rem; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 800; font-size: .86rem; letter-spacing: .04em; box-shadow: var(--shadow); }
+.file-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.file-btn:focus-within { outline: 3px solid #1f6f64; outline-offset: 2px; }
+.btn-danger { background: #fff5f2; border-color: #e3b5a6; color: #8b2f1d; }
+.btn-danger:hover { background: #fbe4dc; }
+.btn-lg { padding: .62rem 1.15rem; font-size: .95rem; font-weight: 800; }
+.btn[data-busy="1"] { opacity: .65; cursor: progress; }
+
+/* ---------- 今天的新发现 + 快捷键 ---------- */
+.discover {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  margin: 10px 0 2px; padding: .5rem .72rem; border: 1px dashed var(--teal);
+  background: #f1f6ef; border-radius: 11px; font-size: .82rem; color: var(--ink2);
+}
+.disc-k { font-weight: 800; color: var(--teal-deep); letter-spacing: .04em; white-space: nowrap; }
+.disc-k::before { content: "✦ "; }
+.disc-t { flex: 1 1 240px; min-width: 0; }
+.disc-tools { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.disc-btn { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: .18rem .62rem; font-size: .74rem; color: var(--ink); cursor: pointer; }
+.disc-btn:hover { border-color: var(--teal); color: var(--teal-deep); }
+.nav-btn .new { display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 6px; background: var(--accent); color: #fff; font-size: .56rem; font-weight: 800; vertical-align: top; line-height: 1.35; letter-spacing: .02em; }
+.tool .new { display: inline-block; margin-left: 3px; padding: 0 4px; border-radius: 6px; background: var(--accent); color: #fff; font-size: .56rem; font-weight: 800; vertical-align: top; line-height: 1.35; }
+.key-dialog { max-width: 620px; width: calc(100% - 32px); background: var(--paper); border-radius: 16px; box-shadow: var(--shadow); padding: 1.2rem 1.4rem 1.1rem; border: 1px solid var(--line); max-height: 86vh; overflow: auto; }
+.key-dialog h2 { font-family: var(--serif); font-size: 1.35rem; margin: 2px 0 6px; }
+.key-dialog .kicker { font-size: .66rem; font-weight: 800; letter-spacing: .14em; color: var(--accent-deep); margin: 0; }
+.key-list { list-style: none; padding: 0; margin: 10px 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.key-list li { display: flex; align-items: baseline; gap: 8px; font-size: .82rem; color: var(--ink2); }
+.key-list kbd { flex: 0 0 auto; min-width: 2.1em; text-align: center; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--card); padding: .08rem .4rem; font-family: var(--mono); font-size: .74rem; color: var(--ink); }
+.usage-line { font-size: .74rem; color: var(--muted); }
+@media (max-width: 820px) {
+  .diy-grid { grid-template-columns: 1fr; }
+  .diy-form { grid-template-columns: 1fr; }
+  .key-list { grid-template-columns: 1fr; }
+}
+@media print {
+  .discover, .modal-mask { display: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <button type="button" class="brand" id="brandBtn" aria-label="同频 · 远程上岗台，回到排班">
+      <span class="seal" id="brandSeal" aria-hidden="true">同</span>
+      <span class="brand-text">
+        <strong class="brand-name" id="brandName">同频 · 远程上岗台</strong>
+        <span class="brand-sub">助残机器人咖啡厅 · 排班 / 培训 / 计时结算</span>
+      </span>
+    </button>
+    <nav class="nav" id="nav" aria-label="主要功能">
+      <button type="button" class="nav-btn" data-go="schedule">排班</button>
+      <button type="button" class="nav-btn" data-go="clock">上岗计时</button>
+      <button type="button" class="nav-btn" data-go="training">培训打卡</button>
+      <button type="button" class="nav-btn" data-go="settle">结算</button>
+      <button type="button" class="nav-btn" data-go="people">伙伴</button>
+      <button type="button" class="nav-btn" data-go="help">说明</button>
+      <button type="button" class="nav-btn" data-go="diy">设置<span class="new" aria-hidden="true">新</span></button>
+    </nav>
+    <div class="tools" role="group" aria-label="无障碍与朗读">
+      <span class="font-chip" id="fontState">字号 · 标准</span>
+      <button type="button" class="tool" id="btnFontDown" aria-label="缩小字号" title="缩小字号">A−</button>
+      <button type="button" class="tool" id="btnFontUp" aria-label="放大字号" title="放大字号">A+</button>
+      <button type="button" class="tool tool-strong" id="btnVoice">语音指令<span class="new" aria-hidden="true">新</span></button>
+      <button type="button" class="tool" id="btnRead">朗读本页</button>
+    </div>
+  </div>
+</header>
+<div class="sr-only" id="srStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ 排班 ============ -->
+  <section class="view on" id="view-schedule" aria-labelledby="h-schedule">
+    <div class="page-head">
+      <div>
+        <p class="kicker">WEEKLY ROSTER · 每周排班</p>
+        <h1 id="h-schedule" tabindex="-1">这一周，谁在什么时候上线。</h1>
+        <p class="lead">只把班排进本人勾选的时段：一天最多一班、每周不超过上限、岗位技能对得上。三个岗位 × 三个班段 × 七天，自动补齐 63 个岗位。</p>
+      </div>
+      <div class="head-side">
+        <div class="week-card">
+          <span class="week-k">本周</span>
+          <strong id="weekRange">—</strong>
+          <span class="week-sub" id="weekSub">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="排班查看方式">
+        <button type="button" class="seg-btn" data-schedview="slot" aria-pressed="true">按班次</button>
+        <button type="button" class="seg-btn" data-schedview="partner" aria-pressed="false">按伙伴</button>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btnReroll">换一版排班</button>
+        <button type="button" class="btn" id="btnOneClick">一键整包</button>
+        <button type="button" class="btn" id="btnSchCsv">导出排班 CSV</button>
+        <button type="button" class="btn" id="btnSchPrint">打印</button>
+      </div>
+    </div>
+
+    <div class="alert" id="schedAlert" role="alert" hidden></div>
+    <div class="stat-strip" id="statStrip"></div>
+
+    <div class="discover" id="discoverBar" aria-label="今天的新发现">
+      <span class="disc-k">今天的新发现</span>
+      <span class="disc-t" id="discoverText">点「下一条」看一个省时间的用法；按 ? 看全部快捷键。</span>
+      <span class="disc-tools">
+        <button type="button" class="disc-btn" id="btnDiscoverAct">试一试</button>
+        <button type="button" class="disc-btn" id="btnDiscoverNext">下一条</button>
+      </span>
+    </div>
+    <div id="scheduleBody"></div>
+
+    <div class="rule-grid">
+      <div class="rule"><b>只在可工作时段里排</b><p>每位伙伴自己勾了 4 天、每天 1–2 个班段；排班只从这些格子里选。</p></div>
+      <div class="rule"><b>一天最多一班</b><p>同一天不会把同一个人排进两个班段，保证休息与通勤时间。</p></div>
+      <div class="rule"><b>每周不超过上限</b><p>每人每周上限 3 或 4 班，排满 63 个岗位的同时不超个人上限。</p></div>
+      <div class="rule"><b>岗位技能匹配</b><p>点单接待、机器人操作、吧台补货三个岗位，只排给具备对应技能的伙伴。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 上岗计时 ============ -->
+  <section class="view" id="view-clock" aria-labelledby="h-clock" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">CLOCK-IN · 上岗计时</p>
+        <h1 id="h-clock" tabindex="-1">上线就计时，结束就结算。</h1>
+        <p class="lead">选择今天有班的伙伴，点「开始上岗」开始计时，点「结束上岗」自动生成一条出勤记录。按真实秒数计，分钟向上取整。</p>
+      </div>
+    </div>
+
+    <div class="clock-grid">
+      <div class="clock-card">
+        <div class="clock-top">
+          <label for="clockEmp" class="on-dark-label">今天值班的伙伴</label>
+          <select id="clockEmp" class="select-dark" aria-describedby="clockShift"></select>
+          <p class="clock-shift" id="clockShift"></p>
+        </div>
+        <p class="clock-label" id="clockWho">请选择伙伴</p>
+        <div class="clock-big" id="clockBig" role="timer" aria-label="上岗已计时">00:00:00</div>
+        <p class="clock-rate" id="clockRate"></p>
+        <div class="clock-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btnClockStart">开始上岗</button>
+          <button type="button" class="btn btn-danger btn-lg" id="btnClockStop">结束上岗</button>
+        </div>
+        <p class="clock-state" id="clockState"></p>
+        <p class="fine">计费口径：按实际秒数计算，分钟向上取整（不足 1 分钟按 1 分钟）；金额 = 分钟 ÷ 60 × 时薪，四舍五入到分。开始后刷新页面不会丢掉计时；请在计时结束后再关闭浏览器。</p>
+        <p class="fine">只有今天排了班的伙伴可以在这里开始计时；如遇临时替班，请用下方「值班主管补录」。</p>
+      </div>
+
+      <aside class="today-card" aria-labelledby="todayTitle">
+        <h2 id="todayTitle">今天，谁在线</h2>
+        <p class="today-sub" id="todayRosterSub"></p>
+        <div class="today-list" id="todayRoster"></div>
+      </aside>
+    </div>
+
+    <div class="panel" aria-labelledby="weekRecTitle">
+      <div class="panel-head">
+        <h2 id="weekRecTitle">本周计时记录</h2>
+        <span class="panel-sub" id="weekRecCount"></span>
+      </div>
+      <div id="weekRecords"></div>
+
+      <details class="manual-box" id="manualBox">
+        <summary>值班主管补录一条</summary>
+        <form id="manualForm" class="form-grid" novalidate>
+          <div class="field span2"><label for="mEmp">伙伴</label><select id="mEmp"></select></div>
+          <div class="field"><label for="mDate">日期（本周内）</label><input type="date" id="mDate"></div>
+          <div class="field"><label for="mStart">开始</label><input type="time" id="mStart" value="12:00"></div>
+          <div class="field"><label for="mEnd">结束</label><input type="time" id="mEnd" value="15:00"></div>
+          <div class="field"><label for="mRole">岗位</label><select id="mRole"><option value="order">点单接待</option><option value="robot">机器人操作</option><option value="stock">吧台补货</option></select></div>
+          <div class="field span4"><label for="mNote">备注（选填，最多 40 字）</label><input type="text" id="mNote" maxlength="40" placeholder="如：临时替班（可不填）"></div>
+          <div class="form-actions span2"><button type="submit" class="btn btn-primary">补录出勤</button></div>
+          <p class="form-err span2" id="manualErr" role="alert"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 培训打卡 ============ -->
+  <section class="view" id="view-training" aria-labelledby="h-training" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">LEARNING · 培训打卡</p>
+        <h1 id="h-training" tabindex="-1">先学会，再上线。</h1>
+        <p class="lead">安全与机器人操作、服务与沟通、隐私与应急，每门 30 分钟。选择伙伴开始学习，结束时打卡累计时长；培训时长单独统计，不计薪。</p>
+      </div>
+    </div>
+
+    <div class="train-top">
+      <label for="trainEmp">选择伙伴</label>
+      <select id="trainEmp"></select>
+      <p class="train-summary" id="trainSummary"></p>
+    </div>
+
+    <div id="trainActive"></div>
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="panel" aria-labelledby="trainRecTitle">
+      <div class="panel-head">
+        <h2 id="trainRecTitle">培训记录</h2>
+        <span class="panel-sub" id="trainRecCount"></span>
+      </div>
+      <div id="trainRecords"></div>
+    </div>
+    <p class="fine">完成标准按累计分钟数计算（每门 ≥ 30 分钟）。这条打卡记录只存在本机浏览器中，用来演示培训与上岗的衔接。</p>
+  </section>
+
+  <!-- ============ 结算 ============ -->
+  <section class="view" id="view-settle" aria-labelledby="h-settle" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">PAYROLL · 计时结算</p>
+        <h1 id="h-settle" tabindex="-1">每一分钟，都算清楚。</h1>
+        <p class="lead">按实际出勤分钟 × 时薪计算，每条记录单独四舍五入到分。排班归排班、实际归实际：迟到早退只标记异常，金额仍按实际出勤分钟算。</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="结算周期">
+        <button type="button" class="seg-btn" data-settle="last" aria-pressed="true">上周 · 演示考勤</button>
+        <button type="button" class="seg-btn" data-settle="cur" aria-pressed="false">本周 · 实时记录</button>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btnSettleCsv">导出结算 CSV</button>
+        <button type="button" class="btn" id="btnSettlePrint">打印</button>
+      </div>
+    </div>
+
+    <div id="settleBody"></div>
+  </section>
+
+  <!-- ============ 伙伴 ============ -->
+  <section class="view" id="view-people" aria-labelledby="h-people" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">TEAM · 伙伴名册</p>
+        <h1 id="h-people" tabindex="-1">20 位伙伴，20 种顺手的方式。</h1>
+        <p class="lead">每个人勾选自己方便工作的时段、擅长或想尝试的岗位，以及顺手的操作方式。排班尊重这些选择，也尊重每个人的节奏。</p>
+      </div>
+    </div>
+    <p class="fiction-note"><strong>全部为虚构演示设定。</strong>名册只包含排班所需的字段：化名、可工作时段、岗位技能、时薪与每周上限；没有电话、住址、证件号等任何真实个人信息。</p>
+    <div class="people-grid" id="peopleGrid"></div>
+  </section>
+
+
+  <!-- ============ 设置（DIY） ============ -->
+  <section class="view" id="view-diy" aria-labelledby="h-diy" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">SETUP · 三分钟改成你自己的（DIY）</p>
+        <h1 id="h-diy" tabindex="-1">换成你们单位的名字、名册和规则。</h1>
+        <p class="lead">不用改代码：改品牌与参数，页面即时预览；导入自己的名册 CSV，排班、考勤、结算一起换成新数据；点一次「一键生成整包」，排班、考勤、结算与使用记录合成一份文件下载。</p>
+      </div>
+      <div class="head-side">
+        <div class="week-card diy-chip-card"><span class="week-k">主色预览</span><span class="diy-chip" id="diyChip" aria-hidden="true">预览</span><span class="week-sub">改主色时同步变</span></div>
+      </div>
+    </div>
+
+    <div class="guide-grid diy-grid">
+      <article class="guide-card diy-card">
+        <span class="gk">01 · 品牌与参数（不改代码）</span>
+        <h2>改完即时预览，保存后刷新还在</h2>
+        <div class="diy-form">
+          <label class="field" for="diyBrand"><span>品牌 / 系统名</span><input type="text" id="diyBrand" maxlength="24" autocomplete="off" placeholder="例如：同频 · 远程上岗台"></label>
+          <label class="field" for="diyUnit"><span>单位 / 机构名</span><input type="text" id="diyUnit" maxlength="30" autocomplete="off" placeholder="例如：数命 SPU 社区"></label>
+          <label class="field field-sm" for="diyLogo"><span>Logo 文字（1–2 字）</span><input type="text" id="diyLogo" maxlength="2" autocomplete="off" placeholder="同"></label>
+          <div class="field field-wide">
+            <span id="lblDiyColor">主色</span>
+            <span class="diy-color">
+              <input type="color" id="diyPrimary" aria-labelledby="lblDiyColor" value="#2c6b60">
+              <button type="button" class="swatch" data-color="#2c6b60" aria-label="墨绿" style="background:#2c6b60"></button>
+              <button type="button" class="swatch" data-color="#3a4f9a" aria-label="靛蓝" style="background:#3a4f9a"></button>
+              <button type="button" class="swatch" data-color="#8b3c1d" aria-label="赭红" style="background:#8b3c1d"></button>
+              <button type="button" class="swatch" data-color="#4a5a2a" aria-label="橄榄" style="background:#4a5a2a"></button>
+              <button type="button" class="swatch" data-color="#2b2b2b" aria-label="石墨" style="background:#2b2b2b"></button>
+            </span>
+          </div>
+          <label class="field" for="diyHeadline"><span>排班页大标题</span><input type="text" id="diyHeadline" maxlength="32" autocomplete="off"></label>
+          <label class="field field-sm" for="diyGrace"><span>迟到 / 早退标记容差（分钟，0–30）</span><input type="number" id="diyGrace" min="0" max="30" step="1" inputmode="numeric"></label>
+          <label class="field field-sm" for="diyPin"><span>管理员 PIN（4–8 位数字）</span><input type="text" id="diyPin" inputmode="numeric" maxlength="8" autocomplete="off"></label>
+        </div>
+        <div class="diy-actions">
+          <button type="button" class="btn btn-primary" id="btnDiySave">保存并应用</button>
+          <button type="button" class="btn" id="btnDiyReset">恢复默认设置</button>
+        </div>
+        <p class="diy-msg" id="diyMsg" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="guide-card diy-card">
+        <span class="gk">02 · 换数据（导入自己的名册 CSV）</span>
+        <h2>导入后，排班、考勤、结算全部换成你的员工</h2>
+        <p class="fine">列名：编号, 姓名, 时薪, 每周最多班次, 可工作时段, 岗位技能。时段写成「周一上午;周三下午」，技能写成「点单接待;机器人操作」。先校验再导入：哪一行哪个字段不对，逐条列出来，原数据一点不动。</p>
+        <p class="diy-sum" id="diyStaffSummary"></p>
+        <div class="diy-actions">
+          <button type="button" class="btn" id="btnDiySample">下载样表</button>
+          <label class="btn file-btn" for="diyCsvFile">选择 CSV 文件<input type="file" id="diyCsvFile" accept=".csv,text/csv" class="sr-only"></label>
+          <button type="button" class="btn btn-primary" id="btnDiyImport">导入名册</button>
+          <button type="button" class="btn" id="btnDiyRestoreStaff">恢复演示名册</button>
+        </div>
+        <div class="alert diy-err" id="diyCsvErr" role="alert" hidden></div>
+      </article>
+
+      <article class="guide-card diy-card">
+        <span class="gk">03 · 一键功能</span>
+        <h2>一键生成整包：排班 + 考勤 + 结算 + 使用记录</h2>
+        <p class="fine">点一次：校验并补齐本周排班 → 确认上周有考勤可算 → 算出上周结算 → 下载一份 Markdown 整包（名册、本周全部排班、逐人结算与最近记录）。点后按钮锁定防连点，失败可再点一次。</p>
+        <p class="diy-sum" id="diySchedSummary"></p>
+        <div class="diy-actions"><button type="button" class="btn btn-primary btn-lg" id="btnOneClickDiy">一键生成整包并下载</button></div>
+      </article>
+
+      <article class="guide-card diy-card">
+        <span class="gk">04 · 数据只留本机</span>
+        <h2>管理员 PIN 保护清空</h2>
+        <p class="fine">名册、设置、考勤与使用记录都只存在这台设备的浏览器里，不上传。要彻底清空（含品牌、名册与设置），输入管理员 PIN 后点清空；默认 PIN 3400，可在左侧自己改。清空不可撤销。</p>
+        <div class="diy-actions diy-clear">
+          <label class="field field-sm" for="diyPinConfirm"><span>管理员 PIN</span><input type="text" id="diyPinConfirm" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="默认 3400"></label>
+          <button type="button" class="btn btn-danger" id="btnDiyClear">清空本机全部数据</button>
+        </div>
+        <p class="fine"><a href="使用说明.html">打开「三分钟改成你自己的（DIY）」完整说明 →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 说明 ============ -->
+  <section class="view" id="view-help" aria-labelledby="h-help" hidden>
+    <div class="page-head">
+      <div>
+        <p class="kicker">FIELD GUIDE · 使用说明</p>
+        <h1 id="h-help" tabindex="-1">给现场值班主管的一页说明。</h1>
+        <p class="lead">三件事：排班、培训与计时、结算。下面写清楚每一步做什么、钱怎么算、无障碍与语音怎么用，以及这个演示工具的边界。</p>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="gk">01 · 怎么用</span>
+        <h2>四步，从排班到结算</h2>
+        <ol>
+          <li><b>排班</b>：打开就是本周 63 个岗位的排班表；可切换「按伙伴」查看每个人 3–4 班，点「换一版排班」可换一版同样满足约束的排法。</li>
+          <li><b>培训打卡</b>：选择伙伴，点「开始学习」，结束时点「结束并打卡」。每门课累计 30 分钟算完成。</li>
+          <li><b>上岗计时</b>：选择今天有班的伙伴 →「开始上岗」→「结束上岗」，自动生成出勤记录与金额。临时替班用「值班主管补录」。</li>
+          <li><b>结算</b>：查看「上周 · 演示考勤」或「本周 · 实时记录」，核对逐条明细，导出 CSV 或打印。</li>
+        </ol>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">02 · 排班规则</span>
+        <h2>63 个岗位，硬约束先满足</h2>
+        <ul>
+          <li>7 天 × 3 个班段（09:00–12:00 / 12:00–15:00 / 15:00–18:00）× 3 个岗位（点单接待 / 机器人操作 / 吧台补货）= <b>63</b> 个岗位。</li>
+          <li>只在本人可工作时段内排；一天最多一班；每周不超过个人上限（3 或 4 班）；岗位必须匹配技能。</li>
+          <li>求解用最大流算法补齐全部岗位，再做均衡：每位伙伴每周 3–4 班。页面上的校验条会显示是否 <b>63/63、0 冲突</b>。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">03 · 无障碍与语音</span>
+        <h2>能看大、能读出、能说一句话就到</h2>
+        <ul>
+          <li><b>字号</b>：右上角 A− / A+ 切换「标准 / 大字 / 超大」（16 / 18 / 20px 基准），表格可横向滚动，手机上也能用。</li>
+          <li><b>读屏</b>：完整语义结构（跳转链接、导航当前页、表头 scope、进度条 role、表单 label、状态播报 #srStatus）。键盘 Tab 可以走完所有操作。</li>
+          <li><b>语音</b>：点「语音指令」，按住麦克风说话，或直接打字；指令由本页确定性规则解析，例如「打开排班」「开始上岗」「结束上岗」「去培训」「看结算」「大字」「朗读本页」「换一版排班」。</li>
+          <li><b>朗读本页</b>：点一下，浏览器朗读当前页面的要点（title/状态也会同步播报）。</li>
+          <li>语音听写由浏览器提供（建议 Chrome / Edge，需麦克风与联网）；不支持听写时，文字指令一样可用，<b>不影响其他功能</b>。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">04 · 计费口径</span>
+        <h2>时间怎么记，钱怎么算</h2>
+        <ul>
+          <li><b>计时</b>：点「开始上岗」记下时间戳，点「结束上岗」算时长；分钟向上取整，不足 1 分钟按 1 分钟（billMinutesFromMs）。</li>
+          <li><b>金额</b>：<code>金额 = 分钟 ÷ 60 × 时薪</code>，每条记录四舍五入到分；总额 = 逐条相加，也等于按伙伴汇总逐行相加。</li>
+          <li><b>例子</b>：180 分钟 × ¥26 = ¥78.00；183 分钟 × ¥26 = ¥79.30；185 分钟 × ¥25.5 = ¥78.63。</li>
+          <li><b>补录</b>：值班主管可按实际起止时间补录，必须落在本周且结束晚于开始。</li>
+          <li><b>培训</b>不计薪，只累计课程分钟数；迟到、早退、超班只做标记，不改变按实际分钟计算的金额。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">05 · 数据与边界</span>
+        <h2>都在本机，都是虚构演示</h2>
+        <ul>
+          <li>本演示面向<b>残疾人同胞</b>在家远程上岗的场景；20 位伙伴全部是<b>虚拟员工</b>（虚构化名与虚构演示设定），不使用、不展示任何真实员工或顾客信息。这是一套流程演示工具，不是真实薪酬系统。</li>
+          <li>数据只存在这台设备的浏览器 localStorage（键 <code>saig34.state.v1</code>）与使用记录（<code>saig34.log.v1</code>），不上传服务器。</li>
+          <li>「上周演示考勤」是为演示结算而生成的虚构记录（含少量迟到、早退、超班样例）；「本周」只显示你在本机新增的计时与补录。</li>
+          <li>换设备 / 清浏览器数据会丢失；演示数据按周重置。没有登录和多账号，正式使用需要接入你们的排班与薪酬系统。</li>
+        </ul>
+      </article>
+
+      <article class="guide-card">
+        <span class="gk">06 · 语音指令怎么用</span>
+        <h2>可以直接照着说</h2>
+        <div class="table-wrap">
+          <table class="data-table cmd-table">
+            <caption class="sr-only">语音与文字指令示例</caption>
+            <thead><tr><th scope="col">说 / 打</th><th scope="col">会发生什么</th></tr></thead>
+            <tbody>
+              <tr><td>打开排班</td><td>回到排班表；「按伙伴」可点页面上的切换</td></tr>
+              <tr><td>开始上岗 / 结束上岗</td><td>对当前选中的伙伴开始或结束计时（需今日有班）</td></tr>
+              <tr><td>打开上岗计时</td><td>切到计时页</td></tr>
+              <tr><td>去培训 / 培训打卡</td><td>切到培训页</td></tr>
+              <tr><td>看结算 / 打开结算</td><td>切到结算页（默认上周演示）</td></tr>
+              <tr><td>大字 / 小字 / 标准字</td><td>调整全页字号</td></tr>
+              <tr><td>朗读本页</td><td>朗读当前页面要点</td></tr>
+              <tr><td>换一版排班</td><td>用新种子重排，仍满足全部约束</td></tr>
+              <tr><td>关闭</td><td>关闭语音对话框</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">语音识别受浏览器、麦克风与网络影响；识别不到时请重试或打字。快捷键：Esc 关闭对话框；表单与按钮都可用 Tab / Shift+Tab 到达。</p>
+      </article>
+
+      <article class="guide-card guide-wide">
+        <span class="gk">07 · 使用记录与重置</span>
+        <h2>本机使用记录</h2>
+        <p class="fine">每次开始/结束上岗、补录、培训打卡、换版、导出、朗读、字号调整与语音指令都会留下一条记录（不包含任何真实个人信息），方便现场看这个工具是否真的被用起来。只保存在当前浏览器。</p>
+        <div class="log-head"><span id="helpLogCount" class="panel-sub"></span><span class="log-actions"><button type="button" class="btn btn-sm" id="btnClearLogs">清空记录</button><button type="button" class="btn btn-sm" id="btnReset">重置演示数据</button></span></div>
+        <ul class="log-list" id="helpLogs"></ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span id="footBrand">同频 · 远程上岗台｜20 位虚拟员工均为虚构演示设定 · 只有排班所需字段</span>
+  <span id="footUnit">数命 SPU 社区 · SAIG T06 赛席 · B60 · 本地运行，数据留在本机</span>
+  <span class="usage-line" id="usageLine"></span>
+</footer>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-mask" id="keyMask" hidden>
+  <div class="key-dialog" role="dialog" aria-modal="true" aria-labelledby="keyTitle" tabindex="-1">
+    <p class="kicker">SHORTCUTS · 快捷键与功能地图</p>
+    <h2 id="keyTitle">按 ? 随时打开这张地图。</h2>
+    <ul class="key-list">
+      <li><kbd>?</kbd><span>打开 / 关闭这张快捷键与功能地图</span></li>
+      <li><kbd>1</kbd><span>排班</span></li>
+      <li><kbd>2</kbd><span>上岗计时</span></li>
+      <li><kbd>3</kbd><span>培训打卡</span></li>
+      <li><kbd>4</kbd><span>结算</span></li>
+      <li><kbd>5</kbd><span>伙伴</span></li>
+      <li><kbd>6</kbd><span>说明</span></li>
+      <li><kbd>7</kbd><span>设置（DIY：品牌、名册、一键整包）</span></li>
+      <li><kbd>R</kbd><span>换一版排班（仍在 63/63 内）</span></li>
+      <li><kbd>V</kbd><span>打开语音 / 文字指令</span></li>
+      <li><kbd>+</kbd><span>放大字号；<kbd>−</kbd> 缩小字号</span></li>
+      <li><kbd>Esc</kbd><span>关闭对话框</span></li>
+    </ul>
+    <p class="fine">输入框里打字时这些单键不触发。所有按钮都可以用 Tab / Shift+Tab 到达，Enter 或空格执行。多一个记不住也没关系：这张地图每次按 ? 都在。</p>
+    <div class="diy-actions"><button type="button" class="btn btn-primary" id="btnKeyClose">知道了</button></div>
+  </div>
+</div>
+
+<div class="modal-mask" id="voiceMask" hidden>
+  <div class="voice-dialog" role="dialog" aria-modal="true" aria-labelledby="voiceTitle" aria-describedby="voiceDesc" tabindex="-1">
+    <button type="button" class="modal-x" id="btnVoiceClose" aria-label="关闭语音指令">×</button>
+    <p class="kicker">VOICE · 语音与文字指令</p>
+    <h2 id="voiceTitle">说一句话，就去到那里。</h2>
+    <p class="voice-desc" id="voiceDesc">语音听写由浏览器提供（建议 Chrome / Edge，需要麦克风与联网）。不方便说话就直接打字，指令效果完全一样。</p>
+    <div class="voice-live" id="voiceLive" aria-live="polite">还没有开始听。</div>
+    <button type="button" class="mic-btn" id="btnMic">按下开始说话</button>
+    <p class="voice-err" id="voiceErr" role="alert"></p>
+    <form id="voiceForm" class="voice-form" novalidate>
+      <label for="voiceInput">或者打字下指令</label>
+      <div class="row"><input type="text" id="voiceInput" autocomplete="off" placeholder="例如：打开排班 / 开始上岗 / 大字"><button type="submit" class="btn btn-primary btn-sm">执行</button></div>
+    </form>
+    <div class="chips" id="voiceChips">
+      <button type="button" data-cmd="打开排班">打开排班</button>
+      <button type="button" data-cmd="打开上岗计时">打开上岗计时</button>
+      <button type="button" data-cmd="开始上岗">开始上岗</button>
+      <button type="button" data-cmd="结束上岗">结束上岗</button>
+      <button type="button" data-cmd="去培训">去培训</button>
+      <button type="button" data-cmd="看结算">看结算</button>
+      <button type="button" data-cmd="大字">大字</button>
+      <button type="button" data-cmd="朗读本页">朗读本页</button>
+      <button type="button" data-cmd="换一版排班">换一版排班</button>
+      <button type="button" data-cmd="设置">设置</button>
+    </div>
+    <p class="voice-hint">能说的：打开排班 / 打开上岗计时 / 开始上岗 / 结束上岗 / 去培训 / 看结算 / 看伙伴 / 设置 / 帮助 / 大字 / 小字 / 标准字 / 朗读本页 / 换一版排班 / 关闭。</p>
+  </div>
+</div>
+
+<script>/* 同频 · 远程上岗台 — 纯本地数据与规则引擎（UMD）
+ * 依赖：无。可在浏览器与 Node 中运行。
+ * 说明：20 位员工均为虚构化名，数据只包含排班所需字段（化名、可用时段、岗位技能、时薪、上限）。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ShiftEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var STORE_KEY = 'saig34.state.v1';
+
+  var DAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  var DAY_SHORT = ['一', '二', '三', '四', '五', '六', '日'];
+
+  var ROLE_LIST = ['order', 'robot', 'stock'];
+  var ROLES = {
+    order: { id: 'order', name: '点单接待', short: '点单', desc: '确认订单、说明取餐方式、回应排队顾客' },
+    robot: { id: 'robot', name: '机器人操作', short: '机器人', desc: '远程操控咖啡机器人出品、巡检设备' },
+    stock: { id: 'stock', name: '吧台补货', short: '补货', desc: '查看库存、提醒现场补货与台面清洁' }
+  };
+
+  var BLOCKS = [
+    { start: '09:00', end: '12:00', name: '上午', minutes: 180 },
+    { start: '12:00', end: '15:00', name: '下午', minutes: 180 },
+    { start: '15:00', end: '18:00', name: '傍晚', minutes: 180 }
+  ];
+
+  var COURSES = [
+    { id: 'safety', name: '安全与机器人操作', need: 30, desc: '急停、避让、异常上报；上岗前必学。' },
+    { id: 'service', name: '服务与沟通', need: 30, desc: '点单确认、取餐提醒、投诉转人工。' },
+    { id: 'privacy', name: '隐私与应急', need: 30, desc: '顾客信息保护与突发情况处置。' }
+  ];
+
+  /* 可用时段格式：'日:班次数字'，1/2/3 = 上午/下午/傍晚。
+   * 每人每周 4 天可工作，按本人选择设定；每天最多 1 班；maxShifts 为每周最多班次。
+   * 所有姓名均为虚构化名，不含电话、住址、证件号等任何真实个人信息。
+   */
+  var RAW_STAFF = [
+    { id: 'E01', name: '林知夏', pref: '读屏优先', rate: 28, maxShifts: 4, roles: ['order', 'robot', 'stock'], av: '1:12,3:12,5:12,7:12' },
+    { id: 'E02', name: '周明远', pref: '键盘优先', rate: 26, maxShifts: 4, roles: ['robot', 'stock'], av: '1:23,2:23,4:23,6:23' },
+    { id: 'E03', name: '许安然', pref: '大字优先', rate: 25, maxShifts: 3, roles: ['order', 'stock'], av: '2:13,3:13,5:13,7:13' },
+    { id: 'E04', name: '沈一禾', pref: '语音优先', rate: 27, maxShifts: 4, roles: ['order', 'robot'], av: '1:12,3:12,4:12,6:12' },
+    { id: 'E05', name: '陈望舒', pref: '读屏 + 语音', rate: 28, maxShifts: 4, roles: ['robot', 'stock'], av: '2:23,4:23,5:23,7:23' },
+    { id: 'E06', name: '罗小满', pref: '语音优先', rate: 24, maxShifts: 4, roles: ['order', 'robot', 'stock'], av: '1:13,3:13,5:13,6:13' },
+    { id: 'E07', name: '唐可心', pref: '大字优先', rate: 29, maxShifts: 4, roles: ['order', 'robot'], av: '2:12,4:12,6:12,7:12' },
+    { id: 'E08', name: '何清和', pref: '键盘优先', rate: 26, maxShifts: 4, roles: ['robot', 'stock'], av: '1:23,3:23,5:23,7:23' },
+    { id: 'E09', name: '苏念', pref: '读屏优先', rate: 30, maxShifts: 3, roles: ['order', 'stock'], av: '1:13,2:13,4:13,6:13' },
+    { id: 'E10', name: '方予安', pref: '朗读优先', rate: 25, maxShifts: 4, roles: ['order', 'robot'], av: '2:12,3:12,5:12,7:12' },
+    { id: 'E11', name: '顾南乔', pref: '读屏 + 语音', rate: 27, maxShifts: 4, roles: ['order', 'robot', 'stock'], av: '1:23,3:23,4:23,6:23' },
+    { id: 'E12', name: '陆遥遥', pref: '大字优先', rate: 23, maxShifts: 4, roles: ['order', 'stock'], av: '2:13,4:13,5:13,7:13' },
+    { id: 'E13', name: '宋知意', pref: '键盘优先', rate: 30, maxShifts: 4, roles: ['order', 'robot'], av: '1:12,3:12,5:12,6:12' },
+    { id: 'E14', name: '温言', pref: '语音优先', rate: 27, maxShifts: 4, roles: ['robot', 'stock'], av: '2:23,4:23,6:23,7:23' },
+    { id: 'E15', name: '叶青禾', pref: '大字优先', rate: 26, maxShifts: 3, roles: ['order', 'stock'], av: '1:13,3:13,5:13,7:13' },
+    { id: 'E16', name: '江晚晴', pref: '语音优先', rate: 24, maxShifts: 4, roles: ['order', 'robot', 'stock'], av: '1:12,2:12,4:12,6:12' },
+    { id: 'E17', name: '云舒', pref: '读屏优先', rate: 29, maxShifts: 4, roles: ['robot', 'stock'], av: '2:23,3:23,5:23,7:23' },
+    { id: 'E18', name: '白若溪', pref: '键盘优先', rate: 31, maxShifts: 4, roles: ['order', 'stock'], av: '1:13,3:13,4:13,6:13' },
+    { id: 'E19', name: '程星野', pref: '读屏 + 语音', rate: 25, maxShifts: 4, roles: ['order', 'robot'], av: '2:12,4:12,5:12,7:12' },
+    { id: 'E20', name: '夏至', pref: '大字优先', rate: 28, maxShifts: 4, roles: ['robot', 'stock'], av: '1:23,3:23,5:23,6:23' }
+  ];
+
+  var AV_TXT = {
+    '01': '09:00–15:00',
+    '12': '12:00–18:00',
+    '012': '09:00–18:00',
+    '02': '09:00–12:00、15:00–18:00',
+    '0': '09:00–12:00',
+    '1': '12:00–15:00',
+    '2': '15:00–18:00'
+  };
+
+  function parseAv(av) {
+    var out = {};
+    String(av || '').split(',').forEach(function (part) {
+      var p = part.split(':');
+      if (p.length !== 2) return;
+      var d = parseInt(p[0], 10);
+      var bs = p[1].split('').map(function (ch) { return parseInt(ch, 10) - 1; })
+        .filter(function (n) { return n >= 0 && n < 3; });
+      out[d] = bs;
+    });
+    return out;
+  }
+
+  function displayAvail(av) {
+    var groups = [];
+    var seen = {};
+    Object.keys(av).map(Number).sort(function (a, b) { return a - b; }).forEach(function (day) {
+      var bs = av[day].slice().sort().join('');
+      if (!seen[bs]) { seen[bs] = { bs: bs, days: [] }; groups.push(seen[bs]); }
+      seen[bs].days.push(day);
+    });
+    return groups.map(function (g) {
+      var days = g.days.map(function (d) { return '周' + DAY_SHORT[d - 1]; }).join('、');
+      return days + ' ' + (AV_TXT[g.bs] || '');
+    }).join('；');
+  }
+
+  var EMPLOYEES = RAW_STAFF.map(function (e) {
+    var avail = parseAv(e.av);
+    var c = {
+      id: e.id, name: e.name, pref: e.pref, rate: e.rate, maxShifts: e.maxShifts,
+      roles: e.roles.slice(), avail: avail, availText: displayAvail(avail)
+    };
+    return c;
+  });
+  var EMP_MAP = {};
+  EMPLOYEES.forEach(function (e) { EMP_MAP[e.id] = e; });
+  function emp(id) { return EMP_MAP[id] || null; }
+
+  /* ---------- 企业自己换数据：名册 CSV 导入 / 样表导出 ---------- */
+  var STAFF_COLUMNS = ['编号', '姓名', '时薪', '每周最多班次', '可工作时段', '岗位技能'];
+  var ROLE_ALIAS = {
+    '点单接待': 'order', '点单': 'order', 'order': 'order',
+    '机器人操作': 'robot', '机器人': 'robot', 'robot': 'robot',
+    '吧台补货': 'stock', '补货': 'stock', 'stock': 'stock'
+  };
+  var DAY_ALIAS = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '日': 7, '天': 7 };
+  var BLOCK_ALIAS = { '上午': 1, '下午': 2, '傍晚': 3 };
+  var PREF_POOL = ['键盘 + 语音', '语音为主', '键盘为主'];
+  function cloneStaff(list) {
+    return (list || []).map(function (e) {
+      return { id: e.id, name: e.name, pref: e.pref || '', rate: Number(e.rate), maxShifts: Number(e.maxShifts), roles: (e.roles || []).slice(), av: String(e.av || '') };
+    });
+  }
+  function defaultStaff() { return cloneStaff(RAW_STAFF); }
+  function setStaff(list) {
+    if (!Array.isArray(list) || !list.length) return false;
+    EMPLOYEES.length = 0;
+    list.forEach(function (e) {
+      var avail = parseAv(e.av);
+      EMPLOYEES.push({ id: e.id, name: e.name, pref: e.pref || '', rate: Number(e.rate), maxShifts: Number(e.maxShifts), roles: (e.roles || []).slice(), avail: avail, availText: displayAvail(avail) });
+    });
+    EMP_MAP = {};
+    EMPLOYEES.forEach(function (e) { EMP_MAP[e.id] = e; });
+    return true;
+  }
+  function parseCsvRows(text) {
+    var s = String(text == null ? '' : text).replace(/^\ufeff/, '');
+    var rows = [], row = [], cur = '', q = false, i, ch;
+    for (i = 0; i < s.length; i++) {
+      ch = s[i];
+      if (q) {
+        if (ch === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && s[i + 1] === '\n') i++;
+        row.push(cur); cur = ''; rows.push(row); row = [];
+      } else cur += ch;
+    }
+    row.push(cur); rows.push(row);
+    return rows;
+  }
+  function parseStaffCsv(text) {
+    var rows = parseCsvRows(text), errors = [], staff = [], ids = {}, col = {}, i;
+    if (!String(text == null ? '' : text).replace(/^\ufeff/, '').trim()) {
+      return { ok: false, staff: [], errors: [{ row: 0, field: '文件', msg: '文件是空的。请先点「下载样表」，按列填好后再导入。' }] };
+    }
+    var head = rows[0].map(function (c) { return String(c).trim(); });
+    STAFF_COLUMNS.forEach(function (name) {
+      var at = head.indexOf(name);
+      if (at < 0 && name === '编号') at = head.indexOf('工号');
+      if (at < 0) errors.push({ row: 1, field: name, msg: '缺少列「' + name + '」。表头应为：' + STAFF_COLUMNS.join(',') });
+      col[name] = at;
+    });
+    if (errors.length) return { ok: false, staff: [], errors: errors };
+    for (var r = 1; r < rows.length; r++) {
+      var cells = rows[r];
+      if (!cells.some(function (c) { return String(c).trim() !== ''; })) continue;
+      var ln = r + 1, before = errors.length;
+      var get = function (name) { var v = cells[col[name]]; return v == null ? '' : String(v).trim(); };
+      var id = get('编号'), nm = get('姓名'), rateS = get('时薪'), maxS = get('每周最多班次'), avS = get('可工作时段'), roleS = get('岗位技能');
+      var rowErr = function (field, msg) { errors.push({ row: ln, field: field, msg: msg }); };
+      if (staff.length >= 200) { rowErr('编号', '一份名册最多 200 人，请拆成多份。'); break; }
+      if (!/^[A-Za-z0-9_-]{1,12}$/.test(id)) rowErr('编号', '只能是 1–12 位字母、数字、下划线或短横线，例如 E01');
+      else if (ids[id]) rowErr('编号', '与第 ' + ids[id] + ' 行重复');
+      else ids[id] = ln;
+      if (!nm || nm.length > 20) rowErr('姓名', '姓名不能为空，也不超过 20 个字');
+      var rate = Number(rateS);
+      if (rateS === '' || !isFinite(rate) || rate < 10 || rate > 500 || Math.abs(rate * 100 - Math.round(rate * 100)) > 1e-6) rowErr('时薪', '时薪应是 10–500 之间的数字，最多两位小数，例如 26 或 26.5');
+      var maxShifts = Number(maxS);
+      if (maxS === '' || !/^\d+$/.test(maxS) || maxShifts < 1 || maxShifts > 7) rowErr('每周最多班次', '应是 1–7 的整数（每天最多一班）');
+      var blocksByDay = {}, avOk = true, avTokens = avS.split(/[;；、]+/).map(function (t) { return t.trim(); }).filter(Boolean);
+      if (!avTokens.length) { rowErr('可工作时段', '至少填一个时段，例如：周一上午;周三下午'); avOk = false; }
+      avTokens.forEach(function (tok) {
+        var m = /^周?([一二三四五六日天])\s*(上午|下午|傍晚)$/.exec(tok);
+        if (!m) { rowErr('可工作时段', '「' + tok + '」格式不对；应写成 周一上午 / 周三下午 / 周五傍晚，用分号隔开'); avOk = false; return; }
+        var d = DAY_ALIAS[m[1]], b = BLOCK_ALIAS[m[2]];
+        blocksByDay[d] = blocksByDay[d] || [];
+        if (blocksByDay[d].indexOf(b) < 0) blocksByDay[d].push(b);
+      });
+      var roleIds = [], roleTokens = roleS.split(/[;；、]+/).map(function (t) { return t.trim(); }).filter(Boolean);
+      if (!roleTokens.length) rowErr('岗位技能', '至少填一个岗位：点单接待 / 机器人操作 / 吧台补货');
+      roleTokens.forEach(function (tok) {
+        var rid = ROLE_ALIAS[tok] || ROLE_ALIAS[tok.toLowerCase()];
+        if (!rid) { rowErr('岗位技能', '「' + tok + '」不认识；只能填 点单接待 / 机器人操作 / 吧台补货，用分号隔开'); return; }
+        if (roleIds.indexOf(rid) < 0) roleIds.push(rid);
+      });
+      if (errors.length !== before) continue;
+      var avParts = Object.keys(blocksByDay).map(Number).sort(function (a, b) { return a - b; }).map(function (d) {
+        return d + ':' + blocksByDay[d].sort(function (a, b) { return a - b; }).join('');
+      });
+      staff.push({ id: id, name: nm, pref: PREF_POOL[staff.length % PREF_POOL.length], rate: rate, maxShifts: maxShifts, roles: roleIds, av: avParts.join(',') });
+    }
+    if (!errors.length && !staff.length) errors.push({ row: 2, field: '名册', msg: '表头下面没有数据行；请至少填 1 位员工。' });
+    return { ok: errors.length === 0, staff: errors.length ? [] : staff, errors: errors };
+  }
+  function staffToCsv(list) {
+    var lines = [STAFF_COLUMNS.join(',')];
+    (list || []).forEach(function (e) {
+      var avTxt = String(e.av || '').split(',').map(function (part) {
+        var p = part.split(':'), d = parseInt(p[0], 10);
+        if (!d || !p[1]) return '';
+        return p[1].split('').map(function (ch) { return '周' + DAY_SHORT[d - 1] + ['上午', '下午', '傍晚'][parseInt(ch, 10) - 1]; }).join(';');
+      }).filter(Boolean).join(';');
+      var roles = (e.roles || []).map(function (r) { return ROLES[r] ? ROLES[r].name : r; }).join(';');
+      lines.push([e.id, e.name, e.rate, e.maxShifts, avTxt, roles].map(csvCell).join(','));
+    });
+    return '\ufeff' + lines.join('\r\n');
+  }
+
+  /* ---------- 日期与时间 ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function parseISO(s) {
+    var p = String(s || '').split('-');
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function validISO(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+    var d = parseISO(s);
+    return isoDate(d) === s;
+  }
+  function todayISO() { return isoDate(new Date()); }
+  function addDays(iso, n) {
+    var d = parseISO(iso);
+    d.setDate(d.getDate() + n);
+    return isoDate(d);
+  }
+  function weekStartOf(iso) {
+    var d = parseISO(iso);
+    var wd = (d.getDay() + 6) % 7; // 周一=0
+    d.setDate(d.getDate() - wd);
+    return isoDate(d);
+  }
+  function weekDates(ws) {
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(addDays(ws, i));
+    return out;
+  }
+  function isoWeekday(iso) {
+    var d = parseISO(iso);
+    return (d.getDay() + 6) % 7 + 1;
+  }
+  function monthDay(iso) {
+    var d = parseISO(iso);
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function weekRangeText(ws) {
+    var a = parseISO(ws), b = parseISO(addDays(ws, 6));
+    return (a.getMonth() + 1) + '月' + a.getDate() + '日 – ' + (b.getMonth() + 1) + '月' + b.getDate() + '日';
+  }
+  function weekdayName(day) { return DAY_NAMES[day - 1] || ''; }
+  function timeToMin(hm) {
+    var p = String(hm || '').split(':');
+    var h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return NaN;
+    return h * 60 + m;
+  }
+  function minToHM(m) { m = Math.round(m); return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+
+  /* ---------- 最大流排班：source→员工(容量=周上限)→员工×日(容量1)→岗位(容量1)→sink ---------- */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function Dinic(n) { this.n = n; this.g = []; for (var i = 0; i < n; i++) this.g.push([]); }
+  Dinic.prototype.addEdge = function (u, v, c) {
+    var a = { to: v, rev: this.g[v].length, cap: c };
+    var b = { to: u, rev: this.g[u].length, cap: 0 };
+    this.g[u].push(a); this.g[v].push(b);
+    return a;
+  };
+  Dinic.prototype.maxflow = function (s, t) {
+    var flow = 0, g = this.g, n = this.n;
+    while (true) {
+      var level = new Array(n).fill(-1), q = [s]; level[s] = 0;
+      for (var h = 0; h < q.length; h++) {
+        var u = q[h];
+        for (var i = 0; i < g[u].length; i++) {
+          var e = g[u][i];
+          if (e.cap > 0 && level[e.to] < 0) { level[e.to] = level[u] + 1; q.push(e.to); }
+        }
+      }
+      if (level[t] < 0) break;
+      var it = new Array(n).fill(0);
+      function dfs(v, f) {
+        if (v === t) return f;
+        for (; it[v] < g[v].length; it[v]++) {
+          var e = g[v][it[v]];
+          if (e.cap > 0 && level[e.to] === level[v] + 1) {
+            var ret = dfs(e.to, Math.min(f, e.cap));
+            if (ret > 0) { e.cap -= ret; g[e.to][e.rev].cap += ret; return ret; }
+          }
+        }
+        return 0;
+      }
+      var pushed;
+      while ((pushed = dfs(s, 1e9)) > 0) flow += pushed;
+    }
+    return flow;
+  };
+
+  var REQUIRED = 7 * BLOCKS.length * ROLE_LIST.length; // 63
+
+  function slotNode(day, blockIdx, role) {
+    return (day - 1) * BLOCKS.length * ROLE_LIST.length + blockIdx * ROLE_LIST.length + ROLE_LIST.indexOf(role);
+  }
+
+  function scheduleFor(weekStart, seed) {
+    var rng = mulberry32(((seed || 1) >>> 0) || 1);
+    var nEmp = EMPLOYEES.length;
+    var SRC = 0, empBase = 1, dayBase = empBase + nEmp, slotBase = dayBase + nEmp * 7;
+    var SNK = slotBase + 7 * BLOCKS.length * ROLE_LIST.length;
+    var din = new Dinic(SNK + 1);
+    var i, d, b, r;
+    for (i = 0; i < nEmp; i++) din.addEdge(SRC, empBase + i, EMPLOYEES[i].maxShifts);
+    for (i = 0; i < nEmp; i++) {
+      for (d = 0; d < 7; d++) din.addEdge(empBase + i, dayBase + i * 7 + d, 1);
+    }
+    var cand = [];
+    EMPLOYEES.forEach(function (e, ei) {
+      for (d = 1; d <= 7; d++) {
+        var blocks = e.avail[d] || [];
+        blocks.forEach(function (bi) {
+          e.roles.forEach(function (role) {
+            cand.push({ ei: ei, empId: e.id, day: d, block: bi, role: role });
+          });
+        });
+      }
+    });
+    shuffle(cand, rng);
+    cand.forEach(function (c) {
+      var node = dayBase + c.ei * 7 + (c.day - 1);
+      var sn = slotBase + slotNode(c.day, c.block, c.role);
+      c.edge = din.addEdge(node, sn, 1);
+    });
+    for (d = 1; d <= 7; d++) for (b = 0; b < BLOCKS.length; b++) for (r = 0; r < ROLE_LIST.length; r++) {
+      din.addEdge(slotBase + slotNode(d, b, ROLE_LIST[r]), SNK, 1);
+    }
+    var flow = din.maxflow(SRC, SNK);
+    var out = [];
+    cand.forEach(function (c) {
+      if (c.edge.cap === 0) out.push({ day: c.day, block: c.block, role: c.role, empId: c.empId });
+    });
+    out.sort(function (a, b2) {
+      if (a.day !== b2.day) return a.day - b2.day;
+      if (a.block !== b2.block) return a.block - b2.block;
+      return ROLE_LIST.indexOf(a.role) - ROLE_LIST.indexOf(b2.role);
+    });
+    if (out.length === REQUIRED) { balanceSchedule(out); ensureMinimum(out, 3); }
+    return { weekStart: weekStart, seed: seed, flow: flow, required: REQUIRED, schedule: out };
+  }
+
+  /* 在不破坏任何约束的前提下，把班次从排得多的人转给排得少的人（降低方差不影响覆盖）。 */
+  function balanceSchedule(list) {
+    var counts = {}, byEmpDay = {};
+    EMPLOYEES.forEach(function (e) { counts[e.id] = 0; });
+    list.forEach(function (a) {
+      counts[a.empId]++;
+      byEmpDay[a.empId + '-' + a.day] = true;
+    });
+    function eligible(e, a) {
+      var blocks = e.avail[a.day] || [];
+      return blocks.indexOf(a.block) >= 0 && e.roles.indexOf(a.role) >= 0 &&
+        !byEmpDay[e.id + '-' + a.day] && counts[e.id] < e.maxShifts;
+    }
+    for (var guard = 0; guard < 400; guard++) {
+      var moved = false;
+      var donors = EMPLOYEES.slice().sort(function (x, y) { return counts[y.id] - counts[x.id]; });
+      for (var di = 0; di < donors.length && !moved; di++) {
+        var d = donors[di];
+        if (counts[d.id] <= 1) break;
+        var recips = EMPLOYEES.slice().sort(function (x, y) { return counts[x.id] - counts[y.id]; });
+        for (var ri = 0; ri < recips.length && !moved; ri++) {
+          var r = recips[ri];
+          if (counts[r.id] + 1 >= counts[d.id]) break;
+          for (var j = 0; j < list.length; j++) {
+            var a = list[j];
+            if (a.empId !== d.id || !eligible(r, a)) continue;
+            delete byEmpDay[d.id + '-' + a.day];
+            a.empId = r.id;
+            byEmpDay[r.id + '-' + a.day] = true;
+            counts[d.id]--; counts[r.id]++;
+            moved = true;
+            break;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    return list;
+  }
+
+  /* 班次下界补齐（增广链）：若有人少于 min，就从多排的人出发，沿「A 的班 → B 能接；B 的班 → C 能接…」
+   * 找一条链，把末端一班的缺口补上。中间人接一班、让一班，班次数不变；全程不破坏时段/技能/一天一班/上限。 */
+  function ensureMinimum(list, min) {
+    for (var round = 0; round < 20; round++) {
+      var counts = {}, orig = {}, occ = {};
+      EMPLOYEES.forEach(function (e) { counts[e.id] = 0; orig[e.id] = []; });
+      list.forEach(function (a) {
+        counts[a.empId]++; (orig[a.empId] = orig[a.empId] || []).push(a);
+        occ[a.empId + '-' + a.day] = true;
+      });
+      var deficit = null;
+      EMPLOYEES.forEach(function (e) { if (counts[e.id] < min && (!deficit || counts[e.id] < counts[deficit.id])) deficit = e; });
+      if (!deficit) break;
+      var queue = [], prev = {}, found = null;
+      EMPLOYEES.forEach(function (e) { if (counts[e.id] > min) { queue.push(e.id); prev[e.id] = { root: true }; } });
+      while (queue.length && !found) {
+        var xId = queue.shift();
+        var xs = orig[xId] || [];
+        for (var i = 0; i < xs.length && !found; i++) {
+          var a = xs[i];
+          for (var j = 0; j < EMPLOYEES.length; j++) {
+            var y = EMPLOYEES[j];
+            if (y.id === xId || prev[y.id]) continue;
+            if (occ[y.id + '-' + a.day]) continue;
+            if ((y.avail[a.day] || []).indexOf(a.block) < 0) continue;
+            if (y.roles.indexOf(a.role) < 0) continue;
+            prev[y.id] = { from: xId, shift: a };
+            if (y.id === deficit.id) { found = y.id; break; }
+            if (counts[y.id] >= min && counts[y.id] <= 4 && (orig[y.id] || []).length > 0) queue.push(y.id);
+          }
+        }
+      }
+      if (!found) break;
+      var cur = found;
+      while (prev[cur] && !prev[cur].root) {
+        var p = prev[cur], sh = p.shift;
+        sh.empId = cur;
+        counts[p.from]--; counts[cur]++;
+        cur = p.from;
+      }
+    }
+    return list;
+  }
+
+  function validateSchedule(schedule) {
+    var errors = [], gaps = [], seen = {};
+    var byEmp = {}, byEmpDay = {};
+    EMPLOYEES.forEach(function (e) { byEmp[e.id] = 0; });
+    (schedule || []).forEach(function (a) {
+      var key = a.day + '-' + a.block + '-' + a.role;
+      if (!/^[1-7]$/.test(String(a.day)) || !(a.block >= 0 && a.block < BLOCKS.length) || ROLE_LIST.indexOf(a.role) < 0) {
+        errors.push('无效班次：' + key); return;
+      }
+      if (seen[key]) { errors.push('同一岗位重复：' + key); return; }
+      seen[key] = true;
+      var e = emp(a.empId);
+      if (!e) { errors.push('未知员工：' + a.empId); return; }
+      var blocks = e.avail[a.day] || [];
+      if (blocks.indexOf(a.block) < 0) errors.push(e.name + ' 在' + DAY_NAMES[a.day - 1] + ' ' + BLOCKS[a.block].start + '–' + BLOCKS[a.block].end + ' 不可工作');
+      if (e.roles.indexOf(a.role) < 0) errors.push(e.name + ' 未具备「' + ROLES[a.role].name + '」技能');
+      byEmp[e.id] = (byEmp[e.id] || 0) + 1;
+      var dk = e.id + '-' + a.day;
+      byEmpDay[dk] = (byEmpDay[dk] || 0) + 1;
+      if (byEmpDay[dk] > 1) errors.push(e.name + ' 在' + DAY_NAMES[a.day - 1] + ' 被排了超过一班');
+    });
+    for (var d = 1; d <= 7; d++) for (var b = 0; b < BLOCKS.length; b++) for (var r = 0; r < ROLE_LIST.length; r++) {
+      var k = d + '-' + b + '-' + ROLE_LIST[r];
+      if (!seen[k]) gaps.push({ day: d, block: b, role: ROLE_LIST[r] });
+    }
+    EMPLOYEES.forEach(function (e) {
+      if (byEmp[e.id] > e.maxShifts) errors.push(e.name + ' 本周排班 ' + byEmp[e.id] + ' 班，超过上限 ' + e.maxShifts + ' 班');
+    });
+    var ok = errors.length === 0 && gaps.length === 0;
+    var counts = EMPLOYEES.map(function (e) { return { empId: e.id, name: e.name, count: byEmp[e.id] || 0, max: e.maxShifts }; });
+    counts.sort(function (a, b) { return b.count - a.count || (a.empId < b.empId ? -1 : 1); });
+    return { ok: ok, errors: errors, gaps: gaps, filled: schedule ? schedule.length : 0, required: REQUIRED, byEmp: byEmp, counts: counts };
+  }
+
+  /* ---------- 计费 ---------- */
+  function payCents(minutes, rate) {
+    if (!(minutes > 0)) return 0;
+    return Math.round(Math.round(rate * 100) * minutes / 60);
+  }
+  function billMinutesFromMs(startMs, endMs) {
+    if (!(endMs > startMs)) return 0;
+    return Math.max(1, Math.ceil((endMs - startMs) / 60000));
+  }
+  function fmtMoney(cents) {
+    var neg = cents < 0; cents = Math.abs(cents);
+    var s = (cents / 100).toFixed(2);
+    s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-¥' : '¥') + s;
+  }
+  function fmtDuration(min) {
+    min = Math.max(0, Math.round(min));
+    var h = Math.floor(min / 60), m = min % 60;
+    return h ? (h + ' 小时' + (m ? ' ' + m + ' 分钟' : '')) : (m + ' 分钟');
+  }
+  function elapsedClock(ms) {
+    var t = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+
+  /* ---------- 种子数据 ---------- */
+  function seededRecords(ws, schedule) {
+    var out = [];
+    (schedule || []).forEach(function (a, idx) {
+      var date = addDays(ws, a.day - 1);
+      var blk = BLOCKS[a.block];
+      var sm = timeToMin(blk.start), em = timeToMin(blk.end);
+      var start = sm, end = em;
+      if (idx % 7 === 3) { start = sm + 4; end = em - 3; }
+      else if (idx % 11 === 5) { end = em + 9; }
+      else if (idx % 13 === 8) { start = sm + 2; end = em + 2; }
+      out.push({
+        id: 'SD-' + addDays(ws, 6).replace(/-/g, '').slice(4) + '-' + pad2(idx + 1),
+        empId: a.empId, date: date, start: minToHM(start), end: minToHM(end),
+        minutes: end - start, role: a.role, source: 'seed', note: '演示考勤'
+      });
+    });
+    return out;
+  }
+
+  function seededTrainings(ws) {
+    var out = [], n = 1;
+    EMPLOYEES.forEach(function (e, i) {
+      var add = function (courseId, minutes, off) {
+        if (!minutes) return;
+        out.push({
+          id: 'TR-' + pad2(n++), empId: e.id, courseId: courseId, minutes: minutes,
+          date: addDays(ws, off), source: 'seed', note: '演示学习'
+        });
+      };
+      add('safety', 30, -9);
+      add('service', (i % 4 === 1) ? 15 : 30, -7);
+      add('privacy', (i % 3 === 0) ? 30 : (i % 3 === 1 ? 15 : 0), -5);
+    });
+    return out;
+  }
+
+  function makeInitialState(today) {
+    var t = validISO(today) ? today : todayISO();
+    var ws = weekStartOf(t), last = addDays(ws, -7);
+    var cur = scheduleFor(ws, 7), prev = scheduleFor(last, 3);
+    var st = {
+      v: 1, today: t, weekStart: ws,
+      schedules: {}, seeds: {},
+      records: seededRecords(last, prev.schedule),
+      trainings: seededTrainings(ws),
+      activeWork: null, activeTraining: null,
+      settings: { font: 'std' }, settleWeek: 'last', schedView: 'slot',
+      staff: defaultStaff()
+    };
+    st.schedules[ws] = cur.schedule;
+    st.schedules[last] = prev.schedule;
+    st.seeds[ws] = 7; st.seeds[last] = 3;
+    return st;
+  }
+
+  function shiftOf(schedule, day, empId) {
+    for (var i = 0; i < (schedule || []).length; i++) {
+      if (schedule[i].day === day && schedule[i].empId === empId) return schedule[i];
+    }
+    return null;
+  }
+
+  function recFlags(rec, schedule) {
+    var e = emp(rec.empId);
+    var day = isoWeekday(rec.date);
+    var sh = shiftOf(schedule, day, rec.empId);
+    var out = { scheduled: false, lateMin: 0, earlyMin: 0, extraMin: 0, off: false };
+    var s = timeToMin(rec.start), en = timeToMin(rec.end);
+    if (sh) {
+      var blk = BLOCKS[sh.block];
+      out.scheduled = true;
+      out.lateMin = Math.max(0, s - timeToMin(blk.start));
+      out.earlyMin = Math.max(0, timeToMin(blk.end) - en);
+      out.extraMin = Math.max(0, en - timeToMin(blk.end));
+    } else {
+      out.off = true;
+    }
+    return out;
+  }
+
+  function courseStats(trainings, empId) {
+    var rows = COURSES.map(function (c) {
+      var min = 0;
+      (trainings || []).forEach(function (t) {
+        if (t.empId === empId && t.courseId === c.id) min += t.minutes;
+      });
+      return { id: c.id, name: c.name, need: c.need, minutes: min, done: min >= c.need, pct: Math.min(100, Math.round(min / c.need * 100)) };
+    });
+    return { rows: rows, total: rows.reduce(function (a, b) { return a + b.minutes; }, 0) };
+  }
+
+  function settle(ws, records, schedule, trainings, grace) {
+    var g = Math.max(0, Number(grace) || 0);
+    var dates = weekDates(ws);
+    var recs = (records || []).filter(function (r) { return dates.indexOf(r.date) >= 0; });
+    var rows = EMPLOYEES.map(function (e) {
+      var rs = recs.filter(function (r) { return r.empId === e.id; });
+      var minutes = 0, cents = 0, late = 0, early = 0, extra = 0, off = 0;
+      rs.forEach(function (r) {
+        minutes += r.minutes;
+        cents += payCents(r.minutes, e.rate);
+        var fl = recFlags(r, schedule);
+        if (fl.scheduled) { if (fl.lateMin > g) late++; if (fl.earlyMin > g) early++; if (fl.extraMin > g) extra++; }
+        else off++;
+      });
+      var schedShifts = (schedule || []).filter(function (a) { return a.empId === e.id; }).length;
+      return {
+        empId: e.id, name: e.name, rate: e.rate, scheduledShifts: schedShifts,
+        plannedMinutes: schedShifts * 180, records: rs.length, minutes: minutes,
+        hours: minutes / 60, cents: cents, late: late, early: early, extra: extra, off: off
+      };
+    });
+    var totals = {
+      minutes: 0, cents: 0, records: recs.length, scheduledShifts: schedule ? schedule.length : 0,
+      plannedMinutes: (schedule ? schedule.length : 0) * 180,
+      people: rows.filter(function (r) { return r.records > 0; }).length,
+      trainingMinutes: (trainings || []).filter(function (t) { return dates.indexOf(t.date) >= 0; }).reduce(function (a, t) { return a + t.minutes; }, 0)
+    };
+    rows.forEach(function (r) { totals.minutes += r.minutes; totals.cents += r.cents; });
+    return { weekStart: ws, rows: rows, totals: totals, records: recs.slice() };
+  }
+
+  /* ---------- 导出 ---------- */
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(v)) return '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function scheduleCsv(ws, schedule) {
+    var lines = [['日期', '星期', '时段', '岗位', '员工编号', '姓名'].join(',')];
+    (schedule || []).forEach(function (a) {
+      var e = emp(a.empId), b = BLOCKS[a.block];
+      lines.push([addDays(ws, a.day - 1), DAY_NAMES[a.day - 1], b.start + '–' + b.end, ROLES[a.role].name, a.empId, e ? e.name : ''].map(csvCell).join(','));
+    });
+    return '\ufeff' + lines.join('\r\n');
+  }
+  function settleCsv(sum) {
+    var lines = [['员工编号', '姓名', '时薪(元/小时)', '排班班次', '出勤记录', '实际分钟', '应结金额(元)', '迟到次数', '早退次数', '超班次数', '非排班记录'].join(',')];
+    sum.rows.forEach(function (r) {
+      lines.push([r.empId, r.name, r.rate.toFixed(2), r.scheduledShifts, r.records, r.minutes, (r.cents / 100).toFixed(2), r.late, r.early, r.extra, r.off].map(csvCell).join(','));
+    });
+    lines.push(['合计', '', '', sum.totals.scheduledShifts, sum.totals.records, sum.totals.minutes, (sum.totals.cents / 100).toFixed(2), '', '', '', ''].map(csvCell).join(','));
+    return '\ufeff' + lines.join('\r\n');
+  }
+
+  /* ---------- 语音/文字指令解析（确定性，可单测） ---------- */
+  function parseCommand(raw) {
+    var t = String(raw || '').trim().toLowerCase().replace(/[\s，。？！,.?!、]/g, '');
+    if (!t) return { type: 'none' };
+    if (/^(关闭|退出|取消|算了)/.test(t)) return { type: 'close' };
+    if (/朗读|播报|读给|念一下|读一下|听这一页|^读/.test(t)) return { type: 'read' };
+    if (/打开|看看|查看|进入|跳到|^去/.test(t) && /(上岗|计时|打卡)/.test(t)) return { type: 'view', view: 'clock' };
+    if (/结束|下班|签退|停止|收工/.test(t) && /(上岗|工作|计时|下班|签退|收工|上班)/.test(t)) return { type: 'clock-stop' };
+    if (/开始|上班|上岗|签到|上工|开工/.test(t) && /(上岗|工作|计时|上班|签到|上工|开工)/.test(t)) return { type: 'clock-start' };
+    if (/培训|学习|课程/.test(t)) return { type: 'view', view: 'training' };
+    if (/结算|工资|薪资|薪酬|工时/.test(t)) return { type: 'view', view: 'settle' };
+    if (/伙伴|员工|同事|名册|名单/.test(t)) return { type: 'view', view: 'people' };
+    if (/说明|帮助|怎么用|规则/.test(t)) return { type: 'view', view: 'help' };
+    if (/设置|diy|自定义|品牌|换数据/.test(t)) return { type: 'view', view: 'diy' };
+    if (/重排|重新排|换一版|重新生成/.test(t)) return { type: 'reroll' };
+    if (/排班|值班|课表/.test(t)) return { type: 'view', view: 'schedule' };
+    if (/上岗|计时|打卡/.test(t)) return { type: 'view', view: 'clock' };
+    if (/大字|更大|放大|字大|大一点/.test(t)) return { type: 'font', dir: 1 };
+    if (/小字|更小|缩小|字小/.test(t)) return { type: 'font', dir: -1 };
+    if (/标准字|默认字号|恢复字号|字号/.test(t)) return { type: 'font', dir: 0 };
+    if (/首页|主页|回去/.test(t)) return { type: 'view', view: 'schedule' };
+    return { type: 'unknown' };
+  }
+
+  var FONTS = ['std', 'lg', 'xl'];
+  var FONT_LABELS = { std: '标准', lg: '大字', xl: '超大' };
+  function nextFont(cur, dir) {
+    var i = Math.max(0, FONTS.indexOf(cur || 'std'));
+    if (dir === 0) i = 0; else i = Math.min(2, Math.max(0, i + dir));
+    return FONTS[i];
+  }
+
+  return {
+    VERSION: VERSION, STORE_KEY: STORE_KEY,
+    DAY_NAMES: DAY_NAMES, DAY_SHORT: DAY_SHORT, ROLE_LIST: ROLE_LIST, ROLES: ROLES, BLOCKS: BLOCKS,
+    COURSES: COURSES, EMPLOYEES: EMPLOYEES, emp: emp, REQUIRED: REQUIRED,
+    parseAv: parseAv, displayAvail: displayAvail,
+    pad2: pad2, isoDate: isoDate, parseISO: parseISO, validISO: validISO, todayISO: todayISO, addDays: addDays,
+    weekStartOf: weekStartOf, weekDates: weekDates, isoWeekday: isoWeekday, monthDay: monthDay,
+    weekRangeText: weekRangeText, weekdayName: weekdayName, timeToMin: timeToMin, minToHM: minToHM,
+    scheduleFor: scheduleFor, validateSchedule: validateSchedule,
+    payCents: payCents, billMinutesFromMs: billMinutesFromMs, fmtMoney: fmtMoney, fmtDuration: fmtDuration, elapsedClock: elapsedClock,
+    seededRecords: seededRecords, seededTrainings: seededTrainings, makeInitialState: makeInitialState,
+    shiftOf: shiftOf, recFlags: recFlags, courseStats: courseStats, settle: settle,
+    scheduleCsv: scheduleCsv, settleCsv: settleCsv, parseCommand: parseCommand,
+    STAFF_COLUMNS: STAFF_COLUMNS, defaultStaff: defaultStaff, setStaff: setStaff,
+    parseStaffCsv: parseStaffCsv, staffToCsv: staffToCsv,
+    FONTS: FONTS, FONT_LABELS: FONT_LABELS, nextFont: nextFont
+  };
+});
+</script>
+<script>/* 同频 · 远程上岗台 — 交互与无障碍逻辑（原生 JS，无外部依赖） */
+(function () {
+  'use strict';
+  var E = window.ShiftEngine;
+  var LOG_KEY = 'saig34.log.v1';
+  var VIEWS = ['schedule', 'clock', 'training', 'settle', 'people', 'help', 'diy'];
+  var VIEW_LABEL = { schedule: '排班', clock: '上岗计时', training: '培训打卡', settle: '结算', people: '伙伴', help: '说明', diy: '设置' };
+  var SRC_LABEL = { seed: '演示', clock: '计时', manual: '补录' };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function byId(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function clockStamp(ts) {
+    var d = new Date(ts);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function stamp(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function logTime(ts) {
+    var d = new Date(ts);
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function randId(n) {
+    var s = '', c = '0123456789abcdefghijklmnopqrstuvwxyz';
+    for (var i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)];
+    return s;
+  }
+
+  var S = {
+    st: null, view: 'schedule', logs: [], clockEmp: null, trainEmp: 'E02', pendingCsv: null,
+    schedView: 'slot', settleWeek: 'last', warned: false
+  };
+  var voice = { rec: null, listening: false, lastFocus: null, finalText: '' };
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  /* ---------- 播报 / toast / 记录 ---------- */
+  function announce(msg) {
+    var el = byId('srStatus');
+    if (!el) return;
+    el.textContent = '';
+    // 让同一句连续的播报也能被读屏重新读出
+    window.setTimeout(function () { el.textContent = msg; }, 30);
+  }
+  function toast(msg) {
+    var wrap = byId('toastWrap');
+    if (!wrap) return;
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.textContent = msg;
+    wrap.appendChild(d);
+    window.setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3200);
+  }
+  function loadLogs() {
+    try {
+      var a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      return Array.isArray(a) ? a.slice(0, 60) : [];
+    } catch (e) { return []; }
+  }
+  function saveLogs() {
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(S.logs.slice(0, 60))); } catch (e) {}
+  }
+  function addLog(kind, note) {
+    S.logs.unshift({ t: Date.now(), kind: String(kind || ''), note: String(note || '') });
+    if (S.logs.length > 60) S.logs.length = 60;
+    saveLogs();
+    bumpAction();
+    renderLogs();
+  }
+  function save() {
+    try { localStorage.setItem(E.STORE_KEY, JSON.stringify(S.st)); }
+    catch (e) {
+      if (!S.warned) { S.warned = true; toast('浏览器没有允许写入本地存储，刷新后记录会丢失。'); }
+    }
+  }
+
+  /* ---------- 视图切换 ---------- */
+  function showView(v, opts) {
+    if (VIEWS.indexOf(v) < 0) v = 'schedule';
+    S.view = v;
+    $$('.view').forEach(function (el) {
+      var on = el.id === 'view-' + v;
+      el.classList.toggle('on', on);
+      if (on) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+    });
+    $$('#nav .nav-btn').forEach(function (b) {
+      if (b.getAttribute('data-go') === v) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    renderView(v);
+    if (!(opts && opts.noFocus)) {
+      var h = byId('h-' + v);
+      if (h) { try { h.focus({ preventScroll: false }); } catch (e) { h.focus(); } }
+    }
+  }
+  function go(v) {
+    showView(v);
+    announce('已打开：' + VIEW_LABEL[v]);
+  }
+  function renderView(v) {
+    if (v === 'schedule') renderSchedule();
+    else if (v === 'clock') renderClock();
+    else if (v === 'training') renderTraining();
+    else if (v === 'settle') renderSettle();
+    else if (v === 'people') renderPeople();
+    else if (v === 'help') renderLogs();
+    else if (v === 'diy') renderDiy();
+  }
+
+  /* ---------- 字号 ---------- */
+  function applyFont(f, silent) {
+    if (E.FONTS.indexOf(f) < 0) f = 'std';
+    S.st.settings.font = f;
+    document.documentElement.setAttribute('data-font', f);
+    var lab = byId('fontState');
+    if (lab) lab.textContent = '字号 · ' + E.FONT_LABELS[f];
+    if (!silent) save();
+  }
+  function changeFont(dir) {
+    var cur = S.st.settings.font || 'std';
+    var nf = dir === 0 ? 'std' : E.nextFont(cur, dir);
+    if (nf === cur) { toast('已经是' + E.FONT_LABELS[cur] + '字号'); announce('已经是' + E.FONT_LABELS[cur] + '字号'); return; }
+    applyFont(nf);
+    addLog('调整字号', E.FONT_LABELS[nf]);
+    announce('字号已调为' + E.FONT_LABELS[nf]);
+    toast('字号 · ' + E.FONT_LABELS[nf]);
+  }
+
+  /* ---------- 排班 ---------- */
+  function statCard(n, k, d, good) {
+    return '<div class="stat' + (good ? ' good' : '') + '"><b>' + esc(n) + '</b><span class="sk">' + esc(k) + '</span><span class="sd">' + esc(d) + '</span></div>';
+  }
+  function roleChip(role) {
+    var r = E.ROLES[role];
+    return '<span class="rchip r-' + role + '">' + esc(r ? r.short : role) + '</span>';
+  }
+  function renderSchedule() {
+    var ws = S.st.weekStart;
+    var sch = S.st.schedules[ws] || [];
+    var val = E.validateSchedule(sch);
+    byId('weekRange').textContent = E.weekRangeText(ws);
+    byId('weekSub').textContent = ws.slice(0, 4) + ' 年 · 周一起算 · 演示排班';
+    var alertEl = byId('schedAlert');
+    if (!val.ok) {
+      alertEl.removeAttribute('hidden');
+      alertEl.textContent = '排班校验未通过：' + (val.errors[0] || ('还缺 ' + val.gaps.length + ' 个岗位'));
+    } else { alertEl.setAttribute('hidden', ''); }
+
+    byId('statStrip').innerHTML =
+      statCard(val.filled + ' / ' + val.required, '岗位已排满', val.ok ? '时段、技能、每天一班、周上限全部满足' : '还有缺口，请看提示', val.ok) +
+      statCard(String(val.errors.length), '排班冲突', '越界 / 双班 / 超上限 / 重复岗位', val.errors.length === 0) +
+      statCard(String(E.EMPLOYEES.length), '位伙伴', '全部为虚构化名', false) +
+      statCard('21', '个班段', '7 天 × 3 个时段（09–12 / 12–15 / 15–18）', false);
+
+    $$('[data-schedview]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-schedview') === S.schedView ? 'true' : 'false');
+    });
+
+    var body = byId('scheduleBody');
+    var todayDow = E.isoWeekday(S.st.today);
+    if (S.schedView === 'partner') {
+      var counts = {};
+      sch.forEach(function (a) { counts[a.empId] = (counts[a.empId] || 0) + 1; });
+      var html = '<div class="legend"><span>按伙伴查看：每个人的可工作时段、本周班次与上限。</span><span class="lg-note">共 ' + E.EMPLOYEES.length + ' 位伙伴 · 本周 ' + val.filled + ' 个岗位</span></div><div class="pgrid">';
+      E.EMPLOYEES.forEach(function (e) {
+        var list = sch.filter(function (a) { return a.empId === e.id; }).sort(function (a, b) {
+          return a.day - b.day || a.block - b.block;
+        });
+        var chips = list.length ? list.map(function (a) {
+          return '<span class="shift-chip"><b>' + E.DAY_NAMES[a.day - 1] + '</b> ' + E.BLOCKS[a.block].name + ' · ' + E.ROLES[a.role].short + '</span>';
+        }).join('') : '<span class="shift-chip">本周未排班</span>';
+        var ok = list.every(function (a) {
+          return (e.avail[a.day] || []).indexOf(a.block) >= 0 && e.roles.indexOf(a.role) >= 0;
+        });
+        html += '<article class="pcard">' +
+          '<div class="pcard-top"><h3>' + esc(e.name) + '</h3><span class="pid">' + e.id + '</span></div>' +
+          '<p class="pcard-meta">' + esc(e.pref) + ' · ' + E.fmtMoney(e.rate * 100) + '/时 · 本周 <b>' + list.length + '</b> / ' + e.maxShifts + ' 班</p>' +
+          '<div class="pcard-shifts">' + chips + '</div>' +
+          '<p class="pcard-avail">可工作：' + esc(e.availText) + '</p>' +
+          (ok && list.length ? '<p class="ok-line">✓ 时段、技能与周上限都满足</p>' : '') +
+          '</article>';
+      });
+      html += '</div>';
+      body.innerHTML = html;
+      return;
+    }
+
+    var map = {};
+    sch.forEach(function (a) { map[a.day + '-' + a.block + '-' + a.role] = a; });
+    var dates = E.weekDates(ws);
+    var today = S.st.today;
+    var head = '<tr><th scope="col" class="time-th">时段</th>';
+    for (var d = 1; d <= 7; d++) {
+      var ds = dates[d - 1].split('-');
+      var isToday = (ds[0] + '-' + ds[1] + '-' + ds[2]) === today;
+      head += '<th scope="col" class="' + (isToday ? 'is-today' : '') + '">' + E.DAY_NAMES[d - 1] + '<span class="d-date">' + ds[1] + '.' + ds[2] + (isToday ? ' · 今天' : '') + '</span></th>';
+    }
+    head += '</tr>';
+    var rows = '';
+    for (var b = 0; b < E.BLOCKS.length; b++) {
+      var blk = E.BLOCKS[b];
+      rows += '<tr><th scope="row" class="blk"><span class="blk-n">' + blk.name + '</span><span class="blk-t">' + blk.start + '–' + blk.end + '</span></th>';
+      for (var dd = 1; dd <= 7; dd++) {
+        var dateStr = dates[dd - 1];
+        var cls = dateStr === today ? 'cell is-today' : 'cell';
+        rows += '<td class="' + cls + '">';
+        E.ROLE_LIST.forEach(function (role) {
+          var a = map[dd + '-' + b + '-' + role];
+          if (!a) {
+            rows += '<div class="asg missing">' + roleChip(role) + '<span class="who">—</span></div>';
+          } else {
+            var em = E.emp(a.empId);
+            rows += '<div class="asg r-' + role + '" title="' + E.ROLES[role].name + ' · ' + (em ? em.name : a.empId) + '（' + a.empId + '）">' + roleChip(role) + '<span class="who">' + esc(em ? em.name : a.empId) + '</span></div>';
+          }
+        });
+        rows += '</td>';
+      }
+      rows += '</tr>';
+    }
+    var html2 = '<div class="legend">' +
+      '<span>岗位：</span>' + roleChip('order') + '<span>点单接待</span>' + roleChip('robot') + '<span>机器人操作</span>' + roleChip('stock') + '<span>吧台补货</span>' +
+      '<span class="lg-note">今天 ' + E.monthDay(today) + '（' + E.weekdayName(todayDow) + '）的列稍深；表格可左右滑动。</span></div>' +
+      '<div class="table-wrap" tabindex="0" role="region" aria-label="本周排班表，可横向滚动">' +
+      '<table class="roster"><caption class="sr-only">本周排班表，' + E.weekRangeText(ws) + '，共 ' + val.filled + ' 个岗位，' + val.errors.length + ' 个冲突；行是上午、下午、傍晚，列是周一至周日。</caption>' +
+      '<thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="roster-note">共 ' + val.filled + ' / ' + val.required + ' 个岗位 · ' + val.errors.length + ' 个冲突 · 每位伙伴每周 3–4 班。换版只换排法，不改变任何人的可工作时段与上限。</p>';
+    body.innerHTML = html2;
+  }
+
+  function doReroll() {
+    var ws = S.st.weekStart;
+    if (!S.st.seeds) S.st.seeds = {};
+    var seed = (S.st.seeds[ws] || 7) + 1;
+    var r = E.scheduleFor(ws, seed);
+    var v = E.validateSchedule(r.schedule);
+    if (r.flow !== 63 || !v.ok) { toast('这次没有排满，请再点一次。'); return; }
+    S.st.schedules[ws] = r.schedule;
+    S.st.seeds[ws] = seed;
+    save();
+    renderSchedule();
+    renderClock();
+    renderPeople();
+    addLog('换一版排班', '第 ' + seed + ' 版 · ' + v.filled + '/63 岗位 · 0 冲突');
+    announce('已换一版排班：63 个岗位全部排满，0 冲突。');
+    toast('已换一版 · 63/63 岗位 · 0 冲突');
+  }
+
+  /* ---------- 文件下载 / 打印 ---------- */
+  function downloadText(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+      window.__lastBlob = blob;
+      window.__lastFileName = name;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click(); a.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    } catch (e) { toast('下载没有成功，请再试一次。'); }
+  }
+  function exportScheduleCsv() {
+    var ws = S.st.weekStart;
+    var sch = S.st.schedules[ws] || [];
+    downloadText('排班表-' + ws + '.csv', E.scheduleCsv(ws, sch), 'text/csv;charset=utf-8');
+    addLog('导出排班 CSV', ws + ' · ' + sch.length + ' 行');
+    toast('已导出排班 CSV · ' + sch.length + ' 行');
+    announce('已导出排班 CSV，共 ' + sch.length + ' 行。');
+  }
+  function printView(what) {
+    addLog('打印', what + ' · ' + E.weekRangeText(S.st.weekStart));
+    window.print();
+  }
+
+  /* ---------- 上岗计时 ---------- */
+  function renderClock() {
+    var ws = S.st.weekStart;
+    var sch = S.st.schedules[ws] || [];
+    var today = S.st.today;
+    var tDow = E.isoWeekday(today);
+    var todays = sch.filter(function (a) { return a.day === tDow; }).sort(function (a, b) {
+      return a.block - b.block || E.ROLE_LIST.indexOf(a.role) - E.ROLE_LIST.indexOf(b.role);
+    });
+    var ids = [], seen = {};
+    todays.forEach(function (a) { if (!seen[a.empId]) { seen[a.empId] = true; ids.push(a.empId); } });
+    var aw = S.st.activeWork;
+    if (aw) S.clockEmp = aw.empId;
+    if (!S.clockEmp || ids.indexOf(S.clockEmp) < 0) S.clockEmp = ids[0] || null;
+
+    var sel = byId('clockEmp');
+    var opts = '';
+    ids.forEach(function (id) {
+      var e = E.emp(id); if (!e) return;
+      var sh = E.shiftOf(sch, tDow, id);
+      var lab = e.name + ' · ' + (sh ? E.BLOCKS[sh.block].name + ' ' + E.BLOCKS[sh.block].start + '–' + E.BLOCKS[sh.block].end + ' · ' + E.ROLES[sh.role].name : '进行中（' + aw.date + '）');
+      opts += '<option value="' + id + '">' + esc(lab) + '</option>';
+    });
+    if (!opts) opts = '<option value="">今天没有排班</option>';
+    sel.innerHTML = opts;
+    sel.value = S.clockEmp || '';
+    sel.disabled = !!aw || !ids.length;
+
+    var e = S.clockEmp ? E.emp(S.clockEmp) : null;
+    var sh = S.clockEmp ? E.shiftOf(sch, tDow, S.clockEmp) : null;
+    var shiftEl = byId('clockShift');
+    if (e && sh) {
+      shiftEl.innerHTML = '今日班次：<strong>' + E.BLOCKS[sh.block].name + ' ' + E.BLOCKS[sh.block].start + '–' + E.BLOCKS[sh.block].end + ' · ' + E.ROLES[sh.role].name + '</strong>（' + esc(e.name) + '）';
+    } else if (e && aw) {
+      shiftEl.textContent = '正在计时（' + aw.date + ' · 开始于 ' + stamp(aw.startTs) + '）';
+    } else {
+      shiftEl.textContent = '今天没有可值班的班次。';
+    }
+    byId('clockWho').textContent = e ? (aw ? e.name + '，正在上岗' : e.name + ' · 准备上岗') : '请选择伙伴';
+    byId('clockRate').textContent = e ? e.id + ' · 时薪 ' + E.fmtMoney(e.rate * 100) + ' / 小时 · 每周最多 ' + e.maxShifts + ' 班' : '';
+    byId('clockBig').textContent = aw ? E.elapsedClock(Date.now() - aw.startTs) : '00:00:00';
+    byId('clockState').textContent = aw ? '计时中 · 开始于 ' + stamp(aw.startTs) + ' · 点「结束上岗」生成记录' : '未开始 · 结束上岗后自动生成一条记录与金额';
+    byId('btnClockStart').disabled = !!aw || !sh;
+    byId('btnClockStop').disabled = !aw;
+
+    byId('todayRosterSub').textContent = E.monthDay(today) + ' · ' + E.weekdayName(tDow) + ' · ' + todays.length + ' 个岗位';
+    byId('todayRoster').innerHTML = todays.map(function (a) {
+      var em = E.emp(a.empId);
+      return '<button type="button" class="roster-row" data-emp="' + a.empId + '" aria-pressed="' + (S.clockEmp === a.empId ? 'true' : 'false') + '">' +
+        '<span class="rr-who">' + esc(em ? em.name : a.empId) + '</span>' +
+        '<span class="rr-role">' + roleChip(a.role) + '</span>' +
+        '<span class="rr-time">' + E.BLOCKS[a.block].name + ' ' + E.BLOCKS[a.block].start + '–' + E.BLOCKS[a.block].end + '</span></button>';
+    }).join('') || '<p class="side-empty">今天没有排班。</p>';
+
+    // 本周记录
+    var dates = E.weekDates(ws);
+    var recs = (S.st.records || []).filter(function (r) { return dates.indexOf(r.date) >= 0; }).sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
+    });
+    byId('weekRecCount').textContent = recs.length + ' 条';
+    if (!recs.length) {
+      byId('weekRecords').innerHTML = '<div class="empty">本周还没有计时记录。选一位今天有班的伙伴，点「开始上岗」；结束后这里会出现第一条记录。</div>';
+    } else {
+      var rows = recs.map(function (r) {
+        var em = E.emp(r.empId) || { name: r.empId, rate: 0 };
+        var cents = E.payCents(r.minutes, em.rate);
+        var role = E.ROLES[r.role] ? E.ROLES[r.role].name : '—';
+        return '<tr><td class="nowrap">' + E.monthDay(r.date) + '<span class="sub">' + E.weekdayName(E.isoWeekday(r.date)) + '</span></td>' +
+          '<td><b>' + esc(em.name) + '</b><span class="sub">' + r.empId + '</span></td>' +
+          '<td class="nowrap">' + esc(r.start) + '–' + esc(r.end) + '</td><td>' + esc(role) + '</td>' +
+          '<td class="num">' + r.minutes + '</td><td class="num">' + E.fmtMoney(cents) + '</td>' +
+          '<td>' + (SRC_LABEL[r.source] || esc(r.source || '—')) + '</td><td>' + esc(r.note || '—') + '</td></tr>';
+      }).join('');
+      byId('weekRecords').innerHTML = '<div class="table-wrap"><table class="data-table"><caption class="sr-only">本周计时与补录记录，共 ' + recs.length + ' 条</caption>' +
+        '<thead><tr><th scope="col">日期</th><th scope="col">伙伴</th><th scope="col">起–止</th><th scope="col">岗位</th><th scope="col">分钟</th><th scope="col">金额</th><th scope="col">来源</th><th scope="col">备注</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table></div>';
+    }
+
+    // 补录表单的选项与日期范围（不覆盖用户已填的内容）
+    var mEmp = byId('mEmp');
+    var curM = mEmp.value;
+    mEmp.innerHTML = E.EMPLOYEES.map(function (x) { return '<option value="' + x.id + '">' + esc(x.name) + '（' + x.id + '）</option>'; }).join('');
+    mEmp.value = (curM && E.emp(curM)) ? curM : (S.clockEmp || 'E01');
+    var mDate = byId('mDate');
+    var max = E.addDays(ws, 6);
+    mDate.min = ws; mDate.max = max;
+    if (!(mDate.value >= ws && mDate.value <= max)) mDate.value = today;
+    if (!byId('mStart').value) byId('mStart').value = '12:00';
+    if (!byId('mEnd').value) byId('mEnd').value = '15:00';
+  }
+
+  function startWork() {
+    if (S.st.activeWork) { toast('已经有一条正在进行的上岗计时，先结束它。'); return; }
+    var id = byId('clockEmp').value || S.clockEmp;
+    var e = id ? E.emp(id) : null;
+    if (!e) { toast('先选择一位今天有班的伙伴。'); return; }
+    var sch = S.st.schedules[S.st.weekStart] || [];
+    var tDow = E.isoWeekday(S.st.today);
+    var sh = E.shiftOf(sch, tDow, id);
+    if (!sh) { toast('今天没有这位伙伴的排班，不能开始上岗；临时替班请用补录。'); return; }
+    S.st.activeWork = { empId: id, date: S.st.today, startTs: Date.now(), role: sh.role };
+    save();
+    renderClock();
+    addLog('开始上岗', e.name + '（' + id + '）· ' + E.BLOCKS[sh.block].name + ' · ' + E.ROLES[sh.role].name);
+    var msg = '开始上岗：' + e.name + '，' + E.BLOCKS[sh.block].name + ' ' + E.BLOCKS[sh.block].start + ' 到 ' + E.BLOCKS[sh.block].end + '，' + E.ROLES[sh.role].name + '。计时开始。';
+    announce(msg);
+    toast('开始计时 · ' + e.name);
+  }
+  function stopWork() {
+    var w = S.st.activeWork;
+    if (!w) { toast('现在没有正在进行的上岗计时。'); announce('现在没有正在进行的上岗计时。'); return; }
+    var end = Date.now();
+    var e = E.emp(w.empId);
+    var mins = E.billMinutesFromMs(w.startTs, end);
+    var rec = {
+      id: 'CL-' + w.date.replace(/-/g, '').slice(4) + '-' + randId(4),
+      empId: w.empId, date: w.date, start: clockStamp(w.startTs), end: clockStamp(end),
+      minutes: mins, role: w.role, source: 'clock', note: '上岗计时'
+    };
+    S.st.records.push(rec);
+    S.st.activeWork = null;
+    save();
+    renderClock();
+    renderSettle();
+    var cents = E.payCents(mins, e.rate);
+    addLog('结束上岗', e.name + '（' + w.empId + '）· ' + mins + ' 分钟 · ' + E.fmtMoney(cents));
+    var msg = '上岗结束：' + e.name + '，本次 ' + mins + ' 分钟，应结 ' + E.fmtMoney(cents) + '。';
+    announce(msg);
+    toast(msg);
+  }
+  function submitManual(ev) {
+    ev.preventDefault();
+    var errEl = byId('manualErr');
+    errEl.textContent = '';
+    var ws = S.st.weekStart, max = E.addDays(ws, 6);
+    var empId = byId('mEmp').value;
+    var date = byId('mDate').value;
+    var start = byId('mStart').value;
+    var end = byId('mEnd').value;
+    var role = byId('mRole').value;
+    var note = byId('mNote').value.trim();
+    var e = E.emp(empId);
+    if (!e) { errEl.textContent = '请选择伙伴。'; return; }
+    if (!E.validISO(date) || date < ws || date > max) { errEl.textContent = '只能补录本周（' + E.weekRangeText(ws) + '）内的记录。'; return; }
+    var sm = E.timeToMin(start), em = E.timeToMin(end);
+    if (isNaN(sm) || isNaN(em)) { errEl.textContent = '请填好开始与结束时间。'; return; }
+    if (em <= sm) { errEl.textContent = '结束时间要晚于开始时间，请检查。'; return; }
+    if (!E.ROLES[role]) { errEl.textContent = '请选择岗位。'; return; }
+    var mins = em - sm;
+    var rec = {
+      id: 'MN-' + date.replace(/-/g, '').slice(4) + '-' + randId(4),
+      empId: empId, date: date, start: start, end: end, minutes: mins, role: role,
+      source: 'manual', note: note.slice(0, 40) || '值班主管补录'
+    };
+    S.st.records.push(rec);
+    save();
+    byId('mNote').value = '';
+    renderClock();
+    renderSettle();
+    var cents = E.payCents(mins, e.rate);
+    addLog('补录出勤', e.name + '（' + empId + '）· ' + E.monthDay(date) + ' ' + start + '–' + end + ' · ' + mins + ' 分钟 · ' + E.fmtMoney(cents));
+    var msg = '已补录：' + e.name + '，' + E.monthDay(date) + '，' + mins + ' 分钟，应结 ' + E.fmtMoney(cents) + '。';
+    announce(msg);
+    toast('已补录 · ' + mins + ' 分钟 · ' + E.fmtMoney(cents));
+  }
+
+  /* ---------- 培训 ---------- */
+  function renderTraining() {
+    var sel = byId('trainEmp');
+    if (!S.trainEmp || !E.emp(S.trainEmp)) S.trainEmp = E.EMPLOYEES[1] ? E.EMPLOYEES[1].id : (E.EMPLOYEES[0] ? E.EMPLOYEES[0].id : null);
+    if (S.st.activeTraining) S.trainEmp = S.st.activeTraining.empId;
+    sel.innerHTML = E.EMPLOYEES.map(function (e) {
+      return '<option value="' + e.id + '">' + esc(e.name) + '（' + e.id + '）</option>';
+    }).join('');
+    sel.value = S.trainEmp;
+    sel.disabled = !!S.st.activeTraining;
+
+    var emp = E.emp(S.trainEmp);
+    var stats = E.courseStats(S.st.trainings, S.trainEmp);
+    var done = stats.rows.filter(function (r) { return r.done; }).length;
+    byId('trainSummary').textContent = emp.name + '（' + emp.id + '）· 已学 ' + stats.total + ' 分钟 · 已完成 ' + done + ' / ' + E.COURSES.length + ' 门 · 常用方式：' + emp.pref;
+
+    var at = S.st.activeTraining;
+    if (at) {
+      var ae = E.emp(at.empId);
+      var ac = E.COURSES.filter(function (c) { return c.id === at.courseId; })[0];
+      byId('trainActive').innerHTML = '<div class="active-train"><div><p class="kicker">LEARNING NOW · 正在学习</p>' +
+        '<h3>' + esc(ac.name) + '</h3>' +
+        '<p>' + esc(ae.name) + ' · 开始于 ' + stamp(at.startTs) + ' · 已计时 <span class="train-clock" id="trainClock">' + E.elapsedClock(Date.now() - at.startTs) + '</span></p></div>' +
+        '<button type="button" class="btn btn-primary" id="btnTrainStop">结束并打卡</button></div>';
+    } else {
+      byId('trainActive').innerHTML = '';
+    }
+
+    var cards = stats.rows.map(function (r, i) {
+      var c = E.COURSES[i];
+      var status = r.done ? '已完成' : (r.minutes > 0 ? '进行中' : '未开始');
+      var chipCls = r.done ? 'ok' : (r.minutes > 0 ? 'warn' : '');
+      var isActive = at && at.courseId === c.id;
+      var btnLabel = isActive ? '正在计时…' : (r.done ? '已完成' : '开始学习');
+      var disabled = r.done || !!at;
+      return '<article class="course-card' + (r.done ? ' done' : '') + '">' +
+        '<div class="cc-top"><span class="cc-idx">课程 0' + (i + 1) + '</span><span class="chip ' + chipCls + '">' + status + '</span></div>' +
+        '<h3>' + esc(c.name) + '</h3><p class="cc-desc">' + esc(c.desc) + '</p>' +
+        '<div class="bar" role="progressbar" aria-label="' + esc(c.name) + ' 学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + r.pct + '" aria-valuetext="已学 ' + r.minutes + ' 分钟，共需 ' + c.need + ' 分钟"><i style="width:' + r.pct + '%"></i></div>' +
+        '<p class="cc-meta">已学 <strong>' + r.minutes + '</strong> / ' + c.need + ' 分钟 <span>' + (r.done ? '✓ 达标' : '还差 ' + (c.need - r.minutes) + ' 分钟') + '</span></p>' +
+        '<button type="button" class="btn' + (r.done ? ' btn-ghost' : '') + '" data-course="' + c.id + '"' + (disabled ? ' disabled' : '') + '>' + btnLabel + '</button>' +
+        '</article>';
+    }).join('');
+    byId('courseGrid').innerHTML = cards;
+
+    var recs = (S.st.trainings || []).filter(function (t) { return t.empId === S.trainEmp; }).slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.id < b.id ? 1 : -1;
+    });
+    byId('trainRecCount').textContent = recs.length + ' 条记录';
+    if (!recs.length) {
+      byId('trainRecords').innerHTML = '<div class="empty">这位伙伴还没有培训记录。选一门课开始学习，结束后打卡。</div>';
+    } else {
+      var rows = recs.map(function (t) {
+        var c = E.COURSES.filter(function (x) { return x.id === t.courseId; })[0] || { name: t.courseId };
+        return '<tr><td class="nowrap">' + E.monthDay(t.date) + '<span class="sub">' + E.weekdayName(E.isoWeekday(t.date)) + '</span></td>' +
+          '<td>' + esc(c.name) + '</td><td class="num">' + t.minutes + ' 分钟</td>' +
+          '<td>' + (SRC_LABEL[t.source] || esc(t.source || '—')) + '</td><td>' + esc(t.note || '—') + '</td></tr>';
+      }).join('');
+      byId('trainRecords').innerHTML = '<div class="table-wrap"><table class="data-table"><caption class="sr-only">' + esc(emp.name) + '的培训记录，共 ' + recs.length + ' 条</caption>' +
+        '<thead><tr><th scope="col">日期</th><th scope="col">课程</th><th scope="col">时长</th><th scope="col">来源</th><th scope="col">备注</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+  }
+  function startTraining(courseId) {
+    if (S.st.activeTraining) { toast('已经有一门课在计时，先结束并打卡。'); return; }
+    var c = E.COURSES.filter(function (x) { return x.id === courseId; })[0];
+    if (!c) return;
+    var e = E.emp(S.trainEmp);
+    if (!e) return;
+    var st = E.courseStats(S.st.trainings, S.trainEmp).rows.filter(function (r) { return r.id === courseId; })[0];
+    if (st && st.done) { toast('这门课已完成，不用重复学。'); return; }
+    S.st.activeTraining = { empId: S.trainEmp, courseId: courseId, startTs: Date.now(), date: S.st.today };
+    save();
+    renderTraining();
+    addLog('开始培训', e.name + ' · ' + c.name);
+    announce('开始学习：' + e.name + '，' + c.name + '。');
+    toast('开始学习 · ' + c.name);
+  }
+  function stopTraining() {
+    var at = S.st.activeTraining;
+    if (!at) { toast('现在没有正在进行的培训计时。'); return; }
+    var e = E.emp(at.empId);
+    var c = E.COURSES.filter(function (x) { return x.id === at.courseId; })[0] || { name: at.courseId };
+    var end = Date.now();
+    var mins = E.billMinutesFromMs(at.startTs, end);
+    var rec = {
+      id: 'TR-' + at.date.replace(/-/g, '').slice(4) + '-' + randId(4),
+      empId: at.empId, courseId: at.courseId, minutes: mins, date: at.date, source: 'clock', note: '培训打卡'
+    };
+    S.st.trainings.push(rec);
+    S.st.activeTraining = null;
+    save();
+    renderTraining();
+    addLog('培训打卡', e.name + ' · ' + c.name + ' · ' + mins + ' 分钟');
+    var stats = E.courseStats(S.st.trainings, at.empId).rows.filter(function (r) { return r.id === at.courseId; })[0];
+    var msg = '培训打卡：' + e.name + '，' + c.name + ' ' + mins + ' 分钟' + (stats.done ? '，这门课已完成。' : '，还差 ' + (stats.need - stats.minutes) + ' 分钟完成。') + '培训时长不计薪。';
+    announce(msg);
+    toast('已打卡 · ' + mins + ' 分钟 · ' + c.name);
+  }
+
+  /* ---------- 结算 ---------- */
+  function renderSettle() {
+    $$('[data-settle]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-settle') === S.settleWeek ? 'true' : 'false');
+    });
+    var isLast = S.settleWeek === 'last';
+    var ws = isLast ? E.addDays(S.st.weekStart, -7) : S.st.weekStart;
+    var schedule = S.st.schedules[ws] || [];
+    var sum = E.settle(ws, S.st.records, schedule, S.st.trainings, S.st.settings.grace);
+    var T = sum.totals;
+
+    var head = '<div class="settle-head"><div><p class="kicker">PAYROLL · ' + (isLast ? '上周 · 演示考勤' : '本周 · 实时记录') + '</p><h2>' + E.weekRangeText(ws) + '</h2></div>' +
+      '<p class="settle-sub">' + (isLast ? '虚构演示记录（63 条，含迟到/早退/超班样例）' : '本机新增的计时与补录') + ' · 共 ' + T.records + ' 条</p></div>';
+    head += '<div class="pay-cards">' +
+      '<div class="pay-card main"><span>应结总额</span><strong>' + E.fmtMoney(T.cents) + '</strong><small>逐条四舍五入到分后相加</small></div>' +
+      '<div class="pay-card"><span>实际工时</span><strong>' + E.fmtDuration(T.minutes) + '</strong><small>' + T.minutes + ' 分钟 · 计划 ' + T.plannedMinutes + ' 分钟</small></div>' +
+      '<div class="pay-card"><span>出勤记录</span><strong>' + T.records + ' 条</strong><small>覆盖 ' + T.people + ' 位伙伴 · 排班 ' + T.scheduledShifts + ' 班</small></div>' +
+      '<div class="pay-card"><span>培训时长</span><strong>' + T.trainingMinutes + ' 分钟</strong><small>单独统计，不计薪</small></div>' +
+      '</div>';
+
+    // 按伙伴汇总
+    var rows = sum.rows.map(function (r) {
+      var ex = [];
+      if (r.late) ex.push('迟到 ' + r.late + ' 次');
+      if (r.early) ex.push('早退 ' + r.early + ' 次');
+      if (r.extra) ex.push('超班 ' + r.extra + ' 次');
+      if (r.off) ex.push('非排班 ' + r.off + ' 次');
+      return '<tr><td><b>' + esc(r.name) + '</b><span class="sub">' + r.empId + '</span></td>' +
+        '<td class="num">' + E.fmtMoney(r.rate * 100) + '</td>' +
+        '<td class="num">' + r.scheduledShifts + ' 班</td>' +
+        '<td class="num">' + r.records + ' 条</td>' +
+        '<td class="num">' + r.minutes + '</td>' +
+        '<td class="num"><b>' + E.fmtMoney(r.cents) + '</b></td>' +
+        '<td>' + (ex.length ? '<span class="flag warn">' + ex.join(' · ') + '</span>' : '—') + '</td></tr>';
+    }).join('');
+    var table1 = '<div class="panel"><div class="panel-head"><h3>按伙伴汇总</h3><span class="panel-sub">' + E.EMPLOYEES.length + ' 位伙伴 · 与明细逐条相加一致</span></div>' +
+      '<div class="table-wrap"><table class="data-table"><caption class="sr-only">按伙伴汇总的排班、出勤、实际分钟与应结金额，共 20 位伙伴</caption>' +
+      '<thead><tr><th scope="col">伙伴</th><th scope="col">时薪</th><th scope="col">排班</th><th scope="col">出勤</th><th scope="col">实际分钟</th><th scope="col">应结</th><th scope="col">异常</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+      '<tfoot><tr><td>合计</td><td></td><td class="num">' + T.scheduledShifts + ' 班</td><td class="num">' + T.records + ' 条</td><td class="num">' + T.minutes + ' 分钟</td><td class="num">' + E.fmtMoney(T.cents) + '</td><td></td></tr></tfoot></table></div></div>';
+
+    // 逐条明细
+    var recs = sum.records.slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
+    });
+    var table2;
+    if (!recs.length) {
+      table2 = '<div class="panel"><div class="panel-head"><h3>逐条明细</h3><span class="panel-sub">0 条</span></div><div class="empty">这一周还没有出勤记录。去「上岗计时」开始第一条，或用「值班主管补录」放一条。</div></div>';
+    } else {
+      var det = recs.map(function (r) {
+        var em = E.emp(r.empId) || { name: r.empId, rate: 0 };
+        var f = E.recFlags(r, schedule);
+        var g = S.st.settings.grace || 0;
+        var flags = [];
+        if (f.off) flags.push('<span class="flag off">非排班</span>');
+        else {
+          if (f.lateMin > g) flags.push('<span class="flag late">迟到 ' + f.lateMin + ' 分</span>');
+          if (f.earlyMin > g) flags.push('<span class="flag warn">早退 ' + f.earlyMin + ' 分</span>');
+          if (f.extraMin > g) flags.push('<span class="flag warn">超班 ' + f.extraMin + ' 分</span>');
+          if (!flags.length) flags.push('<span class="flag ok">按排班</span>');
+        }
+        var cents = E.payCents(r.minutes, em.rate);
+        return '<tr><td class="nowrap">' + E.monthDay(r.date) + '<span class="sub">' + E.weekdayName(E.isoWeekday(r.date)) + '</span></td>' +
+          '<td><b>' + esc(em.name) + '</b><span class="sub">' + r.empId + '</span></td>' +
+          '<td class="nowrap">' + esc(r.start) + '–' + esc(r.end) + '<span class="sub">' + (SRC_LABEL[r.source] || esc(r.source || '')) + (r.note ? ' · ' + esc(r.note) : '') + '</span></td>' +
+          '<td>' + (E.ROLES[r.role] ? E.ROLES[r.role].short : '—') + '</td>' +
+          '<td class="num">' + r.minutes + '</td><td class="num">' + E.fmtMoney(em.rate * 100) + '</td>' +
+          '<td class="num"><b>' + E.fmtMoney(cents) + '</b></td><td>' + flags.join('') + '</td></tr>';
+      }).join('');
+      table2 = '<div class="panel"><div class="panel-head"><h3>逐条明细</h3><span class="panel-sub">' + recs.length + ' 条 · 每条单独取整到分</span></div>' +
+        '<div class="table-wrap"><table class="data-table"><caption class="sr-only">逐条出勤记录，共 ' + recs.length + ' 条</caption>' +
+        '<thead><tr><th scope="col">日期</th><th scope="col">伙伴</th><th scope="col">起–止</th><th scope="col">岗位</th><th scope="col">分钟</th><th scope="col">时薪</th><th scope="col">金额</th><th scope="col">核对</th></tr></thead>' +
+        '<tbody>' + det + '</tbody></table></div></div>';
+    }
+
+    var formula = '<div class="formula-box"><h3>这笔账怎么算</h3>' +
+      '<p><code>金额 = 分钟 ÷ 60 × 时薪</code>，每条记录单独四舍五入到分；总额 = 逐条相加，也等于按伙伴汇总逐行相加。</p>' +
+      '<ul><li>180 分钟 × ¥26.00 = ¥78.00</li><li>183 分钟 × ¥26.00 = ¥79.30</li><li>185 分钟 × ¥25.50 = ¥78.63</li></ul>' +
+      '<p class="fine">迟到、早退、超班只做标记，不改变金额——金额始终按实际出勤分钟计算。培训 ' + T.trainingMinutes + ' 分钟不计薪。补录与计时记录同样纳入本周结算。</p></div>';
+
+    byId('settleBody').innerHTML = head + table1 + table2 + formula;
+    var has = recs.length > 0;
+    byId('btnSettleCsv').disabled = !has;
+    byId('btnSettlePrint').disabled = !has;
+  }
+  function exportSettleCsv() {
+    var isLast = S.settleWeek === 'last';
+    var ws = isLast ? E.addDays(S.st.weekStart, -7) : S.st.weekStart;
+    var sum = E.settle(ws, S.st.records, S.st.schedules[ws] || [], S.st.trainings, S.st.settings.grace);
+    if (!sum.records.length) { toast('这一周还没有记录可导出。'); return; }
+    downloadText('结算表-' + (isLast ? '上周' : '本周') + '-' + ws + '.csv', E.settleCsv(sum), 'text/csv;charset=utf-8');
+    addLog('导出结算 CSV', (isLast ? '上周' : '本周') + ' ' + ws + ' · ' + sum.totals.records + ' 条 · ' + E.fmtMoney(sum.totals.cents));
+    toast('已导出结算 CSV · ' + E.fmtMoney(sum.totals.cents));
+    announce('已导出结算 CSV，共 ' + sum.totals.records + ' 条记录，应结 ' + E.fmtMoney(sum.totals.cents) + '。');
+  }
+
+  /* ---------- 伙伴 ---------- */
+  function renderPeople() {
+    var sch = S.st.schedules[S.st.weekStart] || [];
+    var counts = {};
+    sch.forEach(function (a) { counts[a.empId] = (counts[a.empId] || 0) + 1; });
+    byId('peopleGrid').innerHTML = E.EMPLOYEES.map(function (e) {
+      var skills = e.roles.map(function (r) { return '<span class="skill-chip">' + E.ROLES[r].name + '</span>'; }).join('');
+      return '<article class="person"><div class="person-top"><h3>' + esc(e.name) + '</h3><span class="pid">' + e.id + '</span></div>' +
+        '<p class="pref">常用方式 · ' + esc(e.pref) + '</p>' +
+        '<div class="pmeta"><span>时薪 <b>' + E.fmtMoney(e.rate * 100) + '</b> / 时</span><span>每周上限 <b>' + e.maxShifts + ' 班</b></span><span>本周 <b>' + (counts[e.id] || 0) + ' 班</b></span></div>' +
+        '<p class="avail"><b>技能</b> · ' + skills + '</p>' +
+        '<p class="avail"><b>可工作</b> · ' + esc(e.availText) + '</p></article>';
+    }).join('');
+  }
+
+  /* ---------- 使用记录 ---------- */
+  function renderLogs() {
+    var el = byId('helpLogs');
+    var cnt = byId('helpLogCount');
+    if (cnt) cnt.textContent = S.logs.length ? ('最近 ' + Math.min(S.logs.length, 15) + ' 条 · 本机共 ' + S.logs.length + ' 条') : '还没有记录';
+    if (!el) return;
+    if (!S.logs.length) {
+      el.innerHTML = '<li class="empty-line">还没有操作记录。开始上岗、培训打卡、换一版排班或导出时，这里会留下时间与动作。</li>';
+      return;
+    }
+    el.innerHTML = S.logs.slice(0, 15).map(function (x) {
+      return '<li><span class="lt">' + logTime(x.t) + '</span><span class="lk">' + esc(x.kind) + '</span><span class="ln">' + esc(x.note) + '</span></li>';
+    }).join('');
+  }
+
+  /* ---------- 朗读 ---------- */
+  function viewSummary() {
+    var ws = S.st.weekStart, sch = S.st.schedules[ws] || [];
+    if (S.view === 'schedule') {
+      var v = E.validateSchedule(sch);
+      var counts = E.EMPLOYEES.map(function (e) { return sch.filter(function (a) { return a.empId === e.id; }).length; });
+      var minC = Math.min.apply(null, counts), maxC = Math.max.apply(null, counts);
+      var td = E.isoWeekday(S.st.today);
+      var todays = sch.filter(function (a) { return a.day === td; });
+      var parts = E.BLOCKS.map(function (b, bi) {
+        var seg = todays.filter(function (a) { return a.block === bi; }).sort(function (a, b2) { return E.ROLE_LIST.indexOf(a.role) - E.ROLE_LIST.indexOf(b2.role); });
+        if (!seg.length) return '';
+        return b.name + '：' + seg.map(function (a) { var em = E.emp(a.empId); return E.ROLES[a.role].name + ' ' + (em ? em.name : a.empId); }).join('，');
+      }).filter(Boolean).join('；');
+      return '本周排班，' + E.weekRangeText(ws) + '。共 ' + v.filled + ' 个岗位，' + v.errors.length + ' 个冲突；20 位伙伴每人 ' + minC + ' 到 ' + maxC + ' 班。今天 ' + E.weekdayName(td) + '：' + (parts || '没有排班') + '。';
+    }
+    if (S.view === 'clock') {
+      var w = S.st.activeWork;
+      if (w) {
+        var e = E.emp(w.empId);
+        return e.name + ' 正在上岗，从 ' + stamp(w.startTs) + ' 开始，已计时 ' + E.elapsedClock(Date.now() - w.startTs) + '。' + E.ROLES[w.role].name + '。点结束上岗生成记录。';
+      }
+      var tdw = E.isoWeekday(S.st.today);
+      var names = {};
+      sch.filter(function (a) { return a.day === tdw; }).forEach(function (a) { var em = E.emp(a.empId); names[a.empId] = em ? em.name : a.empId; });
+      return '上岗计时。今天是 ' + E.monthDay(S.st.today) + ' ' + E.weekdayName(tdw) + '，值班伙伴有 ' + Object.keys(names).map(function (k) { return names[k]; }).join('、') + '。没有正在进行的计时。选择今天有班的伙伴，点开始上岗。';
+    }
+    if (S.view === 'training') {
+      var emp = E.emp(S.trainEmp);
+      var stats = E.courseStats(S.st.trainings, S.trainEmp);
+      var at = S.st.activeTraining;
+      var txt = stats.rows.map(function (r) {
+        return r.name + ' ' + r.minutes + ' 分钟，' + (r.done ? '已完成' : '还差 ' + (r.need - r.minutes) + ' 分钟');
+      }).join('；');
+      return '培训打卡。' + emp.name + '，共已学 ' + stats.total + ' 分钟。' + txt + '。' + (at ? '正在学习：' + (E.COURSES.filter(function (c) { return c.id === at.courseId; })[0] || {}).name + '。' : '') + '培训时长不计薪。';
+    }
+    if (S.view === 'settle') {
+      var isLast = S.settleWeek === 'last';
+      var wss = isLast ? E.addDays(S.st.weekStart, -7) : S.st.weekStart;
+      var sum = E.settle(wss, S.st.records, S.st.schedules[wss] || [], S.st.trainings);
+      return (isLast ? '上周' : '本周') + '结算，' + E.weekRangeText(wss) + '。应结总额 ' + E.fmtMoney(sum.totals.cents) + '，实际工时 ' + sum.totals.minutes + ' 分钟，出勤记录 ' + sum.totals.records + ' 条，覆盖 ' + sum.totals.people + ' 位伙伴；培训 ' + sum.totals.trainingMinutes + ' 分钟，不计薪。';
+    }
+    if (S.view === 'people') {
+      return '伙伴名册，共 20 位，全部是虚构化名。名册只包含可工作时段、岗位技能、时薪和每周上限，没有电话、住址或证件号。';
+    }
+    return '使用说明。在排班页查看本周 63 个岗位；在培训打卡页学习并记录时长；在上岗计时页开始和结束计时；在结算页核对应结金额并导出 CSV。右上角可以调大字号、打开语音指令或朗读本页要点。';
+  }
+  function readPage() {
+    var text = viewSummary();
+    var label = VIEW_LABEL[S.view];
+    var synth = window.speechSynthesis;
+    var Utter = window.SpeechSynthesisUtterance;
+    if (!synth || !Utter) {
+      announce(text);
+      toast('这个浏览器没有本地朗读；要点已交给状态栏。');
+      addLog('朗读本页', label + '（仅状态栏）');
+      return;
+    }
+    try {
+      synth.cancel();
+      var u = new Utter(text);
+      u.lang = 'zh-CN'; u.rate = 0.95; u.pitch = 1;
+      synth.speak(u);
+      announce('正在朗读本页要点');
+      toast('正在朗读 · ' + label);
+      addLog('朗读本页', label);
+    } catch (e) {
+      announce(text);
+      toast('朗读没有启动；要点已交给状态栏。');
+    }
+  }
+  function stopSpeaking() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  /* ---------- 语音对话框 ---------- */
+  function setMic(on) {
+    var b = byId('btnMic');
+    if (!b) return;
+    b.classList.toggle('listening', !!on);
+    b.textContent = on ? '正在听… 点这里停止' : '按下开始说话';
+  }
+  function openVoice() {
+    var mask = byId('voiceMask');
+    if (!mask) return;
+    voice.lastFocus = document.activeElement;
+    mask.removeAttribute('hidden');
+    document.body.classList.add('modal-open');
+    byId('voiceErr').textContent = '';
+    byId('voiceInput').value = '';
+    byId('voiceLive').textContent = SR ? '还没有开始听。' : '这个浏览器没有语音听写功能；可以在下面直接打字下指令。';
+    setMic(false);
+    window.setTimeout(function () { var b = byId('btnMic'); if (b) b.focus(); }, 30);
+  }
+  function closeVoice() {
+    var mask = byId('voiceMask');
+    if (!mask || mask.hasAttribute('hidden')) return;
+    if (voice.rec) {
+      try { voice.rec.onend = null; voice.rec.onerror = null; voice.rec.onresult = null; voice.rec.onstart = null; voice.rec.abort(); } catch (e) {}
+      voice.rec = null;
+    }
+    voice.listening = false;
+    setMic(false);
+    mask.setAttribute('hidden', '');
+    document.body.classList.remove('modal-open');
+    var f = voice.lastFocus;
+    voice.lastFocus = null;
+    if (f && f.focus) { try { f.focus(); } catch (e) {} }
+  }
+  function startListen() {
+    var errEl = byId('voiceErr');
+    errEl.textContent = '';
+    if (!SR) { errEl.textContent = '这个浏览器不支持语音听写，请用 Chrome / Edge，或者直接打字下指令。'; return; }
+    if (voice.listening && voice.rec) { try { voice.rec.stop(); } catch (e) {} return; }
+    var rec;
+    try { rec = new SR(); } catch (e) { errEl.textContent = '没能启动语音听写，请直接打字。'; return; }
+    rec.lang = 'zh-CN';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    voice.rec = rec;
+    voice.finalText = '';
+    rec.onstart = function () {
+      voice.listening = true; setMic(true);
+      byId('voiceLive').textContent = '正在听… 请说一条指令（例如：打开排班）。';
+    };
+    rec.onresult = function (ev) {
+      var interim = '', final = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) final += r[0].transcript; else interim += r[0].transcript;
+      }
+      if (interim) byId('voiceLive').textContent = '听到：' + interim;
+      if (final) {
+        voice.finalText = final;
+        byId('voiceLive').textContent = '听到：' + final;
+        try { rec.stop(); } catch (e) {}
+      }
+    };
+    rec.onerror = function (ev) {
+      voice.listening = false; setMic(false);
+      var map = {
+        'not-allowed': '浏览器没有拿到麦克风权限。请在地址栏允许麦克风，或直接打字。',
+        'service-not-allowed': '当前浏览器没有允许语音识别服务；请直接打字。',
+        'no-speech': '没听到内容，可以再试一次，或直接打字。',
+        'network': '语音识别需要联网，网络不可用时请直接打字。',
+        'audio-capture': '没有找到麦克风，请检查设备。',
+        'aborted': '已停止听写。'
+      };
+      errEl.textContent = map[ev.error] || ('语音识别出错（' + ev.error + '）；可以再试一次或直接打字。');
+    };
+    rec.onend = function () {
+      voice.listening = false; setMic(false);
+      var t = voice.finalText;
+      voice.finalText = '';
+      voice.rec = null;
+      if (t) executeCommand(t, '语音');
+    };
+    try { rec.start(); } catch (e) { errEl.textContent = '没能启动听写，请再点一次，或直接打字。'; }
+  }
+  function voiceFail(msg) {
+    var mask = byId('voiceMask');
+    if (!mask.hasAttribute('hidden')) byId('voiceErr').textContent = msg;
+    toast(msg);
+    return false;
+  }
+  function executeCommand(text, how) {
+    text = String(text || '').trim();
+    if (!text) return false;
+    var cmd = E.parseCommand(text);
+    if (cmd.type === 'none' || cmd.type === 'unknown') {
+      return voiceFail('没听懂「' + text + '」。可以试试：打开排班、开始上岗、结束上岗、大字、看结算。');
+    }
+    if (cmd.type === 'close') { closeVoice(); return true; }
+    if (cmd.type === 'view') {
+      closeVoice();
+      showView(cmd.view);
+      addLog(how === '语音' ? '语音指令' : '文字指令', '打开' + VIEW_LABEL[cmd.view]);
+      announce('已打开：' + VIEW_LABEL[cmd.view]);
+      return true;
+    }
+    if (cmd.type === 'read') {
+      closeVoice();
+      addLog(how === '语音' ? '语音指令' : '文字指令', '朗读本页');
+      window.setTimeout(readPage, 90);
+      return true;
+    }
+    if (cmd.type === 'font') {
+      var cur = S.st.settings.font || 'std';
+      var nf = cmd.dir === 0 ? 'std' : E.nextFont(cur, cmd.dir);
+      applyFont(nf);
+      addLog(how === '语音' ? '语音指令' : '文字指令', '调整字号为' + E.FONT_LABELS[nf]);
+      addLog('调整字号', E.FONT_LABELS[nf]);
+      closeVoice();
+      announce('字号已调为' + E.FONT_LABELS[nf]);
+      toast('字号 · ' + E.FONT_LABELS[nf]);
+      return true;
+    }
+    if (cmd.type === 'reroll') {
+      closeVoice();
+      addLog(how === '语音' ? '语音指令' : '文字指令', '换一版排班');
+      doReroll();
+      return true;
+    }
+    if (cmd.type === 'clock-start') {
+      closeVoice();
+      addLog(how === '语音' ? '语音指令' : '文字指令', '开始上岗');
+      startWork();
+      return true;
+    }
+    if (cmd.type === 'clock-stop') {
+      closeVoice();
+      addLog(how === '语音' ? '语音指令' : '文字指令', '结束上岗');
+      stopWork();
+      return true;
+    }
+    return voiceFail('这条指令现在用不了。');
+  }
+
+
+  /* ---------- 设置：品牌 / 参数 / 换数据 / 一键整包（DIY） ---------- */
+  function normalizeSettings(st) {
+    var s = st.settings || (st.settings = {});
+    if (!s.font) s.font = 'std';
+    if (!s.brand) s.brand = '同频 · 远程上岗台';
+    if (!s.unit) s.unit = '数命 SPU 社区';
+    if (!s.logo) s.logo = '同';
+    if (!/^#[0-9a-fA-F]{6}$/.test(s.primary || '')) s.primary = '#2c6b60';
+    if (!s.headline) s.headline = '这一周，谁在什么时候上线。';
+    if (typeof s.grace !== 'number' || !isFinite(s.grace)) s.grace = 0;
+    if (!/^\d{4,8}$/.test(s.pin || '')) s.pin = '3400';
+    return s;
+  }
+  function shade(hex, f) {
+    var m = /^#([0-9a-fA-F]{6})$/.exec(hex || '');
+    if (!m) return hex;
+    var n = parseInt(m[1], 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    var a = function (v) { return Math.max(0, Math.min(255, Math.round(v + (f < 0 ? v * f : (255 - v) * f)))); };
+    return '#' + [a(r), a(g), a(b)].map(function (v) { return pad2(v.toString(16)); }).join('');
+  }
+  function applyBrand() {
+    if (!S.st) return;
+    var s = normalizeSettings(S.st);
+    var bn = byId('brandName'); if (bn) bn.textContent = s.brand;
+    var bs = byId('brandSeal'); if (bs) bs.textContent = s.logo;
+    var bb = byId('brandBtn'); if (bb) bb.setAttribute('aria-label', s.brand + '，回到排班');
+    document.title = s.brand + ' — 助残机器人咖啡厅排班与计时';
+    try {
+      document.documentElement.style.setProperty('--teal', s.primary);
+      document.documentElement.style.setProperty('--teal-deep', shade(s.primary, -0.28));
+      document.documentElement.style.setProperty('--teal-soft', shade(s.primary, 0.86));
+    } catch (e) {}
+    var hs = byId('h-schedule'); if (hs) hs.textContent = s.headline;
+    var n = E.EMPLOYEES.length;
+    var fb = byId('footBrand'); if (fb) fb.textContent = s.brand + '｜' + n + ' 位虚拟员工均为虚构演示设定 · 只有排班所需字段';
+    var fu = byId('footUnit'); if (fu) fu.textContent = s.unit + ' · SAIG T06 赛席 · B60 · 本地运行，数据留在本机';
+    var hp = byId('h-people'); if (hp) hp.textContent = n + ' 位伙伴，' + n + ' 种顺手的方式。';
+    var chip = byId('diyChip'); if (chip) chip.style.background = s.primary;
+  }
+  function setDiyMsg(msg, ok) {
+    var el = byId('diyMsg'); if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'diy-msg' + (ok === true ? ' ok' : ok === false ? ' bad' : '');
+  }
+  function diyDefaults() {
+    return { brand: '同频 · 远程上岗台', unit: '数命 SPU 社区', logo: '同', primary: '#2c6b60', headline: '这一周，谁在什么时候上线。', grace: 0, pin: '3400' };
+  }
+  function isDefaultStaff(staff) {
+    try { return JSON.stringify(staff) === JSON.stringify(E.defaultStaff()); } catch (e) { return false; }
+  }
+  function renderDiy() {
+    if (!S.st) return;
+    var s = normalizeSettings(S.st);
+    var set = function (id, v) { var el = byId(id); if (el && document.activeElement !== el) el.value = v; };
+    set('diyBrand', s.brand); set('diyUnit', s.unit); set('diyLogo', s.logo); set('diyPrimary', s.primary);
+    set('diyHeadline', s.headline); set('diyGrace', s.grace); set('diyPin', s.pin);
+    var chip = byId('diyChip'); if (chip) chip.style.background = s.primary;
+    var sum = byId('diyStaffSummary');
+    if (sum) sum.textContent = '当前名册：' + E.EMPLOYEES.length + ' 位' + (isDefaultStaff(S.st.staff) ? '（演示名册）' : '（企业导入名册）');
+    var sc = byId('diySchedSummary');
+    if (sc) {
+      var v = E.validateSchedule(S.st.schedules[S.st.weekStart] || []);
+      sc.textContent = '本周排班：' + v.filled + ' / ' + v.required + ' 个岗位，' + v.errors.length + ' 个冲突' + (v.ok ? '。' : '（' + (v.errors[0] || ('还缺 ' + v.gaps.length + ' 个岗位')) + '）');
+    }
+  }
+  function applyLiveSettings() {
+    var s = S.st.settings;
+    var b = byId('diyBrand').value.trim(), u = byId('diyUnit').value.trim(), l = byId('diyLogo').value.trim();
+    var p = byId('diyPrimary').value.trim(), h = byId('diyHeadline').value.trim();
+    if (b) s.brand = b.slice(0, 24); else s.brand = '同频 · 远程上岗台';
+    if (u) s.unit = u.slice(0, 30); else s.unit = '数命 SPU 社区';
+    if (l) s.logo = l.slice(0, 2); else s.logo = '同';
+    if (/^#[0-9a-fA-F]{6}$/.test(p)) s.primary = p;
+    if (h) s.headline = h.slice(0, 32); else s.headline = '这一周，谁在什么时候上线。';
+    save(); applyBrand();
+  }
+  function saveDiySettings() {
+    var s = S.st.settings, gEl = byId('diyGrace'), pEl = byId('diyPin');
+    var g = Number(gEl.value);
+    if (!/^\d+$/.test(String(gEl.value).trim()) || g < 0 || g > 30) {
+      setDiyMsg('迟到 / 早退容差要是 0–30 的整数分钟，未保存。', false); gEl.focus(); return;
+    }
+    if (!/^\d{4,8}$/.test(String(pEl.value).trim())) {
+      setDiyMsg('管理员 PIN 要是 4–8 位数字，未保存。', false); pEl.focus(); return;
+    }
+    applyLiveSettings();
+    s.grace = g; s.pin = String(pEl.value).trim();
+    save(); renderAll(); renderDiy();
+    addLog('保存设置', '品牌「' + s.brand + '」· 单位「' + s.unit + '」· 主色 ' + s.primary + ' · 容差 ' + s.grace + ' 分钟');
+    setDiyMsg('已保存并生效：刷新页面后仍然保留。', true);
+    toast('设置已保存'); announce('设置已保存并生效。');
+  }
+  function resetDiySettings() {
+    var d = diyDefaults(), s = S.st.settings;
+    s.brand = d.brand; s.unit = d.unit; s.logo = d.logo; s.primary = d.primary; s.headline = d.headline; s.grace = d.grace; s.pin = d.pin;
+    save(); applyBrand(); renderAll(); renderDiy();
+    addLog('恢复默认设置', '品牌、单位、Logo、主色、标题、容差与 PIN 已恢复默认');
+    setDiyMsg('已恢复默认外观与参数；名册和记录没有改动。', true);
+    toast('已恢复默认设置');
+  }
+  function regenerateWithStaff() {
+    var st = S.st, ws = st.weekStart, last = E.addDays(ws, -7);
+    var cur = E.scheduleFor(ws, st.seeds[ws] || 7).schedule;
+    var prev = E.scheduleFor(last, st.seeds[last] || 3).schedule;
+    st.schedules[ws] = cur; st.schedules[last] = prev;
+    st.records = E.seededRecords(last, prev);
+    st.trainings = E.seededTrainings(ws);
+    st.activeWork = null; st.activeTraining = null;
+    S.clockEmp = null; S.trainEmp = null;
+    save();
+  }
+  function exportStaffSample() {
+    var csv = E.staffToCsv(S.st.staff || E.defaultStaff());
+    downloadText('名册样表-上岗台.csv', csv, 'text/csv;charset=utf-8');
+    addLog('下载名册样表', '当前名册 ' + E.EMPLOYEES.length + ' 人');
+    setDiyMsg('样表已下载：用 Excel 打开，按列填好后保存为 CSV（UTF-8），再回到这里导入。', true);
+    toast('已下载名册样表');
+  }
+  function csvErrHtml(errors) {
+    return '<ul>' + errors.slice(0, 30).map(function (e) {
+      return '<li>' + (e.row ? '第 ' + e.row + ' 行 · ' : '') + '<b>' + esc(e.field || '文件') + '</b>：' + esc(e.msg) + '</li>';
+    }).join('') + '</ul>' + (errors.length > 30 ? '<p>另有 ' + (errors.length - 30) + ' 处问题未列出。</p>' : '');
+  }
+  function importStaffText(text, fileName) {
+    var err = byId('diyCsvErr');
+    var res = E.parseStaffCsv(text);
+    if (!res.ok) {
+      if (err) { err.innerHTML = '<p class="diy-err-h">导入失败，原有名册与记录一点没动：</p>' + csvErrHtml(res.errors); err.removeAttribute('hidden'); }
+      setDiyMsg('导入失败：' + res.errors.length + ' 处问题，原数据未改动。请按上面的行号和字段改好再导入。', false);
+      addLog('导入名册失败', (fileName || 'CSV') + ' · ' + res.errors.length + ' 处问题，未改动数据');
+      announce('导入失败，共 ' + res.errors.length + ' 处格式问题，原数据未改动。');
+      return false;
+    }
+    if (err) { err.setAttribute('hidden', ''); err.innerHTML = ''; }
+    E.setStaff(res.staff);
+    S.st.staff = res.staff;
+    regenerateWithStaff();
+    var v = E.validateSchedule(S.st.schedules[S.st.weekStart] || []);
+    applyBrand(); renderAll(); renderDiy();
+    var msg = '已导入 ' + res.staff.length + ' 位员工（' + (fileName || 'CSV') + '）；本周排班 ' + v.filled + '/' + v.required + ' 岗位、' + v.errors.length + ' 个冲突。';
+    setDiyMsg(msg, true);
+    addLog('导入名册', fileName || 'CSV' + ' · ' + res.staff.length + ' 人 · 排班 ' + v.filled + '/' + v.required);
+    toast('已导入 ' + res.staff.length + ' 位员工');
+    announce(msg);
+    return true;
+  }
+  function restoreDefaultStaff() {
+    var d = E.defaultStaff();
+    E.setStaff(d); S.st.staff = d;
+    regenerateWithStaff();
+    applyBrand(); renderAll(); renderDiy();
+    setDiyMsg('已恢复 20 位演示伙伴，排班、考勤与培训也回到演示数据。', true);
+    addLog('恢复演示名册', '20 位虚拟员工');
+    toast('已恢复演示名册');
+  }
+  function buildPackReport(curV, sum) {
+    var st = S.st, s = st.settings, ws = st.weekStart, last = E.addDays(ws, -7);
+    var L = [];
+    L.push('# ' + s.brand + ' · 一周上岗整包');
+    L.push('');
+    L.push('- 单位：' + s.unit);
+    L.push('- 生成时间：' + stamp(Date.now()));
+    L.push('- 本周：' + E.weekRangeText(ws) + '；上周：' + E.weekRangeText(last));
+    L.push('- 名册：' + E.EMPLOYEES.length + ' 位（' + (isDefaultStaff(st.staff) ? '演示名册' : '企业导入名册') + '）');
+    L.push('- 排班校验：' + curV.filled + ' / ' + curV.required + ' 个岗位，' + curV.errors.length + ' 个冲突' + (curV.ok ? '（通过）' : '（有缺口或冲突）'));
+    L.push('- 上周应结：' + E.fmtMoney(sum.totals.cents) + '（' + sum.totals.records + ' 条 · ' + sum.totals.minutes + ' 分钟 · 培训 ' + sum.totals.trainingMinutes + ' 分钟不计薪）');
+    L.push('');
+    L.push('## 一、名册');
+    L.push('');
+    L.push('| 编号 | 姓名 | 时薪 | 周上限 | 岗位技能 | 可工作时段 |');
+    L.push('|---|---|---|---|---|---|');
+    E.EMPLOYEES.forEach(function (e) {
+      L.push('| ' + e.id + ' | ' + e.name + ' | ' + e.rate + ' | ' + e.maxShifts + ' | ' + e.roles.map(function (r) { return E.ROLES[r].name; }).join('、') + ' | ' + e.availText + ' |');
+    });
+    L.push('');
+    L.push('## 二、本周排班（' + (st.schedules[ws] || []).length + ' 条）');
+    L.push('');
+    L.push('| 日期 | 星期 | 时段 | 岗位 | 编号 | 姓名 |');
+    L.push('|---|---|---|---|---|---|');
+    (st.schedules[ws] || []).forEach(function (a) {
+      var e = E.emp(a.empId), b = E.BLOCKS[a.block];
+      L.push('| ' + E.addDays(ws, a.day - 1) + ' | ' + E.DAY_NAMES[a.day - 1] + ' | ' + b.start + '–' + b.end + ' | ' + E.ROLES[a.role].name + ' | ' + a.empId + ' | ' + (e ? e.name : '') + ' |');
+    });
+    L.push('');
+    L.push('## 三、上周结算（' + E.weekRangeText(last) + '）');
+    L.push('');
+    L.push('| 编号 | 姓名 | 时薪 | 排班 | 出勤 | 分钟 | 应结 | 迟到 | 早退 | 超班 |');
+    L.push('|---|---|---|---|---|---|---|---|---|---|');
+    sum.rows.forEach(function (r) {
+      L.push('| ' + r.empId + ' | ' + r.name + ' | ' + r.rate.toFixed(2) + ' | ' + r.scheduledShifts + ' | ' + r.records + ' | ' + r.minutes + ' | ' + E.fmtMoney(r.cents) + ' | ' + r.late + ' | ' + r.early + ' | ' + r.extra + ' |');
+    });
+    L.push('| 合计 |  |  | ' + sum.totals.scheduledShifts + ' | ' + sum.totals.records + ' | ' + sum.totals.minutes + ' | ' + E.fmtMoney(sum.totals.cents) + ' |  |  |  |');
+    L.push('');
+    L.push('> 计费：每条按 分钟 ÷ 60 × 时薪 四舍五入到分，再逐条相加；迟到 / 早退容差 ' + (s.grace || 0) + ' 分钟，标记不改金额；培训不计薪。');
+    L.push('');
+    L.push('## 四、最近使用记录');
+    L.push('');
+    S.logs.slice(0, 20).forEach(function (x) { L.push('- ' + logTime(x.t) + ' · ' + x.kind + ' · ' + x.note); });
+    return L.join('\n');
+  }
+  function oneClickPack(ev) {
+    var btn = ev && ev.currentTarget;
+    if (btn && btn.getAttribute('data-busy') === '1') return;
+    if (btn) { btn.setAttribute('data-busy', '1'); btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    setDiyMsg('正在生成本周排班、考勤与结算…', null);
+    window.setTimeout(function () {
+      try {
+        var st = S.st, ws = st.weekStart, last = E.addDays(ws, -7);
+        var cur = st.schedules[ws] || [], v = E.validateSchedule(cur);
+        if (!v.ok) {
+          var base = st.seeds[ws] || 7;
+          for (var k = 0; k < 40; k++) {
+            var cand = E.scheduleFor(ws, base + k).schedule, vv = E.validateSchedule(cand);
+            if (vv.ok || vv.filled > v.filled) { cur = cand; v = vv; st.seeds[ws] = base + k; break; }
+          }
+          st.schedules[ws] = cur;
+        }
+        if (!st.schedules[last] || !st.schedules[last].length) {
+          st.schedules[last] = E.scheduleFor(last, st.seeds[last] || 3).schedule;
+        }
+        var lastDates = E.weekDates(last);
+        var hasLast = (st.records || []).some(function (r) { return lastDates.indexOf(r.date) >= 0; });
+        if (!hasLast) st.records = (st.records || []).concat(E.seededRecords(last, st.schedules[last]));
+        save();
+        var sum = E.settle(last, st.records, st.schedules[last], st.trainings, st.settings.grace);
+        var md = buildPackReport(v, sum);
+        downloadText('上岗台整包-' + ws + '.md', md, 'text/markdown;charset=utf-8');
+        var msg = '整包已生成并下载：排班 ' + v.filled + '/' + v.required + ' 岗位、' + v.errors.length + ' 冲突；上周结算 ' + sum.totals.records + ' 条、' + E.fmtMoney(sum.totals.cents) + '。';
+        addLog('一键生成整包', '排班 ' + v.filled + '/' + v.required + ' · 名册 ' + E.EMPLOYEES.length + ' 人 · 上周应结 ' + E.fmtMoney(sum.totals.cents));
+        renderAll(); renderDiy();
+        setDiyMsg(msg, true);
+        toast('一键整包已下载');
+        announce(msg);
+      } catch (e) {
+        setDiyMsg('生成中断：' + (e && e.message ? e.message : e) + '。数据没有损坏，可以再点一次重试。', false);
+      }
+      if (btn) { btn.removeAttribute('data-busy'); btn.removeAttribute('aria-busy'); btn.disabled = false; }
+    }, 30);
+  }
+  function clearAllLocal() {
+    var pin = (byId('diyPinConfirm') || {}).value || '';
+    pin = String(pin).trim();
+    if (!pin) { setDiyMsg('先在上面的「清空本机数据」框里输入管理员 PIN（默认 3400）。', false); return; }
+    if (pin !== S.st.settings.pin) { setDiyMsg('PIN 不对，没有清空任何数据。', false); announce('PIN 不正确，未清空数据。'); return; }
+    try { localStorage.removeItem(LOG_KEY); } catch (e) {}
+    resetDemo();
+    setDiyMsg('已清空本机数据并恢复默认（名册、品牌、记录与 PIN 全部重置）。', true);
+    addLog('清空本机数据', '管理员 PIN 验证通过');
+  }
+
+
+  /* ---------- 今天的新发现 · 快捷键地图 · 使用足迹 ---------- */
+  var DISC_KEY = 'saig34.discover.v1';
+  var USE_KEY = 'saig34.usage.v1';
+  function loadDisc() { try { var n = parseInt(localStorage.getItem(DISC_KEY) || '0', 10); return isFinite(n) && n >= 0 ? n : 0; } catch (e) { return 0; } }
+  function saveDisc(i) { try { localStorage.setItem(DISC_KEY, String(i)); } catch (e) {} }
+  var DISC = [
+    { t: '一键整包：点一下，把本周排班、上周结算、名册和最近使用记录合成一份 Markdown 下载。', label: '生成整包', run: function () { oneClickPack({ currentTarget: byId('btnOneClick') }); } },
+    { t: '排班想换一批人不用重来：工具栏「换一版排班」换一个种子，仍然 63/63、0 冲突。', label: '换一版', run: function () { doReroll(); } },
+    { t: '在「设置」里导入你们自己的名册 CSV，排班、考勤、结算一起换成你们的员工；列错了会指出第几行哪个字段。', label: '去设置', run: function () { go('diy'); } },
+    { t: '不想用鼠标：按 ? 打开快捷键地图，数字 1–7 切页面、V 开语音、+ 和 − 调字号。', label: '打开地图', run: function () { openKeys(); } },
+    { t: '迟到、早退的标记容差可以改：设置 → 迟到 / 早退标记容差，0–30 分钟，金额仍按实际分钟算。', label: '去设置', run: function () { go('diy'); var el = byId('diyGrace'); if (el) el.focus(); } },
+    { t: '再小的屏幕也能读：字号 A− / A+ 三档（16 / 18 / 20），Tab 可以走遍每个按钮，焦点有粗描边。', label: '放大字', run: function () { if (S.st.settings.font !== 'xl') changeFont(1); } },
+    { t: '语音也能上岗：点「语音指令」说「开始上岗」「结束上岗」，不用切页面找按钮。', label: '打开语音', run: function () { openVoice(); } }
+  ];
+  function renderDiscover() {
+    var t = byId('discoverText'), a = byId('btnDiscoverAct'); if (!t) return;
+    var i = S.discIdx % DISC.length; if (i < 0) i += DISC.length;
+    t.textContent = DISC[i].t;
+    if (a) a.textContent = DISC[i].label || '试一试';
+  }
+  function nextDiscover() {
+    S.discIdx = (S.discIdx + 1) % DISC.length; saveDisc(S.discIdx); renderDiscover();
+    announce('新发现：' + DISC[S.discIdx].t);
+  }
+  function actDiscover() {
+    var i = S.discIdx % DISC.length; if (i < 0) i += DISC.length;
+    try { DISC[i].run(); } catch (e) {}
+  }
+
+  function loadUsage() {
+    try { var u = JSON.parse(localStorage.getItem(USE_KEY) || 'null'); if (u && Array.isArray(u.days)) return { days: u.days.slice(-60), opens: +u.opens || 0, actions: +u.actions || 0 }; } catch (e) {}
+    return { days: [], opens: 0, actions: 0 };
+  }
+  function saveUsage() { try { localStorage.setItem(USE_KEY, JSON.stringify(S.usage)); } catch (e) {} }
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function markVisit() {
+    if (!S.usage) S.usage = loadUsage();
+    var u = S.usage, d = E.todayISO();
+    if (u.days.indexOf(d) < 0) u.days.push(d);
+    u.opens++; saveUsage(); renderUsage();
+  }
+  function bumpAction() { if (!S.usage) return; S.usage.actions++; saveUsage(); renderUsage(); }
+  function renderUsage() {
+    var el = byId('usageLine'); if (!el || !S.usage) return;
+    var days = S.usage.days || [], streak = 0, d = new Date();
+    var key = E.todayISO();
+    for (var k = 0; k < 400; k++) {
+      if (days.indexOf(key) >= 0) { streak++; var p = new Date(key + 'T12:00:00'); p.setDate(p.getDate() - 1); key = p.getFullYear() + '-' + pad2(p.getMonth() + 1) + '-' + pad2(p.getDate()); }
+      else break;
+    }
+    el.textContent = '已使用 ' + days.length + ' 天（连续 ' + streak + ' 天） · 本机操作 ' + S.usage.actions + ' 次 · 按 ? 看快捷键';
+  }
+
+  var keyReturnFocus = null;
+  function openKeys() {
+    var m = byId('keyMask'); if (!m) return;
+    keyReturnFocus = document.activeElement;
+    m.removeAttribute('hidden');
+    var d = m.querySelector('.key-dialog'); if (d) { try { d.focus(); } catch (e) {} }
+    announce('快捷键与功能地图已打开，按 Esc 关闭。');
+  }
+  function closeKeys() {
+    var m = byId('keyMask'); if (!m || m.hasAttribute('hidden')) return;
+    m.setAttribute('hidden', '');
+    if (keyReturnFocus && keyReturnFocus.focus) { try { keyReturnFocus.focus(); } catch (e) {} }
+    keyReturnFocus = null;
+  }
+  function toggleKeys() { var m = byId('keyMask'); if (!m) return; if (m.hasAttribute('hidden')) openKeys(); else closeKeys(); }
+  function isEditable(el) {
+    if (!el) return false;
+    var tag = (el.tagName || '').toUpperCase();
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable === true;
+  }
+  function onGlobalKey(ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var km = byId('keyMask'), vm = byId('voiceMask');
+    var kmOpen = km && !km.hasAttribute('hidden'), vmOpen = vm && !vm.hasAttribute('hidden');
+    if (ev.key === 'Escape') { if (kmOpen) { ev.preventDefault(); closeKeys(); } return; }
+    if (kmOpen) {
+      if (ev.key === '?' || ev.key === '？') { ev.preventDefault(); closeKeys(); }
+      return;
+    }
+    if (ev.key === '?' || ev.key === '？') {
+      if (isEditable(ev.target)) return;
+      ev.preventDefault(); openKeys(); return;
+    }
+    if (vmOpen || isEditable(ev.target)) return;
+    var k = ev.key;
+    if (k >= '1' && k <= '7') { var v = VIEWS[parseInt(k, 10) - 1]; if (v) { ev.preventDefault(); go(v); } return; }
+    if (k === 'r' || k === 'R') { ev.preventDefault(); doReroll(); return; }
+    if (k === 'v' || k === 'V') { ev.preventDefault(); openVoice(); return; }
+    if (k === '+' || k === '=') { ev.preventDefault(); changeFont(1); return; }
+    if (k === '-' || k === '_') { ev.preventDefault(); changeFont(-1); return; }
+  }
+  function bindDiscovery() {
+    var nb = byId('btnDiscoverNext'), ab = byId('btnDiscoverAct');
+    if (nb) nb.addEventListener('click', nextDiscover);
+    if (ab) ab.addEventListener('click', actDiscover);
+    var kc = byId('btnKeyClose'); if (kc) kc.addEventListener('click', closeKeys);
+    var km = byId('keyMask');
+    if (km) km.addEventListener('click', function (ev) { if (ev.target === km) closeKeys(); });
+    document.addEventListener('keydown', onGlobalKey);
+  }
+
+  /* ---------- 重置 ---------- */
+
+  function resetDemo() {
+    stopSpeaking();
+    try { localStorage.removeItem(E.STORE_KEY); } catch (e) {}
+    E.setStaff(E.defaultStaff());
+    S.st = E.makeInitialState(E.todayISO());
+    normalizeSettings(S.st);
+    S.logs = []; saveLogs();
+    S.schedView = 'slot'; S.settleWeek = 'last'; S.clockEmp = null; S.trainEmp = 'E02';
+    S.st.schedView = 'slot'; S.st.settleWeek = 'last';
+    applyFont('std', true);
+    applyBrand();
+    save();
+    renderAll();
+    showView('schedule');
+    renderDiy();
+    announce('演示数据已重置为今天。');
+    toast('已重置演示数据');
+  }
+  function renderAll() {
+    renderSchedule();
+    renderClock();
+    renderTraining();
+    renderSettle();
+    renderPeople();
+    renderLogs();
+  }
+
+  /* ---------- tick ---------- */
+  function tick() {
+    if (!S.st) return;
+    if (S.st.activeWork) {
+      var el = byId('clockBig');
+      if (el) el.textContent = E.elapsedClock(Date.now() - S.st.activeWork.startTs);
+    }
+    if (S.st.activeTraining) {
+      var tl = byId('trainClock');
+      if (tl) tl.textContent = E.elapsedClock(Date.now() - S.st.activeTraining.startTs);
+    }
+  }
+
+  /* ---------- 事件 ---------- */
+  var bound = false;
+  function bind() {
+    if (bound) return;
+    bound = true;
+    $$('#nav [data-go]').forEach(function (b) {
+      b.addEventListener('click', function () { go(b.getAttribute('data-go')); });
+    });
+    byId('brandBtn').addEventListener('click', function () { go('schedule'); });
+
+    $$('[data-schedview]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-schedview');
+        S.schedView = v; S.st.schedView = v; save(); renderSchedule();
+        announce('已切换为' + (v === 'slot' ? '按班次' : '按伙伴') + '查看。');
+      });
+    });
+    byId('btnReroll').addEventListener('click', doReroll);
+    byId('btnSchCsv').addEventListener('click', exportScheduleCsv);
+    byId('btnSchPrint').addEventListener('click', function () { printView('排班表'); });
+
+    byId('clockEmp').addEventListener('change', function () {
+      if (S.st.activeWork) { renderClock(); return; }
+      S.clockEmp = byId('clockEmp').value;
+      renderClock();
+      var e = E.emp(S.clockEmp);
+      if (e) announce('已选择：' + e.name);
+    });
+    byId('todayRoster').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-emp]') : null;
+      if (!b) return;
+      if (S.st.activeWork) { toast('结束当前计时后再切换伙伴。'); return; }
+      S.clockEmp = b.getAttribute('data-emp');
+      renderClock();
+      var e = E.emp(S.clockEmp);
+      if (e) announce('已选择：' + e.name);
+    });
+    byId('btnClockStart').addEventListener('click', startWork);
+    byId('btnClockStop').addEventListener('click', stopWork);
+    byId('manualForm').addEventListener('submit', submitManual);
+
+    byId('trainEmp').addEventListener('change', function () {
+      if (S.st.activeTraining) { renderTraining(); return; }
+      S.trainEmp = byId('trainEmp').value; renderTraining();
+      var e = E.emp(S.trainEmp);
+      if (e) announce('已选择：' + e.name);
+    });
+    byId('courseGrid').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-course]') : null;
+      if (!b || b.disabled) return;
+      startTraining(b.getAttribute('data-course'));
+    });
+    byId('trainActive').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('#btnTrainStop') : null;
+      if (b) stopTraining();
+    });
+
+    $$('[data-settle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.settleWeek = b.getAttribute('data-settle');
+        S.st.settleWeek = S.settleWeek; save(); renderSettle();
+        announce('已切换到' + (S.settleWeek === 'last' ? '上周演示考勤' : '本周实时记录') + '。');
+      });
+    });
+    byId('btnSettleCsv').addEventListener('click', exportSettleCsv);
+    byId('btnSettlePrint').addEventListener('click', function () {
+      if (S.settleWeek === 'last') printView('上周结算');
+      else printView('本周结算');
+    });
+
+    byId('btnFontDown').addEventListener('click', function () { changeFont(-1); });
+    byId('btnFontUp').addEventListener('click', function () { changeFont(1); });
+    byId('btnRead').addEventListener('click', readPage);
+    byId('btnVoice').addEventListener('click', openVoice);
+
+    byId('btnClearLogs').addEventListener('click', function () {
+      S.logs = []; saveLogs(); renderLogs();
+      announce('使用记录已清空。'); toast('使用记录已清空');
+    });
+    byId('btnReset').addEventListener('click', resetDemo);
+
+    /* DIY 设置：品牌与参数即时预览 */
+    ['diyBrand', 'diyUnit', 'diyLogo', 'diyPrimary', 'diyHeadline'].forEach(function (id) {
+      var el = byId(id); if (!el) return;
+      el.addEventListener('input', function () { applyLiveSettings(); });
+    });
+    $$('.swatch[data-color]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var el = byId('diyPrimary'); if (el) el.value = b.getAttribute('data-color');
+        applyLiveSettings();
+      });
+    });
+    byId('btnDiySave').addEventListener('click', saveDiySettings);
+    byId('btnDiyReset').addEventListener('click', resetDiySettings);
+    byId('btnDiySample').addEventListener('click', exportStaffSample);
+    byId('diyCsvFile').addEventListener('change', function () {
+      var inp = byId('diyCsvFile');
+      var f = inp.files && inp.files[0];
+      if (!f) { S.pendingCsv = null; return; }
+      if (f.size > 512 * 1024) { setDiyMsg('文件超过 512 KB，请精简到 200 人以内再导入。', false); S.pendingCsv = null; return; }
+      var rd = new FileReader();
+      rd.onload = function () { S.pendingCsv = { name: f.name, text: String(rd.result || '') }; setDiyMsg('已选择 ' + f.name + '，点「导入名册」开始校验。', null); };
+      rd.onerror = function () { S.pendingCsv = null; setDiyMsg('读不了这个文件，请确认它是 CSV。', false); };
+      rd.readAsText(f, 'utf-8');
+    });
+    byId('btnDiyImport').addEventListener('click', function () {
+      if (!S.pendingCsv) { setDiyMsg('先在「选择 CSV 文件」选一份名册（没有名册就点「下载样表」）。', false); return; }
+      importStaffText(S.pendingCsv.text, S.pendingCsv.name);
+    });
+    byId('btnDiyRestoreStaff').addEventListener('click', restoreDefaultStaff);
+    byId('btnDiyClear').addEventListener('click', clearAllLocal);
+    ['btnOneClick', 'btnOneClickDiy'].forEach(function (id) { var el = byId(id); if (el) el.addEventListener('click', oneClickPack); });
+
+    byId('btnMic').addEventListener('click', startListen);
+    byId('btnVoiceClose').addEventListener('click', closeVoice);
+    byId('voiceForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var inp = byId('voiceInput');
+      var t = inp.value.trim();
+      if (!t) { byId('voiceErr').textContent = '先说或写一条指令，例如：打开排班。'; return; }
+      byId('voiceErr').textContent = '';
+      executeCommand(t, '打字');
+    });
+    byId('voiceChips').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-cmd]') : null;
+      if (!b) return;
+      byId('voiceErr').textContent = '';
+      executeCommand(b.getAttribute('data-cmd'), '打字');
+    });
+    byId('voiceMask').addEventListener('click', function (ev) {
+      if (ev.target === byId('voiceMask')) closeVoice();
+    });
+    document.addEventListener('keydown', function (ev) {
+      var mask = byId('voiceMask');
+      if (!mask || mask.hasAttribute('hidden')) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); closeVoice(); return; }
+      if (ev.key === 'Tab') {
+        var dlg = mask.querySelector('.voice-dialog');
+        var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', dlg).filter(function (el) {
+          return !el.disabled && el.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    S.logs = loadLogs();
+    var q = new URLSearchParams(location.search);
+    var dateParam = q.get('date');
+    if (!E.validISO(dateParam)) dateParam = null;
+    var raw = null;
+    if (q.get('reset') !== '1') {
+      try { raw = JSON.parse(localStorage.getItem(E.STORE_KEY) || 'null'); } catch (e) {}
+    }
+    var st = (raw && raw.v === 1 && raw.schedules && raw.settings && raw.weekStart) ? raw : null;
+    var base = dateParam || E.todayISO();
+    if (!st) st = E.makeInitialState(base);
+    else if (dateParam) {
+      if (st.today !== dateParam || st.weekStart !== E.weekStartOf(dateParam)) st = E.makeInitialState(dateParam);
+    } else {
+      var now = E.todayISO();
+      if (st.today !== now) {
+        if (E.weekStartOf(now) === st.weekStart) st.today = now;
+        else st = E.makeInitialState(now);
+      }
+    }
+    if (!st.schedules) st.schedules = {};
+    if (!st.seeds) st.seeds = {};
+    if (!st.settings) st.settings = { font: 'std' };
+    if (!st.records) st.records = [];
+    if (!st.trainings) st.trainings = [];
+    if (!st.schedules[st.weekStart]) {
+      var r = E.scheduleFor(st.weekStart, st.seeds[st.weekStart] || 7);
+      st.schedules[st.weekStart] = r.schedule; st.seeds[st.weekStart] = st.seeds[st.weekStart] || 7;
+    }
+    var last = E.addDays(st.weekStart, -7);
+    if (!st.schedules[last]) {
+      var rl = E.scheduleFor(last, st.seeds[last] || 3);
+      st.schedules[last] = rl.schedule; st.seeds[last] = st.seeds[last] || 3;
+    }
+    if (!Array.isArray(st.staff) || !st.staff.length) st.staff = E.defaultStaff();
+    E.setStaff(st.staff);
+    normalizeSettings(st);
+    S.st = st;
+    S.schedView = st.schedView === 'partner' ? 'partner' : 'slot';
+    S.settleWeek = st.settleWeek === 'cur' ? 'cur' : 'last';
+    if (q.get('sched') === 'partner' || q.get('sched') === 'slot') { S.schedView = q.get('sched'); st.schedView = S.schedView; }
+    if (q.get('settle') === 'cur' || q.get('settle') === 'last') { S.settleWeek = q.get('settle'); st.settleWeek = S.settleWeek; }
+    var fq = q.get('font');
+    if (E.FONTS.indexOf(fq) >= 0) st.settings.font = fq;
+    var eq = q.get('emp');
+    if (eq && E.emp(eq)) { S.trainEmp = eq; S.clockEmp = eq; } else { S.trainEmp = 'E02'; }
+
+    applyFont(st.settings.font, true);
+    applyBrand();
+    bind();
+    bindDiscovery();
+    S.discIdx = loadDisc();
+    S.usage = loadUsage();
+    markVisit();
+    renderAll();
+    renderDiy();
+    renderDiscover();
+    var vq = q.get('view');
+    if (VIEWS.indexOf(vq) < 0) vq = 'schedule';
+    showView(vq, { noFocus: true });
+    save();
+    if (q.get('demo') === 'voice') window.setTimeout(openVoice, 80);
+    if (q.get('demo') === 'manual') { var mb = byId('manualBox'); if (mb) mb.open = true; }
+    window.setInterval(tick, 500);
+
+    window.SAIG34 = {
+      engine: E,
+      state: function () {
+        var sch = S.st.schedules[S.st.weekStart] || [];
+        return {
+          view: S.view, today: S.st.today, weekStart: S.st.weekStart, scheduleLen: sch.length,
+          valid: E.validateSchedule(sch).ok, font: S.st.settings.font, schedView: S.schedView,
+          settleWeek: S.settleWeek, activeWork: S.st.activeWork, activeTraining: S.st.activeTraining,
+          records: S.st.records.length, trainings: S.st.trainings.length, logs: S.logs.length,
+          voiceOpen: !byId('voiceMask').hasAttribute('hidden')
+        };
+      },
+      validate: function () { return E.validateSchedule(S.st.schedules[S.st.weekStart] || []); },
+      runCommand: function (text) { return executeCommand(text, '测试'); }
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

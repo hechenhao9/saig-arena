@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#34 同频 · 远程上岗台 · 一页使用说明</title>
+<style>
+  :root{--ink:#1c2b25;--ink2:#3b4c44;--muted:#68766e;--line:#d5ccb7;--line-soft:#e7dfce;--accent:#b1542f;--teal:#2c6b60;--bg:#f4efe3;--paper:#fbf8ef}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:880px;margin:28px auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:34px 40px 30px;box-shadow:0 16px 40px rgba(40,35,20,.08)}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--teal);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:8px 0 14px;line-height:1.4;font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",Georgia,serif}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line-soft);font-family:"Songti SC","STSong",serif;color:var(--ink2)}
+  p{margin:8px 0}
+  .lead{background:#f6e2d6;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#efe9d8;border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#efe9d8}
+  .shots{margin-top:14px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0;background:#fffdf6}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#faf7ee}
+  .note{font-size:13px;color:var(--muted)}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./?date=2026-12-18&amp;reset=1">打开演示（固定 2026-12-18）</a> · <a href="./?date=2026-12-18&amp;reset=1&amp;demo=voice">语音演示</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#34 同频 · 远程上岗台 · 一页使用说明</h1>
+
+  <p class="lead"><strong>一句话：</strong>单文件离线网页——20 位虚拟员工（面向残疾人同胞在家远程上岗的场景），把一周 <strong>63 个岗位</strong>自动排满（<strong>0 冲突、每人 3–4 班</strong>），并完成培训打卡、上岗计时与逐条可复算的结算。</p>
+
+  <h2>一、怎么打开</h2>
+  <ul>
+    <li><strong>直接打开</strong>：双击 <code>index.html</code>（Chrome / Edge，<code>file://</code> 即可，无需联网、无后端、无外链）。</li>
+    <li><strong>固定演示日</strong>：<code>index.html?date=2026-12-18&amp;reset=1</code>（本周 = 12/14–12/20，周五 12/18 是“今天”；不带参数用系统今天）。</li>
+    <li><strong>状态存哪</strong>：只在这台设备的浏览器 localStorage（<code>saig34.state.v1</code>、<code>saig34.log.v1</code>）；换浏览器/清缓存即重置；「说明 → 重置演示数据」可恢复初始状态。</li>
+  </ul>
+
+  <h2>二、怎么用（3 步）</h2>
+  <ol>
+    <li><strong>排班</strong>：打开就是本周排班表（<code>63 / 63</code>、<code>0</code> 冲突）；切「按伙伴」看每人 3–4 班是否都在本人可工作时段；点「换一版排班」重排（仍 63/63、0 冲突）；「导出排班 CSV」得表头 + 63 行。</li>
+    <li><strong>上岗 / 培训</strong>：上岗计时 → 选今天有班的伙伴 →「开始上岗」→「结束上岗」生成记录（分钟向上取整，不足 1 分钟按 1 分钟）；临时替班用「值班主管补录」（必须在本周、结束晚于开始）。培训打卡 → 选伙伴与课程 →「开始学习」→「结束并打卡」，3 门课各 30 分钟，<strong>不计薪</strong>。</li>
+    <li><strong>结算</strong>：默认「上周 · 演示考勤」（63 条、11,322 分钟、188 小时 42 分、应结 ¥5,074.93、培训 840 分钟）；切「本周 · 实时记录」看自己打的卡；导出结算 CSV（22 行 = 表头 + 20 人 + 合计）或打印。</li>
+  </ol>
+  <p class="note">右上角 <strong>A− / A+</strong> 调字号（标准 / 大字 / 超大，16 / 18 / 20px）；<strong>语音指令</strong> 可按住说话或直接打字（打开排班 / 开始上岗 / 结束上岗 / 去培训 / 看结算 / 大字 / 朗读本页 / 换一版排班 / 关闭）；<strong>朗读本页</strong> 用浏览器朗读当前页要点；键盘 Tab 可走完所有操作，首下是「跳到主要内容」。</p>
+
+  <h2>三、三分钟改成你自己的（DIY）</h2>
+  <p class="note">不用改代码。点顶栏「<strong>设置</strong>」（或按 <code>7</code>，或说「设置」），四张卡都在这一页。</p>
+  <table>
+    <thead><tr><th>常改什么</th><th>在哪改</th><th>默认值</th><th>可以改成</th></tr></thead>
+    <tbody>
+      <tr><td>品牌 / 系统名</td><td>设置 → 品牌 / 系统名</td><td>同频 · 远程上岗台</td><td>你们单位的系统名，最长 24 字；顶栏、浏览器标题同步</td></tr>
+      <tr><td>单位 / 机构名</td><td>设置 → 单位 / 机构名</td><td>数命 SPU 社区</td><td>你们单位名，最长 30 字；页脚同步</td></tr>
+      <tr><td>Logo 文字</td><td>设置 → Logo 文字</td><td>同</td><td>1–2 个字；顶栏印章同步</td></tr>
+      <tr><td>主色</td><td>设置 → 取色器或 5 个色块</td><td><code>#2c6b60</code> 墨绿</td><td>任意颜色；按钮、选中态、强调色与预览圆点同步</td></tr>
+      <tr><td>关键文案 / 阈值</td><td>设置 → 大标题 / 迟到早退容差 / 管理员 PIN</td><td>这一周，谁在什么时候上线。/ 0 分钟 / 3400</td><td>标题最长 32 字；容差 0–30 分钟整数；PIN 4–8 位数字</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>即时预览、刷新还在</strong>：输入就生效并写入本机；点「保存并应用」再校验一次（容差或 PIN 不合法会提示且不保存）；「恢复默认设置」回到出厂。</li>
+    <li><strong>换数据</strong>：「下载样表」→ 在 Excel 里填好另存 CSV →「选择 CSV 文件」→「导入名册」。列：<code>编号, 姓名, 时薪, 每周最多班次, 可工作时段, 岗位技能</code>；时段写「周一上午;周三下午」，技能写「点单接待;机器人操作」。最多 200 人；<strong>导入前先校验</strong>：哪一行哪个字段不对逐条列出（如「第 2 行 · 时薪：必须在 10–500 之间」），<strong>校验失败不覆盖原来的名册</strong>。导入成功后，排班、考勤（上周演示考勤按新名册重算）、结算、伙伴页一起换成新名册；「恢复演示名册」随时回到 20 位虚拟员工。</li>
+    <li><strong>一键整包</strong>：排班页工具栏「一键整包」或设置页「一键生成整包并下载」，点一次下载 <code>上岗台整包-2026-12-14.md</code>（名册 + 本周排班 + 上周逐人结算 + 最近 20 条使用记录）；连点只生成一次，失败可再点。</li>
+    <li><strong>数据只留本机</strong>：名册、设置、考勤与使用记录都只在这个浏览器；设置页底部输入管理员 PIN（默认 3400）→「清空本机全部数据」，PIN 不对不删任何东西。</li>
+    <li><strong>三条实测</strong>（<code>node scripts/diy-test.mjs</code>，25 pass / 0 fail）：改单位名 + 主色刷新后仍在（约 0.13 秒）；导入一份 6 人名册页面跟着变（约 0.84 秒）；一键整包 1 次点击 0.13 秒出文件（&lt;3 秒）。</li>
+  </ul>
+
+  <h2>四、5 分钟演示直达（完整脚本见 demo-script.md）</h2>
+  <ul>
+    <li>0:00–0:30 开场：20 位伙伴在家远程上岗；主管靠表格排班、微信报工时容易撞班漏班；这里打开就是 <strong>63/63、0 冲突</strong>，上周 <strong>¥5,074.93</strong> 可逐条复算。</li>
+    <li>0:30–1:40 排班：指四格大数字 → 切「按伙伴」看每人 3–4 班 → 点「换一版排班」仍 63/63 → 导出排班 CSV（63 条）。</li>
+    <li>1:40–2:40 计时：选今天有班的程星野 → 开始 → 等 3–5 秒 → 结束（生成 1 条）；补录林知夏 12:00–15:00（180 分钟，¥84.00）；把结束改到 08:00 → 提示「结束时间要晚于开始时间」。</li>
+    <li>2:40–3:20 培训：周明远「服务与沟通」→ 开始学习 → 结束并打卡；强调培训时长单独统计、不计薪。</li>
+    <li>3:20–4:10 结算：上周 63 条 / 11,322 分钟 / ¥5,074.93 / 840 分钟；逐条明细举例 <code>183×¥26=¥79.30</code>、<code>185×¥25.5=¥78.63</code>；导出 CSV（22 行）。</li>
+    <li>4:10–4:40 无障碍与语音：A+ 两次（标准→大字→超大）；语音框打字「打开结算」「帮我订机票」「开始上岗」。</li>
+    <li>4:40–5:00 红线：20 位均为虚拟员工，不用真实员工信息；页面称「伙伴」，提到群体写「残疾人同胞」，不写身体状况或励志/可怜叙事。</li>
+  </ul>
+
+  <h2>五、可核对数字（2026-12-18 演示日）</h2>
+  <ul>
+    <li>虚拟员工 <strong>20</strong> 位 / 岗位 <strong>63</strong> 个 / 班段 <strong>21</strong> 个（7 天 × 3 段：09:00–12:00、12:00–15:00、15:00–18:00）；三个岗位：点单接待、机器人操作、吧台补货。</li>
+    <li>排班：<strong>63/63 已排，0 冲突</strong>；每人 <strong>3–4 班</strong>；<code>seed 1–1000</code> 独立重算全部 63/63 且每人 3–4 班（<code>scripts/qa-recheck.mjs</code> Q1/Q2）。</li>
+    <li>上周演示考勤：<strong>63 条</strong>；<strong>11,322 分钟 = 188 小时 42 分</strong>；应结 <strong>¥5,074.93</strong>；培训 <strong>840 分钟</strong>（不计薪）。</li>
+    <li>计费：每条 <code>round(分钟 × 时薪)</code> 到分，总额 = 逐条相加 = 按人汇总相加；样例 180×26=¥78.00、183×26=¥79.30、185×25.5=¥78.63。</li>
+    <li>自动测试：<code>node src/test-engine.mjs</code> → <strong>74 pass / 0 fail</strong>；<code>node scripts/e2e.mjs</code> → <strong>90 pass / 0 fail</strong>（约 30 秒）；<code>node scripts/qa-recheck.mjs</code> → <strong>40 pass / 0 fail</strong>；<code>node scripts/diy-test.mjs</code> → <strong>25 pass / 0 fail</strong>（约 10 秒）；截图 14 张（11 张 1440×900 + 3 张 390×844）。</li>
+    <li><code>index.html</code> <strong>193,061 字节</strong>，外链 0。</li>
+  </ul>
+
+  <h2>六、可改位置（改完 node build.mjs 重新生成 index.html）</h2>
+  <table>
+    <thead><tr><th>想改什么</th><th>位置</th></tr></thead>
+    <tbody>
+      <tr><td>名册、可工作时段、技能、时薪、周上限</td><td><code>src/engine.js</code> 顶部 <code>RAW_STAFF</code>（<code>av</code> 形如 <code>1:12,3:12</code>＝周一上午+下午、周三上午+下午；1/2/3＝上午/下午/傍晚）</td></tr>
+      <tr><td>课程、岗位、班段</td><td><code>src/engine.js</code> 的 <code>COURSES</code>、<code>ROLES</code>、<code>BLOCKS</code></td></tr>
+      <tr><td>计费与上限</td><td><code>src/engine.js</code> 的 <code>payCents</code>、<code>maxShifts</code>、<code>settle</code></td></tr>
+      <tr><td>页面文案 / 样式 / 交互</td><td><code>src/app.js</code>、<code>src/styles.css</code>、<code>src/index.template.html</code></td></tr>
+      <tr><td>生成与测试</td><td><code>build.mjs</code>、<code>src/test-engine.mjs</code>、<code>scripts/e2e.mjs</code>、<code>scripts/qa-recheck.mjs</code>、<code>scripts/shots.mjs</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>七、边界与红线</h2>
+  <ul>
+    <li><strong>20 位均为虚拟员工</strong>：虚构化名 + 排班所需字段（可工作时段、岗位技能、时薪、每周上限、顺手操作方式）；<strong>不使用、不展示任何真实员工、顾客或机构信息</strong>；无电话、住址、证件号、照片。</li>
+    <li><strong>尊重每一位员工</strong>：页面称「伙伴」，提到群体时写「残疾人同胞」；不写身体状况或医学信息；不做励志/可怜叙事。</li>
+    <li><strong>读屏 / 语音的边界</strong>：读屏语义已做静态审计与浏览器实测；<strong>真实读屏器（NVDA/VoiceOver）与真实麦克风识别未端到端实测</strong>。语音听写由浏览器提供（Chrome/Edge，需麦克风与联网），不可用时打字下同一套指令，效果一样；语音是固定短语表，不是自由对话大模型。</li>
+    <li><strong>不是正式工资系统</strong>：不含最低工资、休息日、连续工时、加班系数、个税社保；迟到/早退/超班只做标记，金额仍按实际出勤分钟计。正式使用前按当地制度复核。</li>
+    <li>数据只在 localStorage，换设备/清缓存即丢；无登录与多账号；<strong>微信内置浏览器未实测</strong>。</li>
+  </ul>
+
+  <h2>八、五个别人没有的点</h2>
+  <table>
+    <thead><tr><th>#</th><th>名字</th><th>谁的什么痛点</th><th>触发（≤2 步）</th><th>实现在哪</th><th>实测证据</th><th>为什么别人没有</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>一键整包</strong></td><td>主管月底要把排班、结算、名册打包发人，平时要分别导出 3 次再合并</td><td>排班页点「一键整包」</td><td><code>src/app.js</code> <code>oneClickPack()</code>、<code>buildPackReport()</code></td><td>1 次点击、约 0.13 秒出 <code>上岗台整包-2026-12-14.md</code>；连点 2 次只生成 1 份</td><td>同题默认只给一张排班表，不做「名册→排班→结算→记录」打包</td></tr>
+      <tr><td>2</td><td><strong>一句话到岗</strong></td><td>在家远程上岗的残疾人同胞，逐页点按钮费劲</td><td>点「语音指令」说「开始上岗」/「结束上岗」/「看结算」</td><td><code>src/app.js</code> <code>startListen()</code>、<code>executeCommand()</code>；<code>src/engine.js</code> <code>parseCommand()</code></td><td>同一套指令打字也走通（e2e H3–H8）；无麦克风时自动降级为文字输入，功能不丢</td><td>同题默认只做字号放大，不做「语音 + 文字同一套确定性指令表」与失败降级</td></tr>
+      <tr><td>3</td><td><strong>约束求解排班 + 一键换版</strong></td><td>手工排班最容易撞班、超时段、某人没班</td><td>打开即 63/63；点「换一版排班」</td><td><code>src/engine.js</code> <code>scheduleFor()</code>、<code>balanceSchedule()</code>、<code>ensureMinimum()</code>、<code>validateSchedule()</code></td><td><code>seed 1–1000</code> 全部 63/63、0 冲突、每人 3–4 班（qa-recheck Q1/Q2）；换一版约 20–40 ms</td><td>多数答案是随机填表或人工拖拽；这里硬约束先满足，再保证每人 3–4 班，可复算</td></tr>
+      <tr><td>4</td><td><strong>三分钟 DIY</strong></td><td>每家机构名称、人员、时薪、容差都不同，只读演示用不了</td><td>顶栏「设置」→ 改名字/主色，或导入名册 CSV</td><td><code>src/app.js</code> <code>applyBrand()</code>、<code>importStaffText()</code>、<code>clearAllLocal()</code>；<code>src/engine.js</code> <code>parseStaffCsv()</code></td><td>改单位名 + 主色刷新仍在；导入 6 人名册后名册/伙伴/排班同步（836 ms）；错表报「第 2 行 · 时薪」且不覆盖；PIN 3400 清空</td><td>同题答案通常写死 20 个假姓名，不能换成本单位的人，也没有校验与回退</td></tr>
+      <tr><td>5</td><td><strong>今天的新发现 + <code>?</code> 地图 + 使用足迹</strong></td><td>功能多记不住，第二次打开不知道还能干什么</td><td>首屏看「今天的新发现」点「试一试」；或按 <code>?</code></td><td><code>src/app.js</code> <code>DISC[]</code>、<code>nextDiscover()</code>、<code>openKeys()</code>、<code>onGlobalKey()</code>、<code>markVisit()</code></td><td>7 条发现轮换，进度存 <code>saig34.discover.v1</code> 刷新仍在；<code>?</code> 打开 12 条快捷键地图，数字 1–7 直达页面；页脚显示已使用天数与操作次数</td><td>默认答案把功能藏进菜单；这里每次打开推一条省时间的用法，键盘和语音都能直达</td></tr>
+    </tbody>
+  </table>
+
+  <h2>九、关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-schedule.png"><img src="screenshots/01-schedule.png" alt="01 排班总览：63/63、0 冲突、20 位伙伴、21 个班段"></a><figcaption>01-schedule · 排班总览：63/63 已排、0 冲突、20 位虚拟员工、21 个班段；3 行 × 21 格 × 3 岗</figcaption></figure>
+    <figure class="shot"><a href="screenshots/02-schedule-partner.png"><img src="screenshots/02-schedule-partner.png" alt="02 按伙伴查看：每人 3–4 班且都在本人可工作时段"></a><figcaption>02-schedule-partner · 按伙伴：20 张卡，每人 3–4 班，标「时段、技能与周上限都满足」</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03-clock-live.png"><img src="screenshots/03-clock-live.png" alt="03 上岗计时：今日 9 岗、大计时器"></a><figcaption>03-clock-live · 上岗计时：今天 9 个岗位、大计时器 00:00:03、开始/结束互斥</figcaption></figure>
+    <figure class="shot"><a href="screenshots/04-training.png"><img src="screenshots/04-training.png" alt="04 培训打卡：3 门课各 30 分钟、培训不计薪"></a><figcaption>04-training · 培训打卡：3 门课各 30 分钟；进度条 role=progressbar；培训时长不计薪</figcaption></figure>
+    <figure class="shot"><a href="screenshots/05-settle.png"><img src="screenshots/05-settle.png" alt="05 结算：应结 ¥5,074.93、188 小时 42 分、63 条"></a><figcaption>05-settle · 结算：应结 ¥5,074.93、188 小时 42 分、63 条、培训 840 分钟；20 人汇总</figcaption></figure>
+    <figure class="shot"><a href="screenshots/08-voice.png"><img src="screenshots/08-voice.png" alt="08 语音与文字指令对话框"></a><figcaption>08-voice · 语音与文字指令：按住说话或打字，8 个指令 chip 走同一套解析</figcaption></figure>
+    <figure class="shot"><a href="screenshots/09-help.png"><img src="screenshots/09-help.png" alt="09 使用说明：7 张说明卡"></a><figcaption>09-help · 说明页：7 张卡（怎么用 / 排班规则 / 无障碍与语音 / 计费口径 / 数据与边界 / 指令表 / 使用记录）</figcaption></figure>
+    <figure class="shot"><a href="screenshots/13-diy.png"><img src="screenshots/13-diy.png" alt="13 设置（DIY）：品牌与参数、换数据、一键整包、PIN 清空"></a><figcaption>13-diy · 设置（DIY）：品牌与参数即时预览、导入名册 CSV、一键整包、管理员 PIN 清空</figcaption></figure>
+    <figure class="shot"><a href="screenshots/14-keymap.png"><img src="screenshots/14-keymap.png" alt="14 快捷键与功能地图：按 ? 打开"></a><figcaption>14-keymap · 按 ? 打开的快捷键与功能地图：数字 1–7 切页面、V 语音、R 换版、+ / − 调字号</figcaption></figure>
+  </div>
+
+  <footer>SAIG #34 · 同频 · 远程上岗台（助残机器人咖啡厅远程上岗排班）· 20 位员工均为虚拟员工，全部为虚构演示设定，不含任何真实员工信息。</footer>
+</div>
+</body>
+</html>
