@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#27 物料清单和报价自动核算 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  p{margin:8px 0}
+  .lead{background:#eef4ff;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fafcfe}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./?demo=errors&tab=audit">打开演示（5 处错漏）</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#27 物料清单和报价自动核算 · 一页使用说明</h1>
+
+  <p class="lead"><strong>一句话：</strong>离线单文件网页工具——把活动布置报价单的「面积 → 金额 → 小计 → 税额 → 合计 → 大写」逐项算对，对照点位清单抓漏项 / 数量 / 尺寸 / 单价偏差，并当场演示 5 处错漏全被找出。</p>
+
+  <h2>一、是什么</h2>
+  <ul>
+    <li><strong>给谁用</strong>：活动 / 布置公司的报价员 —— 手工报价常出现「小写和大写金额对不上、漏项」，这页把核算和核对做成规则，改一个数全表跟着重算。</li>
+    <li><strong>输入</strong>：一份示例报价单（11 行 · 5 个点位 / 10 项物料）+ 一张点位清单（5 个点位 × 11 项要求）+ 一张价格表（10 项可改单价）+ 默认税率 6%。</li>
+    <li><strong>输出</strong>：5 页结果 —— 01 报价核算（可编辑）· 02 审核报告（逐条错漏）· 03 点位核对 · 04 价格表 · 05 使用说明；可导出 CSV。</li>
+    <li><strong>全部自拟演示数据</strong>：报价单 HB-2026-0318 · 项目「春日品牌发布会（示例）」· 5 个点位 / 10 项物料 / 11 行报价，不含任何真实客户或历史报价单。</li>
+  </ul>
+
+  <h2>二、怎么打开</h2>
+  <ul>
+    <li><strong>线上直接看</strong>：<a href="./">https://hechenhao9.github.io/saig-arena/SAIG27-quote/</a>（GitHub Pages，纯静态，与本地离线版一致）。</li>
+    <li><strong>演示直达</strong>（在地址后加参数）：<code>?demo=errors&amp;tab=audit</code> → 5 处错漏；<code>?demo=tamper&amp;tab=audit</code> → 手改 5 个数 → 7 条 6 类；<code>?demo=clean&amp;tab=quote</code> → 标准报价单。参数：<code>demo</code> = <code>clean</code> / <code>errors</code> / <code>tamper</code>；<code>tab</code> = <code>quote</code> / <code>audit</code> / <code>points</code> / <code>prices</code> / <code>help</code>。</li>
+    <li><strong>离线</strong>：双击 <code>index.html</code>（Chrome / Edge 均可，<code>file://</code> 直接运行，无外链、不联网、不上传）。</li>
+    <li>页面按 1440×900 桌面设计（窄屏下表格会被裁切）。</li>
+  </ul>
+
+  <h2>三、输入什么 / 怎么用（3 步）</h2>
+  <ol>
+    <li><strong>01 报价核算</strong>：改点位 / 物料 / 规格 / 数量 / 单价 → 自动重算该行和表头；<strong>面积、金额、小计、税额、合计、大写</strong> 也都能直接手改（故意留口，审核会逐项抓错）。右上「审核报价」。</li>
+    <li><strong>02 审核报告</strong>：4 张分组卡（行内计算 / 点位清单对照 / 税点与合计 / 大写金额），每条给「哪里 · 应有 · 填报」；可「定位」回原行、「修正」单条，或「一键按点位清单修正」。</li>
+    <li><strong>03 点位核对</strong>（5 个点位 × 11 项要求一屏看全）· <strong>04 价格表</strong>（改单价 →「应用到报价单」）· <strong>05 使用说明</strong>（口径与限制）。</li>
+  </ol>
+
+  <h2>四、可核对数字</h2>
+  <ul>
+    <li>标准单 11 行：小计 <strong>10,787.60</strong>；税率 6% → 税额 <strong>647.26</strong>；价税合计 <strong>11,434.86</strong>；大写 <strong>壹万壹仟肆佰叁拾肆元捌角陆分</strong>。</li>
+    <li>大写校验：322 组向量零差异；6 个非法输入报 <code>UPPER_PARSE</code>，静默放过为 0。</li>
+    <li><code>errors</code> 场景审核恰好 <strong>5 条 / 5 类</strong>；<code>tamper</code> 场景 <strong>7 条 / 6 类</strong>；16 条审核规则每条都能被单点错漏触发。</li>
+    <li>改价联动：M01 180→200 → 小计 11,207.60 / 税 672.46 / 合计 11,880.06，大写同步。</li>
+    <li>自测 4 步全绿：Node 单测 24/24 · Python Decimal 独立重算 846/846 项 0 差异 · Edge 无头 UI 冒烟 67/67。</li>
+    <li>截图 7 张（1440×900）；独立 QA：<strong>100/100</strong>。</li>
+  </ul>
+
+  <h2>五、怎么改</h2>
+  <table>
+    <tr><th>想改什么</th><th>位置</th></tr>
+    <tr><td>物料、点位清单、报价单号 / 项目 / 日期、默认税率</td><td><code>src/engine.js</code> 顶部 <code>CATALOG</code>、<code>POINTS</code>、<code>META</code>、<code>DEFAULT_TAX_RATE</code>（改完 <code>node build.cjs</code>）</td></tr>
+    <tr><td>算法 / 16 条审核规则</td><td><code>src/engine.js</code>：<code>calcArea</code>、<code>recalcLine</code>、<code>recalcHeader</code>、<code>numberToRMB</code>、<code>parseRMB</code>、<code>auditQuote</code></td></tr>
+    <tr><td>页面样式 / 交互</td><td><code>src/app.js</code>、<code>src/styles.css</code>、<code>src/index.template.html</code></td></tr>
+    <tr><td>现场改价 / 改清单</td><td>页面内「04 价格表」「01 报价核算」</td></tr>
+    <tr><td>单文件成品（发客户 / 拷 U 盘）</td><td><code>index.html</code> 一个文件即可，无外部依赖</td></tr>
+  </table>
+
+  <h2>六、边界与红线</h2>
+  <ul>
+    <li>全部为自拟演示数据，不含真实客户或历史报价单；页面内已标「演示数据 / 自拟示例」。</li>
+    <li>口径：面积 = 宽×高÷1,000,000（四舍五入 2 位）；按件物料按数量×单价；小计 = Σ 行金额；税额 = 小计×税率÷100（四舍五入到分）；合计 = 小计 + 税额。</li>
+    <li>行税额列逐行取整，仅供对照；整单税额按「小计 × 税率」一次计算，示例逐行合计 647.25 vs 整单 647.26，属四舍五入尾差（页内已提示）。</li>
+    <li>大写由合计正算；审核时把大写反解为「分」逐分比对，不是字符串比；非法输入判「无法识别」。</li>
+    <li>不保存：全程浏览器内存，刷新回演示数据；不写 localStorage、不收集任何个人信息。</li>
+    <li>不支持折扣、阶梯价、多税率并存、其他币种；桌面优先，未做移动端适配。</li>
+  </ul>
+
+  <h2>七、文件清单</h2>
+  <ul>
+    <li>入口：<code>index.html</code>（单文件，101,595 B，无外链）；<code>screenshots/</code>（5 张关键截图）；<code>README.md</code>、<code>来源与许可.md</code>。</li>
+    <li>本页的 Markdown 版：<code>一页使用说明.md</code>。</li>
+  </ul>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-quote-overview.png"><img src="screenshots/01-quote-overview.png" alt="01 报价核算总览"></a><figcaption>01-quote-overview · 报价核算总览：11 行明细 + 小计 10,787.60 / 税额 647.26 / 价税合计 11,434.86 + 大写</figcaption></figure>
+    <figure class="shot"><a href="screenshots/02-audit-errors.png"><img src="screenshots/02-audit-errors.png" alt="02 审核报告：5 处错漏"></a><figcaption>02-audit-errors · 审核报告：数量 / 单价 / 漏项 / 尺寸 / 大小写 5 条 5 类</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03-audit-tamper.png"><img src="screenshots/03-audit-tamper.png" alt="03 手改 5 个数的连带审计"></a><figcaption>03-audit-tamper · 手改 5 个数 → 7 条 6 类（面积 / 行金额 ×2 / 小计 / 税额 / 合计 / 大写）</figcaption></figure>
+    <figure class="shot"><a href="screenshots/04-points-errors.png"><img src="screenshots/04-points-errors.png" alt="04 点位核对"></a><figcaption>04-points-errors · 点位核对：5 个点位 × 11 项要求，漏项 / 数量 / 尺寸 / 单价偏差一屏看全</figcaption></figure>
+    <figure class="shot"><a href="screenshots/06-audit-pass.png"><img src="screenshots/06-audit-pass.png" alt="06 审核通过"></a><figcaption>06-audit-pass · 修正后审核通过：16/16 条规则 + 勾稽链 + 下一步</figcaption></figure>
+  </div>
+
+  <footer>SAIG #27 · 物料清单和报价自动核算 · 全部为自拟演示数据，不含任何真实客户报价单。</footer>
+</div>
+</body>
+</html>
