@@ -2124,6 +2124,177 @@ kbd { display: inline-block; min-width: 14px; padding: 0 4px; border: 1px solid 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* ============ 二次元小助手（原创吉祥物 · 气泡台词 · 成就徽章 · 一键简洁模式） ============ */
+(function () {
+  'use strict';
+  var C = {"key":"saig28:acg:v1","accent":"#16333A","accent2":"#FCE9B8","name":"小工蜂","role":"江岸区蜂鸟创意 · 巡场小工蜂（原创）","svg":"<svg viewBox=\"0 0 96 96\" aria-hidden=\"true\"><ellipse cx=\"48\" cy=\"90\" rx=\"24\" ry=\"4\" fill=\"#000\" opacity=\".12\"/><circle cx=\"48\" cy=\"55\" r=\"27\" fill=\"#F2C14E\" stroke=\"#8A5A12\" stroke-width=\"2\"/><path d=\"M22 44 C22 29 34 17 48 17 C62 17 74 29 74 44 Z\" fill=\"#F08A24\"/><rect x=\"18\" y=\"41\" width=\"60\" height=\"7\" rx=\"3.5\" fill=\"#D96C12\"/><circle cx=\"38\" cy=\"59\" r=\"6\" fill=\"#fff\"/><circle cx=\"58\" cy=\"59\" r=\"6\" fill=\"#fff\"/><circle cx=\"39.5\" cy=\"60\" r=\"3\" fill=\"#3a2a10\"/><circle cx=\"59.5\" cy=\"60\" r=\"3\" fill=\"#3a2a10\"/><circle cx=\"40.7\" cy=\"58.8\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"60.7\" cy=\"58.8\" r=\"1.1\" fill=\"#fff\"/><path d=\"M44 69 Q48 73 52 69\" stroke=\"#6b3f0a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><g transform=\"translate(71 73)\"><circle r=\"11\" fill=\"#2F7D55\"/><path d=\"M-5 0 L-1 5 L6 -4\" stroke=\"#fff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>","stripSel":".disc .dstar","lines":["三步打卡：选点位 → 拍照 → 提交。安全帽一戴，开始巡场！","照片只在浏览器内存里比对，不上传、不落盘，验收完就清空～","和效果图不符？我逐件核对，缺哪件、差几件都写清楚。","进度页起步 42%，点「一键演示」直接补装到 50%，还能一键撤销。","设置里可以改单位名、主色、判定阈值，还能导入自己的点位表 CSV。"]}; C.badges = function(){ var s={}; try{ s=JSON.parse(localStorage.getItem('saig28_stats_v1')||'{}')||{}; }catch(e){} var out=['§ 初见·小工蜂']; if(s.streak>0) out.push('连签 '+s.streak+' 天'); if(s.total>0) out.push('累计 '+s.total+' 次'); return out; };
+  var LS = C.key;
+  function readLS() { try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function writeLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { } }
+  var mem = readLS();
+  var q = null; try { q = new URLSearchParams(location.search); } catch (e) { }
+  if (q && q.get('acg') === 'off') mem.mode = 'off';
+  if (q && q.get('acg') === 'on') mem.mode = 'full';
+  if (mem.i == null || !isFinite(mem.i)) mem.i = 0;
+  if (mem.mode !== 'off') mem.mode = 'full';
+  writeLS(mem);
+
+  var CSS = ''
+    + '#acgFab{position:fixed;right:14px;bottom:14px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.6}'
+    + '#acgFab .acg-bub{width:min(300px,calc(100vw - 118px));background:#FFFDF7;border:2px solid ' + C.accent + ';border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:9px 11px 8px;color:#20242A;font-size:12.5px;animation:acgIn .28s ease-out}'
+    + '#acgFab .acg-hd{display:flex;align-items:center;gap:6px;font-weight:700;color:' + C.accent + ';font-size:12.5px}'
+    + '#acgFab .acg-hd .acg-role{font-weight:400;font-size:11px;color:#7a7f85}'
+    + '#acgFab .acg-new{font-style:normal;background:#ef5a7a;color:#fff;font-size:10px;border-radius:8px;padding:0 5px;line-height:16px;display:inline-block}'
+    + '#acgFab .acg-line{margin:4px 0 5px;word-break:break-word}'
+    + '#acgFab .acg-btns{display:flex;gap:6px;margin-top:6px}'
+    + '#acgFab .acg-btns button{font:inherit;font-size:11.5px;padding:3px 9px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer;line-height:1.5}'
+    + '#acgFab .acg-btns button:hover{background:' + C.accent + ';color:#fff}'
+    + '#acgFab .acg-mascot{border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:acgBob 2.8s ease-in-out infinite}'
+    + '#acgFab .acg-mascot .acg-art svg{display:block;width:80px;height:80px}'
+    + '#acgFab .acg-mini{display:none}'
+    + '#acgFab .acg-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}'
+    + '#acgFab .acg-badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:10px;background:' + C.accent2 + ';border:1px solid ' + C.accent + ';color:#3a3f45;white-space:nowrap}'
+    + '[data-acg="off"] #acgFab .acg-bub{display:none}'
+    + '[data-acg="off"] #acgFab .acg-art{display:none}'
+    + '[data-acg="off"] #acgFab .acg-mascot{animation:none;filter:none;background:#fff;border:2px solid ' + C.accent + ';border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}'
+    + '[data-acg="off"] #acgFab .acg-mini{display:block}'
+    + '[data-acg="off"] #acgFab .acg-mini svg{display:block;width:32px;height:32px}'
+    + '.acg-ava{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-right:5px;vertical-align:middle}'
+    + '.acg-ava svg{display:block;width:22px;height:22px}'
+    + '@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}'
+    + '@keyframes acgIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}'
+    + '@media (prefers-reduced-motion:reduce){#acgFab .acg-mascot{animation:none!important}#acgFab .acg-bub{animation:none}}'
+    + '@media (max-width:420px){#acgFab .acg-mascot .acg-art svg{width:62px;height:62px}#acgFab .acg-bub{font-size:12px}}'
+    + '.acg-tipstrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;background:linear-gradient(90deg,#FFF8EA,#F2F8FF);border:1.5px solid ' + C.accent + ';border-radius:12px;font-size:12.5px;line-height:1.6}'
+    + '.acg-tipstrip .acg-tk{font-weight:700;color:' + C.accent + ';white-space:nowrap}'
+    + '.acg-tipstrip .acg-tt{flex:1 1 240px;min-width:180px}'
+    + '.acg-tipstrip .acg-ti{font-size:11px;color:#8a8f95;white-space:nowrap}'
+    + '.acg-tipstrip .acg-tnext{font:inherit;font-size:11.5px;padding:2px 9px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer;white-space:nowrap}'
+    + '.acg-map{position:fixed;inset:0;background:rgba(15,25,30,.55);z-index:9995;display:flex;align-items:center;justify-content:center;padding:18px}'
+    + '.acg-map[hidden]{display:none}'
+    + '.acg-mapbox{max-width:660px;max-height:84vh;overflow:auto;background:#FFFDF7;border-radius:16px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-size:13px;line-height:1.8;color:#20242A}'
+    + '.acg-mapbox h3{margin:12px 0 4px;font-size:14px;color:' + C.accent + '}'
+    + '.acg-mapbox .acg-maphd{display:flex;justify-content:space-between;align-items:center;gap:10px}'
+    + '.acg-mapbox .acg-maphd b{font-size:15px}'
+    + '.acg-mapbox button{font:inherit;font-size:12px;padding:3px 10px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer}'
+    + '.acg-mapbox .acg-mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}'
+    + '.acg-mapbox .acg-mapgrid div{display:flex;gap:8px}'
+    + '.acg-mapbox .acg-mapgrid b{flex:0 0 auto;color:' + C.accent + '}'
+    + '.acg-mapbox kbd{display:inline-block;border:1px solid #b9b3a4;border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11.5px;background:#fff;margin:0 1px}'
+    + '.acg-mapbox .acg-mapfoot{font-size:11.5px;color:#7a7f85;margin:10px 0 0}';
+  var style = document.createElement('style'); style.id = 'acgStyle'; style.textContent = CSS;
+  (document.head || document.documentElement).appendChild(style);
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var root = null, lineEl = null, badgeEl = null;
+  function badges() { try { return C.badges() || []; } catch (e) { return []; } }
+  function line() { var n = C.lines.length; return C.lines[((Number(mem.i) || 0) % n + n) % n]; }
+  function paint() {
+    document.documentElement.setAttribute('data-acg', mem.mode === 'off' ? 'off' : 'on');
+    if (!root) return;
+    if (lineEl) lineEl.textContent = line();
+    if (badgeEl) badgeEl.innerHTML = badges().map(function (b) { return '<span class="acg-badge" title="成就徽章">' + esc(b) + '</span>'; }).join('');
+  }
+  function toggle() { mem.mode = (mem.mode === 'off') ? 'full' : 'off'; writeLS(mem); paint(); }
+  function next() { mem.i = (Number(mem.i) || 0) + 1; writeLS(mem); paint(); }
+
+  function bubHtml() {
+    return '<div class="acg-bub" id="acgBubble" role="status">'
+      + '<div class="acg-hd"><span class="acg-name">' + esc(C.name) + ' <em class="acg-new">新</em></span><span class="acg-role">' + esc(C.role) + '</span></div>'
+      + '<div class="acg-line" id="acgLine"></div>'
+      + '<div class="acg-badges" id="acgBadges" aria-label="成就徽章"></div>'
+      + '<div class="acg-btns"><button type="button" id="acgNext">换一句</button><button type="button" id="acgMode">简洁模式</button></div>'
+      + '</div>';
+  }
+  function fab() {
+    if (document.getElementById('acgFab')) { root = document.getElementById('acgFab'); return; }
+    root = document.createElement('div');
+    root.id = 'acgFab';
+    root.setAttribute('data-mode', mem.mode);
+    root.innerHTML = bubHtml()
+      + '<button type="button" class="acg-mascot" id="acgMascot" aria-label="' + esc(C.name) + '，点一下换台词"><span class="acg-art">' + C.svg + '</span><span class="acg-mini">' + C.svg + '</span></button>';
+    document.body.appendChild(root);
+    lineEl = root.querySelector('#acgLine');
+    badgeEl = root.querySelector('#acgBadges');
+    root.querySelector('#acgNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+    root.querySelector('#acgMode').addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    root.querySelector('#acgMascot').addEventListener('click', function () { if (mem.mode === 'off') toggle(); else next(); });
+    paint();
+  }
+
+  function tipsNow() {
+    var tips = C.tips || []; var n = tips.length; if (!n) return null;
+    var i = ((Number(mem.tip) || 0) % n + n) % n;
+    return { i: i, n: n, t: tips[i] };
+  }
+  function paintTips() {
+    var st = document.getElementById('acgTipStrip'); if (!st) return;
+    var cur = tipsNow(); if (!cur) return;
+    var t = st.querySelector('#acgTipText'); if (t) t.textContent = cur.t;
+    var x = st.querySelector('#acgTipIdx'); if (x) x.textContent = '第 ' + (cur.i + 1) + ' / ' + cur.n + ' 条';
+  }
+  function decorate() {
+    if (C.stripAfter) {
+      var app = document.getElementById('app');
+      if (app && !document.getElementById('acgTipStrip')) {
+        var st = document.createElement('div'); st.id = 'acgTipStrip'; st.className = 'acg-tipstrip';
+        st.innerHTML = '<span class="acg-ava" id="acgAva" aria-hidden="true">' + C.svg + '</span>'
+          + '<span class="acg-tk">今天的新发现 <em class="acg-new">新</em></span><span class="acg-tt" id="acgTipText"></span>'
+          + '<span class="acg-ti" id="acgTipIdx"></span>'
+          + '<button type="button" class="acg-tnext" id="acgTipNext">换一条 →</button>';
+        var after = app.querySelector(C.stripAfter);
+        if (after && after.parentNode) after.parentNode.insertBefore(st, after.nextSibling); else app.insertBefore(st, app.firstChild);
+        st.querySelector('#acgTipNext').addEventListener('click', function () { mem.tip = (Number(mem.tip) || 0) + 1; writeLS(mem); paintTips(); });
+        paintTips();
+      }
+    }
+    if (C.stripSel) {
+      var strip = document.querySelector(C.stripSel);
+      if (strip && !strip.querySelector('.acg-ava')) {
+        var a = document.createElement('span'); a.className = 'acg-ava'; a.id = 'acgAva'; a.setAttribute('aria-hidden', 'true');
+        a.innerHTML = C.svg;
+        strip.insertBefore(a, strip.firstChild);
+      }
+    }
+  }
+
+  function map() {
+    if (!C.mapHtml) return;
+    if (document.getElementById('acgMap')) return;
+    var m = document.createElement('div'); m.id = 'acgMap'; m.className = 'acg-map'; m.hidden = true;
+    m.innerHTML = '<div class="acg-mapbox" role="dialog" aria-modal="true" aria-label="功能地图">'
+      + '<div class="acg-maphd"><b>功能地图 · 所有功能一屏看全 <em class="acg-new">新</em></b><button type="button" id="acgMapClose">关闭（Esc）</button></div>'
+      + C.mapHtml + '<p class="acg-mapfoot">按 <kbd>?</kbd> 随时开关这张地图，按 <kbd>Esc</kbd> 关闭。</p></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) { if (e.target === m) m.hidden = true; });
+    m.querySelector('#acgMapClose').addEventListener('click', function () { m.hidden = true; });
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (e.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(tag)) { m.hidden = !m.hidden; e.preventDefault(); }
+      else if (e.key === 'Escape') m.hidden = true;
+    });
+  }
+
+  function boot() {
+    fab(); map(); decorate();
+    try {
+      var app = document.getElementById('app');
+      if (app && window.MutationObserver) {
+        var mo = new MutationObserver(function () { decorate(); });
+        mo.observe(app, { childList: true, subtree: true });
+      }
+    } catch (e) { }
+  }
+  window.__ACG__ = {
+    name: C.name, next: next, toggle: toggle, badges: badges,
+    mode: function () { return mem.mode; },
+    line: line,
+    tip: function () { return tipsNow(); },
+    nextTip: function () { mem.tip = (Number(mem.tip) || 0) + 1; writeLS(mem); paintTips(); return tipsNow(); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
 </script>
 </body>
 </html>

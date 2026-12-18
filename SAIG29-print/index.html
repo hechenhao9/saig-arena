@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蜂鸟创意 · 印前工坊｜设计稿一键出印刷文件（演示数据）</title>
+<style>
+/* 蜂鸟印前工坊 · 样式（单文件内联；1440×900 桌面优先） */
+:root {
+  --paper: #EFEBE1;
+  --paper2: #E6E0D0;
+  --card: #FFFDF8;
+  --ink: #17262B;
+  --ink2: #2C4A4F;
+  --muted: #6F7D7B;
+  --line: #DED6C4;
+  --line2: #EFE9DA;
+  --red: #C0442C;
+  --red-soft: #F6E4DD;
+  --gold: #E7B24C;
+  --gold2: #F3C969;
+  --gold-soft: #FBF0D4;
+  --green: #1F7A4D;
+  --green-soft: #E2EFE6;
+  --warn: #B26A1B;
+  --mono: Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* 顶栏 */
+.topbar {
+  display: flex; align-items: center; gap: 14px;
+  height: 62px; padding: 0 22px; flex: 0 0 auto;
+  background: #17343A; color: #F4EFE2;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .mark { width: 36px; height: 36px; display: block; }
+.bn { font-size: 16.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+.bn i { font-style: normal; color: var(--gold2); margin: 0 2px; }
+.bs { font-size: 9px; letter-spacing: 0.14em; color: #9FB8B2; margin-top: 2px; }
+.chip {
+  font-size: 10.5px; color: var(--gold2); border: 1px solid rgba(243, 201, 105, 0.45);
+  background: rgba(243, 201, 105, 0.12); padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.meta { font-size: 11px; color: #B4C8C2; white-space: nowrap; }
+.sp { flex: 1; }
+
+/* 按钮 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 8px; padding: 5px 12px; font: inherit; font-size: 12px; cursor: pointer;
+  white-space: nowrap; text-decoration: none;
+}
+.btn:hover { border-color: #C9BFa8; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.tiny { padding: 3px 9px; font-size: 11px; border-radius: 7px; }
+.btn.solid { background: var(--ink); color: #FFF8E9; border-color: var(--ink); }
+.btn.gold { background: var(--gold2); color: #1B2A2E; border-color: #E5B54B; font-weight: 700; padding: 7px 16px; font-size: 12.5px; }
+.btn.gold.busy { opacity: 0.7; }
+.btn.ghost { background: transparent; color: #DCE8E4; border-color: rgba(255, 255, 255, 0.24); }
+
+/* 标签栏 */
+.tabs {
+  display: flex; align-items: stretch; gap: 2px;
+  height: 44px; padding: 0 22px; flex: 0 0 auto;
+  background: #F8F5EC; border-bottom: 1px solid var(--line);
+}
+.tab {
+  display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 13px;
+  border: 0; border-bottom: 2.5px solid transparent; background: transparent;
+  font: inherit; font-size: 13px; color: #5c6968; cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--red); }
+.tno { font-family: var(--mono); font-size: 10px; color: #B08A3E; }
+.tbadge { font-size: 10px; padding: 1px 7px; border-radius: 999px; border: 1px solid transparent; line-height: 1.35; }
+.tbadge.ok { background: var(--green-soft); color: var(--green); border-color: #BFDCCB; }
+.tbadge.bad { background: var(--red-soft); color: #B23A25; border-color: #EBC7BB; }
+.tbadge.neutral { background: #EFEADF; color: var(--muted); border-color: #DED6C4; }
+.tmeta { margin-left: auto; align-self: center; font-size: 10.5px; color: #7d8a88; white-space: nowrap; }
+
+/* 视图容器 */
+.view { display: flex; flex-direction: column; gap: 9px; padding: 10px 22px 8px; flex: 1; }
+.view-export { gap: 9px; }
+
+/* KPI */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 7px; }
+.kl { font-size: 10.5px; color: #7B8683; letter-spacing: 0.06em; }
+.kv { font-size: 21px; font-weight: 700; color: var(--ink); line-height: 1.3; letter-spacing: 0.01em; }
+.kv .u { font-size: 11px; font-weight: 400; color: #7B8683; margin-left: 3px; }
+.kd { font-size: 10px; color: #8a938f; }
+
+/* 卡片 */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(23, 38, 43, 0.04); }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 8px 14px 4px; }
+.card-head h2 { font-size: 14px; margin: 0; letter-spacing: 0.01em; }
+.cnt { font-size: 10.5px; font-weight: 400; color: #8a938f; border: 1px solid #E4DCC9; padding: 1px 7px; border-radius: 999px; margin-left: 6px; }
+.hint { font-size: 11px; color: #7E8B88; margin-top: 2px; }
+.btns { display: flex; gap: 8px; align-items: center; padding-top: 2px; flex: 0 0 auto; }
+.tfoot { font-size: 10.5px; color: #7E8B88; padding: 6px 14px 9px; border-top: 1px solid var(--line2); }
+
+/* 表格 */
+.table-wrap { overflow: hidden; padding: 0 6px 2px; }
+.tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tbl th { font-size: 10px; font-weight: 600; color: #7d8a88; text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbl td { padding: 3px 6px; border-bottom: 1px solid var(--line2); font-size: 11.5px; vertical-align: middle; }
+.size-tbl td { height: 43px; }
+.no { font-family: var(--mono); font-size: 10.5px; color: #9a8f78; }
+.x { text-align: center; color: #9a8f78; padding: 0; }
+.fn { font-family: var(--mono); font-size: 10.5px; color: #3F4E4E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pagedim { font-size: 11px; color: #3F4E4E; white-space: nowrap; }
+.sub { font-size: 10.5px; color: #8a938f; font-family: var(--mono); }
+.pill { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; line-height: 1.5; }
+.pill.ok { background: var(--green-soft); color: var(--green); border-color: #C5DECF; }
+.pill.bad { background: var(--red-soft); color: #B23A25; border-color: #EBC7BB; }
+
+/* 输入 */
+.in {
+  width: 100%; border: 1px solid #DDD5C2; border-radius: 6px; background: #FFFDF8;
+  padding: 3px 5px; font: inherit; font-size: 11.5px; color: var(--ink); outline: none;
+}
+.in:focus { border-color: #C9A24E; box-shadow: 0 0 0 2px rgba(231, 178, 76, 0.18); }
+.in.num { text-align: right; padding-right: 4px; }
+.in.sel { padding: 3px 2px; font-size: 11px; }
+.in.mono { font-family: var(--mono); font-size: 11px; }
+
+.thumb { display: block; padding: 2px; width: 74px; height: 47px; border: 1px solid #E0D8C6; border-radius: 6px; background: #fff; cursor: pointer; overflow: hidden; }
+.thumb canvas { width: 100%; height: 100%; display: block; }
+
+/* 预检：hero / 分组卡 / 问题卡 */
+.hero { display: flex; align-items: center; gap: 13px; border-radius: 12px; padding: 9px 16px; border: 1px solid; }
+.hero.ok { background: #E9F2EA; border-color: #C3DCCB; }
+.hero.bad { background: #FBEDE6; border-color: #EFC7B8; }
+.seal { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; color: #fff; flex: 0 0 auto; }
+.hero.ok .seal { background: var(--green); }
+.hero.bad .seal { background: var(--red); }
+.ht { min-width: 0; }
+.hero-title { font-size: 17px; font-weight: 800; letter-spacing: 0.01em; }
+.hero-sub { font-size: 10.5px; color: #647270; margin-top: 2px; }
+.hbtns { margin-left: auto; display: flex; gap: 7px; flex: 0 0 auto; align-items: center; }
+
+.gcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.gcard { display: flex; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 11px 6px 9px; }
+.glett { width: 22px; height: 22px; border-radius: 6px; background: #EFE9D9; color: #6B5A2E; font-family: var(--mono); font-size: 12px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-top: 1px; }
+.gcard.bad .glett { background: var(--red-soft); color: var(--red); }
+.gbody { flex: 1; min-width: 0; }
+.ghead { display: flex; justify-content: space-between; font-size: 11px; color: #5b6868; }
+.gmark { font-weight: 700; }
+.gcard.ok .gmark { color: var(--green); }
+.gcard.bad .gmark { color: var(--red); }
+.gnum { font-size: 20px; font-weight: 700; line-height: 1.15; }
+.gnum i { font-size: 11px; font-weight: 400; color: #8a938f; font-style: normal; }
+.gdesc { font-size: 10px; color: #8a938f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.issues { display: flex; flex-direction: column; gap: 6px; }
+.issue { display: flex; gap: 10px; background: var(--card); border: 1px solid #EBD9C9; border-left: 4px solid var(--red); border-radius: 10px; padding: 6px 12px; align-items: center; }
+.ig-letter { font-family: var(--mono); font-size: 13px; color: var(--red); font-weight: 700; flex: 0 0 auto; }
+.ibody { flex: 1; min-width: 0; }
+.iline { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; }
+.iline b { font-weight: 700; }
+.iline code { font-family: var(--mono); font-size: 10px; background: #F4EBDD; padding: 1px 5px; border-radius: 4px; color: #8a5a1d; }
+.iwhere { font-size: 10.5px; color: #8a938f; font-family: var(--mono); }
+.idetail { font-size: 11px; color: #4c5a58; margin-top: 1px; }
+.iev { font-size: 10.5px; color: #8a6a2a; margin-top: 1px; }
+.iact { flex: 0 0 auto; }
+
+.chk-tbl td { padding: 4px 6px; height: 32px; font-size: 11px; }
+.rowbad td { background: #FCF3EE; }
+.ck { font-weight: 700; }
+.ck.ok { color: var(--green); }
+.ck.bad { color: var(--red); }
+
+/* 印刷文件 */
+.exgrid { display: grid; grid-template-columns: 1.42fr 1fr; gap: 11px; align-items: start; }
+.pvwrap { padding: 0 12px 6px; }
+#pvcanvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+.pvlegend { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 2px 14px 9px; font-size: 10.5px; color: #5b6868; }
+.lg { display: inline-block; width: 14px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; border: 1px solid; }
+.lg-trim { border-color: var(--red); border-style: dashed; background: transparent; }
+.lg-bleed { border-color: #1F5AA0; border-style: dashed; background: transparent; }
+.lg-slug { border-color: #C9BFA8; background: #fff; }
+.lg-mark { border-color: #1C2A2E; background: #1C2A2E; height: 2px; }
+.flacts { display: flex; gap: 8px; padding: 2px 14px 8px; }
+.filelist { padding: 0 10px; }
+.frow { display: flex; align-items: center; gap: 8px; padding: 5px 4px; border-top: 1px solid var(--line2); }
+.fno { font-family: var(--mono); font-size: 10px; color: #9a8f78; width: 18px; flex: 0 0 auto; }
+.fmid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.frow .fname { font-family: var(--mono); font-size: 11px; color: #233; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fmeta { font-size: 10px; color: #8a938f; }
+.fsize { font-size: 10.5px; color: #5b6868; min-width: 46px; text-align: right; flex: 0 0 auto; }
+.fact { flex: 0 0 auto; }
+.frow.done .fname { color: #1F5E3D; }
+.flfoot { font-size: 10px; color: #8a938f; padding: 6px 14px 10px; }
+
+/* 版式口径 */
+.specgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.spec-card { padding: 8px 14px 10px; }
+.spec-card h2 { font-size: 13.5px; margin: 0 0 4px; }
+.rules { margin: 0; padding: 0 0 0 16px; }
+.rules li { font-size: 11px; line-height: 1.55; margin-bottom: 3px; color: #3F4E4E; }
+code { font-family: var(--mono); font-size: 10.5px; background: #F2ECDD; padding: 0 4px; border-radius: 3px; }
+.diagwrap { display: flex; gap: 10px; align-items: flex-start; }
+.diag { width: 56%; height: auto; }
+.dlist { font-size: 10.5px; margin: 0; padding-left: 14px; }
+.dlist li { margin-bottom: 3px; line-height: 1.5; color: #3F4E4E; }
+.minitbl { margin-bottom: 4px; }
+.minitbl td, .minitbl th { padding: 2px 6px; font-size: 10.5px; }
+
+/* 使用说明 */
+.helpgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px 12px; }
+.hno { font-family: var(--mono); font-size: 10.5px; color: #B08A3E; }
+.hcard h3 { font-size: 14.5px; margin: 2px 0 6px; }
+.hcard ol, .hcard ul { margin: 2px 0 0; padding-left: 18px; }
+.hcard li { font-size: 12.5px; line-height: 1.62; margin-bottom: 4px; color: #3F4E4E; }
+.hcard p { font-size: 12.5px; line-height: 1.62; margin: 4px 0; color: #3F4E4E; }
+
+/* 页脚 / 提示 */
+.appfoot { display: flex; justify-content: space-between; gap: 12px; padding: 8px 22px 10px; margin-top: auto; font-size: 10px; color: #8a938f; flex: 0 0 auto; }
+.toast { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); background: #1C2A2E; color: #FFF8E9; font-size: 12px; padding: 7px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); z-index: 99; }
+
+/* DIY 设置 */
+.view-diy { gap: 10px; }
+.diyview { display: flex; flex-direction: column; gap: 10px; }
+.diy-card { padding: 10px 14px 12px; }
+.diygrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 14px; }
+.diy-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.diy-field .dl { font-size: 11px; color: #5b6868; font-weight: 700; }
+.diy-field .in { width: 100%; }
+.diy-field .dh { font-size: 10px; color: #8a938f; line-height: 1.35; }
+.diy-field .colorin { height: 28px; padding: 2px 4px; cursor: pointer; }
+.tiergrid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; }
+.adminbox { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.adminbox .dh { font-size: 10px; color: #8a938f; }
+.adminbox .dh b { color: var(--red); font-family: var(--mono); }
+.pinin { width: 160px; }
+.btn.danger { color: var(--red); border-color: #E1B8A8; background: #FFF7F2; }
+.importerr { margin: 4px 0 0; background: #FCF3EE; border: 1px solid #EBD0C2; border-radius: 8px; padding: 6px 10px; font-size: 11px; color: #7a2f1b; }
+.importerr ul { margin: 3px 0 0; padding-left: 18px; }
+.logwrap { max-height: 150px; overflow: auto; border-top: 1px solid var(--line2); margin-top: 6px; }
+.logtbl td, .logtbl th { font-size: 10.5px; }
+@media (max-width: 900px) {
+  .diygrid, .tiergrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exgrid, .specgrid, .helpgrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .diygrid, .tiergrid { grid-template-columns: 1fr; }
+  .diy-field .in { font-size: 16px; }
+  .pinin { width: 100%; }
+}
+
+/* 今天的新发现 + 功能地图 */
+.discoverbar { display: flex; align-items: center; gap: 8px; padding: 5px 22px; background: #F5F0E3; border-bottom: 1px solid var(--line); font-size: 11px; color: #4F5B59; flex: 0 0 auto; min-height: 32px; }
+.discoverbar .dnew { display: inline-flex; align-items: center; justify-content: center; font-size: 9.5px; font-weight: 700; color: #FFF8E9; background: var(--red); border-radius: 4px; padding: 0 5px; height: 17px; flex: 0 0 auto; }
+.discoverbar b { color: var(--ink); white-space: nowrap; }
+.discoverbar .dtip { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 520px; }
+.discoverbar .linkbtn { border: 0; background: none; color: #8a5a1d; font: inherit; font-size: 10.5px; cursor: pointer; text-decoration: underline; padding: 0 2px; white-space: nowrap; }
+.discoverbar .streak { font-size: 10.5px; color: #6F7D7B; white-space: nowrap; }
+.discoverbar .streak b { font-family: var(--mono); color: var(--red); }
+.modalback { position: fixed; inset: 0; background: rgba(15, 28, 32, 0.52); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.fmap { width: min(920px, 96vw); max-height: 88vh; overflow: auto; background: var(--card); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28); padding: 14px 18px 16px; }
+.maphead { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 9px; }
+.maphead h2 { font-size: 16px; margin: 0; }
+.maphead h2 span { font-size: 10.5px; color: #8a938f; font-weight: 400; margin-left: 8px; }
+.mapcols { display: grid; grid-template-columns: 0.72fr 1.6fr; gap: 18px; }
+.mapcols h3 { font-size: 12px; margin: 3px 0 6px; color: #6b5a2e; }
+.keytbl td { font-size: 11px; }
+kbd { font-family: var(--mono); font-size: 10px; background: #EFE9D9; border: 1px solid #D7CEB8; border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.mhi { display: flex; gap: 9px; padding: 5px 0; border-top: 1px dashed var(--line); }
+.mhi:first-child { border-top: 0; }
+.mno { font-family: var(--mono); font-size: 10px; color: var(--red); padding-top: 2px; flex: 0 0 auto; }
+.mhi b { font-size: 12px; }
+.mhi p { margin: 1px 0 0; font-size: 10.5px; line-height: 1.5; color: #53605F; }
+@media (max-width: 760px) {
+  .discoverbar { flex-wrap: wrap; padding: 5px 10px; }
+  .discoverbar .dtip { max-width: calc(100vw - 190px); }
+  .discoverbar .sp { display: none; }
+  .mapcols { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 蜂鸟印前工坊 · 引擎（尺寸盒子 / 预检 / PDF 写入 / ZIP · 无依赖，可在 Node 中测试） */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.PrintEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var VERSION = '1.0.0';
+  var MM2PT = 72 / 25.4;
+  var SLUG_MM = 10;          // 四边标注区（含裁切线）每边 mm
+  var MARK_GAP_MM = 0.8;     // 裁切线起点与出血边留空
+  var MARK_LEN_MM = 4.6;     // 裁切线长
+  var MIN_BLEED = 3;
+  var MAX_BLEED = 10;
+
+  var TIERS = {
+    offset: { key: 'offset', label: '胶印 / 数码精印', abbr: '精印', dpi: 300, note: '近距离阅读，≥300 dpi' },
+    photo:  { key: 'photo',  label: '写真 / 展板',     abbr: '写真', dpi: 120, note: '1–2 m 观看，≥120 dpi' },
+    wide:   { key: 'wide',   label: '大幅喷绘',        abbr: '喷绘', dpi: 50,  note: '远距离观看，≥50 dpi' }
+  };
+  var TIER_ORDER = ['offset', 'photo', 'wide'];
+
+  var META = {
+    brand: '蜂鸟创意',
+    project: '2026 春日品牌发布会（示例）',
+    date: '2026-03-18',
+    tableName: '活动物料 · 印刷尺寸表'
+  };
+
+  /* 10 件示例物料（全部为自拟演示数据） */
+  var DEFAULT_ITEMS = [
+    { code: 'SAIG29-01', name: 'A4 宣传单页', tier: 'offset', w: 210, h: 297, bleed: 3, material: '157g 铜版纸', craft: '双面四色印刷', qty: 2000, folds: [] },
+    { code: 'SAIG29-02', name: 'A3 活动海报', tier: 'offset', w: 297, h: 420, bleed: 3, material: '200g 铜版纸', craft: '四色印刷 · 单面哑膜', qty: 300, folds: [] },
+    { code: 'SAIG29-03', name: '三折页（展开）', tier: 'offset', w: 380, h: 210, bleed: 3, material: '157g 铜版纸', craft: '四色印刷 · 三折', qty: 800, folds: [1 / 3, 2 / 3] },
+    { code: 'SAIG29-04', name: '台卡', tier: 'offset', w: 200, h: 100, bleed: 3, material: '300g 白卡纸', craft: '四色印刷 · 可写姓名', qty: 120, folds: [] },
+    { code: 'SAIG29-05', name: '易拉宝', tier: 'photo', w: 800, h: 2000, bleed: 3, material: '高清写真布', craft: '写真喷绘 · 配铝合金架', qty: 2, folds: [] },
+    { code: 'SAIG29-06', name: '主舞台背景板', tier: 'wide', w: 3000, h: 2000, bleed: 3, material: '喷绘布', craft: '四色喷绘 · 桁架绷装', qty: 1, folds: [] },
+    { code: 'SAIG29-07', name: '入口横幅', tier: 'wide', w: 5000, h: 800, bleed: 3, material: '户外喷绘布', craft: '四色喷绘 · 两端打扣', qty: 2, folds: [] },
+    { code: 'SAIG29-08', name: 'KT 展板', tier: 'photo', w: 1200, h: 800, bleed: 3, material: '5mm KT 板', craft: '背胶画面裱板', qty: 4, folds: [] },
+    { code: 'SAIG29-09', name: '导视立牌', tier: 'photo', w: 600, h: 1600, bleed: 3, material: '5mm KT 板', craft: '双面裱板 · 配立架', qty: 6, folds: [] },
+    { code: 'SAIG29-10', name: '签到背景板', tier: 'wide', w: 2400, h: 1200, bleed: 3, material: '喷绘布', craft: '四色喷绘 · 桁架绷装', qty: 1, folds: [] }
+  ];
+
+  function num(v, dflt) {
+    var n = Number(v);
+    return isFinite(n) ? n : (dflt === undefined ? 0 : dflt);
+  }
+  function cloneItems(items) {
+    return (items || DEFAULT_ITEMS).map(function (it) {
+      return { code: it.code, name: it.name, tier: it.tier || 'offset', w: it.w, h: it.h, bleed: it.bleed,
+        material: it.material, craft: it.craft, qty: it.qty || 1, folds: (it.folds || []).slice() };
+    });
+  }
+  function mmToPt(mm) { return mm * MM2PT; }
+  function round3(n) { return Math.round(n * 1000) / 1000; }
+  function fmt3(n) { return (Math.round(n * 1000) / 1000).toFixed(3).replace(/\.?0+$/, '') || '0'; }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  /* ---------- 版面盒（全部 mm；PDF 盒为 pt，原点左下） ---------- */
+  function pageLayout(item) {
+    var w = num(item.w), h = num(item.h), b = num(item.bleed);
+    var S = SLUG_MM;
+    var bleedW = w + 2 * b, bleedH = h + 2 * b;
+    var pageW = bleedW + 2 * S, pageH = bleedH + 2 * S;
+    var mmMedia = [0, 0, pageW, pageH];
+    var mmBleed = [S, S, S + bleedW, S + bleedH];
+    var mmTrim = [S + b, S + b, S + b + w, S + b + h];
+    return {
+      w: w, h: h, b: b, S: S, bleedW: bleedW, bleedH: bleedH, pageW: pageW, pageH: pageH,
+      mm: { media: mmMedia, bleed: mmBleed, trim: mmTrim },
+      pt: { media: mmMedia.map(mmToPt), bleed: mmBleed.map(mmToPt), trim: mmTrim.map(mmToPt) }
+    };
+  }
+
+  function setTiers(map) {
+    if (!map) return;
+    TIER_ORDER.forEach(function (k) {
+      if (map[k] == null || map[k] === '') return;
+      var d = Math.round(Number(map[k]));
+      if (!isFinite(d)) return;
+      d = Math.max(10, Math.min(1200, d));
+      TIERS[k].dpi = d;
+      TIERS[k].note = k === 'offset' ? ('近距离阅读，≥' + d + ' dpi') : (k === 'photo' ? ('1–2 m 观看，≥' + d + ' dpi') : ('远距离观看，≥' + d + ' dpi'));
+    });
+  }
+
+  function dpiFor(item) {
+    var t = TIERS[item.tier];
+    return t ? t.dpi : 300;
+  }
+  function tierOf(item) { return TIERS[item.tier] || TIERS.offset; }
+
+  function artPixels(item, dpi) {
+    var L = pageLayout(item);
+    return { width: Math.max(1, Math.round(L.bleedW * dpi / 25.4)), height: Math.max(1, Math.round(L.bleedH * dpi / 25.4)) };
+  }
+
+  function effectiveDpi(px, mm) {
+    var n = num(px);
+    if (!(num(mm) > 0)) return 0;
+    return n * 25.4 / num(mm);
+  }
+
+  /* 设计稿分辨率判定：矢量模板按目标 dpi 栅格化；图片按「铺满出血框」的等效 dpi */
+  function draftDpi(item, draft) {
+    var req = dpiFor(item);
+    var L = pageLayout(item);
+    if (!draft) return { kind: 'none', reqDpi: req, effDpi: 0, pass: false, text: '缺设计稿' };
+    if (draft.kind === 'image') {
+      var eff = Math.min(effectiveDpi(draft.pxW, L.bleedW), effectiveDpi(draft.pxH, L.bleedH));
+      var ok = eff + 0.5 >= req;
+      return { kind: 'image', reqDpi: req, effDpi: eff, pass: ok, text: Math.round(eff) + ' dpi ' + (ok ? '✓' : '✗') };
+    }
+    return { kind: 'vector', reqDpi: req, effDpi: null, pass: true, text: '矢量模板 → ' + req + ' dpi' };
+  }
+
+  /* ---------- 命名 ---------- */
+  function cleanName(s) {
+    return String(s == null ? '' : s).replace(/[\\/:*?"<>|\r\n\t]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function fileName(item) {
+    var c = cleanName(item.code) || '未编号';
+    var n = cleanName(item.name);
+    return (n ? c + '_' + n : c) + '.pdf';
+  }
+
+  /* ---------- 裁切线 / 折线（mm，PDF 坐标） ---------- */
+  function marks(item) {
+    var L = pageLayout(item);
+    var S = L.S, b = L.b, w = L.w, h = L.h;
+    var bx0 = S, by0 = S, bx1 = S + w + 2 * b, by1 = S + h + 2 * b;
+    var tx0 = S + b, ty0 = S + b, tx1 = tx0 + w, ty1 = ty0 + h;
+    var out = [];
+    [ty0, ty1].forEach(function (y) {
+      out.push({ x1: bx0 - MARK_GAP_MM, y1: y, x2: bx0 - MARK_GAP_MM - MARK_LEN_MM, y2: y, kind: 'crop' });
+      out.push({ x1: bx1 + MARK_GAP_MM, y1: y, x2: bx1 + MARK_GAP_MM + MARK_LEN_MM, y2: y, kind: 'crop' });
+    });
+    [tx0, tx1].forEach(function (x) {
+      out.push({ x1: x, y1: by0 - MARK_GAP_MM, x2: x, y2: by0 - MARK_GAP_MM - MARK_LEN_MM, kind: 'crop' });
+      out.push({ x1: x, y1: by1 + MARK_GAP_MM, x2: x, y2: by1 + MARK_GAP_MM + MARK_LEN_MM, kind: 'crop' });
+    });
+    (item.folds || []).forEach(function (f) {
+      if (!(f > 0 && f < 1)) return;
+      var x = tx0 + w * f;
+      out.push({ x1: x, y1: by1 + MARK_GAP_MM, x2: x, y2: by1 + MARK_GAP_MM + MARK_LEN_MM, kind: 'fold' });
+      out.push({ x1: x, y1: by0 - MARK_GAP_MM, x2: x, y2: by0 - MARK_GAP_MM - MARK_LEN_MM, kind: 'fold' });
+    });
+    return out;
+  }
+
+  /* ---------- 预检 ---------- */
+  function preflight(items, drafts) {
+    drafts = drafts || [];
+    var defs = [
+      { key: 'name', label: '编号与命名' },
+      { key: 'size', label: '尺寸与出血' },
+      { key: 'spec', label: '材质与工艺' },
+      { key: 'dpi', label: '设计稿分辨率' }
+    ];
+    var groups = defs.map(function (d) { return { key: d.key, label: d.label, passed: 0, total: items.length }; });
+    var gidx = {}; groups.forEach(function (g, i) { gidx[g.key] = i; });
+    var issues = [], rows = [];
+    var counts = {};
+    items.forEach(function (it) {
+      var c = String(it.code == null ? '' : it.code).trim();
+      if (c) counts[c] = (counts[c] || 0) + 1;
+    });
+    items.forEach(function (it, idx) {
+      var ok = { name: true, size: true, spec: true, dpi: true };
+      var add = function (key, rule, title, detail, fix) {
+        ok[key] = false;
+        issues.push({ idx: idx, group: key, groupLabel: groups[gidx[key]].label, rule: rule, title: title, detail: detail, fix: fix || '' });
+      };
+      var code = String(it.code == null ? '' : it.code).trim();
+      if (!code) add('name', 'CODE_EMPTY', '物料编号为空', '没有编号，PDF 无法按物料编号命名。', '填入编号，如 SAIG29-01');
+      else if (counts[code] > 1) add('name', 'CODE_DUP', '物料编号重复：' + code, '同一编号出现 ' + counts[code] + ' 次，文件名会互相覆盖。', '改成唯一编号');
+      else if (code.length > 24) add('name', 'CODE_LONG', '物料编号过长：' + code.length + ' 字', '编号请控制在 24 字以内，否则文件名和底部标注条会放不下。', '缩短编号到 24 字以内');
+      var nm = String(it.name == null ? '' : it.name).trim();
+      if (nm.length > 40) add('name', 'NAME_LONG', '物料名称过长：' + nm.length + ' 字', '名称请控制在 40 字以内，否则文件名会超长、标注文字会被压得看不清。', '缩短名称到 40 字以内');
+
+      var w = num(it.w), h = num(it.h), b = num(it.bleed);
+      if (!(w > 0) || !(h > 0)) add('size', 'SIZE_BAD', '成品尺寸无效', '成品宽、高必须是大于 0 的数字（mm）。', '填 210 / 297 这类毫米数');
+      else if (w < 20 || h < 20 || w > 6000 || h > 6000) add('size', 'SIZE_BAD', '成品尺寸超出范围', '本工具支持 20–6000 mm；当前 ' + w + '×' + h + ' mm。', '核对尺寸');
+      if (!(b >= MIN_BLEED) || b > MAX_BLEED) add('size', 'BLEED_BAD', '出血不合规：' + b + ' mm', '出血须在 3–10 mm；小于 3 mm 裁切容易露白。', '改回 3 mm');
+      if (!String(it.material || '').trim() || !String(it.craft || '').trim()) add('spec', 'SPEC_EMPTY', '材质或工艺未填', 'PDF 的材质标注需要这两项文字。', '补材质 / 工艺');
+
+      var d = drafts[idx];
+      var st = draftDpi(it, d);
+      var L = pageLayout(it);
+      if (!d) add('dpi', 'DRAFT_MISSING', '缺少设计稿', '该物料还没有设计稿。', '选内置模板或上传图片');
+      else if (!st.pass) {
+        add('dpi', 'DPI_LOW', '分辨率不足：约 ' + Math.round(st.effDpi) + ' dpi ＜ 要求 ' + st.reqDpi + ' dpi',
+          '画面铺满 ' + Math.round(L.bleedW) + '×' + Math.round(L.bleedH) + ' mm（含出血）时，' + (d.kind === 'image' ? '像素 ' + d.pxW + '×' + d.pxH : '该稿') + ' 的等效 dpi 只有 ' + st.effDpi.toFixed(1) + '。',
+          '换 ≥' + st.reqDpi + ' dpi 的稿，或切回矢量模板（按 ' + st.reqDpi + ' dpi 重绘）');
+      }
+
+      var row = { idx: idx, code: code, name: it.name, ok: true, checks: ok, dpi: st, layout: L };
+      if (!ok.name || !ok.size || !ok.spec || !ok.dpi) row.ok = false;
+      Object.keys(ok).forEach(function (k) { if (ok[k]) groups[gidx[k]].passed += 1; });
+      rows.push(row);
+    });
+    var passed = 0;
+    rows.forEach(function (r) { if (r.ok) passed += 1; });
+    return { passed: passed, total: items.length, issueCount: issues.length, groups: groups, issues: issues, rows: rows };
+  }
+
+  function applyFix(items, drafts, idx, rule) {
+    var it = items[idx];
+    if (!it) return false;
+    if (rule === 'BLEED_BAD') { it.bleed = 3; return true; }
+    if (rule === 'SIZE_BAD') { it.w = 210; it.h = 297; return true; }
+    if (rule === 'CODE_EMPTY') {
+      var k = 1, c;
+      do { c = 'SAIG29-' + pad2(k); k++; } while (items.some(function (x, j) { return j !== idx && String(x.code).trim() === c; }));
+      it.code = c; return true;
+    }
+    if (rule === 'CODE_DUP') {
+      var m = /^(.*)-(\d+)$/.exec(String(it.code).trim());
+      var base = m ? m[1] : String(it.code).trim();
+      var n = 1;
+      do { it.code = base + '-' + pad2(n); n++; } while (items.some(function (x, j) { return j !== idx && String(x.code).trim() === it.code; }));
+      return true;
+    }
+    if (rule === 'CODE_LONG') {
+      var lbase = String(it.code || '').trim().slice(0, 24);
+      var lc = lbase, ln = 1;
+      while (items.some(function (x, j) { return j !== idx && String(x.code).trim() === lc; })) {
+        var suf = '-' + pad2(ln++);
+        lc = lbase.slice(0, 24 - suf.length) + suf;
+      }
+      it.code = lc; return true;
+    }
+    if (rule === 'NAME_LONG') {
+      it.name = String(it.name || '').trim().slice(0, 40); return true;
+    }
+    if (rule === 'SPEC_EMPTY') {
+      if (!String(it.material || '').trim()) it.material = '待定材质';
+      if (!String(it.craft || '').trim()) it.craft = '四色印刷';
+      return true;
+    }
+    if (rule === 'DPI_LOW' || rule === 'DRAFT_MISSING') {
+      if (drafts) drafts[idx] = { kind: 'template', name: '内置矢量模板' };
+      return true;
+    }
+    return false;
+  }
+
+  function summary(items) {
+    var area = 0, maxPageW = 0, maxPageH = 0;
+    items.forEach(function (it) {
+      area += num(it.w) * num(it.h) / 1e6;
+      var L = pageLayout(it);
+      if (L.pageW > maxPageW) maxPageW = L.pageW;
+      if (L.pageH > maxPageH) maxPageH = L.pageH;
+    });
+    return { count: items.length, area: area, maxPageW: maxPageW, maxPageH: maxPageH };
+  }
+
+  /* ---------- PDF 写入 ---------- */
+  function asciiBytes(str) {
+    var a = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 0xff;
+    return a;
+  }
+  function hex4(n) { var s = (n & 0xffff).toString(16).toUpperCase(); while (s.length < 4) s = '0' + s; return s; }
+  function pdfTextString(str) {
+    var s = String(str == null ? '' : str), out = 'FEFF';
+    for (var i = 0; i < s.length; i++) out += hex4(s.charCodeAt(i));
+    return '<' + out + '>';
+  }
+  function boxStr(a) { return '[' + a.map(fmt3).join(' ') + ']'; }
+
+  function contentStream(L, item, slug, art) {
+    var out = [];
+    var bw = mmToPt(L.bleedW), bh = mmToPt(L.bleedH);
+    var bx = L.pt.bleed[0], by = L.pt.bleed[1];
+    out.push('q ' + fmt3(bw) + ' 0 0 ' + fmt3(bh) + ' ' + fmt3(bx) + ' ' + fmt3(by) + ' cm\n/Im1 Do Q');
+    if (slug) {
+      out.push('q ' + fmt3(mmToPt(slug.wmm)) + ' 0 0 ' + fmt3(mmToPt(slug.hmm)) + ' ' + fmt3(mmToPt(slug.xmm)) + ' ' + fmt3(mmToPt(slug.ymm)) + ' cm\n/Im2 Do Q');
+    }
+    var mk = marks(item);
+    if (mk.length) {
+      var lines = ['q 0 0 0 1 K 0.25 w 1 J'];
+      mk.forEach(function (m) {
+        lines.push(fmt3(mmToPt(m.x1)) + ' ' + fmt3(mmToPt(m.y1)) + ' m ' + fmt3(mmToPt(m.x2)) + ' ' + fmt3(mmToPt(m.y2)) + ' l S');
+      });
+      lines.push('Q');
+      out.push(lines.join('\n'));
+    }
+    return out.join('\n') + '\n';
+  }
+
+  function pdfDate(d) {
+    var p = function (n) { return n < 10 ? '0' + n : String(n); };
+    return 'D:' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+
+  function buildPdf(opts) {
+    var item = opts.item, L = opts.layout || pageLayout(item);
+    var art = opts.art, slug = opts.slug;
+    if (!art || !art.jpeg || !art.jpeg.length) throw new Error('缺少画面数据');
+    if (!slug || !slug.jpeg) throw new Error('缺少标注条数据');
+
+    var parts = [], offset = 0;
+    function push(chunk) { parts.push(chunk); offset += chunk.length; }
+    function begin(id) { offs[id] = offset; push(asciiBytes(id + ' 0 obj\n')); }
+    function end() { push(asciiBytes('endobj\n')); }
+    var offs = [];
+
+    push(asciiBytes('%PDF-1.4\n'));
+    push(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    begin(1); push(asciiBytes('<< /Type /Catalog /Pages 2 0 R >>\n')); end();
+    begin(2); push(asciiBytes('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n')); end();
+
+    begin(3);
+    push(asciiBytes('<< /Type /Page /Parent 2 0 R /MediaBox ' + boxStr(L.pt.media)
+      + ' /BleedBox ' + boxStr(L.pt.bleed) + ' /TrimBox ' + boxStr(L.pt.trim) + ' /ArtBox ' + boxStr(L.pt.trim)
+      + ' /Resources << /XObject << /Im1 4 0 R /Im2 5 0 R >> /ProcSet [/PDF /ImageC] >> /Contents 6 0 R >>\n'));
+    end();
+
+    begin(4);
+    push(asciiBytes('<< /Type /XObject /Subtype /Image /Width ' + art.width + ' /Height ' + art.height
+      + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + art.jpeg.length + ' >>\nstream\n'));
+    push(art.jpeg);
+    push(asciiBytes('\nendstream\n'));
+    end();
+
+    begin(5);
+    push(asciiBytes('<< /Type /XObject /Subtype /Image /Width ' + slug.width + ' /Height ' + slug.height
+      + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + slug.jpeg.length + ' >>\nstream\n'));
+    push(slug.jpeg);
+    push(asciiBytes('\nendstream\n'));
+    end();
+
+    var content = contentStream(L, item, slug, art);
+    begin(6);
+    push(asciiBytes('<< /Length ' + content.length + ' >>\nstream\n'));
+    push(asciiBytes(content));
+    push(asciiBytes('\nendstream\n'));
+    end();
+
+    var when = opts.date instanceof Date ? opts.date : new Date();
+    var title = item.code + ' ' + item.name + ' · 成品 ' + L.w + '×' + L.h + ' mm · 出血 ' + L.b + ' mm';
+    begin(7);
+    push(asciiBytes('<< /Title ' + pdfTextString(title) + ' /Author ' + pdfTextString((opts.brand || '蜂鸟创意') + ' · ' + (opts.systemName || '印前工坊') + '（演示数据）')
+      + ' /Subject ' + pdfTextString(item.material + ' · ' + item.craft)
+      + ' /Creator ' + pdfTextString('SAIG29 印前工坊 ' + VERSION)
+      + ' /Producer ' + pdfTextString('PrintEngine PDF writer ' + VERSION)
+      + ' /CreationDate ' + pdfTextString(pdfDate(when)) + ' >>\n'));
+    end();
+
+    var xref = offset;
+    var xs = 'xref\n0 8\n0000000000 65535 f \n';
+    for (var i = 1; i <= 7; i++) xs += ('0000000000' + offs[i]).slice(-10) + ' 00000 n \n';
+    xs += 'trailer\n<< /Size 8 /Root 1 0 R /Info 7 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    push(asciiBytes(xs));
+
+    var out = new Uint8Array(offset), pos = 0;
+    for (var k = 0; k < parts.length; k++) { out.set(parts[k], pos); pos += parts[k].length; }
+    return out;
+  }
+
+  /* ---------- ZIP（store，无压缩；UTF-8 文件名） ---------- */
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(u8) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function utf8Bytes(s) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(s);
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      else out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return new Uint8Array(out);
+  }
+  function makeZip(files, when) {
+    var d = when instanceof Date ? when : new Date();
+    var dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xffff;
+    var dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xffff;
+    var parts = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var name = utf8Bytes(f.name), data = f.data, crc = crc32(data), size = data.length;
+      var lh = new Uint8Array(30 + name.length), dv = new DataView(lh.buffer);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+      dv.setUint16(8, 0, true); dv.setUint16(10, dosTime, true); dv.setUint16(12, dosDate, true);
+      dv.setUint32(14, crc, true); dv.setUint32(18, size, true); dv.setUint32(22, size, true);
+      dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+      lh.set(name, 30);
+      parts.push(lh); parts.push(data);
+
+      var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, size, true); cv.setUint32(24, size, true);
+      cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+      cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+      ch.set(name, 46);
+      central.push(ch);
+      offset += lh.length + size;
+    });
+    var cdStart = offset, cdSize = 0;
+    central.forEach(function (c) { parts.push(c); cdSize += c.length; });
+    var end = new Uint8Array(22), ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, cdStart, true);
+    parts.push(end);
+    var total = 0; parts.forEach(function (p) { total += p.length; });
+    var out = new Uint8Array(total), pos = 0;
+    parts.forEach(function (p) { out.set(p, pos); pos += p.length; });
+    return out;
+  }
+
+  return {
+    VERSION: VERSION, MM2PT: MM2PT, SLUG_MM: SLUG_MM, MARK_GAP_MM: MARK_GAP_MM, MARK_LEN_MM: MARK_LEN_MM,
+    TIERS: TIERS, TIER_ORDER: TIER_ORDER, META: META, DEFAULT_ITEMS: DEFAULT_ITEMS,
+    num: num, cloneItems: cloneItems, pageLayout: pageLayout, setTiers: setTiers, dpiFor: dpiFor, tierOf: tierOf,
+    artPixels: artPixels, effectiveDpi: effectiveDpi, draftDpi: draftDpi,
+    cleanName: cleanName, fileName: fileName, marks: marks,
+    preflight: preflight, applyFix: applyFix, summary: summary,
+    buildPdf: buildPdf, contentStream: contentStream, marksMm: marks,
+    crc32: crc32, makeZip: makeZip
+  };
+});
+
+</script>
+<script>
+/* 蜂鸟印前工坊 · 页面交互与设计稿绘制（无依赖，浏览器内运行） */
+(function () {
+  'use strict';
+  var E = window.PrintEngine;
+
+  var F_CN = '"Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", sans-serif';
+  var F_BLACK = '"Arial Black", "Arial", "Helvetica Neue", sans-serif';
+  var F_SANS = 'Arial, "Helvetica Neue", Arial, sans-serif';
+  var F_MONO = 'Consolas, "Courier New", monospace';
+  var PAL = { ink: '#17262B', ink2: '#2C4A4F', cream: '#F4EFE2', cream2: '#EAE2CE', red: '#C0442C', gold: '#E7B24C', gold2: '#F3C969', green: '#1F7A4D' };
+
+  var TABS = [
+    { id: 'table', no: '01', label: '尺寸表' },
+    { id: 'check', no: '02', label: '预检报告' },
+    { id: 'export', no: '03', label: '印刷文件' },
+    { id: 'spec', no: '04', label: '版式口径' },
+    { id: 'help', no: '05', label: '使用说明' },
+    { id: 'diy', no: '06', label: 'DIY 设置' }
+  ];
+  var GROUP_KEYS = ['name', 'size', 'spec', 'dpi'];
+
+  var state = {
+    items: E.cloneItems(),
+    drafts: E.cloneItems().map(function () { return { kind: 'template', name: '内置矢量模板' }; }),
+    tab: 'table',
+    previewIdx: 0,
+    generated: {},
+    busy: false,
+    toast: '',
+    audit: null,
+    auditAt: null,
+    pickIdx: null,
+    diy: null,
+    log: [],
+    importErrors: [],
+    adminUnlocked: false,
+    history: [],
+    stats: { visits: 0, streak: 0, totalActions: 0, lastDay: '', discoveryIdx: 0 },
+    mapOpen: false
+  };
+  var DISCOVERIES = [
+    '按 ? 打开功能地图：1–6 切页，G 一键出整包，D 一键演示，Ctrl+Z 撤销。',
+    '顶部「一键体检修复」会把重复编号、越界出血、缺材质、低清稿一次修好。',
+    '点任一设计稿缩略图可换成本地图片；系统按出血尺寸算等效 dpi，低了会被拦下。',
+    '「06 DIY 设置」改单位名与主色：10 套设计稿、PDF 元数据、界面一起变，刷新还在。',
+    '企业自己的尺寸表先下载样表再导入；任何一行有错，原表不动，错误会指到第几行哪个字段。',
+    '「一键生成并下载整包」会自动跳过预检未过的物料，并在提示里说明跳过了几个。'
+  ];
+  var toastTimer = null;
+  var STORE_KEY = 'saig29.printkit.diy.v1';
+  var DEFAULT_DIY = {
+    company: '蜂鸟创意',
+    systemName: '印前工坊',
+    logoText: 'HUMMINGBIRD',
+    primaryColor: '#C0442C',
+    eventTitle: '春日品牌发布会',
+    eventSub: '2026 · 武汉 · 品牌焕新季',
+    eventYear: '2026',
+    eventDate: '03.18',
+    eventTime: '14:00 — 17:30',
+    venue: '武汉 · 黎黄陂路 招商中心',
+    city: '武汉',
+    venueShort: '黎黄陂路 招商中心',
+    eventTag: '品牌焕新季',
+    tiers: { offset: 300, photo: 120, wide: 50 },
+    adminName: '印前管理员',
+    pin: '2918'
+  };
+  function cloneDiy() {
+    var d = JSON.parse(JSON.stringify(DEFAULT_DIY));
+    return d;
+  }
+  function sanitizeHex(v, dflt) {
+    v = String(v == null ? '' : v).trim();
+    return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : dflt;
+  }
+  function sanitizeDiy(src) {
+    var d = cloneDiy();
+    if (!src || typeof src !== 'object') return d;
+    ['company','systemName','logoText','eventTitle','eventSub','eventYear','eventDate','eventTime','venue','city','venueShort','eventTag','adminName','pin'].forEach(function (k) {
+      if (typeof src[k] === 'string') d[k] = src[k].trim().slice(0, k === 'pin' ? 24 : 60);
+    });
+    if (!d.company) d.company = d.company || DEFAULT_DIY.company;
+    if (!d.systemName) d.systemName = DEFAULT_DIY.systemName;
+    if (!d.adminName) d.adminName = DEFAULT_DIY.adminName;
+    d.primaryColor = sanitizeHex(src.primaryColor, DEFAULT_DIY.primaryColor);
+    if (src.tiers && typeof src.tiers === 'object') {
+      d.tiers.offset = Math.max(72, Math.min(1200, Math.round(Number(src.tiers.offset) || DEFAULT_DIY.tiers.offset)));
+      d.tiers.photo = Math.max(36, Math.min(600, Math.round(Number(src.tiers.photo) || DEFAULT_DIY.tiers.photo)));
+      d.tiers.wide = Math.max(15, Math.min(300, Math.round(Number(src.tiers.wide) || DEFAULT_DIY.tiers.wide)));
+    }
+    return d;
+  }
+  function applyDiyTheme() {
+    var d = state.diy;
+    PAL.red = sanitizeHex(d.primaryColor, DEFAULT_DIY.primaryColor);
+    if (document.documentElement && document.documentElement.style) document.documentElement.style.setProperty('--red', PAL.red);
+    if (E.setTiers) E.setTiers(d.tiers);
+  }
+  function storageGet() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function savePersist() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        diy: state.diy,
+        items: state.items,
+        log: state.log.slice(-100),
+        stats: state.stats
+      }));
+    } catch (e) { /* 存储满或被禁用时继续离线运行 */ }
+  }
+  function loadPersist() {
+    var saved = storageGet();
+    if (!saved || typeof saved !== 'object') return false;
+    if (saved.diy) state.diy = sanitizeDiy(saved.diy);
+    if (Array.isArray(saved.items) && saved.items.length) state.items = E.cloneItems(saved.items);
+    if (Array.isArray(saved.log)) state.log = saved.log.slice(-100);
+    if (saved.stats && typeof saved.stats === 'object') {
+      state.stats.visits = Number(saved.stats.visits) || 0;
+      state.stats.streak = Number(saved.stats.streak) || 0;
+      state.stats.totalActions = Number(saved.stats.totalActions) || 0;
+      state.stats.lastDay = String(saved.stats.lastDay || '');
+      state.stats.discoveryIdx = Number(saved.stats.discoveryIdx) || 0;
+    }
+    return true;
+  }
+  function addLog(action, detail) {
+    state.log.push({ at: new Date().toISOString(), who: state.diy.adminName || '本机用户', action: action, detail: detail || '' });
+    if (state.log.length > 100) state.log = state.log.slice(-100);
+    state.stats.totalActions = (Number(state.stats.totalActions) || 0) + 1;
+  }
+  function dayStr(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function touchVisit() {
+    var d = state.stats, now = new Date(), today = dayStr(now);
+    d.visits = (Number(d.visits) || 0) + 1;
+    d.discoveryIdx = (Number(d.discoveryIdx) || 0) % DISCOVERIES.length;
+    if (d.lastDay !== today) {
+      var y = new Date(now.getTime() - 86400000);
+      d.streak = (d.lastDay === dayStr(y)) ? ((Number(d.streak) || 0) + 1) : 1;
+      d.lastDay = today;
+    }
+    savePersist();
+  }
+  function snapshot(label) {
+    if (!state.diy) return;
+    state.history.push({ label: label || '修改', items: E.cloneItems(state.items), diy: JSON.parse(JSON.stringify(state.diy)),
+      drafts: state.drafts.slice(), previewIdx: state.previewIdx });
+    if (state.history.length > 20) state.history.shift();
+  }
+  function undoLast() {
+    if (!state.history.length) { setToast('没有可撤销的操作'); render(); return; }
+    var h = state.history.pop();
+    state.items = E.cloneItems(h.items); state.diy = sanitizeDiy(h.diy); state.drafts = h.drafts.slice(); state.previewIdx = h.previewIdx || 0;
+    state.generated = {}; applyDiyTheme(); refreshAudit();
+    addLog('撤销', h.label); savePersist();
+    setToast('已撤销：' + h.label + '（可继续 Ctrl+Z）'); render();
+  }
+  function goTab(id) {
+    if (!id) return;
+    state.tab = id; state.mapOpen = false; render();
+  }
+  function autoFixAll() {
+    snapshot('一键体检修复');
+    var changed = [], guard = 0;
+    state.generated = {};
+    do {
+      refreshAudit();
+      var issues = state.audit.issues.slice();
+      if (!issues.length) break;
+      var progress = false;
+      issues.forEach(function (x) {
+        var it = state.items[x.idx]; if (!it) return;
+        if (E.applyFix(state.items, state.drafts, x.idx, x.rule)) {
+          changed.push((x.title || x.rule) + ' @ ' + (it.code || ('#' + (x.idx + 1)))); progress = true;
+        }
+      });
+      guard++;
+    } while (progress && guard < 8);
+    refreshAudit();
+    if (changed.length) {
+      addLog('一键体检并修复', changed.length + ' 项：' + changed.slice(0, 4).join('；') + (changed.length > 4 ? ' 等' : ''));
+      savePersist();
+      setToast('一键修复 ' + changed.length + ' 项，当前预检 ' + state.audit.passed + ' / ' + state.audit.total + ' 通过');
+    } else {
+      state.history.pop();
+      setToast('没有可自动修复的问题；剩余 ' + state.audit.issueCount + ' 处需手工处理');
+    }
+    render();
+  }
+
+  /* ---------------- utils ---------------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function fmtBytes(n) { if (n < 1024) return n + ' B'; if (n < 1048576) return (n / 1024).toFixed(1) + ' KB'; return (n / 1048576).toFixed(2) + ' MB'; }
+  function fmtNum(n) { return String(Math.round(Number(n) * 100) / 100); }
+  function hhmm(d) { return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function b64FromBytes(u8) {
+    var parts = [], CH = 0x8000;
+    for (var i = 0; i < u8.length; i += CH) parts.push(String.fromCharCode.apply(null, u8.subarray(i, i + CH)));
+    return btoa(parts.join(''));
+  }
+  function bytesFromDataUrl(dataUrl) {
+    var b = atob(dataUrl.split(',')[1]);
+    var u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  }
+  function downloadBlob(name, blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} URL.revokeObjectURL(url); }, 500);
+  }
+  function setToast(msg) {
+    state.toast = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { state.toast = ''; render(); }, 3400);
+  }
+  function refreshAudit() {
+    state.audit = E.preflight(state.items, state.drafts);
+    state.auditAt = new Date();
+  }
+
+  /* ---------------- 绘图基础 ---------------- */
+  function tx(ctx, s, x, y, size, o) {
+    o = o || {};
+    ctx.save();
+    ctx.font = (o.weight || 700) + ' ' + size + 'px ' + (o.font || F_CN);
+    ctx.fillStyle = o.color || PAL.ink;
+    ctx.textAlign = o.align || 'left';
+    ctx.textBaseline = o.baseline || 'alphabetic';
+    if (o.spacing != null) ctx.letterSpacing = o.spacing + 'px';
+    if (o.alpha != null) ctx.globalAlpha = o.alpha;
+    if (o.rotate) { ctx.translate(x, y); ctx.rotate(o.rotate); ctx.fillText(s, 0, 0); }
+    else ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+  function tw(ctx, s, size, o) {
+    o = o || {};
+    ctx.save();
+    ctx.font = (o.weight || 700) + ' ' + size + 'px ' + (o.font || F_CN);
+    if (o.spacing != null) ctx.letterSpacing = o.spacing + 'px';
+    var w = ctx.measureText(s).width;
+    ctx.restore();
+    return w;
+  }
+  function fit(ctx, s, maxW, size, o) {
+    var w = tw(ctx, s, size, o);
+    return w > maxW && w > 0 ? size * maxW / w : size;
+  }
+  function rect(ctx, x, y, w, h, color, alpha) {
+    ctx.save(); if (alpha != null) ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fillRect(x, y, w, h); ctx.restore();
+  }
+  function circle(ctx, cx, cy, r, color, alpha) {
+    ctx.save(); if (alpha != null) ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function arrow(ctx, x, y, w, h, color) {
+    ctx.save(); ctx.fillStyle = color; ctx.beginPath();
+    var sh = h * 0.36, head = h * 0.58;
+    ctx.moveTo(x, y - sh / 2); ctx.lineTo(x + w - head, y - sh / 2); ctx.lineTo(x + w - head, y - h / 2);
+    ctx.lineTo(x + w, y); ctx.lineTo(x + w - head, y + h / 2); ctx.lineTo(x + w - head, y + sh / 2);
+    ctx.lineTo(x, y + sh / 2); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  function D() { return state.diy || DEFAULT_DIY; }
+
+  /* ---------------- 10 套示例设计稿 ---------------- */
+  function design1(ctx, it, BW, BH, b) {
+    var x0 = b + 8, x1 = BW - b - 8;
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    rect(ctx, 0, 0, 7, BH, PAL.ink);
+    tx(ctx, D().company + ' × ' + D().eventTitle, x0, 22, 5.0, { weight: 700, color: PAL.ink });
+    tx(ctx, 'SPRING BRAND LAUNCH · ' + D().eventYear, x1, 22, 3.2, { font: F_SANS, weight: 700, color: PAL.ink2, align: 'right', spacing: 0.4 });
+    rect(ctx, x0, 28, x1 - x0, 0.6, PAL.ink);
+    circle(ctx, BW - 56, 84, 40, PAL.red);
+    var s = fit(ctx, 'SPRING', x1 - x0, 50, { font: F_BLACK, weight: 900 });
+    tx(ctx, 'SPRING', x0, 118, s, { font: F_BLACK, weight: 900, color: PAL.ink });
+    tx(ctx, 'LAUNCH', x0 + 4, 140, 22, { font: F_BLACK, weight: 900, color: PAL.gold });
+    tx(ctx, D().eventTitle, x0, 172, 17, { weight: 700, color: PAL.ink });
+    tx(ctx, D().eventSub, x0, 184, 5.4, { weight: 400, color: PAL.ink2 });
+    rect(ctx, x0, 192, x1 - x0, 0.5, PAL.ink);
+    rect(ctx, 0, 206, BW, BH - 206, PAL.ink);
+    tx(ctx, D().eventDate, x0, 254, 30, { font: F_BLACK, weight: 900, color: PAL.gold });
+    tx(ctx, D().eventTime, x0, 268, 5.8, { font: F_SANS, weight: 700, color: PAL.cream });
+    tx(ctx, D().venue, x0, 279, 4.8, { weight: 400, color: PAL.cream });
+    tx(ctx, D().eventYear, x1, 248, 13, { font: F_BLACK, weight: 900, color: PAL.cream, align: 'right' });
+    tx(ctx, D().eventTag, x1, 264, 5.6, { weight: 400, color: PAL.gold2, align: 'right' });
+  }
+  function design2(ctx, it, BW, BH, b) {
+    var x0 = b + 10, x1 = BW - b - 10;
+    rect(ctx, 0, 0, BW, BH, PAL.ink);
+    for (var gx = 30; gx < BW; gx += 28) rect(ctx, gx, 0, 0.25, BH, PAL.cream, 0.06);
+    circle(ctx, 232, 100, 62, PAL.red);
+    circle(ctx, 232, 100, 26, PAL.ink);
+    var s = fit(ctx, 'SPRING', x1 - x0, 66, { font: F_BLACK, weight: 900 });
+    tx(ctx, 'SPRING', x0, 150, s, { font: F_BLACK, weight: 900, color: PAL.cream });
+    tx(ctx, D().eventYear, x0, 248, 88, { font: F_BLACK, weight: 900, color: PAL.gold });
+    rect(ctx, x0, 264, 110, 1.8, PAL.gold);
+    tx(ctx, D().eventTitle, x0, 302, 25, { weight: 700, color: PAL.cream });
+    tx(ctx, 'SPRING BRAND LAUNCH · ' + D().eventDate + ' · WUHAN', x0, 322, 6.4, { font: F_SANS, weight: 700, color: PAL.gold, spacing: 0.6 });
+    circle(ctx, x0 + 30, 368, 26, PAL.gold);
+    tx(ctx, D().eventDate, x0 + 30, 372, 10, { font: F_BLACK, weight: 900, color: PAL.ink, align: 'center' });
+    tx(ctx, D().eventTime + ' · ' + D().venueShort, x0 + 68, 372, 6.4, { weight: 400, color: PAL.cream });
+    tx(ctx, D().company + ' · ' + D().eventYear + ' ' + D().eventTag, x0, 404, 5.2, { weight: 400, color: PAL.cream, alpha: 0.75 });
+  }
+  function design3(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    var pw = 380 / 3;
+    var xb = b + pw, xc = b + 2 * pw;
+    rect(ctx, 0, 0, xb, BH, PAL.ink);
+    circle(ctx, xb - 34, 46, 26, PAL.red);
+    tx(ctx, D().eventDate, xb - 34, 50, 8, { font: F_BLACK, weight: 900, color: PAL.cream, align: 'center' });
+    var s1 = fit(ctx, 'SPRING', xb - 20, 21, { font: F_BLACK, weight: 900 });
+    tx(ctx, 'SPRING', 12, 104, s1, { font: F_BLACK, weight: 900, color: PAL.cream });
+    tx(ctx, D().eventYear, 12, 140, 30, { font: F_BLACK, weight: 900, color: PAL.gold });
+    tx(ctx, D().eventTitle, 12, 160, 7.2, { weight: 700, color: PAL.cream });
+    tx(ctx, 'BRAND LAUNCH · WUHAN', 12, 170, 3.6, { font: F_SANS, weight: 700, color: PAL.gold2, spacing: 0.3 });
+    tx(ctx, D().company, 12, 196, 4.2, { weight: 400, color: PAL.cream, alpha: 0.8 });
+    tx(ctx, '议程', xb + 12, 42, 17, { weight: 700, color: PAL.ink });
+    tx(ctx, 'AGENDA', xb + 12, 51, 4.6, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 0.5 });
+    rect(ctx, xb + 12, 58, pw - 24, 0.5, PAL.ink);
+    var rows = [['14:00', '签到入场', '领取伴手礼与胸牌'], ['14:30', '品牌焕新发布', '主舞台 · 新品亮相'], ['15:30', '体验与交流', '产品体验区 · 自由洽谈'], ['16:30', '抽奖与合影', '主舞台 · 全体嘉宾']];
+    rows.forEach(function (r, i) {
+      var y = 84 + i * 31;
+      tx(ctx, r[0], xb + 12, y, 6.4, { font: F_BLACK, weight: 900, color: PAL.red });
+      tx(ctx, r[1], xb + 48, y, 7.6, { weight: 700, color: PAL.ink });
+      tx(ctx, r[2], xb + 48, y + 9, 4.0, { weight: 400, color: PAL.ink2 });
+      if (i < 3) rect(ctx, xb + 12, y + 16, pw - 24, 0.3, PAL.ink, 0.18);
+    });
+    tx(ctx, '信息', xc + 12, 42, 17, { weight: 700, color: PAL.ink });
+    tx(ctx, 'INFO', xc + 12, 51, 4.6, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 0.5 });
+    rect(ctx, xc + 12, 58, pw - 24, 0.5, PAL.ink);
+    tx(ctx, D().eventYear + '.' + D().eventDate, xc + 12, 92, 15, { font: F_BLACK, weight: 900, color: PAL.ink });
+    tx(ctx, D().eventTime, xc + 12, 106, 7, { font: F_SANS, weight: 700, color: PAL.red });
+    tx(ctx, D().venue, xc + 12, 130, 6.2, { weight: 700, color: PAL.ink });
+    tx(ctx, D().eventTitle + ' · ' + D().eventTag, xc + 12, 142, 4.4, { weight: 400, color: PAL.ink2 });
+    rect(ctx, xc + 12, 158, 40, 1.2, PAL.red);
+    tx(ctx, '报名请洽 ' + D().company, xc + 12, 180, 4.6, { weight: 400, color: PAL.ink2 });
+  }
+  function design4(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    rect(ctx, 0, 0, 101, BH, PAL.ink);
+    var s = fit(ctx, 'WELCOME', 78, 20, { font: F_BLACK, weight: 900 });
+    tx(ctx, 'WELCOME', 12, 48, s, { font: F_BLACK, weight: 900, color: PAL.cream });
+    tx(ctx, D().eventYear + ' SPRING LAUNCH', 13, 58, 3.8, { font: F_SANS, weight: 700, color: PAL.gold, spacing: 0.3 });
+    rect(ctx, 13, 64, 40, 1.0, PAL.red);
+    tx(ctx, D().eventTitle, 13, 78, 4.6, { weight: 400, color: PAL.cream, alpha: 0.8 });
+    tx(ctx, '嘉宾', 112, 46, 21, { weight: 700, color: PAL.ink });
+    tx(ctx, 'GUEST', 114, 58, 4.6, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 0.6 });
+    rect(ctx, 114, 68, 74, 0.5, PAL.ink);
+    tx(ctx, '姓名', 114, 82, 4.4, { weight: 400, color: PAL.ink2 });
+    rect(ctx, 130, 82, 58, 0.4, PAL.ink2, 0.6);
+    tx(ctx, D().eventDate + ' · ' + D().city, 114, 96, 3.8, { weight: 400, color: PAL.ink2 });
+    rect(ctx, BW - 16, 8, 8, 8, PAL.red);
+  }
+  function design5(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    circle(ctx, 640, 240, 190, PAL.red);
+    circle(ctx, 640, 240, 78, PAL.cream);
+    tx(ctx, D().eventYear, 640, 258, 54, { font: F_BLACK, weight: 900, color: PAL.red, align: 'center' });
+    tx(ctx, 'SPRING', 40, 620, fit(ctx, 'SPRING', 720, 200, { font: F_BLACK, weight: 900 }), { font: F_BLACK, weight: 900, color: PAL.ink });
+    tx(ctx, 'LAUNCH', 46, 760, fit(ctx, 'LAUNCH', 560, 120, { font: F_BLACK, weight: 900 }), { font: F_BLACK, weight: 900, color: PAL.red });
+    tx(ctx, D().eventTitle, 40, 920, fit(ctx, D().eventTitle, 720, 110), { weight: 700, color: PAL.ink });
+    tx(ctx, D().eventDate + '  ' + D().eventTime + ' · ' + D().venueShort, 44, 992, 34, { weight: 700, color: PAL.ink2 });
+    rect(ctx, 44, 1020, 300, 8, PAL.red);
+    rect(ctx, 0, 1230, BW, BH - 1230, PAL.ink);
+    tx(ctx, '品牌焕新季', 44, 1400, 90, { weight: 700, color: PAL.cream });
+    tx(ctx, 'SPRING LAUNCH ' + D().eventYear, 44, 1480, 42, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 1 });
+    tx(ctx, '新品发布 · 体验交流 · 嘉宾抽奖', 48, 1580, 38, { weight: 400, color: PAL.cream, alpha: 0.85 });
+    tx(ctx, '扫码报名 · 请洽' + D().company, 48, 1660, 36, { weight: 400, color: PAL.gold2 });
+    rect(ctx, 48, 1700, 700, 4, PAL.red);
+    tx(ctx, 'WUHAN · ' + D().eventYear + '.' + D().eventDate, 48, 1780, 36, { font: F_SANS, weight: 700, color: PAL.cream, alpha: 0.7 });
+  }
+  function design6(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.ink);
+    circle(ctx, 2180, 620, 560, PAL.red);
+    tx(ctx, D().company + ' × ' + D().eventTitle, 140, 120, 56, { weight: 700, color: PAL.gold2 });
+    tx(ctx, 'SPRING', 140, 760, fit(ctx, 'SPRING', 2000, 560, { font: F_BLACK, weight: 900 }), { font: F_BLACK, weight: 900, color: PAL.cream });
+    tx(ctx, D().eventYear, 140, 1120, 300, { font: F_BLACK, weight: 900, color: PAL.gold });
+    tx(ctx, D().eventTitle, 1290, 1120, 240, { weight: 700, color: PAL.cream });
+    rect(ctx, 140, 1180, 1100, 12, PAL.gold);
+    tx(ctx, D().eventDate + ' · ' + D().city + ' ' + D().venueShort + ' · ' + D().eventTag, 140, 1320, 84, { weight: 400, color: PAL.cream, alpha: 0.85 });
+  }
+  function design7(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.red);
+    rect(ctx, 0, 0, BW, 20, PAL.ink);
+    rect(ctx, 0, BH - 20, BW, 20, PAL.ink);
+    tx(ctx, D().company + ' · ' + D().eventYear + ' ' + D().eventTag, 140, 130, 88, { weight: 700, color: PAL.gold2 });
+    tx(ctx, D().eventYear + ' ' + D().eventTitle, 130, 470, fit(ctx, D().eventYear + ' ' + D().eventTitle, 3300, 360), { weight: 700, color: PAL.cream });
+    tx(ctx, D().eventDate, 3980, 430, 250, { font: F_BLACK, weight: 900, color: PAL.gold });
+    tx(ctx, D().eventTime + ' · ' + D().city + ' ' + D().venueShort, 3980, 560, 84, { weight: 400, color: PAL.cream });
+    rect(ctx, 3980, 596, 760, 10, PAL.gold);
+  }
+  function design8(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    rect(ctx, 0, 0, 20, BH, PAL.red);
+    rect(ctx, BW - 20, 0, 20, BH, PAL.ink);
+    tx(ctx, '议程', 80, 230, 150, { weight: 700, color: PAL.ink });
+    tx(ctx, 'AGENDA', 84, 292, 54, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 4 });
+    tx(ctx, D().eventDate, BW - 80, 220, 96, { font: F_BLACK, weight: 900, color: PAL.red, align: 'right' });
+    tx(ctx, D().eventTime, BW - 80, 290, 44, { weight: 700, color: PAL.ink2, align: 'right' });
+    rect(ctx, 80, 320, BW - 160, 2.4, PAL.ink);
+    var rows = [['14:00', '签到入场', '领取伴手礼与胸牌'], ['14:30', '品牌焕新发布', '主舞台 · 新品亮相'], ['15:30', '体验与交流', '产品体验区 · 自由洽谈'], ['16:30', '抽奖与合影', '主舞台 · 全体嘉宾']];
+    rows.forEach(function (r, i) {
+      var y = 396 + i * 98;
+      tx(ctx, r[0], 84, y, 62, { font: F_BLACK, weight: 900, color: PAL.gold });
+      tx(ctx, r[1], 360, y, 58, { weight: 700, color: PAL.ink });
+      tx(ctx, r[2], 800, y, 36, { weight: 400, color: PAL.ink2 });
+      if (i < 3) rect(ctx, 84, y + 30, BW - 168, 1.2, PAL.ink, 0.22);
+    });
+  }
+  function design9(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.ink);
+    circle(ctx, 500, 150, 110, PAL.red);
+    tx(ctx, 'DIRECTION', 50, 140, 26, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 6 });
+    arrow(ctx, 56, 420, 460, 200, PAL.gold2);
+    tx(ctx, '主舞台', 46, 760, 150, { weight: 700, color: PAL.cream });
+    tx(ctx, 'MAIN STAGE', 52, 850, 54, { font: F_BLACK, weight: 900, color: PAL.gold, spacing: 6 });
+    rect(ctx, 52, 900, 480, 3, PAL.cream, 0.35);
+    tx(ctx, '由此前行 30 米', 50, 990, 58, { weight: 700, color: PAL.cream });
+    rect(ctx, 0, 1300, BW, BH - 1300, PAL.red);
+    tx(ctx, D().eventYear + ' ' + D().eventTitle, 50, 1380, 46, { weight: 700, color: PAL.cream });
+    tx(ctx, D().eventDate + ' ' + D().eventTime + ' · ' + D().city, 50, 1450, 36, { weight: 400, color: PAL.cream, alpha: 0.9 });
+    tx(ctx, D().company, 50, 1540, 30, { weight: 400, color: PAL.cream, alpha: 0.75 });
+  }
+  function design10(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    ctx.save(); ctx.strokeStyle = PAL.ink; ctx.lineWidth = 8; ctx.strokeRect(44, 44, BW - 88, BH - 88); ctx.restore();
+    tx(ctx, D().company + ' · ' + D().eventYear + ' ' + D().eventTag, 100, 130, 54, { weight: 700, color: PAL.ink2 });
+    tx(ctx, '欢迎签到', 96, 420, 240, { weight: 700, color: PAL.ink });
+    tx(ctx, 'WELCOME', 100, 540, 130, { font: F_BLACK, weight: 900, color: PAL.gold });
+    tx(ctx, D().eventYear + ' ' + D().eventTitle, 100, 660, 76, { weight: 700, color: PAL.ink });
+    tx(ctx, D().eventDate + ' ' + D().eventTime + ' · ' + D().city + ' ' + D().venueShort, 100, 760, 62, { weight: 400, color: PAL.ink2 });
+    rect(ctx, 100, 810, 520, 8, PAL.red);
+    circle(ctx, 1860, 600, 360, PAL.red);
+    tx(ctx, '签', 1860, 690, 360, { weight: 700, color: PAL.cream, align: 'center' });
+  }
+  function designGen(ctx, it, BW, BH, b) {
+    rect(ctx, 0, 0, BW, BH, PAL.cream);
+    rect(ctx, 0, 0, BW, 16, PAL.ink);
+    tx(ctx, it.code || 'SAIG29', 20, 70, 30, { font: F_BLACK, weight: 900, color: PAL.ink });
+    tx(ctx, it.name || '', 20, 120, fit(ctx, it.name || '', BW - 40, 40), { weight: 700, color: PAL.ink });
+    tx(ctx, (it.w || '') + ' × ' + (it.h || '') + ' mm', 20, 170, 24, { weight: 400, color: PAL.ink2 });
+    rect(ctx, 0, BH - 24, BW, 24, PAL.red);
+  }
+  var DESIGNS = { 1: design1, 2: design2, 3: design3, 4: design4, 5: design5, 6: design6, 7: design7, 8: design8, 9: design9, 10: design10 };
+  function designIndex(it) {
+    var m = /(\d+)\s*$/.exec(String(it.code || ''));
+    return m ? Number(m[1]) : 0;
+  }
+  function paintDesign(ctx, it, BW, BH, b) {
+    var fn = DESIGNS[designIndex(it)] || designGen;
+    fn(ctx, it, BW, BH, b);
+  }
+  function makeDesignCanvas(item, ppm) {
+    var L = E.pageLayout(item);
+    var c = document.createElement('canvas');
+    c.width = Math.max(8, Math.round(L.bleedW * ppm));
+    c.height = Math.max(8, Math.round(L.bleedH * ppm));
+    var ctx = c.getContext('2d');
+    ctx.scale(ppm, ppm);
+    paintDesign(ctx, item, L.bleedW, L.bleedH, L.b);
+    return c;
+  }
+
+  /* ---------------- 标注条（300 dpi 位图） ---------------- */
+  var SLUG_H_MM = 8.0, SLUG_PAD_MM = 2.6;
+  function slugLines(item, st) {
+    var L = E.pageLayout(item);
+    var dpiTxt = st.kind === 'vector' ? ('图 ' + st.reqDpi + ' dpi（矢量模板）') : ('图 ' + Math.round(st.effDpi) + ' dpi ' + (st.pass ? '✓' : '✗') + ' / 要求 ≥' + st.reqDpi);
+    return [
+      item.code + ' · ' + item.name + '　｜　成品 ' + item.w + ' × ' + item.h + ' mm　｜　出血 ' + item.bleed + ' mm　｜　' + dpiTxt,
+      '材质 ' + item.material + ' · ' + item.craft + ' · 印量 ' + item.qty + '　｜　页面 ' + fmtNum(L.pageW) + ' × ' + fmtNum(L.pageH) + ' mm（含 10 mm 标注区）　｜　演示数据'
+    ];
+  }
+  function slugCanvas(item, st) {
+    var L = E.pageLayout(item);
+    var lines = slugLines(item, st);
+    var dpm = 300 / 25.4; // px per mm
+    var availMm = L.pageW - 2 * (L.S + L.b + 6) - 1;
+    var probe = document.createElement('canvas').getContext('2d');
+    function plan(scale) {
+      var s1 = 2.9 * scale, s2 = 2.45 * scale;
+      var f1 = '700 ' + (s1 * dpm) + 'px ' + F_CN, f2 = '400 ' + (s2 * dpm) + 'px ' + F_CN;
+      probe.font = f1; var w1 = probe.measureText(lines[0]).width;
+      probe.font = f2; var w2 = probe.measureText(lines[1]).width;
+      return { s1: s1, s2: s2, f1: f1, f2: f2, wpx: Math.max(w1, w2) + 2 * SLUG_PAD_MM * dpm };
+    }
+    var p = plan(1);
+    var maxPx = availMm * dpm;
+    var scale = 1;
+    if (p.wpx > maxPx) { scale = maxPx / p.wpx; p = plan(scale); }
+    var W = Math.ceil(p.wpx), H = Math.round(SLUG_H_MM * dpm);
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    x.fillStyle = '#17343A'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#E7B24C'; x.fillRect(0, 0, 3, H);
+    x.textBaseline = 'alphabetic';
+    x.font = p.f1; x.fillStyle = '#F7F1E2'; x.fillText(lines[0], SLUG_PAD_MM * dpm, H * 0.43);
+    x.font = p.f2; x.fillStyle = '#CBD8D2'; x.fillText(lines[1], SLUG_PAD_MM * dpm, H * 0.84);
+    var wmm = W / dpm, hmm = H / dpm;
+    var xmm = L.S + L.b + 6;
+    var ymm = Math.max(0.6, (L.S - hmm) / 2);
+    return { canvas: c, width: W, height: H, xmm: xmm, ymm: ymm, wmm: wmm, hmm: hmm };
+  }
+
+  /* ---------------- 生成 PDF ---------------- */
+  function loadImageEl(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('设计稿图片读不出')); };
+      img.src = dataUrl;
+    });
+  }
+  async function artFor(idx) {
+    var it = state.items[idx], L = E.pageLayout(it), d = state.drafts[idx];
+    var st = E.draftDpi(it, d);
+    if (!d || !st.pass) throw new Error('预检未通过，不能生成');
+    if (d.kind === 'image') {
+      if (!d.img) d.img = await loadImageEl(d.dataUrl);
+      var c = document.createElement('canvas');
+      c.width = d.pxW; c.height = d.pxH;
+      var x = c.getContext('2d');
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(d.img, 0, 0, c.width, c.height);
+      return { jpeg: bytesFromDataUrl(c.toDataURL('image/jpeg', 0.93)), width: c.width, height: c.height };
+    }
+    var ppm = st.reqDpi / 25.4;
+    var dc = makeDesignCanvas(it, ppm);
+    return { jpeg: bytesFromDataUrl(dc.toDataURL('image/jpeg', 0.93)), width: dc.width, height: dc.height };
+  }
+  async function generateOne(idx) {
+    var it = state.items[idx], L = E.pageLayout(it), d = state.drafts[idx];
+    var st = E.draftDpi(it, d);
+    if (!d || !st.pass) return { idx: idx, ok: false, error: '预检未通过：' + (st.text || '缺设计稿') };
+    var row = state.audit && state.audit.rows && state.audit.rows[idx];
+    if (!row || !row.ok) {
+      var iss = (state.audit.issues || []).filter(function (x) { return x.idx === idx; })[0];
+      return { idx: idx, ok: false, error: '预检未通过：' + (iss ? iss.title : '该物料未通过预检') };
+    }
+    try {
+      var art = await artFor(idx);
+      var sc = slugCanvas(it, st);
+      var slug = {
+        jpeg: bytesFromDataUrl(sc.canvas.toDataURL('image/jpeg', 0.94)),
+        width: sc.width, height: sc.height, xmm: sc.xmm, ymm: sc.ymm, wmm: sc.wmm, hmm: sc.hmm
+      };
+      var pdf = E.buildPdf({ item: it, layout: L, art: art, slug: slug, date: new Date(), brand: state.diy.company, systemName: state.diy.systemName });
+      state.generated[idx] = { bytes: pdf, name: E.fileName(it), size: pdf.length, at: Date.now() };
+      return { idx: idx, ok: true, name: E.fileName(it), size: pdf.length, width: art.width, height: art.height };
+    } catch (e) {
+      return { idx: idx, ok: false, error: String(e && e.message || e) };
+    }
+  }
+  async function generateAll(opts) {
+    opts = opts || {};
+    var out = { ok: true, items: [], failed: [] };
+    for (var i = 0; i < state.items.length; i++) {
+      var r = await generateOne(i);
+      if (r.ok) out.items.push(r); else out.failed.push(r);
+    }
+    out.count = out.items.length;
+    out.skipped = out.failed.length;
+    out.totalBytes = out.items.reduce(function (s, x) { return s + x.size; }, 0);
+    if (opts.download && out.items.length) zipDownload();
+    return out;
+  }
+
+  /* ---------------- 数据导出 ---------------- */
+  function manifest() {
+    return state.items.map(function (it, i) {
+      var L = E.pageLayout(it), st = E.draftDpi(it, state.drafts[i]);
+      var g = state.generated[i];
+      var px = st.kind === 'image' ? { w: state.drafts[i].pxW, h: state.drafts[i].pxH } : E.artPixels(it, E.dpiFor(it));
+      return {
+        idx: i + 1, code: it.code, name: it.name, fileName: E.fileName(it),
+        trimW: it.w, trimH: it.h, bleed: it.bleed, material: it.material, craft: it.craft, qty: it.qty, folds: it.folds,
+        tier: it.tier, reqDpi: st.reqDpi, draftKind: st.kind, effDpi: st.effDpi,
+        pageW: L.pageW, pageH: L.pageH, bleedW: L.bleedW, bleedH: L.bleedH,
+        pxW: px.w, pxH: px.h, markCount: E.marks(it).length,
+        generated: !!g, size: g ? g.size : 0
+      };
+    });
+  }
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function csvText() {
+    var head = ['序号', '物料编号', '物料名称', '成品宽(mm)', '成品高(mm)', '出血(mm)', '材质', '工艺', '印量', '分辨率档', '要求dpi', '页面宽(mm)', '页面高(mm)', '文件名'];
+    var lines = [head.join(',')];
+    manifest().forEach(function (m) {
+      lines.push([m.idx, m.code, m.name, m.trimW, m.trimH, m.bleed, m.material, m.craft, m.qty, m.tier, m.reqDpi, fmtNum(m.pageW), fmtNum(m.pageH), m.fileName].map(csvCell).join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+  function zipBytes() {
+    var files = [];
+    Object.keys(state.generated).map(Number).sort(function (a, b) { return a - b; }).forEach(function (i) {
+      var g = state.generated[i];
+      files.push({ name: g.name, data: g.bytes });
+    });
+    if (!files.length) return null;
+    return E.makeZip(files, new Date());
+  }
+  function zipDownload() {
+    var z = zipBytes();
+    if (!z) { setToast('还没有可下载的 PDF'); render(); return; }
+    downloadBlob('SAIG29_印刷文件包.zip', new Blob([z], { type: 'application/zip' }));
+  }
+
+  /* ---------------- CSV 导入 / 样表 / 使用记录 ---------------- */
+  var CSV_COLS = [
+    { key: 'code', label: '物料编号', aliases: ['物料编号','编号','物料编码','code'] },
+    { key: 'name', label: '物料名称', aliases: ['物料名称','名称','name'] },
+    { key: 'w', label: '成品宽(mm)', aliases: ['成品宽(mm)','成品宽','宽(mm)','宽','w'] },
+    { key: 'h', label: '成品高(mm)', aliases: ['成品高(mm)','成品高','高(mm)','高','h'] },
+    { key: 'bleed', label: '出血(mm)', aliases: ['出血(mm)','出血','bleed'] },
+    { key: 'tier', label: '分辨率档', aliases: ['分辨率档','分辨率档位','档位','分辨率','档位dpi','tier'] },
+    { key: 'material', label: '材质', aliases: ['材质','材料','material'] },
+    { key: 'craft', label: '工艺', aliases: ['工艺','印刷工艺','craft'] },
+    { key: 'qty', label: '印量', aliases: ['印量','数量','qty','quantity'] }
+  ];
+  function normHead(s) {
+    return String(s == null ? '' : s).replace(/^\ufeff/, '').replace(/\s+/g, '').toLowerCase()
+      .replace(/（/g, '(').replace(/）/g, ')');
+  }
+  function sampleCsvText() {
+    var rows = [
+      ['DEMO-01', '企业宣传单页', 210, 297, 3, '精印', '157g 铜版纸', '双面四色印刷', 500],
+      ['DEMO-02', '门店海报', 420, 594, 3, '精印', '200g 铜版纸', '四色印刷 · 单面哑膜', 200],
+      ['DEMO-03', '门店易拉宝', 800, 2000, 3, '写真', '高清写真布', '写真喷绘 · 配铝合金架', 2]
+    ];
+    return CSV_COLS.map(function (c) { return c.label; }).join(',') + '\r\n'
+      + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+  function parseCsv(raw) {
+    var s = String(raw == null ? '' : raw).replace(/^\ufeff/, '');
+    var rows = [], row = [], cell = '', inQ = false;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (inQ) {
+        if (c === '"') { if (s.charAt(i + 1) === '"') { cell += '"'; i++; } else inQ = false; }
+        else cell += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\r' || c === '\n') {
+        if (c === '\r' && s.charAt(i + 1) === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += c;
+    }
+    if (inQ) return { error: 'CSV 有未闭合的双引号' };
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    rows = rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+    return { rows: rows };
+  }
+  function tierFromText(txt) {
+    var t = String(txt == null ? '' : txt).trim();
+    if (/^(offset|精印|胶印|胶印\/数码精印|数码精印)$/i.test(t)) return 'offset';
+    if (/^(photo|写真|展板|写真\/展板)$/i.test(t)) return 'photo';
+    if (/^(wide|喷绘|大幅喷绘)$/i.test(t)) return 'wide';
+    if (/^\d+$/.test(t)) {
+      for (var i = 0; i < E.TIER_ORDER.length; i++) { var k = E.TIER_ORDER[i]; if (Number(t) === Number(E.TIERS[k].dpi)) return k; }
+    }
+    return null;
+  }
+  function validateImport(rows) {
+    if (!rows || !rows.length) return { items: [], errors: ['CSV 为空，至少要有表头和 1 行数据。'] };
+    var heads = rows[0].map(normHead), cols = {}, missing = [];
+    CSV_COLS.forEach(function (c) {
+      var at = -1;
+      for (var i = 0; i < heads.length; i++) if (c.aliases.some(function (a) { return normHead(a) === heads[i]; })) { at = i; break; }
+      cols[c.key] = at;
+      if (at < 0) missing.push(c.label);
+    });
+    if (missing.length) return { items: [], errors: ['表头缺少列：' + missing.join('、') + '。可点「下载导入样表 CSV」按样表列名修改。'] };
+    if (rows.length < 2) return { items: [], errors: ['只有表头，没有数据行。'] };
+    var items = [], errors = [], seen = {};
+    for (var r = 1; r < rows.length; r++) {
+      var line = r + 1, cells = rows[r];
+      var get = function (key) { var at = cols[key]; return at >= 0 && cells[at] != null ? String(cells[at]).trim() : ''; };
+      var errs = [];
+      var code = get('code'), nm = get('name'), material = get('material'), craft = get('craft');
+      if (!code) errs.push('物料编号为空');
+      else if (code.length > 24) errs.push('物料编号超过 24 字');
+      else if (seen[code]) errs.push('物料编号重复：' + code);
+      if (!nm) errs.push('物料名称为空');
+      else if (nm.length > 40) errs.push('物料名称超过 40 字');
+      var w = Number(get('w')), h = Number(get('h')), b = Number(get('bleed'));
+      if (!isFinite(w) || !isFinite(h) || get('w') === '' || get('h') === '') errs.push('成品宽/高不是数字');
+      else if (w < 20 || h < 20 || w > 6000 || h > 6000) errs.push('成品宽/高须在 20–6000 mm');
+      if (get('bleed') === '' || !isFinite(b)) errs.push('出血不是数字');
+      else if (b < 3 || b > 10) errs.push('出血须在 3–10 mm');
+      var tier = tierFromText(get('tier'));
+      if (!tier) errs.push('分辨率档只接受 精印 / 写真 / 喷绘（或 offset / photo / wide）');
+      if (!material) errs.push('材质为空');
+      if (!craft) errs.push('工艺为空');
+      var qtyTxt = get('qty'), qty = qtyTxt === '' ? 1 : Number(qtyTxt);
+      if (!isFinite(qty) || Math.floor(qty) !== qty || qty < 1 || qty > 1000000) errs.push('印量须为 1–1000000 的整数');
+      if (errs.length) { errors.push('第 ' + line + ' 行「' + (code || nm || '未命名') + '」：' + errs.join('；')); continue; }
+      seen[code] = 1;
+      items.push({ code: code, name: nm, tier: tier, w: w, h: h, bleed: b, material: material, craft: craft, qty: qty,
+        folds: /三折/.test(nm) ? [1 / 3, 2 / 3] : [] });
+    }
+    if (errors.length) return { items: [], errors: errors.slice(0, 20).concat(errors.length > 20 ? ['另有 ' + (errors.length - 20) + ' 处错误未列出'] : []) };
+    if (items.length > 50) return { items: [], errors: ['一次最多导入 50 件物料；当前 ' + items.length + ' 行。'] };
+    return { items: items, errors: [] };
+  }
+  function importCsvText(raw, fileName) {
+    var parsed = parseCsv(raw);
+    if (parsed.error) {
+      state.importErrors = [parsed.error]; setToast('导入失败：' + parsed.error); render(); return false;
+    }
+    var res = validateImport(parsed.rows);
+    if (res.errors.length) {
+      state.importErrors = res.errors.slice(0, 8);
+      setToast('导入失败：' + res.errors.length + ' 处问题，原尺寸表未改动');
+      render(); return false;
+    }
+    snapshot('导入尺寸表');
+    var oldCount = state.items.length;
+    state.items = E.cloneItems(res.items);
+    state.importErrors = [];
+    state.previewIdx = 0;
+    resetDrafts();
+    addLog('导入尺寸表', (fileName || 'CSV') + '：' + state.items.length + ' 件（原 ' + oldCount + ' 件）');
+    savePersist();
+    setToast('已导入 ' + state.items.length + ' 件物料，尺寸表、预检与导出已全部换成新数据');
+    render();
+    return true;
+  }
+  function logCsvText() {
+    var head = ['时间(UTC)', '操作人', '动作', '详情'];
+    var lines = [head.join(',')];
+    state.log.forEach(function (x) {
+      lines.push([x.at || '', x.who || '', x.action || '', x.detail || ''].map(csvCell).join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  /* ---------------- 草稿操作 ---------------- */
+  function resetDrafts() {
+    state.drafts = state.items.map(function () { return { kind: 'template', name: '内置矢量模板' }; });
+    state.generated = {};
+    refreshAudit();
+  }
+  async function makeLowDpiDraft() {
+    var c = document.createElement('canvas'); c.width = 900; c.height = 1272;
+    var x = c.getContext('2d');
+    x.fillStyle = '#F1E7D2'; x.fillRect(0, 0, 900, 1272);
+    x.fillStyle = '#17262B'; x.font = '900 150px "Arial Black", Arial, sans-serif';
+    x.fillText('LOW', 40, 300); x.fillText('DPI', 40, 460);
+    x.fillStyle = '#C0442C'; x.font = '700 64px "Microsoft YaHei", sans-serif'; x.fillText('示例低清稿', 46, 580);
+    x.font = '500 40px "Microsoft YaHei", sans-serif'; x.fillStyle = '#2C4A4F';
+    x.fillText('900 × 1272 px', 46, 660);
+    x.fillText('用于演示：压缩后只有 75 dpi', 46, 724);
+    x.fillText('低于 300 dpi 会被预检拦下', 46, 788);
+    x.font = '700 34px "Microsoft YaHei", sans-serif'; x.fillStyle = '#8a7b5a';
+    x.fillText('演示数据 · 自拟示例', 46, 1180);
+    var dataUrl = c.toDataURL('image/jpeg', 0.72);
+    var img = await loadImageEl(dataUrl);
+    return { kind: 'image', name: '示例低清稿 900×1272.jpg', pxW: 900, pxH: 1272, dataUrl: dataUrl, img: img };
+  }
+  async function setLowDpi(idx) {
+    state.drafts[idx] = await makeLowDpiDraft();
+    state.generated = {};
+    refreshAudit();
+    render();
+    return true;
+  }
+
+  /* ---------------- 视图：尺寸表 ---------------- */
+  function kpi(label, value, note) {
+    return '<div class="kpi"><div class="kl">' + label + '</div><div class="kv">' + value + '</div><div class="kd">' + note + '</div></div>';
+  }
+  function rowIssueCount(A, i) { var n = 0; A.issues.forEach(function (x) { if (x.idx === i) n++; }); return n; }
+  function viewTable(A) {
+    var S = E.summary(state.items);
+    var kpis = '<div class="kpis">'
+      + kpi('物料', S.count + '<span class="u">件</span>', '编号 ' + esc(state.items[0] ? state.items[0].code : '—') + (state.items.length > 1 ? ' … ' + esc(state.items[state.items.length-1].code) : ''))
+      + kpi('成品面积合计', (Math.round(S.area * 100) / 100) + '<span class="u">㎡</span>', state.items.length + ' 件成品尺寸之和（不含出血）')
+      + kpi('统一出血', '3<span class="u">mm</span>', '四边各 3 mm；页面再留 10 mm 标注区')
+      + kpi('分辨率档', '300 / 120 / 50', '精印 / 写真 / 喷绘，按档位要求')
+      + '</div>';
+    var rows = '';
+    state.items.forEach(function (it, i) {
+      var L = E.pageLayout(it), row = A.rows[i];
+      var tierSel = '<select class="in sel" data-field="tier" data-idx="' + i + '">' + E.TIER_ORDER.map(function (k) {
+        var t = E.TIERS[k];
+        return '<option value="' + k + '"' + (it.tier === k ? ' selected' : '') + '>' + t.abbr + ' ' + t.dpi + '</option>';
+      }).join('') + '</select>';
+      var n = rowIssueCount(A, i);
+      rows += '<tr data-row="' + i + '">'
+        + '<td class="no">' + pad2(i + 1) + '</td>'
+        + '<td><button class="thumb" data-action="pick-image" data-idx="' + i + '" title="点这里换成本地设计稿（按出血尺寸判等效 dpi）"><canvas data-thumb="' + i + '" width="160" height="100"></canvas></button></td>'
+        + '<td><input class="in mono" data-field="code" data-idx="' + i + '" value="' + esc(it.code) + '"></td>'
+        + '<td><input class="in wide" data-field="name" data-idx="' + i + '" value="' + esc(it.name) + '"></td>'
+        + '<td><input class="in num" data-field="w" data-idx="' + i + '" value="' + esc(it.w) + '"></td>'
+        + '<td class="x">×</td>'
+        + '<td><input class="in num" data-field="h" data-idx="' + i + '" value="' + esc(it.h) + '"></td>'
+        + '<td><input class="in num sm" data-field="bleed" data-idx="' + i + '" value="' + esc(it.bleed) + '"></td>'
+        + '<td>' + tierSel + '</td>'
+        + '<td><input class="in wide2" data-field="material" data-idx="' + i + '" value="' + esc(it.material) + '"></td>'
+        + '<td><input class="in wide2" data-field="craft" data-idx="' + i + '" value="' + esc(it.craft) + '"></td>'
+        + '<td class="mono pagedim">' + fmtNum(L.pageW) + '×' + fmtNum(L.pageH) + '</td>'
+        + '<td class="fn">' + esc(E.fileName(it)) + '</td>'
+        + '<td>' + (row.ok ? '<span class="pill ok">✓ 通过</span>' : '<span class="pill bad">! ' + n + ' 处</span>') + '</td>'
+        + '</tr>';
+    });
+    return kpis
+      + '<section class="card">'
+      + '<div class="card-head"><div><h2>印刷尺寸表 <span class="cnt">' + state.items.length + ' 件</span></h2>'
+      + '<div class="hint">改编号 / 名称 / 成品宽高 / 出血 / 材质 / 工艺 都会立刻重算页面、文件名与预检；点设计稿缩略图可换成本地图片。</div></div>'
+      + '<div class="btns"><button class="btn tiny" data-action="reset-items">恢复示例数据</button></div></div>'
+      + '<div class="table-wrap"><table class="tbl size-tbl"><colgroup>'
+      + '<col style="width:26px"><col style="width:70px"><col style="width:104px"><col style="width:148px"><col style="width:54px"><col style="width:10px"><col style="width:54px"><col style="width:40px"><col style="width:80px"><col style="width:124px"><col style="width:148px"><col style="width:64px"><col style="width:186px"><col style="width:52px">'
+      + '</colgroup><thead><tr>'
+      + '<th>#</th><th>示例设计稿</th><th>物料编号</th><th>物料名称</th><th>成品宽</th><th></th><th>成品高</th><th>出血</th><th>档位 dpi</th><th>材质</th><th>工艺</th><th>页面 mm</th><th>文件名（编号_名称.pdf）</th><th>预检</th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + '<div class="tfoot">页面 W = 成品 W + 2×出血　·　页面 H = 成品 H + 2×出血　·　再加 4 边各 10 mm 标注区（含裁切线）　·　文件名 = 物料编号_物料名称.pdf　·　预览与导出见 03 印刷文件</div>'
+      + '</section>';
+  }
+
+  /* ---------------- 视图：预检报告 ---------------- */
+  function groupLetter(key) { return 'ABCD'[GROUP_KEYS.indexOf(key)] || '?'; }
+  function groupDesc(key) {
+    if (key === 'name') return '编号非空、不重复；文件名 = 编号_名称.pdf';
+    if (key === 'size') return '成品宽高 > 0；出血 3–10 mm';
+    if (key === 'spec') return '材质、工艺都已填，能写进标注条';
+    return '矢量模板按档位重绘；图片按出血尺寸算等效 dpi';
+  }
+  function uniqIssues(A) { var seen = {}, out = []; A.issues.forEach(function (x) { if (!seen[x.rule]) { seen[x.rule] = 1; out.push(x.rule); } }); return out; }
+  function viewCheck(A) {
+    var ok = A.passed === A.total;
+    var badItems = A.rows.filter(function (r) { return !r.ok; }).length;
+    var hero = '<div class="hero ' + (ok ? 'ok' : 'bad') + '">'
+      + '<div class="seal">' + (ok ? '✓' : '!') + '</div>'
+      + '<div class="ht"><div class="hero-title">' + (ok ? '预检通过 · ' + A.total + ' / ' + A.total + ' 件' : '预检发现 ' + A.issueCount + ' 处问题 · 涉及 ' + badItems + ' 件')
+      + '</div><div class="hero-sub">' + (A.total * 4) + ' 项逐件核对：编号与命名 / 尺寸与出血 / 材质与工艺 / 设计稿分辨率　·　' + (ok ? '触发规则：无，可以生成 PDF' : '触发规则：' + uniqIssues(A).join('、'))
+      + '　·　' + (state.auditAt ? hhmm(state.auditAt) : '') + '</div></div>'
+      + '<div class="hbtns"><button class="btn tiny" data-action="demo-lowdpi">演示：上传低清稿</button><button class="btn tiny" data-action="restore-drafts">恢复示例稿</button><button class="btn tiny solid" data-action="generate-pack">一键生成并下载整包</button></div>'
+      + '</div>';
+    var gcards = '<div class="gcards">' + A.groups.map(function (g, i) {
+      var done = g.passed === g.total;
+      return '<div class="gcard ' + (done ? 'ok' : 'bad') + '"><div class="glett">' + 'ABCD'[i] + '</div><div class="gbody"><div class="ghead"><span>' + g.label + '</span><span class="gmark">' + (done ? '✓' : '!') + '</span></div>'
+        + '<div class="gnum">' + g.passed + '<i>/' + g.total + '</i></div><div class="gdesc">' + groupDesc(g.key) + '</div></div></div>';
+    }).join('') + '</div>';
+    var issuesHtml = '';
+    if (A.issues.length) {
+      issuesHtml = '<section class="issues">' + A.issues.map(function (it) {
+        return '<div class="issue"><div class="ig-letter">' + groupLetter(it.group) + '</div>'
+          + '<div class="ibody"><div class="iline"><b>' + esc(it.title) + '</b><code>' + it.rule + '</code><span class="iwhere">' + esc(state.items[it.idx].code) + ' · ' + esc(state.items[it.idx].name) + '</span></div>'
+          + '<div class="idetail">' + esc(it.detail) + '</div>'
+          + (it.fix ? '<div class="iev">改法：' + esc(it.fix) + '</div>' : '')
+          + '</div><div class="iact"><button class="btn tiny solid" data-action="fix-issue" data-idx="' + it.idx + '" data-rule="' + it.rule + '">用矢量模板重出</button></div></div>';
+      }).join('') + '</section>';
+    }
+    var rowsHtml = '';
+    A.rows.forEach(function (r, i) {
+      var it = state.items[i], st = r.dpi;
+      var ck = function (v) { return v ? '<span class="ck ok">✓</span>' : '<span class="ck bad">✗</span>'; };
+      var dpiCell = st.kind === 'vector' ? ('矢量模板 → ' + st.reqDpi + ' dpi ✓')
+        : (st.kind === 'image' ? (Math.round(st.effDpi) + ' dpi ' + (st.pass ? '✓' : '✗') + ' <i>要求 ' + st.reqDpi + '</i>') : '—');
+      rowsHtml += '<tr class="' + (r.ok ? '' : 'rowbad') + '"><td class="no">' + pad2(i + 1) + '</td>'
+        + '<td><b>' + esc(it.name) + '</b><div class="sub">' + esc(it.code) + '</div></td>'
+        + '<td>' + ck(r.checks.name) + ' <span class="fn">' + esc(E.fileName(it)) + '</span></td>'
+        + '<td>' + ck(r.checks.size) + ' ' + fmtNum(it.w) + '×' + fmtNum(it.h) + ' + 出血 ' + fmtNum(it.bleed) + ' → ' + fmtNum(r.layout.pageW) + '×' + fmtNum(r.layout.pageH) + ' mm</td>'
+        + '<td>' + ck(r.checks.spec) + ' ' + esc(it.material) + ' · ' + esc(it.craft) + '</td>'
+        + '<td>' + ck(r.checks.dpi) + ' ' + dpiCell + '</td>'
+        + '<td>' + (r.ok ? '<span class="pill ok">通过</span>' : '<span class="pill bad">待处理</span>') + '</td></tr>';
+    });
+    var card = '<section class="card"><div class="card-head"><div><h2>逐件核对 <span class="cnt">' + A.passed + ' / ' + A.total + ' 通过</span></h2>'
+      + '<div class="hint">每件 4 组检查：编号命名 / 尺寸出血 / 材质工艺 / 分辨率；一项不过，整件记「待处理」。</div></div></div>'
+      + '<div class="table-wrap"><table class="tbl chk-tbl"><colgroup><col style="width:26px"><col style="width:150px"><col style="width:212px"><col style="width:270px"><col style="width:280px"><col style="width:190px"><col style="width:60px"></colgroup>'
+      + '<thead><tr><th>#</th><th>物料</th><th>编号与命名</th><th>尺寸与出血</th><th>材质与工艺</th><th>设计稿分辨率</th><th>判定</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div></section>';
+    return hero + gcards + issuesHtml + card;
+  }
+
+  /* ---------------- 视图：印刷文件 ---------------- */
+  function viewExport(A) {
+    var genCount = Object.keys(state.generated).length;
+    var totalSize = 0; Object.keys(state.generated).forEach(function (k) { totalSize += state.generated[k].size; });
+    if (state.previewIdx == null || state.previewIdx < 0 || state.previewIdx >= state.items.length) state.previewIdx = 0;
+    var pi = state.previewIdx, pv = state.items[pi], pL = E.pageLayout(pv);
+    var opts = state.items.map(function (it, i) { return '<option value="' + i + '"' + (i === pi ? ' selected' : '') + '>' + esc(it.code + ' ' + it.name) + '</option>'; }).join('');
+    var pvcard = '<section class="card pvcard"><div class="card-head"><div><h2>版面预览 <span class="cnt">' + esc(pv.code) + ' · ' + esc(pv.name) + '</span></h2>'
+      + '<div class="hint">红虚线 = 成品线（示意，不进 PDF）；蓝虚线 = 出血边；白底 = 页面 + 10 mm 标注区；黑线 = 矢量裁切线</div></div>'
+      + '<div class="btns"><select class="in sel" data-preview>' + opts + '</select></div></div>'
+      + '<div class="pvwrap"><canvas id="pvcanvas" width="1040" height="620"></canvas></div>'
+      + '<div class="pvlegend"><span><i class="lg lg-trim"></i>TrimBox 成品 ' + fmtNum(pv.w) + '×' + fmtNum(pv.h) + ' mm</span>'
+      + '<span><i class="lg lg-bleed"></i>BleedBox 出血 ' + fmtNum(pL.bleedW) + '×' + fmtNum(pL.bleedH) + ' mm</span>'
+      + '<span><i class="lg lg-slug"></i>MediaBox 页面 ' + fmtNum(pL.pageW) + '×' + fmtNum(pL.pageH) + ' mm</span>'
+      + '<span><i class="lg lg-mark"></i>裁切线 ' + E.marks(pv).filter(function (m) { return m.kind === 'crop'; }).length + ' 条' + (pv.folds && pv.folds.length ? ' · 折线 ' + (E.marks(pv).length - 8) + ' 条' : '') + '</span></div>'
+      + '</section>';
+    var rows = '';
+    state.items.forEach(function (it, i) {
+      var g = state.generated[i], r = A.rows[i], st = r.dpi;
+      var meta = '页面 ' + fmtNum(r.layout.pageW) + '×' + fmtNum(r.layout.pageH) + ' mm · ' + (st.kind === 'vector' ? st.reqDpi + ' dpi 矢量' : Math.round(st.effDpi) + ' dpi 图片');
+      var act = g ? '<button class="btn tiny" data-action="download-one" data-idx="' + i + '">下载</button>'
+        : (r.ok ? '<button class="btn tiny solid" data-action="generate-one" data-idx="' + i + '">生成</button>' : '<span class="pill bad">预检未过</span>');
+      rows += '<div class="frow' + (g ? ' done' : '') + '"><span class="fno">' + pad2(i + 1) + '</span>'
+        + '<span class="fmid"><span class="fname">' + esc(E.fileName(it)) + '</span><span class="fmeta">' + meta + '</span></span>'
+        + '<span class="fsize">' + (g ? fmtBytes(g.size) : '—') + '</span><span class="fact">' + act + '</span></div>';
+    });
+    var flcard = '<section class="card flcard"><div class="card-head"><div><h2>印刷文件 <span class="cnt">' + genCount + ' / ' + state.items.length + ' 已生成</span></h2>'
+      + '<div class="hint">' + (genCount ? '合计 ' + fmtBytes(totalSize) + '；文件名 = 物料编号_物料名称.pdf，按编号排序。' : '点「全部生成」按当前尺寸表批量出 PDF；文件名 = 物料编号_物料名称.pdf。') + '</div></div></div>'
+      + '<div class="flacts"><button class="btn solid" data-action="generate-all">' + (genCount ? '全部重新生成' : '全部生成') + '</button>'
+      + '<button class="btn" data-action="download-zip"' + (genCount ? '' : ' disabled') + '>下载 ZIP（' + state.items.length + ' 个 PDF）</button></div>'
+      + '<div class="filelist">' + rows + '</div>'
+      + '<div class="flfoot">每个 PDF 一页：MediaBox / BleedBox / TrimBox / ArtBox 已写入；画面 = JPEG（DCTDecode）铺满出血框；材质标注条 = 300 dpi 位图，位于底部标注区，不进成品。</div></section>';
+    var kpi = '<div class="kpis">'
+      + '<div class="kpi"><div class="kl">已生成 PDF</div><div class="kv">' + genCount + '<span class="u">/ ' + state.items.length + ' 件</span></div><div class="kd">单件生成后可单独下载，或整包 ZIP</div></div>'
+      + '<div class="kpi"><div class="kl">合计大小</div><div class="kv">' + (genCount ? fmtBytes(totalSize) : '—') + '</div><div class="kd">全部在浏览器内存里生成，不上传</div></div>'
+      + '<div class="kpi"><div class="kl">单页结构</div><div class="kv">1<span class="u">页 / 件</span></div><div class="kd">MediaBox · BleedBox · TrimBox · ArtBox</div></div>'
+      + '<div class="kpi"><div class="kl">命名规则</div><div class="kv" style="font-size:18px">编号_名称.pdf</div><div class="kd">改编号，文件名即时跟着变</div></div>'
+      + '</div>';
+    return kpi + '<div class="exgrid">' + pvcard + flcard + '</div>';
+  }
+
+  /* ---------------- 视图：版式口径 ---------------- */
+  function viewSpec() {
+    var a4 = E.pageLayout(E.DEFAULT_ITEMS[0]);
+    var heights = E.TIERS, trows = E.TIER_ORDER.map(function (k) {
+      var t = E.TIERS[k];
+      return '<tr><td><b>' + t.abbr + '</b> · ' + t.label + '</td><td>' + t.dpi + ' dpi</td><td>' + t.note + '</td></tr>';
+    }).join('');
+    var c1 = '<section class="card spec-card"><h2>① 一张纸上有三个框</h2>'
+      + '<div class="diagwrap">'
+      + '<svg viewBox="0 0 470 300" class="diag" role="img" aria-label="页面三框示意">'
+      + '<rect x="8" y="14" width="290" height="270" fill="#FFFFFF" stroke="#B9AE97" stroke-dasharray="5 4"/>'
+      + '<rect x="40" y="46" width="226" height="204" fill="#F7EED8" stroke="#D9A63A"/>'
+      + '<rect x="55" y="61" width="196" height="174" fill="#FDF9EE" stroke="#C0442C" stroke-width="1.6" stroke-dasharray="7 4"/>'
+      + '<line x1="298" y1="24" x2="316" y2="44" stroke="#B9AE97"/><text x="319" y="49" font-size="15" fill="#6b6350">MediaBox 页面</text>'
+      + '<line x1="266" y1="62" x2="316" y2="104" stroke="#D9A63A"/><text x="319" y="109" font-size="15" fill="#9a7a24">BleedBox 出血</text>'
+      + '<line x1="251" y1="82" x2="316" y2="164" stroke="#C0442C"/><text x="319" y="169" font-size="15" fill="#C0442C">TrimBox / ArtBox 成品</text>'
+      + '</svg>'
+      + '<ul class="dlist">'
+      + '<li><b>MediaBox</b> 页面 = 成品 + 2×出血 + 2×10 mm　<code>' + fmtNum(a4.pageW) + '×' + fmtNum(a4.pageH) + '</code></li>'
+      + '<li><b>BleedBox</b> 出血框 = 成品 + 2×出血　<code>' + fmtNum(a4.bleedW) + '×' + fmtNum(a4.bleedH) + '</code></li>'
+      + '<li><b>TrimBox / ArtBox</b> 成品框　<code>' + fmtNum(a4.w) + '×' + fmtNum(a4.h) + '</code></li>'
+      + '<li>数值以 A4 宣传单页（210×297，出血 3）为例，单位 mm；PDF 里同时写入四个 Box（单位 pt）。</li>'
+      + '</ul></div></section>';
+    var c2 = '<section class="card spec-card"><h2>② 出血、裁切线、折线</h2><ul class="rules">'
+      + '<li><b>出血</b>：四边各 3 mm（默认，可改 3–10）。设计稿画面铺满「成品 + 出血」框，裁掉的是出血，不是白边。</li>'
+      + '<li><b>裁切线</b>：四角各 2 条，共 8 条；起点在出血边外 0.8 mm、长 4.6 mm，纯 K 黑 0.25 pt，全部是矢量路径。</li>'
+      + '<li><b>折线</b>：有折页的物料（三折页 2 条）在成品框 1/3、2/3 处各加 2 条端线，仅在标注区，不压画面。</li>'
+      + '<li><b>注释</b>：裁切对准 TrimBox；标注区 10 mm 是印前常见做法，装订/裁切后会被切掉。</li>'
+      + '</ul></section>';
+    var c3 = '<section class="card spec-card"><h2>③ 分辨率档位与判定</h2>'
+      + '<table class="tbl minitbl"><thead><tr><th>档位</th><th>要求</th><th>适用</th></tr></thead><tbody>' + trows + '</tbody></table>'
+      + '<ul class="rules"><li>等效 dpi = min(像素宽×25.4 ÷ 出血宽, 像素高×25.4 ÷ 出血高)，即图片铺满出血框后的最短板。</li>'
+      + '<li>内置模板按档位要求 dpi 重新栅格化（等效矢量，不放大低清图）；上传图片低于档位要求 → 预检 DPI_LOW 并且不能生成。</li>'
+      + '<li>容差 +0.5 dpi：例如 300 档、像素 2551 时，2551×25.4÷216 = 299.98 → 通过。</li></ul></section>';
+    var c4 = '<section class="card spec-card"><h2>④ 命名规则</h2><ul class="rules">'
+      + '<li><b>物料编号_物料名称.pdf</b>：如 <code>SAIG29-01_A4 宣传单页.pdf</code>。编号来自尺寸表，改编号文件名立即跟着变。</li>'
+      + '<li>文件名中剔除 <code>\\ / : * ? " &lt; &gt; |</code> 与换行；空白压成单空格；编号为空时用「未编号」。</li>'
+      + '<li>批量 ZIP 同名原样打包；同一编号出现两次会被预检 CODE_DUP 拦下，避免互相覆盖。</li></ul></section>';
+    var c5 = '<section class="card spec-card"><h2>⑤ PDF 文件结构</h2><ul class="rules">'
+      + '<li>PDF 1.4，单页；Catalog → Pages → Page；页面资源 2 张 JPEG：<code>/Im1</code> 设计稿、<code>/Im2</code> 材质标注条。</li>'
+      + '<li>第 4 对象 Im1 用 <code>cm … Do</code> 铺满 BleedBox；第 5 对象 Im2 放在底部标注区（x = 19 mm、y = 1 mm、高 8 mm、300 dpi）。</li>'
+      + '<li>材质标注条含：编号 / 名称 / 成品 / 出血 / 材质 / 工艺 / 印量 / 图 dpi / 页面尺寸 / 「演示数据」。</li>'
+      + '<li>Info 里另写 Title / Author / Subject（UTF-16BE），无字体依赖，任何 PDF 阅读器都能打开。</li></ul></section>';
+    var c6 = '<section class="card spec-card"><h2>⑥ 一张表的算法</h2><ul class="rules">'
+      + '<li>页面宽 = 成品宽 + 2×出血 + 2×10；页面高 = 成品高 + 2×出血 + 2×10（如 210×297、出血 3 → 236×323）。</li>'
+      + '<li>像素 = round(出血宽 ÷ 25.4 × dpi) × round(出血高 ÷ 25.4 × dpi)（如 216×303 @300 → 2551×3579）。</li>'
+      + '<li>预检 4 组：A 编号命名 · B 尺寸出血 · C 材质工艺 · D 分辨率；3 处可一键修：出血改回 3、低清稿切回矢量模板、缺项补默认值。</li></ul></section>';
+    return '<div class="specgrid">' + c1 + c2 + c3 + c4 + c5 + c6 + '</div>';
+  }
+
+  /* ---------------- 视图：使用说明 ---------------- */
+  function viewHelp() {
+    var h1 = '<div class="hcard"><div class="hno">01</div><h3>四步用 · 也可先按 ? 看地图</h3><ol>'
+      + '<li><b>改尺寸表</b>：在「01 尺寸表」改编号 / 名称 / 宽高 / 出血 / 材质 / 工艺；页面尺寸、文件名、预检都会立刻跟着变。</li>'
+      + '<li><b>看预检</b>：「02 预检报告」逐件列出 4 组检查；有红项点「一键体检修复」或「用矢量模板重出」。</li>'
+      + '<li><b>出 PDF</b>：顶部金色按钮或「03 印刷文件」点「全部生成」，10 个带出血、裁切线、材质标注的 PDF 按编号命名；可一个个下载，也可打包 ZIP。</li>'
+      + '<li><b>改品牌 / 换企业数据</b>：「06 DIY 设置」改单位名、主色、活动文案、dpi 门槛，或导入自己的 CSV；保存后刷新还在。</li>'
+      + '</ol></div>';
+    var h2 = '<div class="hcard"><div class="hno">02</div><h3>10 件示例物料 · 按 ? 看功能地图</h3><p>2026 春日品牌发布会（示例）：A4 单页、A3 海报、三折页、台卡、易拉宝、主舞台背景板、入口横幅、KT 展板、导视立牌、签到背景板。全部为自拟演示数据。</p>'
+      + '<p>成品尺寸从 200×100 到 5000×800 mm；三档分辨率：精印 300 / 写真 120 / 喷绘 50 dpi；默认出血 3 mm。</p>'
+      + '<p>键盘：1–6 切页 · G 一键出整包 · D 一键演示 · Ctrl+Z 撤销 · ? 功能地图（含五个别人没有的点）。</p></div>';
+    var h3 = '<div class="hcard"><div class="hno">03</div><h3>预检规则（9 条）</h3><ul class="rules">'
+      + '<li>编号为空 CODE_EMPTY / 编号重复 CODE_DUP / 编号或名称过长 CODE_LONG、NAME_LONG → 命名不成立或放不下；</li>'
+      + '<li>尺寸无效或超出 20–6000 SIZE_BAD / 出血不在 3–10 BLEED_BAD；</li>'
+      + '<li>材质或工艺为空 SPEC_EMPTY → 标注条缺字；</li>'
+      + '<li>缺设计稿 DRAFT_MISSING / 有效 dpi 低于档位 DPI_LOW → 不允许生成。</li></ul></div>';
+    var h4 = '<div class="hcard"><div class="hno">04</div><h3>现场怎么验</h3><ul class="rules">'
+      + '<li><b>尺寸出血 40 分</b>：打开任一 PDF 看 Box，或在「03 印刷文件」切换预览看 TrimBox / BleedBox / MediaBox 三个数。</li>'
+      + '<li><b>标注命名 25 分</b>：看文件名是否「物料编号_名称.pdf」，看底部标注条上的材质 / 工艺 / 编号 / 成品尺寸。</li>'
+      + '<li><b>分辨率 15 分</b>：看「02 预检报告」每件的 dpi 判定；点「演示：上传低清稿」会报 DPI_LOW。</li>'
+      + '<li><b>说明 20 分</b>：本页 + README 一页 + demo-script 5 分钟脚本。</li></ul></div>';
+    var h5 = '<div class="hcard"><div class="hno">05</div><h3>假设与限制</h3><ul class="rules">'
+      + '<li>网页纯本地运行，不上传、不联网；DIY 设置、尺寸表和操作记录只存在本机浏览器，刷新后保留；「06 DIY 设置 → 清空本机数据」可一键清除。</li>'
+      + '<li>10 套内置设计稿是同一活动主题的「模板」，改物料名称不会改画面；换稿请点缩略图上传本地图片（会按出血尺寸重算 dpi）。</li>'
+      + '<li>页面 = 成品 + 2×出血 + 2×10 mm 标注区；这是印前常见做法，裁切以 TrimBox 为准。</li>'
+      + '<li>上传图片会拉伸铺满出血框：不同比例请先在外部裁好再传；单张图片不做色彩管理（RGB）。</li></ul></div>';
+    var h6 = '<div class="hcard"><div class="hno">06</div><h3>数据与红线</h3><p>10 件物料、尺寸、材质、工艺、10 套设计稿、价格级别的数字全部自拟；不含任何真实客户资料或历史设计稿。</p>'
+      + '<p>页面顶部与页脚常驻「演示数据 · 自拟示例」；所有生成与下载都在浏览器内存里完成，不发请求、不落服务器。</p>'
+      + '<p>版本 v' + E.VERSION + ' · 单文件离线 HTML · 无外部依赖。</p></div>';
+    return '<div class="helpgrid">' + h1 + h2 + h3 + h4 + h5 + h6 + '</div>';
+  }
+
+  /* ---------------- 视图：DIY 设置 ---------------- */
+  function diyInput(label, key, val, hint, type) {
+    return '<label class="diy-field"><span class="dl">' + esc(label) + '</span>'
+      + '<input class="in' + (type === 'color' ? ' colorin' : '') + '" type="' + (type || 'text') + '" data-diy="' + key + '" maxlength="60" value="' + esc(val) + '">'
+      + (hint ? '<span class="dh">' + esc(hint) + '</span>' : '') + '</label>';
+  }
+  function viewDiy() {
+    var d = state.diy;
+    var tierFields = ['offset', 'photo', 'wide'].map(function (k) {
+      var t = E.TIERS[k];
+      return '<label class="diy-field"><span class="dl">' + t.abbr + '门槛（dpi）</span><input class="in" type="number" min="10" max="1200" step="1" data-diy-tier="' + k + '" value="' + t.dpi + '"><span class="dh">' + t.label + '（最小 ' + (k === 'offset' ? 72 : k === 'photo' ? 36 : 15) + '，最大 ' + (k === 'offset' ? 1200 : k === 'photo' ? 600 : 300) + '）</span></label>';
+    }).join('');
+    var admin;
+    if (!state.adminUnlocked) {
+      admin = '<div class="adminbox"><span class="pill bad">管理已锁定</span>'
+        + '<input class="in pinin" id="adminPinInput" type="password" maxlength="24" placeholder="输入管理员口令" autocomplete="off">'
+        + '<button class="btn solid" data-action="unlock-admin">解锁管理</button>'
+        + '<span class="dh">初始口令 <b>2918</b>；解锁后可修改口令、清空本机数据。</span></div>';
+    } else {
+      admin = '<div class="adminbox"><span class="pill ok">管理已解锁</span>'
+        + '<input class="in pinin" id="oldPinInput" type="password" maxlength="24" placeholder="当前口令" autocomplete="off">'
+        + '<input class="in pinin" id="newPinInput" type="password" maxlength="24" placeholder="新口令（4–24 位）" autocomplete="off">'
+        + '<button class="btn solid" data-action="change-pin">修改口令</button>'
+        + '<button class="btn" data-action="lock-admin">重新锁定</button>'
+        + '<button class="btn danger" data-action="clear-data">清空本机数据</button></div>';
+    }
+    var errors = '';
+    if (state.importErrors.length) {
+      errors = '<div class="importerr"><b>导入未生效，原尺寸表未改动（' + state.importErrors.length + ' 处）：</b><ul>'
+        + state.importErrors.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }
+    var logRows = state.log.slice(-20).reverse().map(function (x) {
+      var dt = String(x.at || '').replace('T', ' ').replace('Z', '').slice(0, 19);
+      return '<tr><td class="mono">' + esc(dt) + '</td><td>' + esc(x.who) + '</td><td>' + esc(x.action) + '</td><td>' + esc(x.detail) + '</td></tr>';
+    }).join('');
+    var logCard = state.log.length
+      ? '<div class="table-wrap logwrap"><table class="tbl minitbl logtbl"><thead><tr><th>时间 (UTC)</th><th>操作人</th><th>做了什么</th><th>详情</th></tr></thead><tbody>' + logRows + '</tbody></table></div>'
+      : '<div class="hint">还没有使用记录；生成、导入、改设置、导出后会记在这里（最多 100 条，只存本机）。</div>';
+    return '<div class="diyview">'
+      + '<section class="card diy-card"><div class="card-head"><div><h2>DIY 品牌与文案 <span class="cnt">不改代码 · 即时预览</span></h2>'
+      + '<div class="hint">改完点页面空白处或「应用并保存」；刷新后仍保留。PDF、缩略图、预览画布同步换品牌与主色。</div></div>'
+      + '<div class="btns"><button class="btn tiny solid" data-action="diy-save">应用并保存</button><button class="btn tiny" data-action="diy-reset">恢复默认设置</button></div></div>'
+      + '<div class="diygrid">'
+      + diyInput('单位 / 品牌名', 'company', d.company, '出现在顶栏、页脚、10 套设计稿与 PDF 作者')
+      + diyInput('系统名', 'systemName', d.systemName, '顶栏「品牌 · 系统名」与页脚')
+      + diyInput('Logo 文字', 'logoText', d.logoText, '顶栏副标题的英文/拼音字标')
+      + diyInput('主色', 'primaryColor', d.primaryColor, '按钮高亮、设计稿强调色；十六进制 #RRGGBB', 'color')
+      + diyInput('管理员称呼', 'adminName', d.adminName, '写进使用记录')
+      + diyInput('活动主题', 'eventTitle', d.eventTitle, '设计稿主标题与页头项目名')
+      + diyInput('活动副标题', 'eventSub', d.eventSub, '设计稿副标题')
+      + diyInput('年份', 'eventYear', d.eventYear, '如 2026')
+      + diyInput('日期', 'eventDate', d.eventDate, '如 03.18')
+      + diyInput('时间', 'eventTime', d.eventTime, '如 14:00 — 17:30')
+      + diyInput('地点（完整）', 'venue', d.venue, '如 武汉 · 黎黄陂路 招商中心')
+      + diyInput('城市', 'city', d.city, '短文案里的城市')
+      + diyInput('地点（短）', 'venueShort', d.venueShort, '用在日期与时间旁边')
+      + diyInput('品牌标签', 'eventTag', d.eventTag, '如 品牌焕新季')
+      + '</div></section>'
+      + '<section class="card diy-card"><div class="card-head"><div><h2>分辨率门槛与管理员</h2><div class="hint">三档门槛直接决定预检 DPI_LOW 判定与内置模板的输出 dpi；管理员口令用于改口令和清空本机数据。</div></div></div>'
+      + '<div class="diygrid tiergrid">' + tierFields + '</div>' + admin + '</section>'
+      + '<section class="card diy-card"><div class="card-head"><div><h2>换企业自己的数据 <span class="cnt">CSV</span></h2>'
+      + '<div class="hint">列：物料编号, 物料名称, 成品宽(mm), 成品高(mm), 出血(mm), 分辨率档(精印/写真/喷绘), 材质, 工艺, 印量。导入前整表校验，任何一行出错都不覆盖当前尺寸表；Excel 请先另存为 CSV。</div></div>'
+      + '<div class="btns"><button class="btn tiny" data-action="download-sample">下载导入样表 CSV</button><button class="btn tiny solid" data-action="pick-import">导入 CSV 并替换</button><button class="btn tiny" data-action="download-csv">导出当前尺寸表</button></div></div>'
+      + errors + '</section>'
+      + '<section class="card diy-card"><div class="card-head"><div><h2>一键跑完</h2><div class="hint">「一键演示」恢复示例并加载低清稿，直接跳到预检页定位问题；「一键生成并下载整包」生成全部通过预检的 PDF 并打包下载。</div></div>'
+      + '<div class="btns"><button class="btn tiny" data-action="one-click-demo">一键演示（低清稿预检）</button><button class="btn tiny solid" data-action="generate-pack">一键生成并下载整包</button></div></div></section>'
+      + '<section class="card diy-card"><div class="card-head"><div><h2>使用记录 <span class="cnt">' + state.log.length + ' 条</span></h2><div class="hint">谁、何时、做了什么；只存本机，最多 100 条，可导出 CSV。</div></div>'
+      + '<div class="btns"><button class="btn tiny" data-action="download-log"' + (state.log.length ? '' : ' disabled') + '>导出使用记录 CSV</button></div></div>'
+      + logCard + '</section>'
+      + '</div>';
+  }
+
+  /* ---------------- 今天的新发现 / 功能地图 ---------------- */
+  function discoveryBar() {
+    var d = state.stats, n = state.history.length;
+    var tip = DISCOVERIES[((Number(d.discoveryIdx) || 0) % DISCOVERIES.length + DISCOVERIES.length) % DISCOVERIES.length];
+    return '<div class="discoverbar">'
+      + '<span class="dnew">新</span><b>今天的新发现</b><span class="dtip">' + esc(tip) + '</span>'
+      + '<button class="linkbtn" data-action="next-discovery">下一条 →</button>'
+      + '<span class="sp"></span>'
+      + '<span class="streak">连续使用 <b>' + (Number(d.streak) || 1) + '</b> 天 · 累计 <b>' + (Number(d.totalActions) || 0) + '</b> 次操作</span>'
+      + '<button class="btn tiny" data-action="undo"' + (n ? '' : ' disabled') + '>↶ 撤销' + (n ? ' (' + n + ')' : '') + '</button>'
+      + '<button class="btn tiny" data-action="auto-fix">一键体检修复</button>'
+      + '<button class="btn tiny" data-action="open-map">? 功能地图</button>'
+      + '</div>';
+  }
+  function mapHtml() {
+    if (!state.mapOpen) return '';
+    var keys = [['1 – 6', '切换 6 个页面'], ['G', '一键生成并下载整包 ZIP'], ['D', '一键演示（低清稿预检）'], ['Ctrl + Z / U', '撤销上一步（最多 20 步）'], ['?', '打开 / 关闭本功能地图'], ['Esc', '关闭地图 / 收起弹层']];
+    var rows = keys.map(function (k) { return '<tr><td><kbd>' + esc(k[0]) + '</kbd></td><td>' + esc(k[1]) + '</td></tr>'; }).join('');
+    var hi = [
+      ['一键体检修复', '顶部发现条 → 点一次；自动修编号过长/重复、出血、尺寸、材质、缺稿与低清稿，当前 9 条预检规则全覆盖。'],
+      ['零弹窗一键出整包', '顶部金色按钮或 G；一键生成全部通过项并自动下载 ZIP，未通过项跳过并在提示里报数。'],
+      ['品牌穿透 DIY', '06 DIY 设置改单位名、Logo 文字、主色、活动文案；10 套设计稿、标注条、PDF 元数据、界面一起变，刷新保留。'],
+      ['无损撤销栈', 'Ctrl+Z 或发现条「撤销」；改尺寸表、导入 CSV、改 DIY、换稿都能连续撤回，最多 20 步。'],
+      ['今天的新发现 + 连续使用', '每次打开自动轮换 1 条小发现，可点「下一条」；顶栏记录连续使用天数与累计操作次数，按 ? 随时看全部快捷键。']
+    ].map(function (x, i) { return '<div class="mhi"><span class="mno">0' + (i + 1) + '</span><div><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div></div>'; }).join('');
+    return '<div class="modalback" data-action="close-map"><div class="fmap" role="dialog" aria-label="功能地图">'
+      + '<div class="maphead"><h2>功能地图 <span>按 ? 开合 · Esc 关闭</span></h2><button class="btn tiny" data-action="close-map">关闭</button></div>'
+      + '<div class="mapcols"><div><h3>快捷键</h3><table class="tbl minitbl keytbl"><tbody>' + rows + '</tbody></table></div>'
+      + '<div><h3>五个别人没有的点</h3>' + hi + '</div></div></div></div>';
+  }
+  function handleKey(ev) {
+    var t = ev.target || {}, tag = String(t.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable) return;
+    if (ev.key === '?') { state.mapOpen = !state.mapOpen; render(); ev.preventDefault(); return; }
+    if (ev.key === 'Escape') { if (state.mapOpen) { state.mapOpen = false; render(); } return; }
+    if (ev.ctrlKey && (ev.key === 'z' || ev.key === 'Z')) { ev.preventDefault(); undoLast(); return; }
+    if (ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    var k = String(ev.key || '').toLowerCase();
+    if (k >= '1' && k <= '6') { goTab(TABS[Number(k) - 1].id); ev.preventDefault(); return; }
+    if (k === 'g') { doGeneratePack(true); ev.preventDefault(); return; }
+    if (k === 'd') { oneClickDemo(); ev.preventDefault(); return; }
+    if (k === 'u') { undoLast(); ev.preventDefault(); return; }
+  }
+
+  /* ---------------- 顶部 / 底部 ---------------- */
+  function topbar() {
+    var genCount = Object.keys(state.generated).length;
+    return '<header class="topbar">'
+      + '<div class="brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1D464D"/><path d="M14 22V14h8M50 22V14h-8M14 42v8h8M50 42v8h-8" stroke="#F3C969" stroke-width="3" fill="none" stroke-linecap="square"/><rect x="23" y="21" width="18" height="22" fill="' + esc(state.diy.primaryColor) + '"/><circle cx="46" cy="20" r="4" fill="#F3C969"/></svg>'
+      + '<div class="bt"><div class="bn">' + esc(state.diy.company) + ' <i>·</i> ' + esc(state.diy.systemName) + '</div><div class="bs">' + esc(state.diy.logoText || 'PREPRESS STUDIO') + ' · 设计稿一键出印刷文件</div></div></div>'
+      + '<span class="chip">演示数据 · 自拟示例</span>'
+      + '<span class="meta">项目 ' + esc(state.diy.eventYear + ' ' + state.diy.eventTitle) + '（示例）</span>'
+      + '<span class="meta">尺寸表 ' + state.items.length + ' 件物料</span><span class="sp"></span>'
+      + '<button class="btn ghost" data-action="download-csv">下载尺寸表 CSV</button>'
+      + '<button class="btn gold' + (state.busy ? ' busy' : '') + '" data-action="generate-all" data-goto="export">' + (state.busy ? '生成中…' : (genCount ? '重新生成 ' + state.items.length + ' 个 PDF' : '一键生成 ' + state.items.length + ' 个 PDF')) + '</button>'
+      + '</header>';
+  }
+  function tabsHtml(A) {
+    var genCount = Object.keys(state.generated).length;
+    var badges = {
+      table: { cls: 'neutral', text: A.total + ' 件' },
+      check: A.passed === A.total ? { cls: 'ok', text: A.passed + '/' + A.total } : { cls: 'bad', text: A.issueCount + ' 处' },
+      'export': genCount ? { cls: 'ok', text: genCount + '/' + state.items.length } : { cls: 'neutral', text: '未生成' },
+      spec: null, help: null
+    };
+    var h = '<nav class="tabs">';
+    TABS.forEach(function (t) {
+      var b = badges[t.id];
+      h += '<button class="tab' + (state.tab === t.id ? ' active' : '') + '" data-tab="' + t.id + '"><span class="tno">' + t.no + '</span><span class="tlabel">' + t.label + '</span>'
+        + (b ? '<span class="tbadge ' + b.cls + '">' + b.text + '</span>' : '') + '</button>';
+    });
+    h += '<span class="tmeta">页面 = 成品 + 2×出血 + 2×10 mm 标注区　·　文件 = 物料编号_名称.pdf</span></nav>';
+    return h;
+  }
+  function foot() {
+    return '<footer class="appfoot"><span>' + esc(state.diy.company) + ' · ' + esc(state.diy.systemName) + ' v' + E.VERSION + '｜演示数据（自拟示例 · 10 套模板 + ' + state.items.length + ' 件物料）</span>'
+      + '<span>页面 = 成品 + 2×出血 + 2×10 mm 标注区</span>'
+      + '<span>单文件离线运行 · 无外链 · 不上传 · 仅存本机</span></footer>';
+  }
+  function toastHtml() {
+    return state.toast ? '<div class="toast">' + esc(state.toast) + '</div>' : '';
+  }
+
+  /* ---------------- 渲染与画布 ---------------- */
+  function render() {
+    applyDiyTheme();
+    var A = state.audit;
+    var app = document.getElementById('app');
+    if (!app) return;
+    var view;
+    if (state.tab === 'check') view = viewCheck(A);
+    else if (state.tab === 'export') view = viewExport(A);
+    else if (state.tab === 'spec') view = viewSpec(A);
+    else if (state.tab === 'help') view = viewHelp(A);
+    else if (state.tab === 'diy') view = viewDiy(A);
+    else view = viewTable(A);
+    app.innerHTML = topbar() + tabsHtml(A) + discoveryBar() + '<div class="view view-' + state.tab + '">' + view + '</div>' + foot() + toastHtml() + mapHtml()
+      + '<input type="file" id="pickFile" accept="image/png,image/jpeg,image/webp" hidden>'
+      + '<input type="file" id="importFile" accept=".csv,text/csv" hidden>';
+    afterRender();
+  }
+  function paintOneThumb(cv, idx) {
+    var W = cv.width, H = cv.height, ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F2EAD8'; ctx.fillRect(0, 0, W, H);
+    var it = state.items[idx], L = E.pageLayout(it), d = state.drafts[idx];
+    var src, sw, sh;
+    if (d && d.kind === 'image' && d.img) { src = d.img; sw = d.img.naturalWidth; sh = d.img.naturalHeight; }
+    else { var s = 240 / Math.max(L.bleedW, L.bleedH); src = makeDesignCanvas(it, s); sw = src.width; sh = src.height; }
+    var k = Math.min(W / sw, H / sh);
+    var dw = sw * k, dh = sh * k;
+    ctx.drawImage(src, 0, 0, sw, sh, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+  function paintThumbs() {
+    var nodes = document.querySelectorAll('canvas[data-thumb]');
+    for (var i = 0; i < nodes.length; i++) paintOneThumb(nodes[i], Number(nodes[i].getAttribute('data-thumb')));
+  }
+  function paintPreview() {
+    var c = document.getElementById('pvcanvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    var W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#E7E1D3'; ctx.fillRect(0, 0, W, H);
+    var idx = state.previewIdx;
+    var it = state.items[idx], L = E.pageLayout(it), d = state.drafts[idx];
+    var m = 30;
+    var s = Math.min((W - 2 * m) / L.pageW, (H - 2 * m) / L.pageH);
+    var pw = L.pageW * s, ph = L.pageH * s;
+    var ox = (W - pw) / 2, oy = (H - ph) / 2;
+    var X = function (v) { return ox + v * s; };
+    var Y = function (v) { return oy + (L.pageH - v) * s; };
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(ox, oy, pw, ph);
+    // artwork
+    if (d && d.kind === 'image' && d.img) {
+      ctx.drawImage(d.img, X(L.S), Y(L.S + L.bleedH), L.bleedW * s, L.bleedH * s);
+      ctx.strokeStyle = 'rgba(31,122,77,.8)'; ctx.lineWidth = 2; ctx.strokeRect(X(L.S), Y(L.S + L.bleedH), L.bleedW * s, L.bleedH * s);
+    } else {
+      var ppm = Math.max(0.1, Math.min(3.4, 760 / Math.max(L.bleedW, L.bleedH)));
+      var dc = makeDesignCanvas(it, ppm);
+      ctx.drawImage(dc, X(L.S), Y(L.S + L.bleedH), L.bleedW * s, L.bleedH * s);
+    }
+    // slug strip
+    ctx.fillStyle = '#17343A';
+    ctx.fillRect(X(L.S + L.b + 6), Y(9.0), (L.pageW - 38) * s, 8 * s);
+    ctx.fillStyle = '#E7B24C';
+    ctx.fillRect(X(L.S + L.b + 6), Y(9.0), 2.5, 8 * s);
+    // marks
+    ctx.save();
+    ctx.strokeStyle = '#1C2A2E'; ctx.lineWidth = Math.max(1.2, 0.25 * s * 25.4 / 72 * 3);
+    E.marks(it).forEach(function (mk) {
+      ctx.beginPath();
+      ctx.moveTo(X(mk.x1), Y(mk.y1)); ctx.lineTo(X(mk.x2), Y(mk.y2)); ctx.stroke();
+    });
+    ctx.restore();
+    // trim (annotation only)
+    ctx.save();
+    ctx.strokeStyle = '#C0442C'; ctx.lineWidth = 1.6; ctx.setLineDash([7, 5]);
+    ctx.strokeRect(X(L.mm.trim[0]), Y(L.mm.trim[3]), L.w * s, L.h * s);
+    ctx.restore();
+    // bleed (annotation only)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(31,90,160,.75)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 4]);
+    ctx.strokeRect(X(L.mm.bleed[0]), Y(L.mm.bleed[3]), L.bleedW * s, L.bleedH * s);
+    ctx.restore();
+  }
+  function afterRender() {
+    try { paintThumbs(); } catch (e) { /* ignore */ }
+    try { paintPreview(); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------------- 事件 ---------------- */
+  async function doGenerateAll(goExport) {
+    if (state.busy) return;
+    state.busy = true; render();
+    await new Promise(function (r) { setTimeout(r, 30); });
+    try {
+      var res = await generateAll();
+      if (res.skipped) { setToast('已生成 ' + res.count + ' 个；' + res.skipped + ' 件未通过预检被跳过'); }
+      else { setToast('已生成 ' + res.count + ' 个 PDF，共 ' + fmtBytes(res.totalBytes)); }
+      addLog('生成全部 PDF', res.count + ' 个 / 共 ' + state.items.length + ' 件' + (res.skipped ? '，跳过 ' + res.skipped + ' 件' : ''));
+      savePersist();
+    } catch (e) { setToast('生成失败：' + (e && e.message || e)); }
+    state.busy = false;
+    if (goExport) state.tab = 'export';
+    render();
+  }
+  async function doGeneratePack(goExport) {
+    if (state.busy) return;
+    state.busy = true; render();
+    await new Promise(function (r) { setTimeout(r, 30); });
+    try {
+      var res = await generateAll();
+      if (res.count) {
+        addLog('生成并下载整包', res.count + ' 个 PDF / ZIP ' + fmtBytes(zipBytes() ? zipBytes().length : 0) + (res.skipped ? '，跳过 ' + res.skipped + ' 件' : ''));
+        savePersist();
+        zipDownload();
+        setToast('已生成并下载 ' + res.count + ' 个 PDF（ZIP）' + (res.skipped ? '；' + res.skipped + ' 件未通过预检已跳过' : ''));
+      } else {
+        setToast('没有通过预检的物料，未生成 ZIP');
+      }
+    } catch (e) { setToast('生成失败：' + (e && e.message || e)); }
+    state.busy = false;
+    if (goExport) state.tab = 'export';
+    render();
+  }
+  async function oneClickDemo() {
+    snapshot('一键演示');
+    state.items = E.cloneItems(); resetDrafts(); state.previewIdx = 0; state.tab = 'check';
+    await setLowDpi(1);
+    state.tab = 'check';
+    addLog('一键演示', '恢复示例并加载低清稿，定位 DPI_LOW'); savePersist();
+    setToast('一键演示完成：示例已恢复，第 2 件加载 900×1272 低清稿（75 dpi ＜ 300），已跳到预检页'); render();
+  }
+  async function handleClick(ev) {
+    var el = ev.target.closest ? ev.target.closest('[data-action],[data-tab]') : null;
+    if (!el) return;
+    if (el.dataset.tab) { state.tab = el.dataset.tab; render(); return; }
+    var a = el.dataset.action, i = el.dataset.idx != null ? Number(el.dataset.idx) : null;
+    if (a === 'reset-items') {
+      snapshot('恢复示例尺寸表');
+      state.items = E.cloneItems(); resetDrafts(); addLog('恢复示例尺寸表', state.items.length + ' 件'); savePersist(); state.tab = state.tab; render(); return;
+    }
+    if (a === 'demo-lowdpi') { snapshot('演示低清稿'); await setLowDpi(1); setToast('已把「A3 活动海报」换成 900×1272 低清稿：75 dpi，低于 300 要求'); render(); return; }
+    if (a === 'restore-drafts') { snapshot('恢复示例稿'); resetDrafts(); render(); return; }
+    if (a === 'fix-issue' && i != null) {
+      snapshot('修正预检问题');
+      if (E.applyFix(state.items, state.drafts, i, el.dataset.rule)) {
+        addLog('修正预检问题', (state.items[i].code || '') + ' ' + (el.dataset.rule || '')); savePersist();
+      }
+      state.generated = {}; refreshAudit(); render(); return;
+    }
+    if (a === 'generate-all') { await doGenerateAll(el.dataset.goto === 'export'); return; }
+    if (a === 'generate-pack') { await doGeneratePack(true); return; }
+    if (a === 'one-click-demo') { await oneClickDemo(); return; }
+    if (a === 'undo') { undoLast(); return; }
+    if (a === 'auto-fix') { autoFixAll(); return; }
+    if (a === 'next-discovery') {
+      state.stats.discoveryIdx = (state.stats.discoveryIdx + 1) % DISCOVERIES.length; savePersist(); render(); return;
+    }
+    if (a === 'open-map') { state.mapOpen = true; render(); return; }
+    if (a === 'close-map') { if (!(ev.target.closest && ev.target.closest('.fmap'))) { state.mapOpen = false; render(); } return; }
+    if (a === 'open-diy') { goTab('diy'); return; }
+    if (a === 'diy-save') {
+      applyDiyTheme(); state.generated = {}; refreshAudit(); addLog('保存 DIY 设置', '品牌 ' + state.diy.company + '，主色 ' + state.diy.primaryColor + '，门槛 ' + state.diy.tiers.offset + '/' + state.diy.tiers.photo + '/' + state.diy.tiers.wide); savePersist();
+      setToast('DIY 设置已保存到本机，刷新后保留'); render(); return;
+    }
+    if (a === 'diy-reset') {
+      snapshot('恢复默认 DIY 设置');
+      state.diy = cloneDiy(); state.adminUnlocked = false; applyDiyTheme(); state.generated = {}; refreshAudit();
+      addLog('恢复默认 DIY 设置', '品牌、主色、文案、门槛恢复默认'); savePersist();
+      setToast('已恢复默认品牌、文案与分辨率门槛'); render(); return;
+    }
+    if (a === 'unlock-admin') {
+      var pi = document.getElementById('adminPinInput');
+      if (pi && String(pi.value) === String(state.diy.pin)) { state.adminUnlocked = true; addLog('解锁管理', '管理员口令验证通过'); savePersist(); setToast('管理员已解锁，可修改口令或清空本机数据'); }
+      else { setToast('管理员口令不对'); }
+      render(); return;
+    }
+    if (a === 'lock-admin') { state.adminUnlocked = false; setToast('管理已重新锁定'); render(); return; }
+    if (a === 'change-pin') {
+      var op = document.getElementById('oldPinInput'), np = document.getElementById('newPinInput');
+      var oldV = op ? String(op.value) : '', newV = np ? String(np.value).trim() : '';
+      if (!state.adminUnlocked) { setToast('请先解锁管理'); render(); return; }
+      if (oldV !== String(state.diy.pin)) { setToast('当前口令不对'); render(); return; }
+      if (!/^.{4,24}$/.test(newV)) { setToast('新口令须为 4–24 位'); render(); return; }
+      snapshot('修改管理员口令'); state.diy.pin = newV; addLog('修改管理员口令', '口令已更新'); savePersist();
+      setToast('管理员口令已修改，刷新后仍生效'); render(); return;
+    }
+    if (a === 'clear-data') {
+      if (!state.adminUnlocked) { setToast('请先解锁管理'); render(); return; }
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      state.diy = cloneDiy(); state.items = E.cloneItems();
+      state.drafts = state.items.map(function () { return { kind: 'template', name: '内置矢量模板' }; });
+      state.generated = {}; state.log = []; state.importErrors = []; state.previewIdx = 0; state.adminUnlocked = false;
+      state.history = []; state.stats = { visits: 0, streak: 0, totalActions: 0, lastDay: '', discoveryIdx: 0 };
+      applyDiyTheme(); refreshAudit();
+      setToast('已清空本机数据并恢复默认（刷新后仍为默认）'); render(); return;
+    }
+    if (a === 'generate-one' && i != null) {
+      if (state.busy) return;
+      state.busy = true; render();
+      var r = await generateOne(i);
+      state.busy = false;
+      if (r.ok) { setToast('已生成 ' + r.name + '（' + fmtBytes(r.size) + '）'); }
+      else { setToast('生成失败：' + r.error); }
+      render(); return;
+    }
+    if (a === 'download-one' && i != null) {
+      var g = state.generated[i];
+      if (g) downloadBlob(g.name, new Blob([g.bytes], { type: 'application/pdf' }));
+      return;
+    }
+    if (a === 'download-zip') { zipDownload(); return; }
+    if (a === 'download-csv') {
+      addLog('导出尺寸表 CSV', state.items.length + ' 行'); savePersist();
+      downloadBlob('SAIG29_印刷尺寸表.csv', new Blob(['\ufeff' + csvText()], { type: 'text/csv' }));
+      setToast('已下载当前尺寸表 CSV'); render(); return;
+    }
+    if (a === 'download-sample') {
+      downloadBlob('SAIG29_导入样表.csv', new Blob(['\ufeff' + sampleCsvText()], { type: 'text/csv' }));
+      setToast('已下载导入样表 CSV（3 行示例，可直接修改后导入）'); render(); return;
+    }
+    if (a === 'pick-import') {
+      state.importErrors = [];
+      var imp = document.getElementById('importFile');
+      if (imp) { imp.value = ''; imp.click(); }
+      render(); return;
+    }
+    if (a === 'download-log') {
+      addLog('导出使用记录', 'CSV ' + state.log.length + ' 条'); savePersist();
+      downloadBlob('SAIG29_使用记录.csv', new Blob(['\ufeff' + logCsvText()], { type: 'text/csv' }));
+      setToast('已导出使用记录 CSV'); render(); return;
+    }
+    if (a === 'pick-image' && i != null) {
+      state.pickIdx = i;
+      var f = document.getElementById('pickFile');
+      if (f) { f.value = ''; f.click(); }
+      return;
+    }
+  }
+  async function handleChange(ev) {
+    var t = ev.target;
+    if (!t || !t.dataset) return;
+    if (t.id === 'pickFile') {
+      var file = t.files && t.files[0];
+      if (file && state.pickIdx != null) {
+        var idx = state.pickIdx;
+        var fr = new FileReader();
+        fr.onload = function () {
+          loadImageEl(fr.result).then(function (img) {
+            snapshot('更换设计稿');
+            state.drafts[idx] = { kind: 'image', name: file.name, pxW: img.naturalWidth, pxH: img.naturalHeight, dataUrl: fr.result, img: img };
+            state.generated = {}; refreshAudit(); render();
+            setToast('已换稿：' + file.name + '（' + img.naturalWidth + '×' + img.naturalHeight + ' px）'); render();
+          }).catch(function () { setToast('图片读不出，换一张试试'); render(); });
+        };
+        fr.readAsDataURL(file);
+      }
+      return;
+    }
+    if (t.id === 'importFile') {
+      var impf = t.files && t.files[0];
+      if (impf) {
+        var ifr = new FileReader();
+        ifr.onload = function () { importCsvText(ifr.result, impf.name); };
+        ifr.onerror = function () { state.importErrors = ['文件读不出：' + impf.name]; setToast('导入失败：文件读不出'); render(); };
+        ifr.readAsText(impf, 'utf-8');
+      }
+      return;
+    }
+    if (t.dataset.diyTier) {
+      var tk = t.dataset.diyTier, tv = Number(t.value);
+      var tmin = tk === 'offset' ? 72 : tk === 'photo' ? 36 : 15, tmax = tk === 'offset' ? 1200 : tk === 'photo' ? 600 : 300;
+      if (!isFinite(tv)) { setToast('门槛必须是数字'); render(); return; }
+      tv = Math.max(tmin, Math.min(tmax, Math.round(tv)));
+      snapshot('修改分辨率门槛');
+      state.diy.tiers[tk] = tv; applyDiyTheme(); state.generated = {}; refreshAudit();
+      addLog('修改分辨率门槛', E.TIERS[tk].abbr + ' → ' + tv + ' dpi'); savePersist();
+      setToast(E.TIERS[tk].abbr + '门槛已改为 ' + tv + ' dpi，预检与模板输出已按新门槛重算'); render(); return;
+    }
+    if (t.dataset.diy) {
+      var dk = t.dataset.diy, dv = String(t.value == null ? '' : t.value).trim();
+      if (dk === 'primaryColor') {
+        if (!/^#[0-9a-fA-F]{6}$/.test(dv)) { setToast('主色须为 #RRGGBB（如 #1F7A4D）'); render(); return; }
+        dv = dv.toUpperCase();
+      }
+      if (['company','systemName','logoText','eventTitle','eventDate','eventTime','venue','adminName'].indexOf(dk) >= 0 && !dv) {
+        setToast('这一项不能为空'); render(); return;
+      }
+      dv = dv.slice(0, 60); snapshot('修改 DIY 设置'); state.diy[dk] = dv; applyDiyTheme(); state.generated = {}; refreshAudit();
+      addLog('修改 DIY 设置', dk + ' → ' + dv); savePersist();
+      setToast('已应用并保存到本机'); render(); return;
+    }
+    if ('preview' in t.dataset) { state.previewIdx = Number(t.value); render(); return; }
+    var fld = t.dataset.field, i = t.dataset.idx != null ? Number(t.dataset.idx) : null;
+    if (fld && i != null) {
+      var it = state.items[i];
+      if (!it) return;
+      snapshot('编辑尺寸表');
+      if (fld === 'w' || fld === 'h' || fld === 'bleed') it[fld] = E.num(t.value, 0);
+      else it[fld] = t.value;
+      state.generated = {}; refreshAudit(); savePersist(); render(); return;
+    }
+  }
+
+  /* ---------------- 对外接口（测试/导出用） ---------------- */
+  window.PrintKit = {
+    state: function () {
+      return {
+        tab: state.tab, passed: state.audit.passed, total: state.audit.total, issueCount: state.audit.issueCount,
+        generated: Object.keys(state.generated).map(Number).sort(function (a, b) { return a - b; }),
+        busy: state.busy, drafts: state.drafts.map(function (d) { return d.kind; }),
+        issues: state.audit.issues.map(function (x) { return { idx: x.idx, rule: x.rule, title: x.title }; }),
+        diy: JSON.parse(JSON.stringify(state.diy)), logCount: state.log.length,
+        importErrors: state.importErrors.slice(), adminUnlocked: state.adminUnlocked,
+        firstCode: state.items[0] ? state.items[0].code : null, itemCount: state.items.length
+      };
+    },
+    setTab: function (t) { state.tab = t; render(); },
+    generateItem: generateOne,
+    generateAll: function (opts) { return generateAll(opts || {}); },
+    itemBase64: function (i) { var g = state.generated[i]; return g ? b64FromBytes(g.bytes) : null; },
+    manifest: manifest,
+    csvText: csvText,
+    zipBase64: function () { var z = zipBytes(); return z ? b64FromBytes(z) : null; },
+    designPng: function (i, maxSide) {
+      var it = state.items[i], L = E.pageLayout(it);
+      var ppm = (maxSide || 1600) / Math.max(L.bleedW, L.bleedH);
+      return makeDesignCanvas(it, ppm).toDataURL('image/png');
+    },
+    setLowDpi: setLowDpi,
+    resetDrafts: function () { resetDrafts(); render(); },
+    resetAll: function () { state.items = E.cloneItems(); state.diy = cloneDiy(); applyDiyTheme(); resetDrafts(); state.previewIdx = 0; savePersist(); render(); },
+    resetDiy: function () { state.diy = cloneDiy(); applyDiyTheme(); state.generated = {}; refreshAudit(); savePersist(); render(); },
+    getDiy: function () { return JSON.parse(JSON.stringify(state.diy)); },
+    setDiy: function (patch) {
+      if (!patch) return;
+      Object.keys(patch).forEach(function (k) { if (k === 'tiers' && patch.tiers) Object.keys(patch.tiers).forEach(function (x) { state.diy.tiers[x] = patch.tiers[x]; }); else if (k in state.diy) state.diy[k] = patch[k]; });
+      state.diy = sanitizeDiy(state.diy); applyDiyTheme(); state.generated = {}; refreshAudit(); savePersist(); render();
+    },
+    sampleCsvText: sampleCsvText,
+    importCsv: function (text, name) { return importCsvText(text, name || 'API.csv'); },
+    validateCsv: function (text) { var p = parseCsv(text); return p.error ? { errors: [p.error], rows: 0 } : { errors: validateImport(p.rows).errors, rows: p.rows.length }; },
+    logCsvText: logCsvText,
+    clearStorage: function () { try { localStorage.removeItem(STORE_KEY); } catch (e) {} state.diy = cloneDiy(); state.items = E.cloneItems(); state.drafts = state.items.map(function () { return { kind: 'template', name: '内置矢量模板' }; }); state.log = []; state.importErrors = []; state.generated = {}; state.previewIdx = 0; applyDiyTheme(); refreshAudit(); render(); },
+    audit: function () { return JSON.parse(JSON.stringify(state.audit)); },
+    setPreview: function (i) { state.previewIdx = i; render(); },
+    undo: function () { undoLast(); return state.history.length; },
+    autoFix: function () { autoFixAll(); return state.audit.issueCount; },
+    openMap: function () { state.mapOpen = true; render(); },
+    nextDiscovery: function () { state.stats.discoveryIdx = (state.stats.discoveryIdx + 1) % DISCOVERIES.length; savePersist(); render(); return state.stats.discoveryIdx; },
+    stats: function () { return JSON.parse(JSON.stringify(state.stats)); },
+    historyCount: function () { return state.history.length; },
+    version: E.VERSION
+  };
+
+  /* ---------------- 启动 ---------------- */
+  function init() {
+    state.diy = cloneDiy();
+    var q = new URLSearchParams(location.search);
+    if (q.get('reset') === '1') { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+    loadPersist();
+    if (!state.diy) state.diy = cloneDiy();
+    applyDiyTheme();
+    var tab = q.get('tab');
+    if (tab && ['table', 'check', 'export', 'spec', 'help', 'diy'].indexOf(tab) >= 0) state.tab = tab;
+    refreshAudit();
+    touchVisit();
+    render();
+    var demo = q.get('demo');
+    if (demo === 'lowdpi') {
+      setLowDpi(1).then(function () { setToast('演示：第 2 件「A3 活动海报」换成了 900×1272 低清稿，75 dpi 低于 300 要求'); render(); });
+    }
+    document.addEventListener('click', handleClick);
+    document.addEventListener('change', handleChange);
+    document.addEventListener('keydown', handleKey);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* ============ 二次元小助手（原创吉祥物 · 气泡台词 · 成就徽章 · 一键简洁模式） ============ */
+(function () {
+  'use strict';
+  var C = {"key":"saig29:acg:v1","accent":"#1F5A66","accent2":"#D8F0F4","name":"印小蜂","role":"江岸区蜂鸟创意 · 印前小助手（原创）","svg":"<svg viewBox=\"0 0 96 96\" aria-hidden=\"true\"><ellipse cx=\"48\" cy=\"90\" rx=\"24\" ry=\"4\" fill=\"#000\" opacity=\".12\"/><circle cx=\"48\" cy=\"50\" r=\"27\" fill=\"#7FC8D6\" stroke=\"#1F5A66\" stroke-width=\"2\"/><circle cx=\"38\" cy=\"47\" r=\"6\" fill=\"#fff\"/><circle cx=\"58\" cy=\"47\" r=\"6\" fill=\"#fff\"/><circle cx=\"39.5\" cy=\"48\" r=\"3\" fill=\"#173a42\"/><circle cx=\"59.5\" cy=\"48\" r=\"3\" fill=\"#173a42\"/><circle cx=\"40.7\" cy=\"46.8\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"60.7\" cy=\"46.8\" r=\"1.1\" fill=\"#fff\"/><path d=\"M44 58 Q48 62 52 58\" stroke=\"#173a42\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><g><circle cx=\"29\" cy=\"71\" r=\"4.2\" fill=\"#00A9E0\"/><circle cx=\"42\" cy=\"71\" r=\"4.2\" fill=\"#E5007E\"/><circle cx=\"55\" cy=\"71\" r=\"4.2\" fill=\"#FFD500\"/><circle cx=\"68\" cy=\"71\" r=\"4.2\" fill=\"#1a1a1a\"/></g><g transform=\"translate(67 24) rotate(24)\"><rect x=\"-13\" y=\"-6\" width=\"26\" height=\"12\" rx=\"6\" fill=\"#1F5A66\"/><rect x=\"-2\" y=\"6\" width=\"4\" height=\"9\" fill=\"#1F5A66\"/></g></svg>","stripSel":".discoverbar","lines":["设计稿进来先预检：出血、安全线、低清稿、重复编号，我一个都不放过！","「一键体检修复」把能修的修好；「一键生成并下载整包」把通过预检的一次带走。","PDF 元数据里写清单位名与印刷参数，印厂拿到就懂～","06 DIY 设置改单位名与主色，10 套稿子、PDF 和界面一起变，刷新还在。","按 ? 看功能地图：1–6 切页、G 出整包、D 演示、Ctrl+Z 撤销。"]}; C.badges = function(){ var d={}; try{ d=JSON.parse(localStorage.getItem('saig29.printkit.diy.v1')||'{}')||{}; }catch(e){} var s=d.stats||{}; var out=['§ 初见·印小蜂']; if(s.streak>0) out.push('连签 '+s.streak+' 天'); if(s.totalActions>0) out.push('操作 '+s.totalActions+' 次'); if(s.visits>0) out.push('来过 '+s.visits+' 次'); return out; };
+  var LS = C.key;
+  function readLS() { try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function writeLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { } }
+  var mem = readLS();
+  var q = null; try { q = new URLSearchParams(location.search); } catch (e) { }
+  if (q && q.get('acg') === 'off') mem.mode = 'off';
+  if (q && q.get('acg') === 'on') mem.mode = 'full';
+  if (mem.i == null || !isFinite(mem.i)) mem.i = 0;
+  if (mem.mode !== 'off') mem.mode = 'full';
+  writeLS(mem);
+
+  var CSS = ''
+    + '#acgFab{position:fixed;right:14px;bottom:14px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.6}'
+    + '#acgFab .acg-bub{width:min(300px,calc(100vw - 118px));background:#FFFDF7;border:2px solid ' + C.accent + ';border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:9px 11px 8px;color:#20242A;font-size:12.5px;animation:acgIn .28s ease-out}'
+    + '#acgFab .acg-hd{display:flex;align-items:center;gap:6px;font-weight:700;color:' + C.accent + ';font-size:12.5px}'
+    + '#acgFab .acg-hd .acg-role{font-weight:400;font-size:11px;color:#7a7f85}'
+    + '#acgFab .acg-new{font-style:normal;background:#ef5a7a;color:#fff;font-size:10px;border-radius:8px;padding:0 5px;line-height:16px;display:inline-block}'
+    + '#acgFab .acg-line{margin:4px 0 5px;word-break:break-word}'
+    + '#acgFab .acg-btns{display:flex;gap:6px;margin-top:6px}'
+    + '#acgFab .acg-btns button{font:inherit;font-size:11.5px;padding:3px 9px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer;line-height:1.5}'
+    + '#acgFab .acg-btns button:hover{background:' + C.accent + ';color:#fff}'
+    + '#acgFab .acg-mascot{border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:acgBob 2.8s ease-in-out infinite}'
+    + '#acgFab .acg-mascot .acg-art svg{display:block;width:80px;height:80px}'
+    + '#acgFab .acg-mini{display:none}'
+    + '#acgFab .acg-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}'
+    + '#acgFab .acg-badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:10px;background:' + C.accent2 + ';border:1px solid ' + C.accent + ';color:#3a3f45;white-space:nowrap}'
+    + '[data-acg="off"] #acgFab .acg-bub{display:none}'
+    + '[data-acg="off"] #acgFab .acg-art{display:none}'
+    + '[data-acg="off"] #acgFab .acg-mascot{animation:none;filter:none;background:#fff;border:2px solid ' + C.accent + ';border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}'
+    + '[data-acg="off"] #acgFab .acg-mini{display:block}'
+    + '[data-acg="off"] #acgFab .acg-mini svg{display:block;width:32px;height:32px}'
+    + '.acg-ava{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-right:5px;vertical-align:middle}'
+    + '.acg-ava svg{display:block;width:22px;height:22px}'
+    + '@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}'
+    + '@keyframes acgIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}'
+    + '@media (prefers-reduced-motion:reduce){#acgFab .acg-mascot{animation:none!important}#acgFab .acg-bub{animation:none}}'
+    + '@media (max-width:420px){#acgFab .acg-mascot .acg-art svg{width:62px;height:62px}#acgFab .acg-bub{font-size:12px}}'
+    + '.acg-tipstrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;background:linear-gradient(90deg,#FFF8EA,#F2F8FF);border:1.5px solid ' + C.accent + ';border-radius:12px;font-size:12.5px;line-height:1.6}'
+    + '.acg-tipstrip .acg-tk{font-weight:700;color:' + C.accent + ';white-space:nowrap}'
+    + '.acg-tipstrip .acg-tt{flex:1 1 240px;min-width:180px}'
+    + '.acg-tipstrip .acg-ti{font-size:11px;color:#8a8f95;white-space:nowrap}'
+    + '.acg-tipstrip .acg-tnext{font:inherit;font-size:11.5px;padding:2px 9px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer;white-space:nowrap}'
+    + '.acg-map{position:fixed;inset:0;background:rgba(15,25,30,.55);z-index:9995;display:flex;align-items:center;justify-content:center;padding:18px}'
+    + '.acg-map[hidden]{display:none}'
+    + '.acg-mapbox{max-width:660px;max-height:84vh;overflow:auto;background:#FFFDF7;border-radius:16px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-size:13px;line-height:1.8;color:#20242A}'
+    + '.acg-mapbox h3{margin:12px 0 4px;font-size:14px;color:' + C.accent + '}'
+    + '.acg-mapbox .acg-maphd{display:flex;justify-content:space-between;align-items:center;gap:10px}'
+    + '.acg-mapbox .acg-maphd b{font-size:15px}'
+    + '.acg-mapbox button{font:inherit;font-size:12px;padding:3px 10px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer}'
+    + '.acg-mapbox .acg-mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}'
+    + '.acg-mapbox .acg-mapgrid div{display:flex;gap:8px}'
+    + '.acg-mapbox .acg-mapgrid b{flex:0 0 auto;color:' + C.accent + '}'
+    + '.acg-mapbox kbd{display:inline-block;border:1px solid #b9b3a4;border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11.5px;background:#fff;margin:0 1px}'
+    + '.acg-mapbox .acg-mapfoot{font-size:11.5px;color:#7a7f85;margin:10px 0 0}';
+  var style = document.createElement('style'); style.id = 'acgStyle'; style.textContent = CSS;
+  (document.head || document.documentElement).appendChild(style);
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var root = null, lineEl = null, badgeEl = null;
+  function badges() { try { return C.badges() || []; } catch (e) { return []; } }
+  function line() { var n = C.lines.length; return C.lines[((Number(mem.i) || 0) % n + n) % n]; }
+  function paint() {
+    document.documentElement.setAttribute('data-acg', mem.mode === 'off' ? 'off' : 'on');
+    if (!root) return;
+    if (lineEl) lineEl.textContent = line();
+    if (badgeEl) badgeEl.innerHTML = badges().map(function (b) { return '<span class="acg-badge" title="成就徽章">' + esc(b) + '</span>'; }).join('');
+  }
+  function toggle() { mem.mode = (mem.mode === 'off') ? 'full' : 'off'; writeLS(mem); paint(); }
+  function next() { mem.i = (Number(mem.i) || 0) + 1; writeLS(mem); paint(); }
+
+  function bubHtml() {
+    return '<div class="acg-bub" id="acgBubble" role="status">'
+      + '<div class="acg-hd"><span class="acg-name">' + esc(C.name) + ' <em class="acg-new">新</em></span><span class="acg-role">' + esc(C.role) + '</span></div>'
+      + '<div class="acg-line" id="acgLine"></div>'
+      + '<div class="acg-badges" id="acgBadges" aria-label="成就徽章"></div>'
+      + '<div class="acg-btns"><button type="button" id="acgNext">换一句</button><button type="button" id="acgMode">简洁模式</button></div>'
+      + '</div>';
+  }
+  function fab() {
+    if (document.getElementById('acgFab')) { root = document.getElementById('acgFab'); return; }
+    root = document.createElement('div');
+    root.id = 'acgFab';
+    root.setAttribute('data-mode', mem.mode);
+    root.innerHTML = bubHtml()
+      + '<button type="button" class="acg-mascot" id="acgMascot" aria-label="' + esc(C.name) + '，点一下换台词"><span class="acg-art">' + C.svg + '</span><span class="acg-mini">' + C.svg + '</span></button>';
+    document.body.appendChild(root);
+    lineEl = root.querySelector('#acgLine');
+    badgeEl = root.querySelector('#acgBadges');
+    root.querySelector('#acgNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+    root.querySelector('#acgMode').addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    root.querySelector('#acgMascot').addEventListener('click', function () { if (mem.mode === 'off') toggle(); else next(); });
+    paint();
+  }
+
+  function tipsNow() {
+    var tips = C.tips || []; var n = tips.length; if (!n) return null;
+    var i = ((Number(mem.tip) || 0) % n + n) % n;
+    return { i: i, n: n, t: tips[i] };
+  }
+  function paintTips() {
+    var st = document.getElementById('acgTipStrip'); if (!st) return;
+    var cur = tipsNow(); if (!cur) return;
+    var t = st.querySelector('#acgTipText'); if (t) t.textContent = cur.t;
+    var x = st.querySelector('#acgTipIdx'); if (x) x.textContent = '第 ' + (cur.i + 1) + ' / ' + cur.n + ' 条';
+  }
+  function decorate() {
+    if (C.stripAfter) {
+      var app = document.getElementById('app');
+      if (app && !document.getElementById('acgTipStrip')) {
+        var st = document.createElement('div'); st.id = 'acgTipStrip'; st.className = 'acg-tipstrip';
+        st.innerHTML = '<span class="acg-ava" id="acgAva" aria-hidden="true">' + C.svg + '</span>'
+          + '<span class="acg-tk">今天的新发现 <em class="acg-new">新</em></span><span class="acg-tt" id="acgTipText"></span>'
+          + '<span class="acg-ti" id="acgTipIdx"></span>'
+          + '<button type="button" class="acg-tnext" id="acgTipNext">换一条 →</button>';
+        var after = app.querySelector(C.stripAfter);
+        if (after && after.parentNode) after.parentNode.insertBefore(st, after.nextSibling); else app.insertBefore(st, app.firstChild);
+        st.querySelector('#acgTipNext').addEventListener('click', function () { mem.tip = (Number(mem.tip) || 0) + 1; writeLS(mem); paintTips(); });
+        paintTips();
+      }
+    }
+    if (C.stripSel) {
+      var strip = document.querySelector(C.stripSel);
+      if (strip && !strip.querySelector('.acg-ava')) {
+        var a = document.createElement('span'); a.className = 'acg-ava'; a.id = 'acgAva'; a.setAttribute('aria-hidden', 'true');
+        a.innerHTML = C.svg;
+        strip.insertBefore(a, strip.firstChild);
+      }
+    }
+  }
+
+  function map() {
+    if (!C.mapHtml) return;
+    if (document.getElementById('acgMap')) return;
+    var m = document.createElement('div'); m.id = 'acgMap'; m.className = 'acg-map'; m.hidden = true;
+    m.innerHTML = '<div class="acg-mapbox" role="dialog" aria-modal="true" aria-label="功能地图">'
+      + '<div class="acg-maphd"><b>功能地图 · 所有功能一屏看全 <em class="acg-new">新</em></b><button type="button" id="acgMapClose">关闭（Esc）</button></div>'
+      + C.mapHtml + '<p class="acg-mapfoot">按 <kbd>?</kbd> 随时开关这张地图，按 <kbd>Esc</kbd> 关闭。</p></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) { if (e.target === m) m.hidden = true; });
+    m.querySelector('#acgMapClose').addEventListener('click', function () { m.hidden = true; });
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (e.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(tag)) { m.hidden = !m.hidden; e.preventDefault(); }
+      else if (e.key === 'Escape') m.hidden = true;
+    });
+  }
+
+  function boot() {
+    fab(); map(); decorate();
+    try {
+      var app = document.getElementById('app');
+      if (app && window.MutationObserver) {
+        var mo = new MutationObserver(function () { decorate(); });
+        mo.observe(app, { childList: true, subtree: true });
+      }
+    } catch (e) { }
+  }
+  window.__ACG__ = {
+    name: C.name, next: next, toggle: toggle, badges: badges,
+    mode: function () { return mem.mode; },
+    line: line,
+    tip: function () { return tipsNow(); },
+    nextTip: function () { mem.tip = (Number(mem.tip) || 0) + 1; writeLS(mem); paintTips(); return tipsNow(); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>

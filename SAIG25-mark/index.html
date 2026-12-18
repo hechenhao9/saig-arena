@@ -23,6 +23,7 @@ a{color:var(--brick)}
 .top-in{max-width:1280px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand svg{width:38px;height:38px;flex:0 0 auto}
+.brand .logo-badge{width:40px;height:40px;border-radius:10px;background:var(--brick);color:#FFF6E8;display:flex;align-items:center;justify-content:center;font-family:"B","T",serif;font-weight:800;font-size:15px;letter-spacing:.02em;flex:0 0 auto;box-shadow:inset 0 0 0 2px rgba(255,246,232,.30);line-height:1.1;text-align:center}
 .brand .kicker{font-size:11px;letter-spacing:.12em;color:#D9D2C2;text-transform:uppercase}
 .brand .name{font-family:"B","T",serif;font-size:23px;font-weight:800;letter-spacing:.02em;line-height:1.25}
 .top .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -59,7 +60,7 @@ h1 .q{color:var(--brick)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;text-decoration:none;transition:transform .05s,box-shadow .15s}
 .btn:hover{border-color:var(--brick);color:var(--brick)}
 .btn:active{transform:translateY(1px)}
-.btn.primary{background:linear-gradient(180deg,#B34233,#9C3325);border-color:var(--brick-d);color:#FFF6E8;box-shadow:0 2px 0 rgba(90,30,22,.35)}
+.btn.primary{background:linear-gradient(180deg,var(--brick),var(--brick-d));border-color:var(--brick-d);color:#FFF6E8;box-shadow:0 2px 0 rgba(90,30,22,.35)}
 .btn.primary:hover{color:#fff;filter:brightness(1.04)}
 .btn.teal{background:linear-gradient(180deg,#2C5363,#22414E);border-color:#18333E;color:#F6EFDE}
 .btn.teal:hover{color:#fff;filter:brightness(1.06)}
@@ -196,7 +197,29 @@ pre.raw{margin:8px 0 0;white-space:pre-wrap;word-break:break-all;font-family:Con
 .hidden{display:none !important}
 hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 .dl-link{font-size:12px;color:var(--brick);word-break:break-all}
+/* R7：今天的新发现提示条 / 功能地图 / 批量台账 / 像素无损证明 */
+.tipbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#FFF8E8;border:1px solid #E7D4A6;border-left:4px solid var(--gold);border-radius:12px;padding:9px 14px;margin-bottom:14px}
+.tipbar .tl{font-size:11.5px;font-weight:800;color:#8A5A12;letter-spacing:.06em;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tipbar .tx{flex:1;min-width:200px;font-size:13px;color:#3A3226}
+.tipbar .tx b{font-weight:700}
+.tipbar .idx{font-size:11px;color:#8A7A58;white-space:nowrap}
+.tag.new{font-size:10px;font-weight:800;color:#fff;background:var(--brick);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:middle;letter-spacing:.04em}
+.modal{position:fixed;inset:0;background:rgba(20,24,28,.5);z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:6vh 14px;overflow:auto}
+.modal[hidden]{display:none}
+.modal .mbox{background:var(--card);border-radius:16px;max-width:720px;width:100%;padding:20px 22px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#F6F2E8;min-width:20px;text-align:center}
+.maplist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;margin:12px 0 4px}
+.maplist div{font-size:13px;display:flex;gap:8px;align-items:baseline}
+.maplist b{flex:0 0 auto}
+.maplist span{color:var(--muted)}
+.batch-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.batch-tbl th,.batch-tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+.batch-tbl tr[data-bidx]{cursor:pointer}
+.batch-tbl tr[data-bidx]:hover{background:#F8F3E7}
+.pxproof{font-size:13px;margin-top:8px}
 @media (max-width:1080px){
+  .maplist{grid-template-columns:1fr}
   .check-grid{grid-template-columns:1fr}
   .two,.two.wide-left{grid-template-columns:1fr}
 }
@@ -226,14 +249,14 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
 <header class="top">
   <div class="top-in">
     <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#F7F0E1"/><rect x="8.5" y="8.5" width="23" height="23" rx="5" fill="none" stroke="#A83A2C" stroke-width="2.6"/><path d="M13.5 20.6l4.4 4.4 8.6-9.4" fill="none" stroke="#22414E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.2" cy="11.8" r="2.1" fill="#C59A4A"/></svg>
+      <div class="logo-badge" id="logoBadge" aria-hidden="true">墨以</div>
       <div>
-        <div class="kicker">江岸区墨以文化 · SAIG25 · 订单 #25 · C40</div>
-        <div class="name">AIGC 作品标识和版权自查工具</div>
+        <div class="kicker" id="brandKicker">江岸区墨以文化 · SAIG25 · 订单 #25 · C40</div>
+        <div class="name" id="brandName">AIGC 作品标识和版权自查工具</div>
       </div>
     </div>
     <div class="chips">
-      <span class="chip">检查显式标识 · 读写隐式元数据 · 素材登记</span>
+      <span class="chip" id="tagChip">检查显式标识 · 读写隐式元数据 · 素材登记</span>
       <span class="chip">20 张测试集 · 写后读回</span>
       <span class="chip chip-offline">● 离线 · 图片不出本机</span>
     </div>
@@ -247,6 +270,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
     <button data-tab="register" type="button"><span class="tn">3</span><span class="tl">素材登记表</span><span class="ts">登记</span></button>
     <button data-tab="test" type="button"><span class="tn">4</span><span class="tl">20 张测试集</span><span class="ts">测试</span></button>
     <button data-tab="about" type="button"><span class="tn">5</span><span class="tl">说明与记录</span><span class="ts">说明</span></button>
+    <button data-tab="diy" type="button"><span class="tn">6</span><span class="tl">单位定制 DIY</span><span class="ts">定制</span></button>
   </div>
 
   <!-- ① 检查 -->
@@ -257,6 +281,14 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
         <h1>这张图，<span class="q">标识加了吗？</span></h1>
         <p class="sub">上传一张图片，分开判定两件事：画面上有没有看得见的「显式 AI 标识」，文件元数据里有没有「隐式 AI 标识」。全部在本机完成，不上传。</p>
       </div>
+    </div>
+    <div class="tipbar" id="tipBar">
+      <span class="tl">今天的新发现 <span class="tag new">新</span></span>
+      <span class="tx" id="tipText">—</span>
+      <span class="idx" id="tipIdx"></span>
+      <button class="btn sm" id="tipGo" type="button">试一下 →</button>
+      <button class="btn sm ghost" id="tipNext" type="button">换一个</button>
+      <span class="idx">按 <span class="kbd">?</span> 看功能地图</span>
     </div>
     <div class="check-grid">
       <div class="card">
@@ -309,9 +341,21 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
           <div class="flex" style="margin-top:10px">
             <button class="btn primary sm" id="addRegBtn" type="button">加入素材登记表</button>
             <button class="btn sm" id="goWriteBtn" type="button">去写入隐式标识 →</button>
+            <button class="btn sm ghost" id="copyVerdictBtn" type="button">复制结论 <span class="tag new">新</span></button>
           </div>
         </div>
       </div>
+    </div>
+    <div class="card hidden" id="batchCard" style="margin-top:14px">
+      <div class="card-h">
+        <h3>批量判定台账 <span class="tag" id="batchCount">0 张</span> <span class="tag new">新</span></h3>
+        <div class="actions"><button class="btn sm" id="batchCopyBtn" type="button">复制全部结论</button><button class="btn sm" id="batchCsvBtn" type="button">导出批量判定 CSV</button></div>
+      </div>
+      <div class="tblwrap"><table class="batch-tbl" id="batchTable">
+        <thead><tr><th>#</th><th>文件</th><th>结论</th><th>显式</th><th>隐式</th><th>格式</th><th>大小</th></tr></thead>
+        <tbody id="batchBody"></tbody>
+      </table></div>
+      <p class="hint">一次选多张图后自动汇总；点任意一行回到该张的详情。你人工复核改判过的，按复核后的结论统计。</p>
     </div>
   </section>
 
@@ -355,6 +399,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
         <div id="readbackEmpty"><div class="empty">写入后在这里看到「写进去的 7 个字段」与「从生成文件里重新读回的 7 个字段」逐项对比。</div></div>
         <div id="readbackBody" class="hidden">
           <div class="alert ok" id="rbVerdict"></div>
+          <div class="alert ok hidden pxproof" id="pxProof"></div>
           <div class="fields" id="rbFields" style="margin-top:10px"></div>
           <pre class="raw" id="rbRaw"></pre>
           <div class="chips" id="rbChips"></div>
@@ -380,11 +425,17 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
         <button class="btn" id="regAddBtn" type="button">＋ 新增一行</button>
         <button class="btn" id="regCsvBtn" type="button">导出登记表 CSV</button>
         <button class="btn" id="regMdBtn" type="button">导出登记表 Markdown</button>
+        <button class="btn" id="regSampleBtn" type="button">下载样表 CSV</button>
+        <button class="btn teal" id="regImportBtn" type="button">导入自己的 CSV / JSON</button>
+        <input type="file" id="regImportInput" accept=".csv,.json,text/csv,application/json" class="hidden">
       </div>
     </div>
     <div class="stat-row" id="regStats"></div>
     <div class="card">
-      <div class="card-h"><h3>登记表 <span class="tag">演示数据 6 行</span></h3><button class="btn sm ghost" id="regResetBtn" type="button">恢复样例</button></div>
+      <div class="card-h"><h3>登记表 <span class="tag" id="regTag">演示数据 6 行</span></h3><button class="btn sm ghost" id="regResetBtn" type="button">恢复样例</button></div>
+      <div class="alert red hidden" id="regImportMsg" role="alert"></div>
+      <div class="alert ok hidden" id="regImportOk" role="status"></div>
+      <p class="hint">导入自己的表：点「下载样表 CSV」照着填（或直接用你导出的登记表 CSV/JSON），再点「导入自己的 CSV / JSON」。导入先整表校验，任何一行有错都会逐条报「第几行 · 哪个字段」，原登记表一行不动；全部通过才整体替换。</p>
       <div class="tblwrap">
         <table class="tbl" id="regTable">
           <thead><tr>
@@ -499,6 +550,90 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:12px 0}
       <p class="hint">只记录时间、动作、文件名与结论，不存图片内容、不存图片像素、不联网。</p>
     </div>
   </section>
+
+  <!-- ⑥ 单位定制 DIY -->
+  <section class="panel" id="panel-diy">
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">⑥ 单位定制 · 不改代码，改成你们单位自己的</div>
+        <h1>三分钟，<span class="q">换成你们单位的样子</span></h1>
+        <p class="sub">改单位名、工具名、Logo 文字、主色、页头文案与服务提供者默认值；保存即生效，刷新后还在。配置只存在本机浏览器（localStorage 键 saig25:diy:v1），不联网。</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="diyDefaultBtn" type="button">恢复默认</button>
+        <button class="btn primary" id="diySaveBtn" type="button">保存并应用</button>
+      </div>
+    </div>
+    <div class="two wide-left">
+      <div class="card">
+        <h3>1. 品牌与文案 <span class="tag">即改即看</span></h3>
+        <div class="form-grid">
+          <label class="span2">单位名称（页头左上）<input class="input" id="diyOrg" maxlength="40" value="江岸区墨以文化"></label>
+          <label class="span2">工具名称（页头大标题）<input class="input" id="diyTitle" maxlength="30" value="AIGC 作品标识和版权自查工具"></label>
+          <label>Logo 文字（1–4 字，可用单位简称）<input class="input" id="diyLogo" maxlength="4" value="墨以"></label>
+          <label>主色（按钮 / 页签 / Logo 底色）<input class="input" type="color" id="diyColor" value="#a83a2c" style="height:36px;padding:2px 4px"></label>
+          <label class="span2">页头标签文案<input class="input" id="diyTagline" maxlength="40" value="检查显式标识 · 读写隐式元数据 · 素材登记"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. 参数与默认值 <span class="tag">有范围校验</span></h3>
+        <div class="form-grid">
+          <label class="span2">默认服务提供者（②写入页 ContentProducer 的初始值）<input class="input" id="diyProvider" maxlength="40" value="江岸区墨以文化"></label>
+          <label>显式检测最小填充率（0.02–0.20）<input class="input" id="diyFill" type="number" min="0.02" max="0.20" step="0.01" value="0.06"></label>
+          <label>登记编号前缀（1–3 位大写字母）<input class="input" id="diyPrefix" maxlength="3" value="W"></label>
+        </div>
+        <p class="hint" id="diyHint">保存后：新写入的表单默认值、下一次显式检测的阈值、新登记的编号前缀都会换成新值。</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>3. 一键与数据 <span class="tag green">只留本机</span></h3>
+      <div class="flex" style="gap:10px">
+        <button class="btn primary" id="diyPackBtn" type="button">一键生成交付整包（ZIP）</button>
+        <button class="btn" id="diyClearBtn" type="button">一键清空本机数据</button>
+        <span class="small" id="diyStatus" role="status" aria-live="polite">还没有操作</span>
+      </div>
+      <p class="hint">「一键生成交付整包」依次做三件事：① 运行 20 张自测 → ② 用当前默认参数给 T17 写入隐式标识并读回 → ③ 把登记表 CSV/MD、自测结果、使用记录、已标识样张打成一个 ZIP 下载。过程在右侧实时显示，运行期间按钮锁定，失败可再点。</p>
+      <hr class="sep">
+      <h3>管理员口令与清空</h3>
+      <div class="form-grid" style="max-width:640px">
+        <label>设新口令（可选，4–8 位数字；留空＝保持不变）<input class="input" id="diyPin" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="留空＝保持不变"></label>
+        <label>清空时输入口令（没设口令留空）<input class="input" id="diyPinTry" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="没设口令就留空"></label>
+      </div>
+      <label class="small" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" id="diyPinOff"> 清除已设口令（点击「保存并应用」生效）</label>
+      <p class="hint" id="diyPinState">当前：未设管理员口令。</p>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="mapModal" hidden role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+  <div class="mbox">
+    <div class="card-h">
+      <h3 id="mapTitle">功能地图 · 快捷键 <span class="tag new">新</span></h3>
+      <button class="btn sm ghost" id="mapClose" type="button">关闭（Esc）</button>
+    </div>
+    <p class="small" style="margin:0 0 4px">不经搜索引擎、不看说明书，按 <span class="kbd">?</span> 随时打开这张地图；连按数字键直接切页。</p>
+    <h3 style="margin-top:14px">键盘</h3>
+    <div class="maplist">
+      <div><b><span class="kbd">?</span></b><span>打开 / 关闭这张功能地图</span></div>
+      <div><b><span class="kbd">Esc</span></b><span>关闭地图</span></div>
+      <div><b><span class="kbd">1</span>–<span class="kbd">6</span></b><span>切到 检查 / 写入 / 登记 / 测试 / 说明 / DIY</span></div>
+      <div><b><span class="kbd">Ctrl</span>+<span class="kbd">P</span></b><span>在 DIY 页一键生成交付整包 ZIP</span></div>
+    </div>
+    <h3 style="margin-top:14px">六页都在做什么</h3>
+    <div class="maplist">
+      <div><b>1 检查图片标识</b><span>一张图判显式 + 隐式；多选自动出「批量判定台账」，可导出 CSV、复制全部结论。</span></div>
+      <div><b>2 写入隐式标识</b><span>PNG 写 iTXt「AIGC」7 字段；写后读回逐项比对；页面给「像素段指纹一致」的无损证明。</span></div>
+      <div><b>3 素材登记表</b><span>登记每件作品的来源、许可、AI 参与；可导出 CSV/Markdown，可导入自己的 CSV/JSON。</span></div>
+      <div><b>4 20 张测试集</b><span>现成 20 张带/不带标识的图，一键跑完，看判定正确率与误报。</span></div>
+      <div><b>5 说明与记录</b><span>使用记录只存本机，可导出 CSV；看判定规则、边界与限制。</span></div>
+      <div><b>6 单位定制 DIY</b><span>改单位名/Logo 字/主色/阈值/编号前缀，刷新不丢；设口令；一键生成交付整包 ZIP。</span></div>
+      <div><b><span class="tag new">新</span> 复制结论</b><span>检查结果页点「复制结论」，得到可直接发微信的三行话术。</span></div>
+      <div><b><span class="tag new">新</span> 批量判定台账</b><span>20 张图一次拖入，自动汇总结论，导出 CSV 交差。</span></div>
+      <div><b><span class="tag new">新</span> 像素无损证明</b><span>写入后对比写前写后的 IDAT 像素指纹，一致才算无损。</span></div>
+      <div><b><span class="tag new">新</span> 今天的新发现</b><span>首屏提示条轮换 6 条小技巧，按「换一个」翻下一条，阅读进度记在本机。</span></div>
+    </div>
+    <p class="hint" style="margin-top:12px">红线：本工具只检查、只追加写入，没有删除标识、清空元数据、裁剪水印的功能；图里有 AIGC 字段时写入按钮禁用、只读保留。</p>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -519,6 +654,11 @@ var KEY_HINTS = {
 };
 var STORE_WORKS = 'saig25:works:v1';
 var STORE_LOG = 'saig25:log:v1';
+var STORE_DIY = 'saig25:diy:v1';
+var STORE_STAT = 'saig25:stat:v1';
+var STORE_TIP = 'saig25:tip:v1';
+var DIY_DEFAULT = { org: '江岸区墨以文化', title: 'AIGC 作品标识和版权自查工具', logo: '墨以', color: '#A83A2C', tagline: '检查显式标识 · 读写隐式元数据 · 素材登记', provider: '江岸区墨以文化', fillMin: 0.06, prefix: 'W', pin: '' };
+var DIYS = null;
 var MAX_LOG = 200;
 var uidN = 0;
 function uid() { return 'u' + (++uidN); }
@@ -799,6 +939,9 @@ var ZONES = [
 
 function medianOf(arr) { arr.sort(function (a, b) { return a - b; }); return arr[Math.floor(arr.length / 2)]; }
 
+/* 显式角标判定阈值（可在 ⑥ 单位定制里改，默认 0.06，范围 0.02–0.20） */
+function fillMin() { return (DIYS && DIYS.fillMin >= 0.02 && DIYS.fillMin <= 0.20) ? DIYS.fillMin : 0.06; }
+
 function detectExplicitFromData(img) {
   var w = img.w, h = img.h, data = img.data, hits = [];
   for (var zi = 0; zi < ZONES.length; zi++) {
@@ -848,7 +991,7 @@ function detectExplicitFromData(img) {
         for (var fy = y2; fy <= yEnd; fy++) for (var fx = sx; fx <= xe; fx++) if (mask[fy * zw + fx]) fg++;
         var widthFrac = bw / zw;
         var fill = fg / (bw * bh);
-        if (widthFrac >= 0.20 && bh >= minH && bh <= maxH && bw / bh >= 1.8 && fill >= 0.06 && fill <= 0.97) {
+        if (widthFrac >= 0.20 && bh >= minH && bh <= maxH && bw / bh >= 1.8 && fill >= fillMin() && fill <= 0.97) {
           hits.push({
             zone: z.id, label: z.label,
             x: (zx0 + sx) / w, y: (zy0 + y2) / h, w: bw / w, h: bh / h,
@@ -1135,15 +1278,15 @@ function seedLogs() {
   ];
 }
 function nextWorkId(rows) {
-  var mx = 0;
-  for (var i = 0; i < rows.length; i++) { var m = /^W(\d+)$/.exec(rows[i].id || ''); if (m) mx = Math.max(mx, parseInt(m[1], 10)); }
+  var p = diyPrefix(), mx = 0, re = new RegExp('^' + p + '(\\d+)$');
+  for (var i = 0; i < rows.length; i++) { var m = re.exec(String(rows[i].id || '').toUpperCase()); if (m) mx = Math.max(mx, parseInt(m[1], 10)); }
   var s = String(mx + 1); while (s.length < 3) s = '0' + s;
-  return 'W' + s;
+  return p + s;
 }
 
 /* ---------- 7. 状态与存储 ---------- */
-var S = { tab: 'check', cur: null, recent: [], wfile: null, written: null, lastPayload: null, test: [], reg: [], logs: [], fontsReady: false, busy: false, curUrl: null };
-var TAB_KEYS = ['check', 'write', 'register', 'test', 'about'];
+var S = { tab: 'check', cur: null, recent: [], wfile: null, written: null, lastPayload: null, test: [], reg: [], logs: [], fontsReady: false, busy: false, curUrl: null, batch: [], stats: null, tipIdx: 0, clip: '', px: null };
+var TAB_KEYS = ['check', 'write', 'register', 'test', 'about', 'diy'];
 
 function normReg(r) {
   return {
@@ -1178,11 +1321,15 @@ function saveBlob(name, blob) {
 function saveText(name, text, mime) { saveBlob(name, new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' })); }
 function armOrRun(btn, fn, label) {
   var now = Date.now();
-  if (btn.dataset.armed && now - parseInt(btn.dataset.armed, 10) < 4000) { btn.dataset.armed = ''; fn(); return; }
+  if (btn.dataset.armed && now - parseInt(btn.dataset.armed, 10) < 4000) {
+    btn.dataset.armed = '';
+    if (btn.dataset.old) { btn.textContent = btn.dataset.old; btn.dataset.old = ''; }
+    fn(); return;
+  }
   btn.dataset.armed = String(now);
   if (!btn.dataset.old) btn.dataset.old = btn.textContent;
   btn.textContent = label || '再点一次确认';
-  setTimeout(function () { if (btn.dataset.armed) { btn.dataset.armed = ''; btn.textContent = btn.dataset.old; } }, 4000);
+  setTimeout(function () { if (btn.dataset.armed) { btn.dataset.armed = ''; btn.textContent = btn.dataset.old; btn.dataset.old = ''; } }, 4000);
 }
 
 /* ---------- 8. 检查结果 ---------- */
@@ -1327,16 +1474,20 @@ async function handleFiles(files) {
   // 先把 FileList 拷成数组：input.value='' 会清空 FileList（live），多选时第二张起就被吞掉
   var arr = [];
   for (var k = 0; k < files.length; k++) arr.push(files[k]);
+  if (arr.length > 1) S.batch = [];
   var n = 0;
   for (var i = 0; i < arr.length; i++) {
     var f = arr[i];
     try {
       var res = await analyzeBlob(f, f.name);
       showCheckResult(res); n++;
+      if (S.batch.length >= 30) S.batch.shift();
+      S.batch.push(res); renderBatch();
+      bumpStat('check');
       log('检查', f.name, '显式 ' + (res.vis.detected ? '有' : '无') + ' · 隐式 ' + (res.meta.implicit ? '有' : '无') + ' · ' + res.meta.format + (res.dims.w ? ' ' + res.dims.w + '×' + res.dims.h : ''));
     } catch (e) { toast('无法读取 ' + f.name + '：' + (e && e.message || e)); }
   }
-  if (n) toast('已检查 ' + n + ' 张图片 · 结果在右侧');
+  if (n) toast('已检查 ' + n + ' 张图片' + (arr.length > 1 ? ' · 批量台账已生成，可在下方导出 CSV' : ' · 结果在右侧'));
 }
 
 async function pickFixture(i) {
@@ -1344,6 +1495,8 @@ async function pickFixture(i) {
     var fx = await fixtureBytes(i);
     var res = await analyzeBlob(fx.blob, fx.name);
     showCheckResult(res);
+    if (S.batch.length >= 30) S.batch.shift();
+    S.batch.push(res); renderBatch(); bumpStat('check');
     log('检查', fx.name, '（测试集样图）显式 ' + (res.vis.detected ? '有' : '无') + ' · 隐式 ' + (res.meta.implicit ? '有' : '无'));
     switchTab('check');
   } catch (e) { toast('测试图生成失败：' + (e && e.message || e)); }
@@ -1375,6 +1528,7 @@ function resetReadback() {
   $('readbackBody').classList.add('hidden');
   $('rbVerdict').className = 'alert ok';
   $('rbVerdict').innerHTML = ''; $('rbFields').innerHTML = ''; $('rbRaw').textContent = ''; $('rbChips').innerHTML = '';
+  if ($('pxProof')) $('pxProof').classList.add('hidden');
 }
 
 async function loadWriteFile(blob, name) {
@@ -1438,7 +1592,18 @@ async function doWrite() {
   S.written = { blob: outBlob, name: name, bytes: r.bytes };
   S.lastPayload = payload;
   var cmp = compareFields(payload, r.rb.aigc);
+  /* 无损证明：PNG 比对写前写后 IDAT 像素段指纹；JPG 只追加 APP1 XMP、不重编码 */
+  if (fmt === 'PNG') {
+    var pxB = idatHash(bytes), pxA = idatHash(r.bytes), pxOk = pxB === pxA;
+    S.px = { ok: pxOk, text: pxOk ? '像素无损证明：写入前后 IDAT 像素段指纹完全一致 ' + pxB + '（像素 0 改动，只追加了元数据段）' : '像素段指纹变了：' + pxB + ' → ' + pxA + '（请不要使用这个文件）' };
+  } else if (fmt === 'JPEG') {
+    S.px = { ok: true, text: '无损证明：JPG 只在文件头追加 APP1 XMP（' + fmtSize(S.wfile.blob.size) + ' → ' + fmtSize(outBlob.size) + '），原压缩图像数据未重新编码' };
+  } else if (r.mime === 'image/png' && S.wfile && S.wfile.meta.format !== 'PNG') {
+    var cvB = idatHash(bytes), cvA = idatHash(r.bytes), cvOk = cvB === cvA;
+    S.px = { ok: cvOk, text: (cvOk ? '写入这一步像素未动：转存后的 PNG 与写入后 IDAT 指纹一致 ' + cvB + '（原格式 ' + fmt + ' 转存时会重新编码像素）' : '像素段指纹变了：' + cvB + ' → ' + cvA) };
+  } else S.px = null;
   showReadback(cmp, r.rb, name, outBlob.size);
+  bumpStat('write');
   $('wMsg').className = 'hint ok';
   $('wMsg').textContent = '写入完成：' + name + '（' + fmtSize(outBlob.size) + '）。同一套解析器读回：' + cmp.matched + '/7 字段一致。';
   $('wDownloadBtn').classList.remove('hidden');
@@ -1466,6 +1631,8 @@ function showReadback(cmp, rb, name, size) {
     return '<div class="field"><b>' + esc(k) + '</b><span>' + (act ? esc(act) : '<span class="small">（空）</span>') + '</span></div>';
   }).join('');
   $('rbRaw').textContent = rb.aigc ? JSON.stringify(rb.aigc, null, 2) : '（未读到 AIGC 字段）';
+  if (S.px && S.px.text) { var pv = $('pxProof'); pv.classList.remove('hidden'); pv.className = 'alert ' + (S.px.ok ? 'ok' : 'red') + ' pxproof'; pv.textContent = (S.px.ok ? '✓ ' : '✗ ') + S.px.text; }
+  else { var pv2 = $('pxProof'); if (pv2) pv2.classList.add('hidden'); }
   $('rbChips').innerHTML =
     '<span class="mchip"><b>文件</b> ' + esc(trunc(name || '', 44)) + '</span>' +
     (size ? '<span class="mchip"><b>大小</b> ' + fmtSize(size) + '</span>' : '') +
@@ -1479,6 +1646,7 @@ async function doStandaloneReadback(blob, name) {
   catch (e) { $('rbVerdict').className = 'alert red'; $('rbVerdict').textContent = '读取文件失败：' + (e && e.message || e) + '。请重新选择文件（若文件刚下载完，稍等一秒再选）。'; return; }
   var m = inspectBuffer(buf);
   $('readbackEmpty').classList.add('hidden'); $('readbackBody').classList.remove('hidden');
+  if ($('pxProof')) $('pxProof').classList.add('hidden');
   if (m.aigc) {
     var cmp = S.lastPayload ? compareFields(S.lastPayload, m.aigc) : null;
     $('rbVerdict').className = 'alert ok';
@@ -1556,7 +1724,9 @@ function regStatsHtml() {
 function renderReg() {
   $('regStats').innerHTML = regStatsHtml();
   $('regBody').innerHTML = S.reg.map(regRowHtml).join('');
-  $('regHint').textContent = '共 ' + S.reg.length + ' 行；只存本机 localStorage（' + STORE_WORKS + '）。导出 CSV 带 BOM，Excel / WPS 可直接打开；导出 Markdown 可直接贴进交付文档。';
+  if ($('regTag')) $('regTag').textContent = S.reg.length + ' 行 · 存本机';
+  if ($('regImportOk')) $('regImportOk').classList.add('hidden');
+  $('regHint').textContent = '共 ' + S.reg.length + ' 行；只存本机 localStorage（' + STORE_WORKS + '）。导出 CSV 带 BOM，Excel / WPS 可直接打开；导出 Markdown 可直接贴进交付文档。点「下载样表 CSV」照着填，再点「导入自己的 CSV / JSON」整表换成本单位的。';
 }
 function updateRegStats() { $('regStats').innerHTML = regStatsHtml(); }
 function addRegRow(pre) {
@@ -1608,22 +1778,26 @@ function renderTest() {
   }).join('');
   $('tHint').textContent = '正确 = 显式判定与期望一致 且 隐式判定与期望一致。期望构成：显式 12 张（T01–T12）、隐式 8 张（T09–T16）、两者都无 4 张（T17–T20）。';
 }
+async function runTestsCore() {
+  S.test = [];
+  for (var i = 0; i < FIXTURES.length; i++) {
+    var fx = await fixtureBytes(i);
+    var res = await analyzeBlob(fx.blob, fx.name);
+    res.fixture = fx.f;
+    var ex = res.vis.detected, im = res.meta.implicit;
+    var ok = (ex === fx.f.ex) && (im === fx.f.im);
+    S.test.push({ i: i, f: fx.f, name: fx.name, ex: ex, im: im, ok: ok, res: res, thumb: URL.createObjectURL(fx.blob) });
+  }
+  renderTest();
+  return S.test;
+}
 async function runTests() {
   if (S.busy) return;
   S.busy = true;
   var btn = $('tRunBtn'); btn.disabled = true; btn.textContent = '运行中…';
   try {
-    S.test = [];
-    for (var i = 0; i < FIXTURES.length; i++) {
-      var fx = await fixtureBytes(i);
-      var res = await analyzeBlob(fx.blob, fx.name);
-      res.fixture = fx.f;
-      var ex = res.vis.detected, im = res.meta.implicit;
-      var ok = (ex === fx.f.ex) && (im === fx.f.im);
-      S.test.push({ i: i, f: fx.f, name: fx.name, ex: ex, im: im, ok: ok, res: res, thumb: URL.createObjectURL(fx.blob) });
-    }
-    renderTest();
-    var pass = S.test.filter(function (t) { return t.ok; }).length;
+    var s = await runTestsCore();
+    var pass = s.filter(function (t) { return t.ok; }).length;
     log('测试', '20 张测试集', '正确 ' + pass + '/20');
     toast('20 张测试集：正确 ' + pass + '/20');
   } catch (e) { toast('自测失败：' + (e && e.message || e)); console.error(e); }
@@ -1647,7 +1821,446 @@ function renderLogs() {
   }).join('') : '<tr><td colspan="4" class="empty">还没有使用记录</td></tr>';
 }
 
+/* ---------- 12b. DIY：单位定制面板（不改代码换单位 / 换数据 / 一键整包） ---------- */
+function diyHexOk(s) { return /^#[0-9a-fA-F]{6}$/.test(String(s || '')); }
+function shadeHex(hex, f) {
+  var h = String(hex || '#A83A2C').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) h = 'A83A2C';
+  function ch(i) { var v = Math.max(0, Math.min(255, Math.round(parseInt(h.substr(i, 2), 16) * f))); return ('0' + v.toString(16)).slice(-2); }
+  return '#' + ch(0) + ch(2) + ch(4);
+}
+function diyPrefix() { return (DIYS && /^[A-Za-z0-9]{1,3}$/.test(DIYS.prefix || '')) ? String(DIYS.prefix).toUpperCase() : 'W'; }
+function pinHash(p) { return fnv1a(enc(String(p))); }
+function loadDiy() {
+  var o = {}, k;
+  for (k in DIY_DEFAULT) if (DIY_DEFAULT.hasOwnProperty(k)) o[k] = DIY_DEFAULT[k];
+  try {
+    var s = localStorage.getItem(STORE_DIY);
+    if (s) {
+      var d = JSON.parse(s);
+      if (d && typeof d === 'object') {
+        ['org', 'title', 'logo', 'tagline', 'provider'].forEach(function (kk) {
+          if (typeof d[kk] === 'string' && d[kk].trim()) o[kk] = d[kk].trim().slice(0, 60);
+        });
+        if (diyHexOk(d.color)) o.color = String(d.color).toLowerCase();
+        if (typeof d.fillMin === 'number' && d.fillMin >= 0.02 && d.fillMin <= 0.20) o.fillMin = d.fillMin;
+        if (typeof d.prefix === 'string' && /^[A-Za-z0-9]{1,3}$/.test(d.prefix)) o.prefix = d.prefix.toUpperCase();
+        if (typeof d.pin === 'string' && /^[0-9a-f]{8}$/.test(d.pin)) o.pin = d.pin;
+      }
+    }
+  } catch (e) { }
+  return o;
+}
+function saveDiyStore() { try { localStorage.setItem(STORE_DIY, JSON.stringify(DIYS)); } catch (e) { } }
+function updateDiyPinState() {
+  var el = $('diyPinState'); if (!el) return;
+  el.textContent = (DIYS && DIYS.pin) ? '当前：已设管理员口令（清空本机数据前要输入）。' : '当前：未设管理员口令（清空本机数据前不用输入）。';
+}
+function applyDiy() {
+  var d = DIYS || DIY_DEFAULT, root = document.documentElement;
+  root.style.setProperty('--brick', d.color);
+  root.style.setProperty('--brick-d', shadeHex(d.color, 0.8));
+  if ($('brandKicker')) $('brandKicker').textContent = d.org + ' · SAIG25 · 订单 #25 · C40';
+  if ($('brandName')) $('brandName').textContent = d.title;
+  if ($('logoBadge')) $('logoBadge').textContent = d.logo;
+  if ($('tagChip')) $('tagChip').textContent = d.tagline;
+  document.title = d.title + ' · ' + d.org;
+  if ($('wProducer')) $('wProducer').value = d.provider;
+  updateDiyPinState();
+}
+function syncDiyForm() {
+  if (!DIYS) DIYS = loadDiy();
+  $('diyOrg').value = DIYS.org; $('diyTitle').value = DIYS.title; $('diyLogo').value = DIYS.logo;
+  $('diyColor').value = DIYS.color; $('diyTagline').value = DIYS.tagline;
+  $('diyProvider').value = DIYS.provider; $('diyFill').value = DIYS.fillMin; $('diyPrefix').value = DIYS.prefix;
+  $('diyPin').value = ''; $('diyPinTry').value = ''; $('diyPinOff').checked = false;
+  updateDiyPinState();
+}
+function setDiyStatus(msg, bad) {
+  var el = $('diyStatus'); if (!el) return;
+  el.textContent = msg;
+  el.style.color = bad ? '#B3261E' : '';
+  el.dataset.state = bad ? 'bad' : 'ok';
+}
+function saveDiyFromForm() {
+  var org = $('diyOrg').value.trim(), title = $('diyTitle').value.trim(), logo = $('diyLogo').value.trim();
+  var tagline = $('diyTagline').value.trim(), provider = $('diyProvider').value.trim();
+  var color = String($('diyColor').value || '').toLowerCase();
+  var fill = parseFloat($('diyFill').value);
+  var prefix = String($('diyPrefix').value || '').trim().toUpperCase();
+  var pin = String($('diyPin').value || '').trim();
+  if (org.length < 2 || org.length > 40) { setDiyStatus('单位名称要 2–40 个字', true); return false; }
+  if (title.length < 2 || title.length > 30) { setDiyStatus('工具名称要 2–30 个字', true); return false; }
+  if (logo.length < 1 || logo.length > 4) { setDiyStatus('Logo 文字要 1–4 个字', true); return false; }
+  if (tagline.length < 2 || tagline.length > 40) { setDiyStatus('页头标签文案要 2–40 个字', true); return false; }
+  if (!diyHexOk(color)) { setDiyStatus('主色要形如 #A83A2C 的 6 位色值', true); return false; }
+  if (!(fill >= 0.02 && fill <= 0.20)) { setDiyStatus('填充率阈值要在 0.02–0.20 之间', true); return false; }
+  if (!/^[A-Z0-9]{1,3}$/.test(prefix)) { setDiyStatus('编号前缀要 1–3 位数字或大写字母', true); return false; }
+  if (pin && !/^\d{4,8}$/.test(pin)) { setDiyStatus('口令要 4–8 位数字，或留空保持不变', true); return false; }
+  var pinNext = DIYS.pin || '';
+  if ($('diyPinOff').checked) pinNext = '';
+  else if (pin) pinNext = pinHash(pin);
+  DIYS = { org: org, title: title, logo: logo, color: color, tagline: tagline, provider: provider || org, fillMin: Math.round(fill * 100) / 100, prefix: prefix, pin: pinNext };
+  saveDiyStore(); applyDiy(); syncDiyForm();
+  log('定制', '单位定制 DIY', '已保存：' + DIYS.org + ' · ' + DIYS.color + ' · 阈值 ' + DIYS.fillMin + ' · 前缀 ' + DIYS.prefix);
+  setDiyStatus('✓ 已保存并应用，刷新后仍然生效', false);
+  toast('已保存：' + DIYS.org);
+  return true;
+}
+function resetDiy() {
+  DIYS = loadDiyDefault();
+  saveDiyStore(); applyDiy(); syncDiyForm();
+  log('定制', '单位定制 DIY', '恢复默认设置');
+  setDiyStatus('已恢复默认设置（江岸区墨以文化）', false);
+  toast('已恢复默认');
+}
+function loadDiyDefault() {
+  var o = {}; for (var k in DIY_DEFAULT) if (DIY_DEFAULT.hasOwnProperty(k)) o[k] = DIY_DEFAULT[k];
+  return o;
+}
+
+/* ---------- 12c. 导入企业自己的登记表（CSV / JSON） ---------- */
+function regColKey(s) { return String(s == null ? '' : s).replace(/^\uFEFF/, '').replace(/\s+/g, '').toLowerCase(); }
+var REG_COL_MAP = {
+  '编号': 'id', 'id': 'id',
+  '作品名': 'title', 'title': 'title', '名称': 'title',
+  '文件名': 'file', 'file': 'file',
+  '来源类型': 'src', 'src': 'src', '来源': 'src',
+  '作者/权利人': 'author', '作者': 'author', 'author': 'author', '权利人': 'author',
+  '许可': 'license', 'license': 'license',
+  '授权凭证或链接': 'proof', 'proof': 'proof', '授权凭证': 'proof',
+  'ai参与': 'ai', 'ai': 'ai',
+  '显式标识': 'ex', 'ex': 'ex',
+  '隐式标识': 'im', 'im': 'im',
+  '备注': 'note', 'note': 'note'
+};
+function parseCsv(text) {
+  var rows = [], row = [], cur = '', inQ = false, i = 0, s = String(text || '').replace(/^\uFEFF/, '');
+  while (i < s.length) {
+    var c = s.charAt(i);
+    if (inQ) {
+      if (c === '"') {
+        if (s.charAt(i + 1) === '"') { cur += '"'; i += 2; continue; }
+        inQ = false; i++; continue;
+      }
+      cur += c; i++; continue;
+    }
+    if (c === '"') { inQ = true; i++; continue; }
+    if (c === ',') { row.push(cur); cur = ''; i++; continue; }
+    if (c === '\r' || c === '\n') {
+      if (c === '\r' && s.charAt(i + 1) === '\n') i++;
+      row.push(cur); cur = ''; rows.push(row); row = []; i++; continue;
+    }
+    cur += c; i++;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+function buildRegImport(text, isJson) {
+  var errors = [], raw = [], out = [];
+  function err(ln, field, msg) { if (errors.length < 20) errors.push('第 ' + ln + ' 行「' + field + '」' + msg); }
+  if (isJson) {
+    var data;
+    try { data = JSON.parse(String(text || '').replace(/^\uFEFF/, '')); }
+    catch (e) { return { errors: ['不是合法的 JSON：' + (e && e.message || e)], rows: [] }; }
+    if (data && !Array.isArray(data) && Array.isArray(data.rows)) data = data.rows;
+    if (!Array.isArray(data)) return { errors: ['JSON 顶层要是数组，或 {"rows": [...]} 对象'], rows: [] };
+    raw = data;
+  } else {
+    var table = parseCsv(text), hi = -1, i;
+    for (i = 0; i < table.length && hi < 0; i++) {
+      var cells = table[i].map(regColKey);
+      if (cells.indexOf('作品名') >= 0 || cells.indexOf('title') >= 0) hi = i;
+    }
+    if (hi < 0) return { errors: ['没有找到表头：需要一行包含「作品名」列（可先点「下载样表 CSV」照着填）'], rows: [] };
+    var hdr = table[hi].map(function (h) { return REG_COL_MAP[regColKey(h)] || ''; });
+    if (hdr.indexOf('title') < 0) return { errors: ['表头缺少「作品名」列'], rows: [] };
+    for (var r = hi + 1; r < table.length; r++) {
+      var line = table[r];
+      if (!line.length || line.every(function (c) { return String(c == null ? '' : c).trim() === ''; })) continue;
+      if (String(line[0]).charAt(0) === '#') continue;
+      var obj = {};
+      for (var c = 0; c < hdr.length; c++) if (hdr[c]) obj[hdr[c]] = String(line[c] == null ? '' : line[c]).trim();
+      obj.__line = r + 1;
+      raw.push(obj);
+    }
+  }
+  if (raw.length > 300) return { errors: ['最多一次导入 300 行，当前 ' + raw.length + ' 行'], rows: [] };
+  if (!raw.length) return { errors: ['没有可导入的数据行'], rows: [] };
+  var seen = {};
+  raw.forEach(function (item, idx) {
+    var ln = item.__line || (idx + 1);
+    function g(k) { return item[k] == null ? '' : String(item[k]).trim(); }
+    var id = g('id').toUpperCase(), title = g('title'), file = g('file'), src = g('src'), author = g('author');
+    var license = g('license'), proof = g('proof'), ai = g('ai'), ex = g('ex'), im = g('im'), note = g('note');
+    if (!title) { err(ln, '作品名', '不能为空'); }
+    else if (title.length > 80) { err(ln, '作品名', '超过 80 字'); }
+    if (id) {
+      if (!/^[A-Za-z0-9_-]{1,20}$/.test(id)) { err(ln, '编号', '只能用 1–20 位字母、数字、横线或下划线'); }
+      else if (seen[id]) { err(ln, '编号', '与前面的行重复（' + id + '）'); }
+      else seen[id] = true;
+    }
+    if (file.length > 160) err(ln, '文件名', '超过 160 字');
+    if (author.length > 80) err(ln, '作者/权利人', '超过 80 字');
+    if (license.length > 80) err(ln, '许可', '超过 80 字');
+    if (proof.length > 200) err(ln, '授权凭证或链接', '超过 200 字');
+    if (note.length > 300) err(ln, '备注', '超过 300 字');
+    if (src && SRC_OPTS.indexOf(src) < 0) err(ln, '来源类型', '「' + src + '」不在可选项内（' + SRC_OPTS.join(' / ') + '）');
+    if (ai && AI_OPTS.indexOf(ai) < 0) err(ln, 'AI 参与', '「' + ai + '」不在可选项内（' + AI_OPTS.join(' / ') + '）');
+    if (ex && YN_OPTS.indexOf(ex) < 0) err(ln, '显式标识', '「' + ex + '」不在可选项内（' + YN_OPTS.join(' / ') + '）');
+    if (im && YN_OPTS.indexOf(im) < 0) err(ln, '隐式标识', '「' + im + '」不在可选项内（' + YN_OPTS.join(' / ') + '）');
+    out.push(normReg({ id: id, title: title, file: file, src: src || '其他', author: author, license: license, proof: proof, ai: ai || '待确认', ex: ex || '未查', im: im || '未查', note: note }));
+  });
+  if (errors.length) return { errors: errors, rows: [] };
+  var used = out.map(function (r) { return r.id; });
+  out.forEach(function (r) { if (!r.id) { r.id = nextWorkId(used.map(function (x) { return { id: x }; })); used.push(r.id); } });
+  return { errors: [], rows: out };
+}
+async function importRegFile(file) {
+  var errEl = $('regImportMsg'), okEl = $('regImportOk'), before = S.reg.length;
+  errEl.classList.add('hidden'); okEl.classList.add('hidden');
+  if (!file) return false;
+  if (file.size > 1048576) { errEl.textContent = '导入失败：文件超过 1 MB（素材登记表不需要这么大）；原登记表 ' + before + ' 行没有改动'; errEl.classList.remove('hidden'); return false; }
+  var text;
+  try { text = await file.text(); }
+  catch (e) { errEl.textContent = '导入失败：读不出文件内容（' + (e && e.message || e) + '）；原登记表 ' + before + ' 行没有改动'; errEl.classList.remove('hidden'); return false; }
+  var isJson = /\.json$/i.test(file.name) || /^\s*[\[{]/.test(text.replace(/^\uFEFF/, ''));
+  var r = buildRegImport(text, isJson);
+  if (r.errors.length) {
+    errEl.textContent = '导入失败：' + r.errors[0] + (r.errors.length > 1 ? '（共 ' + r.errors.length + ' 处问题，先改第一处）' : '') + '；原登记表 ' + before + ' 行没有改动';
+    errEl.classList.remove('hidden');
+    log('导入', file.name, '导入失败：' + r.errors[0] + '（原 ' + before + ' 行未改动）');
+    return false;
+  }
+  S.reg = r.rows; saveReg(); renderReg();
+  okEl.textContent = '已导入 ' + r.rows.length + ' 行（来自 ' + file.name + '）。登记表已换成这一份，导出 CSV / Markdown 会跟着更新；想回到样例点右上「恢复样例」。';
+  okEl.classList.remove('hidden');
+  log('导入', file.name, '导入 ' + r.rows.length + ' 行登记数据（替换原 ' + before + ' 行）');
+  toast('已导入 ' + r.rows.length + ' 行');
+  return true;
+}
+function regSampleCsv() {
+  var rows = [['编号', '作品名', '文件名', '来源类型', '作者/权利人', '许可', '授权凭证或链接', 'AI 参与', '显式标识', '隐式标识', '备注'],
+    ['W101', '示例作品·春日海报', 'poster_spring.png', 'AI 生成', '本单位名称', '自有作品', '内部生成记录 2026-12-01', 'AI 生成', '有', '有', '示例行，导入前请替换或删除'],
+    ['', '示例作品·活动照片', 'event_01.jpg', '自摄照片', '摄影同事', '自有作品', '拍摄于 2026-11-20', '无', '无', '无', '编号留空会自动补']];
+  return csvOf(rows);
+}
+
+/* ---------- 12d. 一键生成交付整包（ZIP，浏览器本地手写 store-only ZIP） ---------- */
+function zipStore(files) {
+  var now = new Date();
+  var dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+  var dosDate = ((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  var parts = [], centrals = [], offset = 0;
+  files.forEach(function (f) {
+    var nameB = enc(f.name), data = f.bytes, crc = crc32(data, 0, data.length);
+    var lh = new Uint8Array(30 + nameB.length), dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, dosTime, true); dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameB.length, true); dv.setUint16(28, 0, true);
+    lh.set(nameB, 30);
+    var ch = new Uint8Array(46 + nameB.length), cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true); cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true); cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true); cv.setUint16(28, nameB.length, true); cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true); cv.setUint16(34, 0, true); cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    ch.set(nameB, 46);
+    parts.push(lh, data); centrals.push(ch);
+    offset += lh.length + data.length;
+  });
+  var csize = 0; centrals.forEach(function (c) { csize += c.length; });
+  var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, csize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  var all = parts.concat(centrals); all.push(eocd);
+  var total = 0; all.forEach(function (x) { total += x.length; });
+  var out = new Uint8Array(total), p = 0;
+  all.forEach(function (x) { out.set(x, p); p += x.length; });
+  return out;
+}
+function testCsvOf(tests) {
+  var rows = [['编号', '文件名', '期望显式', '期望隐式', '判定显式', '判定隐式', '是否正确', '依据']];
+  tests.forEach(function (t) {
+    rows.push([t.f.id, t.name, t.f.ex ? '有' : '无', t.f.im ? '有' : '无', t.ex ? '有' : '无', t.im ? '有' : '无', t.ok ? '正确' : '错误', testNote(t)]);
+  });
+  return csvOf(rows);
+}
+function packReadmeText(pass, cmp) {
+  return ['SAIG25 交付整包 · ' + DIYS.org, '生成时间：' + stampStr(), '',
+    '内容：登记表 CSV / Markdown（' + S.reg.length + ' 行）、使用记录 CSV（' + S.logs.length + ' 条）、20 张自测结果 CSV（' + pass + '/20）、T17 已写入隐式标识.png、本说明。', '',
+    '写入读回：' + cmp.matched + '/7 字段一致；服务提供者：' + DIYS.provider, '全部在本机浏览器内生成，没有上传任何图片。'].join('\r\n') + '\r\n';
+}
+async function runPack() {
+  if (S.busy) return false;
+  S.busy = true;
+  var btn = $('diyPackBtn'); btn.disabled = true; var old = btn.textContent; btn.textContent = '生成中…';
+  try {
+    setDiyStatus('① / 3 正在跑 20 张自测…', false);
+    await sleep(20);
+    var tests = await runTestsCore();
+    var pass = tests.filter(function (t) { return t.ok; }).length;
+    setDiyStatus('② / 3 正在写入隐式标识并读回…', false);
+    await sleep(20);
+    var fx = await fixtureBytes(16);
+    var payload = { Label: '1', ContentProducer: DIYS.provider, ProduceID: defaultProduceId(), ContentPropagator: '', PropagateID: '', ReservedCode1: '', ReservedCode2: '' };
+    var w = writeImplicitBytes(fx.bytes, payload, '本图由 AI 生成合成，发布时请保留显式标识');
+    if (!w.ok) throw new Error(w.reason || '写入失败');
+    var cmp = compareFields(payload, w.rb.aigc);
+    setDiyStatus('③ / 3 正在打包 ZIP…', false);
+    await sleep(20);
+    var dir = 'SAIG25_交付整包_' + todayCompact() + '/';
+    var files = [
+      { name: dir + '登记表_' + todayStr() + '.csv', bytes: enc(regCsvOf(S.reg)) },
+      { name: dir + '登记表_' + todayStr() + '.md', bytes: enc(regMdOf(S.reg)) },
+      { name: dir + '使用记录_' + todayStr() + '.csv', bytes: enc(logsCsvOf(S.logs)) },
+      { name: dir + '自测结果_' + todayStr() + '.csv', bytes: enc(testCsvOf(tests)) },
+      { name: dir + 'T17_已写入隐式标识.png', bytes: w.bytes },
+      { name: dir + '说明.txt', bytes: enc(packReadmeText(pass, cmp)) }
+    ];
+    var zip = zipStore(files);
+    var zipName = 'SAIG25_交付整包_' + todayCompact() + '.zip';
+    saveBlob(zipName, new Blob([zip], { type: 'application/zip' }));
+    log('整包', zipName, '登记 ' + S.reg.length + ' 行 · 自测 ' + pass + '/20 · 写入读回 ' + cmp.matched + '/7');
+    setDiyStatus('✓ 已生成 ' + zipName + '（' + fmtSize(zip.length) + '）：登记 ' + S.reg.length + ' 行 · 自测 ' + pass + '/20 · 写入读回 ' + cmp.matched + '/7', false);
+    toast('整包已生成并开始下载：' + zipName);
+    return true;
+  } catch (e) {
+    setDiyStatus('生成失败：' + (e && e.message || e) + '。再点一次按钮可重试，本机数据不受影响', true);
+    toast('生成失败，可重试');
+    return false;
+  } finally {
+    btn.disabled = false; btn.textContent = old; S.busy = false;
+  }
+}
+function clearLocalData() {
+  if (DIYS && DIYS.pin) {
+    var tryPin = String($('diyPinTry').value || '').trim();
+    if (pinHash(tryPin) !== DIYS.pin) { setDiyStatus('口令不对，未清空任何数据', true); $('diyPinTry').value = ''; return false; }
+  }
+  try { localStorage.removeItem(STORE_WORKS); localStorage.removeItem(STORE_LOG); localStorage.removeItem(STORE_DIY); } catch (e) { }
+  DIYS = loadDiyDefault();
+  S.reg = seedRegs(); S.logs = seedLogs(); S.test = [];
+  saveReg(); saveLogs();
+  applyDiy(); syncDiyForm(); renderReg(); renderLogs();
+  log('清空', '本机数据', '登记表 / 使用记录 / 单位定制 已恢复默认');
+  setDiyStatus('✓ 已清空本机数据：登记表、使用记录、单位定制全部回到默认', false);
+  toast('已清空本机数据');
+  return true;
+}
+
 /* ---------- 13. 标签页 / 演示参数 ---------- */
+/* ---------- 12e. R7：批量判定台账、复制结论、使用成就、今天的新发现、功能地图 ---------- */
+function verdictLetter(r) {
+  var v = verdictInfo(r), m = r.meta;
+  var rec = (!v.ex && !v.im) ? '建议：先补显式标识，再用 ② 写入隐式标识；两者齐全后再发布。'
+    : (!v.ex ? '建议：补显式标识（画面角标）后再发布。' : !v.im ? '建议：用 ② 写入隐式标识后再发布。' : '建议：两类标识齐全，可发布；发布时保留画面上的标识。');
+  var exWhy = v.ex ? ('显式命中 ' + r.vis.hits.map(function (h) { return h.label; }).join('、') + (r.manual !== null ? '（人工复核改判）' : '')) : '五区未检出显式角标';
+  var imWhy = v.im ? ('隐式 ' + (imSource(m) || '有')) : '元数据未见 AIGC 字段';
+  return '【AIGC 标识自查】' + r.name + '\r\n结论：' + v.label + '（显式：' + (v.ex ? '有' : '无') + ' / 隐式：' + (v.im ? '有' : '无') + '）\r\n依据：' + exWhy + '；' + imWhy + '\r\n' + rec;
+}
+function batchCsvText() {
+  var rows = [['序号', '文件', '结论', '显式标识', '隐式标识', '格式', '大小(字节)', '人工复核']];
+  S.batch.forEach(function (r, i) { var v = verdictInfo(r); rows.push([String(i + 1), r.name, v.label, v.ex ? '有' : '无', v.im ? '有' : '无', r.meta.format, String(r.size), r.manual === null ? '否' : '是']); });
+  return csvOf(rows);
+}
+function batchCopyText() {
+  var lines = ['【AIGC 标识批量自查】共 ' + S.batch.length + ' 张'];
+  S.batch.forEach(function (r, i) { var v = verdictInfo(r); lines.push((i + 1) + '. ' + r.name + ' → ' + v.label + (v.manual ? '（人工复核）' : '')); });
+  return lines.join('\r\n');
+}
+function renderBatch() {
+  var card = $('batchCard'); if (!card) return;
+  if (S.batch.length < 2) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  $('batchCount').textContent = S.batch.length + ' 张';
+  $('batchBody').innerHTML = S.batch.map(function (r, i) {
+    var v = verdictInfo(r);
+    return '<tr data-bidx="' + i + '"><td>' + (i + 1) + '</td><td>' + esc(trunc(r.name, 34)) + '</td><td>' + esc(v.label) + (v.manual !== null ? '（复核）' : '') + '</td><td>' + (v.ex ? '有' : '无') + '</td><td>' + (v.im ? '有' : '无') + '</td><td>' + esc(r.meta.format) + '</td><td>' + fmtSize(r.size) + '</td></tr>';
+  }).join('');
+}
+function fallbackCopy(text) {
+  try {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  } catch (e) { }
+}
+function copyText(text, label) {
+  S.clip = text;
+  function done() { toast(label || '已复制到剪贴板'); }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); }); return; }
+  } catch (e) { }
+  fallbackCopy(text); done();
+}
+/* 使用统计：连续使用天数 + 累计次数 + 成就（只存本机） */
+function loadStats() {
+  try {
+    var s = localStorage.getItem(STORE_STAT);
+    if (s) { var o = JSON.parse(s); if (o && o.last) return { last: String(o.last), streak: parseInt(o.streak, 10) || 1, days: parseInt(o.days, 10) || 1, checks: parseInt(o.checks, 10) || 0, writes: parseInt(o.writes, 10) || 0, packs: parseInt(o.packs, 10) || 0 }; }
+  } catch (e) { }
+  return { last: '', streak: 0, days: 0, checks: 0, writes: 0, packs: 0 };
+}
+function saveStats() { try { localStorage.setItem(STORE_STAT, JSON.stringify(S.stats)); } catch (e) { } }
+function dayDiff(a, b) { var ta = new Date(a + 'T00:00:00').getTime(), tb = new Date(b + 'T00:00:00').getTime(); return Math.round((tb - ta) / 86400000); }
+function renderStreak() {
+  var st = S.stats; if (!st || !$('streakChip')) return;
+  $('streakChip').textContent = '连续 ' + Math.max(1, st.streak) + ' 天 · 累计检查 ' + st.checks + ' 张';
+}
+function touchDay() {
+  var t = todayStr(); if (!S.stats) S.stats = loadStats();
+  if (S.stats.last === t) return;
+  if (S.stats.last && dayDiff(S.stats.last, t) === 1) S.stats.streak = (S.stats.streak || 1) + 1; else S.stats.streak = S.stats.streak || 1;
+  S.stats.last = t; S.stats.days = (S.stats.days || 0) + 1; saveStats(); renderStreak();
+}
+function bumpStat(kind) {
+  touchDay();
+  var st = S.stats, v;
+  if (kind === 'check') { st.checks += 1; v = st.checks; if (v === 1 || v === 20 || v === 50 || v === 100) toast('成就 · 累计检查 ' + v + ' 张图（连续 ' + st.streak + ' 天）'); }
+  else if (kind === 'write') { st.writes += 1; v = st.writes; if (v === 1 || v === 5 || v === 20) toast('成就 · 累计写入 ' + v + ' 张图'); }
+  else if (kind === 'pack') { st.packs += 1; v = st.packs; if (v === 1 || v === 5) toast('成就 · 已生成 ' + v + ' 次交付整包'); }
+  saveStats(); renderStreak();
+}
+/* 今天的新发现：≥5 条轮换，localStorage 记住看到第几条；跨日自动翻下一条 */
+var TIPS = [
+  { t: '一次拖 <b>20 张图</b>进来，下方自动出「批量判定台账」，可导出 CSV、复制全部结论。', run: function () { switchTab('check'); toast('点左侧「选择图片」，多选 20 张即可'); } },
+  { t: '写入后看 <b>IDAT 像素段指纹</b>：写前写后完全一致 = 只加了元数据、像素 0 改动。', run: function () { switchTab('write'); toast('选一张图，点「写入隐式标识并生成文件」'); } },
+  { t: '已有 AIGC 字段的图，<b>写入按钮自动锁死只读</b>——不覆盖、不去除他人标识。', run: function () { applyDemo(9); } },
+  { t: '机器判错？点 <b>「人工复核：有/无显式标识」</b>一键改判，再点「撤销复核」回到自动判定。', run: function () { applyDemo(10); } },
+  { t: '在 <b>⑥ 单位定制</b> 改单位名、Logo 字、主色、阈值，不用改代码，刷新还在。', run: function () { switchTab('diy'); } },
+  { t: '在 <b>⑥ 单位定制</b> 点一次「一键生成交付整包（ZIP）」：20 张自测 + 登记表 + 使用记录 + 示例图全打包。', run: function () { switchTab('diy'); } }
+];
+function loadTipIdx() {
+  var i = 0, day = '';
+  try { var s = localStorage.getItem(STORE_TIP); if (s) { var o = JSON.parse(s); if (o && typeof o.i === 'number') { i = o.i; day = o.day || ''; } } } catch (e) { }
+  i = ((i % TIPS.length) + TIPS.length) % TIPS.length;
+  if (day && day !== todayStr()) i = (i + 1) % TIPS.length;
+  return i;
+}
+function saveTipIdx(i) { try { localStorage.setItem(STORE_TIP, JSON.stringify({ i: i, day: todayStr() })); } catch (e) { } }
+function renderTip() {
+  var i = S.tipIdx % TIPS.length; S.tipIdx = i;
+  if ($('tipText')) $('tipText').innerHTML = TIPS[i].t;
+  if ($('tipIdx')) $('tipIdx').textContent = '第 ' + (i + 1) + ' / ' + TIPS.length + ' 条';
+  saveTipIdx(i);
+}
+function nextTip() {
+  S.tipIdx = (S.tipIdx + 1) % TIPS.length; renderTip();
+  log('发现', '今天的新发现', '看到第 ' + (S.tipIdx + 1) + ' 条');
+}
+function goTip() {
+  var i = S.tipIdx % TIPS.length, f = TIPS[i].run;
+  if (f) f();
+  log('发现', '试一下', '第 ' + (i + 1) + ' 条');
+}
+/* 功能地图（按 ? 打开） */
+function mapOpen() { var m = $('mapModal'); if (!m) return; m.hidden = false; log('地图', '功能地图', '打开'); }
+function mapClose() { var m = $('mapModal'); if (m) m.hidden = true; }
+function mapToggle() { var m = $('mapModal'); if (!m) return; if (m.hidden) mapOpen(); else mapClose(); }
+
 function switchTab(name) {
   if (TAB_KEYS.indexOf(name) < 0) name = 'check';
   S.tab = name;
@@ -1657,6 +2270,7 @@ function switchTab(name) {
   for (i = 0; i < ps.length; i++) ps[i].classList.toggle('on', ps[i].id === 'panel-' + name);
   if (name === 'about') renderLogs();
   if (name === 'register') renderReg();
+  if (name === 'diy') syncDiyForm();
 }
 
 async function applyDemo(n) {
@@ -1748,6 +2362,21 @@ function bindEvents() {
     saveText(name, regMdOf(S.reg), 'text/markdown'); log('导出', name, S.reg.length + ' 行'); toast('已导出 ' + name);
   });
   $('regResetBtn').addEventListener('click', function () { armOrRun(this, resetRegs, '再点一次确认恢复样例'); });
+
+  /* --- DIY：样表 / 导入 / 单位定制 / 一键整包 / 清空 --- */
+  if ($('regSampleBtn')) $('regSampleBtn').addEventListener('click', function () {
+    var name = 'SAIG25_登记表_样表.csv';
+    saveText(name, regSampleCsv(), 'text/csv'); log('导出', name, '样表 2 行示例'); toast('已下载样表：' + name);
+  });
+  if ($('regImportBtn')) $('regImportBtn').addEventListener('click', function () { $('regImportInput').click(); });
+  if ($('regImportInput')) $('regImportInput').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (f) importRegFile(f);
+  });
+  if ($('diySaveBtn')) $('diySaveBtn').addEventListener('click', saveDiyFromForm);
+  if ($('diyDefaultBtn')) $('diyDefaultBtn').addEventListener('click', function () { armOrRun(this, resetDiy, '再点一次确认恢复默认'); });
+  if ($('diyPackBtn')) $('diyPackBtn').addEventListener('click', runPack);
+  if ($('diyClearBtn')) $('diyClearBtn').addEventListener('click', clearLocalData);
 
   var regBody = $('regBody');
   function onRegEdit(e) {
@@ -1917,7 +2546,10 @@ async function selftest() {
 /* ---------- 16. 初始化与对外接口 ---------- */
 async function init() {
   try {
+    DIYS = loadDiy();
     S.reg = loadReg(); S.logs = loadLogs();
+    applyDiy();
+    S.tipIdx = loadTipIdx(); renderTip();
     bindEvents();
     renderReg(); renderLogs();
     try { await document.fonts.load('700 19px "T"'); await document.fonts.load('600 14px "T"'); await document.fonts.ready; S.fontsReady = true; } catch (e) { }
@@ -1928,18 +2560,193 @@ async function init() {
 
 window.SAIG25 = {
   version: APP.version, APP: APP, AIGC_KEYS: AIGC_KEYS, FIXTURES: FIXTURES, ZONES: ZONES, KEY_HINTS: KEY_HINTS,
-  STORE_WORKS: STORE_WORKS, STORE_LOG: STORE_LOG,
+  STORE_WORKS: STORE_WORKS, STORE_LOG: STORE_LOG, STORE_DIY: STORE_DIY,
   get state() { return S; },
+  get diy() { return DIYS; },
   inspectBuffer: inspectBuffer, detectExplicitFromData: detectExplicitFromData, decodeToCanvas: decodeToCanvas,
   analyzeBlob: analyzeBlob, fixtureBytes: fixtureBytes, fixtureName: fixtureName, fixturePayload: fixturePayload,
   writeImplicitBytes: writeImplicitBytes, compareFields: compareFields, buildXmp: buildXmp, embedJpeg: embedJpeg, embedPng: embedPng,
   seedRegs: seedRegs, seedLogs: seedLogs, regCsvOf: regCsvOf, regMdOf: regMdOf, logsCsvOf: logsCsvOf, nextWorkId: nextWorkId,
-  showCheckResult: showCheckResult, switchTab: switchTab, applyDemo: applyDemo, runTests: runTests,
-  loadWriteFile: loadWriteFile, doWrite: doWrite, selftest: selftest, verdictInfo: verdictInfo, signalsOf: signalsOf
+  showCheckResult: showCheckResult, switchTab: switchTab, applyDemo: applyDemo, runTests: runTests, runTestsCore: runTestsCore,
+  loadWriteFile: loadWriteFile, doWrite: doWrite, selftest: selftest, verdictInfo: verdictInfo, signalsOf: signalsOf,
+  loadDiy: loadDiy, saveDiyFromForm: saveDiyFromForm, resetDiy: resetDiy, applyDiy: applyDiy, syncDiyForm: syncDiyForm,
+  buildRegImport: buildRegImport, importRegFile: importRegFile, regSampleCsv: regSampleCsv, parseCsv: parseCsv,
+  zipStore: zipStore, testCsvOf: testCsvOf, runPack: runPack, clearLocalData: clearLocalData, pinHash: pinHash, shadeHex: shadeHex
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
 else init();
+})();
+
+/* ============ 二次元小助手（原创吉祥物 · 气泡台词 · 成就徽章 · 一键简洁模式） ============ */
+(function () {
+  'use strict';
+  var C = {"key":"saig25:acg:v1","accent":"#A83A2C","accent2":"#F6E3B8","name":"墨小团","role":"江岸区墨以文化 · 版权小管家（原创小精灵）","svg":"<svg viewBox=\"0 0 96 96\" aria-hidden=\"true\"><ellipse cx=\"48\" cy=\"89\" rx=\"24\" ry=\"4\" fill=\"#000\" opacity=\".12\"/><path d=\"M48 10 C58 27 76 41 76 59 C76 75 63 87 48 87 C33 87 20 75 20 59 C20 41 38 27 48 10Z\" fill=\"#22414E\"/><path d=\"M36 46 C38 35 45 28 52 23\" stroke=\"#6f97a6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/><path d=\"M28 28 L48 9 L68 28 Z\" fill=\"#F2D69A\" stroke=\"#A83A2C\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"39\" cy=\"57\" r=\"6\" fill=\"#fff\"/><circle cx=\"57\" cy=\"57\" r=\"6\" fill=\"#fff\"/><circle cx=\"40.5\" cy=\"58\" r=\"3\" fill=\"#12222a\"/><circle cx=\"58.5\" cy=\"58\" r=\"3\" fill=\"#12222a\"/><circle cx=\"41.7\" cy=\"56.8\" r=\"1.1\" fill=\"#fff\"/><circle cx=\"59.7\" cy=\"56.8\" r=\"1.1\" fill=\"#fff\"/><ellipse cx=\"31\" cy=\"66\" rx=\"4.2\" ry=\"2.4\" fill=\"#F28B8B\" opacity=\".75\"/><ellipse cx=\"65\" cy=\"66\" rx=\"4.2\" ry=\"2.4\" fill=\"#F28B8B\" opacity=\".75\"/><path d=\"M43 67 Q48 72 53 67\" stroke=\"#0d1d24\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/><g transform=\"translate(74 62) rotate(24)\"><rect x=\"-2\" y=\"-15\" width=\"4\" height=\"30\" rx=\"2\" fill=\"#8B5A2B\"/><path d=\"M-5 15 L5 15 L0 28Z\" fill=\"#F2D69A\" stroke=\"#A83A2C\" stroke-width=\"1.5\"/></g></svg>","stripSel":".tipbar","lines":["发图前查三样：显式 AI 标识、隐式元数据、素材登记。小团陪你一页一页看～","我绝不动别人的标识！图里已有 AIGC 字段时，写入按钮会自己锁住只读。","写入后看「IDAT 像素段指纹」——写前写后一样，才叫只加元数据、像素 0 改动。","20 张图一起拖进来，批量判定台账马上出来，可导出 CSV 交差～","机器判错别慌，点「人工复核：有 / 无」改判，随时能撤销。","在 ⑥ 单位定制改单位名、主色、阈值，刷新还在；按 ? 看功能地图。"]}; C.badges = function(){ var s={}; try{ s=JSON.parse(localStorage.getItem('saig25:stat:v1')||'{}')||{}; }catch(e){} var out=['§ 初见·墨小团']; if(s.streak>0) out.push('连签 '+s.streak+' 天'); if(s.checks>0) out.push('查图 '+s.checks+' 张'); if(s.writes>0) out.push('已落印 '+s.writes+' 张'); if(s.packs>0) out.push('整包 '+s.packs+' 次'); return out; };
+  var LS = C.key;
+  function readLS() { try { var o = JSON.parse(localStorage.getItem(LS) || 'null'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function writeLS(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { } }
+  var mem = readLS();
+  var q = null; try { q = new URLSearchParams(location.search); } catch (e) { }
+  if (q && q.get('acg') === 'off') mem.mode = 'off';
+  if (q && q.get('acg') === 'on') mem.mode = 'full';
+  if (mem.i == null || !isFinite(mem.i)) mem.i = 0;
+  if (mem.mode !== 'off') mem.mode = 'full';
+  writeLS(mem);
+
+  var CSS = ''
+    + '#acgFab{position:fixed;right:14px;bottom:14px;z-index:9990;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.6}'
+    + '#acgFab .acg-bub{width:min(300px,calc(100vw - 118px));background:#FFFDF7;border:2px solid ' + C.accent + ';border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.22);padding:9px 11px 8px;color:#20242A;font-size:12.5px;animation:acgIn .28s ease-out}'
+    + '#acgFab .acg-hd{display:flex;align-items:center;gap:6px;font-weight:700;color:' + C.accent + ';font-size:12.5px}'
+    + '#acgFab .acg-hd .acg-role{font-weight:400;font-size:11px;color:#7a7f85}'
+    + '#acgFab .acg-new{font-style:normal;background:#ef5a7a;color:#fff;font-size:10px;border-radius:8px;padding:0 5px;line-height:16px;display:inline-block}'
+    + '#acgFab .acg-line{margin:4px 0 5px;word-break:break-word}'
+    + '#acgFab .acg-btns{display:flex;gap:6px;margin-top:6px}'
+    + '#acgFab .acg-btns button{font:inherit;font-size:11.5px;padding:3px 9px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer;line-height:1.5}'
+    + '#acgFab .acg-btns button:hover{background:' + C.accent + ';color:#fff}'
+    + '#acgFab .acg-mascot{border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:acgBob 2.8s ease-in-out infinite}'
+    + '#acgFab .acg-mascot .acg-art svg{display:block;width:80px;height:80px}'
+    + '#acgFab .acg-mini{display:none}'
+    + '#acgFab .acg-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}'
+    + '#acgFab .acg-badge{display:inline-block;font-size:11px;padding:0 6px;border-radius:10px;background:' + C.accent2 + ';border:1px solid ' + C.accent + ';color:#3a3f45;white-space:nowrap}'
+    + '[data-acg="off"] #acgFab .acg-bub{display:none}'
+    + '[data-acg="off"] #acgFab .acg-art{display:none}'
+    + '[data-acg="off"] #acgFab .acg-mascot{animation:none;filter:none;background:#fff;border:2px solid ' + C.accent + ';border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center}'
+    + '[data-acg="off"] #acgFab .acg-mini{display:block}'
+    + '[data-acg="off"] #acgFab .acg-mini svg{display:block;width:32px;height:32px}'
+    + '.acg-ava{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-right:5px;vertical-align:middle}'
+    + '.acg-ava svg{display:block;width:22px;height:22px}'
+    + '@keyframes acgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}'
+    + '@keyframes acgIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}'
+    + '@media (prefers-reduced-motion:reduce){#acgFab .acg-mascot{animation:none!important}#acgFab .acg-bub{animation:none}}'
+    + '@media (max-width:420px){#acgFab .acg-mascot .acg-art svg{width:62px;height:62px}#acgFab .acg-bub{font-size:12px}}'
+    + '.acg-tipstrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;background:linear-gradient(90deg,#FFF8EA,#F2F8FF);border:1.5px solid ' + C.accent + ';border-radius:12px;font-size:12.5px;line-height:1.6}'
+    + '.acg-tipstrip .acg-tk{font-weight:700;color:' + C.accent + ';white-space:nowrap}'
+    + '.acg-tipstrip .acg-tt{flex:1 1 240px;min-width:180px}'
+    + '.acg-tipstrip .acg-ti{font-size:11px;color:#8a8f95;white-space:nowrap}'
+    + '.acg-tipstrip .acg-tnext{font:inherit;font-size:11.5px;padding:2px 9px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer;white-space:nowrap}'
+    + '.acg-map{position:fixed;inset:0;background:rgba(15,25,30,.55);z-index:9995;display:flex;align-items:center;justify-content:center;padding:18px}'
+    + '.acg-map[hidden]{display:none}'
+    + '.acg-mapbox{max-width:660px;max-height:84vh;overflow:auto;background:#FFFDF7;border-radius:16px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);font-size:13px;line-height:1.8;color:#20242A}'
+    + '.acg-mapbox h3{margin:12px 0 4px;font-size:14px;color:' + C.accent + '}'
+    + '.acg-mapbox .acg-maphd{display:flex;justify-content:space-between;align-items:center;gap:10px}'
+    + '.acg-mapbox .acg-maphd b{font-size:15px}'
+    + '.acg-mapbox button{font:inherit;font-size:12px;padding:3px 10px;border-radius:8px;border:1px solid ' + C.accent + ';background:#fff;color:' + C.accent + ';cursor:pointer}'
+    + '.acg-mapbox .acg-mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}'
+    + '.acg-mapbox .acg-mapgrid div{display:flex;gap:8px}'
+    + '.acg-mapbox .acg-mapgrid b{flex:0 0 auto;color:' + C.accent + '}'
+    + '.acg-mapbox kbd{display:inline-block;border:1px solid #b9b3a4;border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11.5px;background:#fff;margin:0 1px}'
+    + '.acg-mapbox .acg-mapfoot{font-size:11.5px;color:#7a7f85;margin:10px 0 0}';
+  var style = document.createElement('style'); style.id = 'acgStyle'; style.textContent = CSS;
+  (document.head || document.documentElement).appendChild(style);
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var root = null, lineEl = null, badgeEl = null;
+  function badges() { try { return C.badges() || []; } catch (e) { return []; } }
+  function line() { var n = C.lines.length; return C.lines[((Number(mem.i) || 0) % n + n) % n]; }
+  function paint() {
+    document.documentElement.setAttribute('data-acg', mem.mode === 'off' ? 'off' : 'on');
+    if (!root) return;
+    if (lineEl) lineEl.textContent = line();
+    if (badgeEl) badgeEl.innerHTML = badges().map(function (b) { return '<span class="acg-badge" title="成就徽章">' + esc(b) + '</span>'; }).join('');
+  }
+  function toggle() { mem.mode = (mem.mode === 'off') ? 'full' : 'off'; writeLS(mem); paint(); }
+  function next() { mem.i = (Number(mem.i) || 0) + 1; writeLS(mem); paint(); }
+
+  function bubHtml() {
+    return '<div class="acg-bub" id="acgBubble" role="status">'
+      + '<div class="acg-hd"><span class="acg-name">' + esc(C.name) + ' <em class="acg-new">新</em></span><span class="acg-role">' + esc(C.role) + '</span></div>'
+      + '<div class="acg-line" id="acgLine"></div>'
+      + '<div class="acg-badges" id="acgBadges" aria-label="成就徽章"></div>'
+      + '<div class="acg-btns"><button type="button" id="acgNext">换一句</button><button type="button" id="acgMode">简洁模式</button></div>'
+      + '</div>';
+  }
+  function fab() {
+    if (document.getElementById('acgFab')) { root = document.getElementById('acgFab'); return; }
+    root = document.createElement('div');
+    root.id = 'acgFab';
+    root.setAttribute('data-mode', mem.mode);
+    root.innerHTML = bubHtml()
+      + '<button type="button" class="acg-mascot" id="acgMascot" aria-label="' + esc(C.name) + '，点一下换台词"><span class="acg-art">' + C.svg + '</span><span class="acg-mini">' + C.svg + '</span></button>';
+    document.body.appendChild(root);
+    lineEl = root.querySelector('#acgLine');
+    badgeEl = root.querySelector('#acgBadges');
+    root.querySelector('#acgNext').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+    root.querySelector('#acgMode').addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+    root.querySelector('#acgMascot').addEventListener('click', function () { if (mem.mode === 'off') toggle(); else next(); });
+    paint();
+  }
+
+  function tipsNow() {
+    var tips = C.tips || []; var n = tips.length; if (!n) return null;
+    var i = ((Number(mem.tip) || 0) % n + n) % n;
+    return { i: i, n: n, t: tips[i] };
+  }
+  function paintTips() {
+    var st = document.getElementById('acgTipStrip'); if (!st) return;
+    var cur = tipsNow(); if (!cur) return;
+    var t = st.querySelector('#acgTipText'); if (t) t.textContent = cur.t;
+    var x = st.querySelector('#acgTipIdx'); if (x) x.textContent = '第 ' + (cur.i + 1) + ' / ' + cur.n + ' 条';
+  }
+  function decorate() {
+    if (C.stripAfter) {
+      var app = document.getElementById('app');
+      if (app && !document.getElementById('acgTipStrip')) {
+        var st = document.createElement('div'); st.id = 'acgTipStrip'; st.className = 'acg-tipstrip';
+        st.innerHTML = '<span class="acg-ava" id="acgAva" aria-hidden="true">' + C.svg + '</span>'
+          + '<span class="acg-tk">今天的新发现 <em class="acg-new">新</em></span><span class="acg-tt" id="acgTipText"></span>'
+          + '<span class="acg-ti" id="acgTipIdx"></span>'
+          + '<button type="button" class="acg-tnext" id="acgTipNext">换一条 →</button>';
+        var after = app.querySelector(C.stripAfter);
+        if (after && after.parentNode) after.parentNode.insertBefore(st, after.nextSibling); else app.insertBefore(st, app.firstChild);
+        st.querySelector('#acgTipNext').addEventListener('click', function () { mem.tip = (Number(mem.tip) || 0) + 1; writeLS(mem); paintTips(); });
+        paintTips();
+      }
+    }
+    if (C.stripSel) {
+      var strip = document.querySelector(C.stripSel);
+      if (strip && !strip.querySelector('.acg-ava')) {
+        var a = document.createElement('span'); a.className = 'acg-ava'; a.id = 'acgAva'; a.setAttribute('aria-hidden', 'true');
+        a.innerHTML = C.svg;
+        strip.insertBefore(a, strip.firstChild);
+      }
+    }
+  }
+
+  function map() {
+    if (!C.mapHtml) return;
+    if (document.getElementById('acgMap')) return;
+    var m = document.createElement('div'); m.id = 'acgMap'; m.className = 'acg-map'; m.hidden = true;
+    m.innerHTML = '<div class="acg-mapbox" role="dialog" aria-modal="true" aria-label="功能地图">'
+      + '<div class="acg-maphd"><b>功能地图 · 所有功能一屏看全 <em class="acg-new">新</em></b><button type="button" id="acgMapClose">关闭（Esc）</button></div>'
+      + C.mapHtml + '<p class="acg-mapfoot">按 <kbd>?</kbd> 随时开关这张地图，按 <kbd>Esc</kbd> 关闭。</p></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) { if (e.target === m) m.hidden = true; });
+    m.querySelector('#acgMapClose').addEventListener('click', function () { m.hidden = true; });
+    document.addEventListener('keydown', function (e) {
+      var tag = (e.target && e.target.tagName) || '';
+      if (e.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(tag)) { m.hidden = !m.hidden; e.preventDefault(); }
+      else if (e.key === 'Escape') m.hidden = true;
+    });
+  }
+
+  function boot() {
+    fab(); map(); decorate();
+    try {
+      var app = document.getElementById('app');
+      if (app && window.MutationObserver) {
+        var mo = new MutationObserver(function () { decorate(); });
+        mo.observe(app, { childList: true, subtree: true });
+      }
+    } catch (e) { }
+  }
+  window.__ACG__ = {
+    name: C.name, next: next, toggle: toggle, badges: badges,
+    mode: function () { return mem.mode; },
+    line: line,
+    tip: function () { return tipsNow(); },
+    nextTip: function () { mem.tip = (Number(mem.tip) || 0) + 1; writeLS(mem); paintTips(); return tipsNow(); }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 </script>
 </body>
