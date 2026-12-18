@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#09 用一句话查抓拍图片 · 一页使用说明</title>
+<style>
+  :root{--ink:#16202e;--muted:#5a6b82;--line:#dfe6ef;--accent:#2f6fdb;--bg:#f5f7fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.75}
+  .page{max-width:860px;margin:28px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 40px 30px}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .top a{font-size:13px;color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:24px;margin:6px 0 14px;line-height:1.4}
+  h2{font-size:17px;margin:26px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+  p{margin:8px 0}
+  .lead{background:#eef4ff;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+  ul,ol{margin:8px 0 8px;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#f0f3f8;border:1px solid #e2e8f0;border-radius:4px;padding:1px 5px;font-size:13px;font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f4f9}
+  .note{background:#fff8e6;border-left:4px solid #d99a1e;padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:10px 0}
+  .shots{margin-top:22px;display:grid;grid-template-columns:1fr;gap:14px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:13px;color:var(--muted);padding:6px 10px;background:#fafcfe}
+  footer{margin-top:24px;font-size:12.5px;color:var(--muted)}
+  @media (max-width:640px){.page{margin:0;border:0;border-radius:0;padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="./">展示页</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#09 用一句话查抓拍图片 · 一页使用说明</h1>
+
+  <p class="lead"><strong>一句话：</strong>输入一句中文描述（如「下午3点后，穿黄色上衣的人」），在 49 张演示抓拍里找回相似图片并支持时间段 / 摄像头筛选、一键导出 ZIP；本机离线运行，不上传任何图片。</p>
+
+  <h2>一、怎么打开（约 1 分钟）</h2>
+  <ul>
+    <li><strong>环境</strong>：Windows 10/11，Python 3.12，CPU ≥4 核、内存 ≥8 GB（推荐 16 GB）、磁盘 ≥1.2 GB，无需 GPU；不需要联网运行。</li>
+    <li><strong>权重</strong>：<code>models\clip\clip_cn_vit-b-16.pt</code>（约 753 MB）+ <code>models\yolo11n.pt</code>（5.6 MB）。<strong>ZIP 不含权重</strong>，首次运行前执行 <code>python tools\fetch_models.py</code>（约 760 MB，只需一次）。</li>
+    <li><strong>依赖（一次）</strong>：
+      <pre><code>python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m pip install --no-deps cn-clip==1.6.0</code></pre></li>
+    <li><strong>启动</strong>：<code>powershell -ExecutionPolicy Bypass -File run.ps1</code>（或双击 <code>start.cmd</code>）→ 打开 <code>http://127.0.0.1:8019/</code>。</li>
+    <li><strong>线上页面说明</strong>：本单依赖本地 Python 服务，GitHub Pages 只放展示页、使用说明与截图（<code>SAIG09-query/</code>）；可运行程序在提交包 <code>SAIG09-query.zip</code> 内（权重不在 ZIP，首次 <code>python tools\fetch_models.py</code>）。</li>
+  </ul>
+
+  <h2>二、三步上手</h2>
+  <ol>
+    <li>输入一句中文描述 → 点「查询」；看「本次理解」chips（时间、颜色 / 衣物等）。</li>
+    <li>需要时用右侧摄像头下拉筛选，或用句中写法（如「2号摄像头，背黑色双肩包的人」）。</li>
+    <li>勾选结果 → 「导出所选图片（ZIP）」（原图 + 导出清单）；点「查看大图」可看候选框与详情。</li>
+  </ol>
+
+  <h2>三、5 分钟演示直达（照 <code>demo-script.md</code>）</h2>
+  <ol>
+    <li><code>下午3点后，穿黄色上衣的人</code> → 理解 chips：时间 15:00 → 不限、黄 · 上衣；49 张中剩 21 个候选，首图即黄上衣。</li>
+    <li>改 <code>穿黄色上衣的人</code> → 去掉时间仍命中（hit@1 10/10）。</li>
+    <li>摄像头下拉选 <code>2号 · 书店转角（C2）</code> + <code>背黑色双肩包的人</code> → 12 条全部来自 C2。</li>
+    <li>大图 → 勾 3 张 → 导出 ZIP。</li>
+    <li>导师换图：右侧「换图 / 导入抓拍」上传 → 选摄像头、填时间 → 「导入并重建索引」→ 再查（回归 49→50→49）。</li>
+    <li>收尾：自测 10 条描述 hit@1 10/10、hit@5 10/10、最慢 801.5 ms（QA 复跑，门槛 30 秒）。</li>
+  </ol>
+
+  <h2>四、自测</h2>
+  <p><code>python tools\selftest.py</code> → 出现 <code>RESULT: PASS</code>（结果写 <code>selftest_report.txt</code>）。查询耗时 55–802 ms（QA 复跑）；49 张全量建索引 16.3 s；启动 4.7 s（已有索引）。</p>
+  <table>
+    <tr><th>验收项</th><th>门槛</th><th>实测</th></tr>
+    <tr><td>10 条有标准答案描述</td><td>前 5 命中 ≥7 条</td><td>hit@1 = 10/10，hit@5 = 10/10</td></tr>
+    <tr><td>单次查询耗时</td><td>≤30 秒</td><td>最慢 801.5 ms</td></tr>
+    <tr><td>时间段 / 摄像头筛选</td><td>可用</td><td>「下午3点后」21 候选全 ≥15:00；C2 → 12 条全 C2</td></tr>
+    <tr><td>一键导出</td><td>可用</td><td>3 张 → ZIP 694,558 B（+ 导出清单.json）</td></tr>
+  </table>
+
+  <h2>五、边界与红线</h2>
+  <ul>
+    <li><strong>不做人脸识别、不做身份比对、不输出身份信息</strong>；结果只是线索提示，须值班人员人工复核。</li>
+    <li>演示图是本赛 #07 同一套<strong>程序合成插画</strong>（1280×720，带「合成演示画面」水印），非真实监控，无人脸与个人身份信息。</li>
+    <li>无 CDN、无网络字体、无第三方接口，全部本机；已知限制见 <code>README.md</code>。</li>
+    <li>模型许可证：Chinese-CLIP ViT-B/16（MIT）、YOLO11n（AGPL-3.0），详见 <a href="来源与许可.md"><code>来源与许可.md</code></a>。</li>
+  </ul>
+
+  <h2>六、文件清单</h2>
+  <ul>
+    <li>启动：<code>start.cmd</code>、<code>run.ps1</code>、<code>app.py</code>；引擎：<code>core.py</code>；页面：<code>index.html</code>；依赖：<code>requirements.txt</code>。</li>
+    <li>数据：<code>data/</code>（images、labels、metadata）；工具：<code>tools/fetch_models.py</code>、<code>tools/selftest.py</code>；截图：<code>screenshots/</code>（6 张）。</li>
+    <li>文档：<code>README.md</code>（一页说明）、<code>demo-script.md</code>（5 分钟演示）、<code>交付说明.md</code>、<code>规格.md</code>、<code>检查标准.md</code>、<code>验收自查.md</code>、<code>来源与许可.md</code>。</li>
+  </ul>
+
+  <h2>附件 · 5 张关键截图</h2>
+  <div class="shots">
+    <figure class="shot"><a href="screenshots/01-home.png"><img src="screenshots/01-home.png" alt="01 首页"></a><figcaption>01-home · 首页：演示数据标注、红线条、搜索框 + 示例 chip、49 张 · 4 摄像头索引状态</figcaption></figure>
+    <figure class="shot"><a href="screenshots/02-query.png"><img src="screenshots/02-query.png" alt="02 一句话查询"></a><figcaption>02-query · 一句话查询「下午3点后，穿黄色上衣的人」：chips 时间 15:00 → 不限 / 黄·上衣，候选 21 / 12 条，首图黄上衣 45.4</figcaption></figure>
+    <figure class="shot"><a href="screenshots/03-detail.png"><img src="screenshots/03-detail.png" alt="03 查看大图"></a><figcaption>03-detail · 查看大图：人形框、来源「合成演示」、相似度 45.4、底部「仅作线索提示，须人工复核」</figcaption></figure>
+    <figure class="shot"><a href="screenshots/04-color-query.png"><img src="screenshots/04-color-query.png" alt="04 纯颜色查询"></a><figcaption>04-color-query · 纯颜色查询「穿黄色上衣的人」：12 条按相似度排序，首条即黄上衣</figcaption></figure>
+    <figure class="shot"><a href="screenshots/05-camera-filter.png"><img src="screenshots/05-camera-filter.png" alt="05 摄像头筛选"></a><figcaption>05-camera-filter · 摄像头筛选：2号 · 书店转角（C2）+「背黑色双肩包的人」→ 12 条全部来自 C2</figcaption></figure>
+  </div>
+
+  <footer>SAIG #09 · 用一句话查抓拍图片 · 江岸区公安分局 · 演示数据全部为程序合成插画，不含任何真实监控画面或个人信息。</footer>
+</div>
+</body>
+</html>

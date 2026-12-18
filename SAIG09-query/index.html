@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG09 · 用一句话查抓拍图片</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111b2e; --line:#1f2d45; --text:#e6edf7; --muted:#8fa3bf;
+    --accent:#4da3ff; --accent2:#3ddc97; --warn:#f5b84d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, #16325a 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #0f3b33 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    line-height:1.75;padding:40px 20px 60px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px}
+  .top a{color:var(--accent);text-decoration:none}
+  .top a:hover{text-decoration:underline}
+  h1{font-size:clamp(26px,4.5vw,40px);margin:0 0 8px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{color:#0b1220;background:var(--accent2);border-color:transparent;font-weight:600}
+  .tag.warn{color:#1d1505;background:var(--warn);border-color:transparent;font-weight:600}
+  .notice{background:#1a2338;border:1px solid #2c3f60;border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:16px 0;font-size:14.5px}
+  .notice strong{color:#cfe4ff}
+  .panel{background:linear-gradient(180deg,#121d31,#0f1829);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  h2{font-size:20px;margin:0 0 10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p{margin:8px 0}
+  ul,ol{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  code{background:#0a1322;border:1px solid #223a59;border-radius:5px;padding:1px 6px;font-size:13px;
+    font-family:ui-monospace,Consolas,Menlo,monospace;word-break:break-all}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#0e1a2e;color:#b9cdea}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+  .kpi{background:#0d1729;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;color:#fff}
+  .kpi span{font-size:12.5px;color:var(--muted)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1829;
+    text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  a.btn{display:inline-block;padding:9px 14px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#3a5c86}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#081321;font-weight:600}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.8}
+  @media (max-width:640px){body{padding:24px 14px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../">← 作品站首页</a>
+    <span><a href="使用说明.html">一页使用说明（网页版）</a> · <a href="一页使用说明.md" download>下载 Markdown</a></span>
+  </div>
+
+  <h1>#09 用一句话查抓拍图片</h1>
+  <p class="sub">江岸区公安分局 · A · 80 分 · 输入一句中文描述（如「下午3点后，穿黄色上衣的人」），在 49 张演示抓拍里找回相似图片与时间点；支持时间段 / 摄像头筛选、一键导出 ZIP；本机离线运行，不上传任何图片。</p>
+
+  <div class="tagrow">
+    <span class="tag warn">本地 Python 服务 · 静态站仅展示</span>
+    <span class="tag ok">QA 100/100</span>
+    <span class="tag">CPU 离线推理 · Chinese-CLIP + YOLO11n</span>
+    <span class="tag">不做人脸识别 · 结果待人工复核</span>
+    <span class="tag">演示数据 · 程序合成插画</span>
+  </div>
+
+  <div class="notice">
+    <strong>本单需要本地运行（Python 3.12，无 GPU）：</strong>静态站放的是展示页与运行截图。可运行程序在提交包 <code>SAIG09-query.zip</code> 内：解压后首次执行 <code>python tools\fetch_models.py</code>（约 760 MB 权重，ZIP 不含）→ <code>powershell -ExecutionPolicy Bypass -File run.ps1</code>（或双击 <code>start.cmd</code>）→ 浏览器打开 <code>http://127.0.0.1:8019/</code>。依赖：<code>torch</code>、<code>ultralytics</code>、<code>cn-clip==1.6.0</code>（用 <code>--no-deps</code> 装，详见 <a href="使用说明.html">一页使用说明</a>）。
+  </div>
+
+  <div class="panel">
+    <h2>实测数字（合成演示数据 · 本机 CPU）</h2>
+    <div class="kpis">
+      <div class="kpi"><b>10/10 · 10/10</b><span>10 条描述 hit@1 / hit@5（门槛前 5 命中 ≥7）</span></div>
+      <div class="kpi"><b>801.5 ms</b><span>单次查询最慢（QA 复跑；门槛 30 秒）</span></div>
+      <div class="kpi"><b>49 张 · 4 摄像头</b><span>31 个人形裁切 · 09:15–17:30</span></div>
+      <div class="kpi"><b>49→50→49</b><span>换图导入回归通过</span></div>
+    </div>
+    <table>
+      <tr><th>项</th><th>实测</th><th>怎么测的</th></tr>
+      <tr><td>10 条有标准答案的中文描述</td><td>hit@1 = <strong>10/10</strong>，hit@5 = <strong>10/10</strong>（9 色上衣 + 黑双肩包）</td><td><code>python tools\selftest.py</code> → <code>selftest_report.txt</code> B 组</td></tr>
+      <tr><td>单次查询耗时</td><td>10 条 55–802 ms（最慢 801.5 ms）；UI 三次查询 40.4 / 2231.4 / 270.4 ms</td><td>selftest B 组 + CDP 界面复测</td></tr>
+      <tr><td>时间段筛选</td><td>「下午3点后」→ chips 时间 15:00 → 不限，21 个候选；「09:00–11:00」→ 12 条结果全在窗口内；「03:00–04:00」→ 0 条</td><td>selftest C 组 + UI 断言</td></tr>
+      <tr><td>摄像头筛选</td><td>C2 → 12 条全部来自 C2（书店转角）；句中「2号摄像头」自动解析为 C2</td><td>selftest D 组 + UI 断言</td></tr>
+      <tr><td>一键导出 ZIP</td><td>3 张 → 694,558 B（3 张 JPG + <code>导出清单.json</code>）；全选 12 张 → 2,791,555 B；空选 → 400 提示先勾选</td><td>selftest F 组 + UI 导出实测</td></tr>
+      <tr><td>换图 / 导入抓拍</td><td>导入 1 张 → 索引 49→50，按 C9 可查到 → 还原 49（n_new=0）</td><td><code>python tools\_test_import.py</code></td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:13.5px">以上为 49 张程序合成演示图上的样本内自测，不代表真实监控/遮挡/低光照场景的泛化能力；耗时随 CPU 冷热与负载波动。查询耗时门槛 30 秒，实测余量 37 倍。</p>
+  </div>
+
+  <div class="panel">
+    <h2>三步上手</h2>
+    <ol>
+      <li>输入一句中文描述（例：<strong>下午3点后，穿黄色上衣的人</strong>）→ 点「查询」；看「本次理解」chips（时间 / 颜色衣物 / 摄像头）确认解析。</li>
+      <li>需要时用时间与摄像头下拉筛选，或直接把条件写进句子（如「2号摄像头，背黑色双肩包的人」）。</li>
+      <li>勾选结果 → 「导出所选图片（ZIP）」（原图 + 导出清单）；点「查看大图」看人形框与详情。</li>
+    </ol>
+    <h3>5 分钟演示直达（照 <code>demo-script.md</code>）</h3>
+    <p><code>下午3点后，穿黄色上衣的人</code> → <code>穿黄色上衣的人</code> → 选 C2 + <code>背黑色双肩包的人</code> → 大图 → 选 3 张导出 → 导师现场换图（导入并重建索引）→ 自测收尾。</p>
+  </div>
+
+  <div class="panel">
+    <h2>5 张关键截图（真实运行画面）</h2>
+    <div class="shots">
+      <a class="shot" href="screenshots/01-home.png" target="_blank" rel="noopener">
+        <img src="screenshots/01-home.png" alt="01 首页" loading="lazy">
+        <span>01 · 首页：演示数据标注、红线条、搜索框 + 示例 chip、49 张 · 4 摄像头索引状态</span>
+      </a>
+      <a class="shot" href="screenshots/02-query.png" target="_blank" rel="noopener">
+        <img src="screenshots/02-query.png" alt="02 一句话查询" loading="lazy">
+        <span>02 · 一句话查询「下午3点后，穿黄色上衣的人」：chips 时间 15:00 → 不限 / 黄·上衣，候选 21 / 12 条，首图黄上衣 45.4</span>
+      </a>
+      <a class="shot" href="screenshots/03-detail.png" target="_blank" rel="noopener">
+        <img src="screenshots/03-detail.png" alt="03 查看大图" loading="lazy">
+        <span>03 · 查看大图：人形框、来源「合成演示」、相似度 45.4、底部「仅作线索提示，须人工复核」</span>
+      </a>
+      <a class="shot" href="screenshots/04-color-query.png" target="_blank" rel="noopener">
+        <img src="screenshots/04-color-query.png" alt="04 纯颜色查询" loading="lazy">
+        <span>04 · 纯颜色查询「穿黄色上衣的人」：12 条按相似度排序，首条即黄上衣</span>
+      </a>
+      <a class="shot" href="screenshots/05-camera-filter.png" target="_blank" rel="noopener">
+        <img src="screenshots/05-camera-filter.png" alt="05 摄像头筛选" loading="lazy">
+        <span>05 · 摄像头筛选：2号 · 书店转角（C2）+「背黑色双肩包的人」→ 12 条全部来自 C2</span>
+      </a>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:10px">另有 <code>06-mobile.png</code>（390×844 手机视口，单列显示、无横向溢出）。</p>
+  </div>
+
+  <div class="panel">
+    <h2>模型、许可证与准确率（一页说明）</h2>
+    <table>
+      <tr><th>组件</th><th>用途</th><th>许可证</th></tr>
+      <tr><td><strong>Chinese-CLIP ViT-B/16</strong>（OFA-Sys/Chinese-CLIP；权重 <code>clip_cn_vit-b-16.pt</code>，753,196,934 字节，取 ModelScope <code>AI-ModelScope/chinese-clip-vit-base-patch16</code>）</td><td>中文文本 ↔ 图像向量相似度（CPU）</td><td><strong>MIT</strong></td></tr>
+      <tr><td><strong>YOLO11n</strong>（Ultralytics 8.4.x；<code>yolo11n.pt</code>，5.6 MB，assets v8.3.0 release）</td><td>只检测「人」（class 0）并裁切（≤8 框，外扩 10%）；无框时用整图</td><td><strong>AGPL-3.0</strong></td></tr>
+      <tr><td><strong>规则层</strong>（本单自写）</td><td>解析颜色/衣物/物件词与「几点后 / 几点到几点 / N号摄像头」，做筛选与属性加分（最多 +0.12）</td><td>随单交付</td></tr>
+    </table>
+    <p>排序分 = Chinese-CLIP 图文相似度（人形裁切 × 0.70 + 整图 × 0.30，无人形时只用整图），句子里「颜色 + 衣物/物件」再给规则项加分。<strong>硬件要求</strong>：x86-64 CPU ≥4 核、内存 ≥8 GB（推荐 16 GB）、磁盘 ≥1.2 GB、Python 3.12，无 GPU。</p>
+    <p style="color:var(--muted);font-size:13.5px">许可证逐项见 <a href="来源与许可.md"><code>来源与许可.md</code></a>。YOLO11n 为 AGPL-3.0：对外分发需按 AGPL 提供对应源码或改用 MIT/Apache 检测器（<code>core.py</code> 找不到 YOLO 时会自动退化为整图检索）。准确率复跑：<code>python tools\selftest.py</code>。</p>
+  </div>
+
+  <div class="panel">
+    <h2>红线与边界（逐条守住）</h2>
+    <ul>
+      <li><strong>不做人脸识别、不做身份比对、不输出任何人的身份信息</strong>：只做 YOLO「人」类框裁切 + 颜色采样，无人脸模型；接口返回仅 id/file/camera/timestamp/score/boxes/attrs/classes。</li>
+      <li><strong>只作线索提示，须值班人员人工复核</strong>：无自动定性、无自动处置；导出必须人工勾选（空选 400）。</li>
+      <li><strong>本地离线</strong>：服务仅监听 <code>127.0.0.1:8019</code>，前端只请求同源 <code>/api/*</code> 与 <code>/images/*</code>；无 CDN、无网络字体、无外部接口；模型只在本机加载。</li>
+      <li><strong>只用合成演示数据</strong>：49 张 1280×720 程序合成插画，每张带「合成演示画面」水印，无真实监控画面、人脸或个人身份信息。</li>
+      <li><strong>如实声明局限</strong>：演示图是插画，换真实照片/不同光照时 HSV 颜色规则命中率会下降；时间解析只覆盖常见说法；49 张全量重建索引约 16.3 s。</li>
+    </ul>
+  </div>
+
+  <div class="btnrow">
+    <a class="btn primary" href="使用说明.html">打开一页使用说明</a>
+    <a class="btn" href="一页使用说明.md" download>下载使用说明 Markdown</a>
+    <a class="btn" href="来源与许可.md">来源与许可</a>
+    <a class="btn" href="../">返回作品站首页</a>
+  </div>
+
+  <footer>
+    SAIG #09 · 用一句话查抓拍图片 · 江岸区公安分局 · 演示数据全部为程序合成插画，不含任何真实监控画面或个人身份信息。<br>
+    运行需要本地 Python 3.12（Windows 10/11，CPU 即可）。提交口径：可运行包 + 一页说明 + 5 张关键截图。
+  </footer>
+</div>
+</body>
+</html>
