@@ -263,6 +263,11 @@ details > summary { min-height: 40px; display: flex; align-items: center; gap: 6
 .empty-avatars > span { background: #FFF7E8; border: 1px solid var(--line); border-radius: 50%; padding: 3px; box-shadow: var(--shadow-small); }
 .chat-empty h2 { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 25px); margin-bottom: 6px; }
 .chat-empty p { max-width: 680px; margin: 0 auto 7px; font-size: 13.5px; color: var(--ink-2); }
+.start-steps { max-width: 720px; margin: 10px auto 4px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: left; }
+.start-steps li { counter-increment: step; background: #FFF8EA; border: 1.5px dashed var(--line-strong); border-radius: 9px; padding: 8px 10px 8px 34px; position: relative; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+.start-steps li::before { content: counter(step); position: absolute; left: 9px; top: 8px; width: 18px; height: 18px; border-radius: 50%; background: var(--green); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.start-steps li b { display: block; color: var(--green); font-size: 12.5px; }
+@media (max-width: 760px) { .start-steps { grid-template-columns: 1fr; } }
 
 .bubble-row { display: flex; gap: 7px; align-items: flex-start; max-width: 94%; }
 .bubble-row.owner { align-self: flex-end; flex-direction: row-reverse; max-width: 86%; }
@@ -1246,7 +1251,7 @@ function freshState() {
     ui: {
       tab: 'chat', currentOwner: 'owner:u01', selectedMessageId: null, busFilter: 'ALL',
       tipIndex: null, rosterEditId: 'owner:u02', validatorOut: null, validatorInput: null,
-      validatorResult: null, probeResult: null, parseErrors: [], composerDraft: '', showAllLogs: false
+      validatorResult: null, probeResult: null, parseErrors: [], composerDraft: defaultConfig().defaultUtterance, showAllLogs: false
     },
     seq: { task: 0, msg: 0, receipt: 0, chat: 0, idem: 0, reset: 0 },
     task: null, messages: [], chats: {}, idempotency: { byKey: {}, byId: {} },
@@ -1283,6 +1288,7 @@ function hydrateState(raw) {
   out.config = Object.assign({}, base.config, raw.config || {});
   if (Array.isArray(raw.roster) && raw.roster.length) out.roster = raw.roster.map(normalizeStudent);
   out.ui = Object.assign({}, base.ui, raw.ui || {});
+  if (!out.task && !String(out.ui.composerDraft || '').trim()) out.ui.composerDraft = out.config.defaultUtterance;
   out.seq = Object.assign({}, base.seq, raw.seq || {});
   out.task = raw.task || null; out.messages = Array.isArray(raw.messages) ? raw.messages : [];
   out.chats = raw.chats && typeof raw.chats === 'object' ? raw.chats : {};
@@ -2486,7 +2492,7 @@ function nextActionFor(viewerOwnerId) {
   const t = S.task;
   if (!t) {
     if (viewerOwnerId && viewerOwnerId !== S.ui.currentOwner) return '当前没有进行中的订单；等' + ownerName(S.ui.currentOwner) + '先说一句需求。';
-    return '在输入框说一句「谁能帮我带份饭」，或点「填入发起句」。';
+    return '在输入框确认一句话，点「发起互助单」；示例句已填好，可直接改。';
   }
   const pend = pendingOwners(t);
   const waitText = pend.length ? '等待 ' + pend.map(ownerName).join('、') + ' 确认' : '';
@@ -3483,8 +3489,13 @@ function renderChatTab() {
     stream.push(`<div class="chat-empty">
       <div class="empty-avatars">${demoStudents().map(s => `<span>${avatarSvg(s, 46)}</span>`).join('')}</div>
       <h2>四个豚豚在线，只等你一句话。</h2>
-      <p>饭点到了，喊一句豚豚就行。对豚豚说「谁能帮我带份饭」，它先拆成任务卡；没说的字段用你的默认资料补齐，并标明「来自默认设置」，等你确认后才广播。</p>
-      <p class="virtual-note">${icon('info', 14)} 当前是 ${esc(student ? student.name : '')} 的主人视角。这里是离线规则演示：不接外部大模型，不扣真实钱，也不连真实校园系统。</p>
+      <p>饭点到了，喊一句豚豚就行。输入框已填好「谁能帮我带份饭」——点一次就能看全过程，不需要先想怎么写。</p>
+      <ol class="start-steps">
+        <li><b>发起：</b>点输入框右侧「发起互助单」，生成带来源标注的任务卡。</li>
+        <li><b>确认：</b>看橙色「现在等待」，或点右上角绿色「去确认：某某」，由那位主人自己点同意。</li>
+        <li><b>走完：</b>取餐、送达、确认收货、双方互评；完成页可复制小票或导出证据包。</li>
+      </ol>
+      <p class="virtual-note">${icon('info', 14)} 当前视角：${esc(student ? student.name : '')}（她是${esc(student ? student.agentName : '自己豚豚')}的主人）。这里是离线规则演示：不接外部大模型，不扣真实钱，也不连真实校园系统。</p>
     </div>`);
   } else {
     stream.push(renderMiniTaskCard(t));
@@ -3541,6 +3552,8 @@ function renderChatTab() {
 /* ---------------- 外壳：顶栏、页签、状态条、新发现 ---------------- */
 function renderMasthead() {
   const cont = describeContinue();
+  const hasTask = !!S.task;
+  const guidePrimary = hasTask && !cont.disabled;
   return `<div class="masthead-inner">
     <div class="brand-block">
       <div class="brand-logo">${logoSvg(58)}</div>
@@ -3551,8 +3564,8 @@ function renderMasthead() {
       </div>
     </div>
     <div class="mast-actions" role="group" aria-label="演示快捷操作">
-      <button type="button" class="btn primary" id="btn-prepare" data-action="prepare-demo" ${session.busy ? 'disabled' : ''}>${icon('refresh', 18)} ${session.busy === 'prepare' ? '准备中…' : '一键准备演示'}</button>
-      <button type="button" class="btn" id="btn-continue" data-action="continue-demo" ${cont.disabled ? 'disabled' : ''} title="${esc(cont.title)}">${icon('next', 18)} ${session.busy === 'continue' ? '推进中…' : cont.label}</button>
+      <button type="button" class="btn ${hasTask ? '' : 'primary'}" id="btn-prepare" data-action="prepare-demo" ${session.busy ? 'disabled' : ''}>${icon('refresh', 18)} ${session.busy === 'prepare' ? '准备中…' : (hasTask ? '重新开始' : '一键准备演示')}</button>
+      <button type="button" class="btn ${guidePrimary ? 'primary' : ''}" id="btn-continue" data-action="continue-demo" ${cont.disabled ? 'disabled' : ''} title="${esc(cont.title)}">${icon('next', 18)} ${session.busy === 'continue' ? '推进中…' : cont.label}</button>
       <button type="button" class="btn" id="btn-export" data-action="export-evidence" ${session.busy ? 'disabled' : ''}>${icon('download', 18)} ${session.busy === 'export' ? '打包中…' : '一键导出证据包'}</button>
       <button type="button" class="btn icon-btn" id="btn-shortcuts" data-action="open-help" aria-label="快捷键与功能地图（按问号）" title="快捷键与功能地图（?）">?</button>
     </div>
@@ -3560,16 +3573,24 @@ function renderMasthead() {
 }
 
 function describeContinue() {
-  if (!S.task) return { disabled: true, label: '一键继续到下个确认点', title: '还没有订单；先在小满的对话里发一句需求。' };
-  if (session.busy) return { disabled: true, label: '一键继续到下个确认点', title: '当前操作进行中。' };
+  if (!S.task) return { disabled: true, label: '先在下方发起', title: '还没有订单；输入框已经填好示例句，点「发起互助单」即可。' };
+  if (session.busy) return { disabled: true, label: '正在处理…', title: '当前操作进行中。' };
   const st = S.task.state;
-  if (['AWAITING_TASK_CONSENT', 'AWAITING_HELPER_CONSENT', 'AWAITING_FINAL_TERMS', 'AWAITING_RECEIPT_CONFIRM', 'RATING'].includes(st)) {
-    const pend = pendingOwners(S.task).map(ownerName).join('、');
-    return { disabled: true, label: '已停在主人确认点', title: `当前等 ${pend} 主人确认；一键继续不会替主人点头。` };
-  }
   if (TERMINAL_STATES.includes(st)) return { disabled: true, label: '订单已结束', title: '这一单已经结束，可以准备演示或再发一单。' };
+  const pending = pendingOwners(S.task);
+  if (pending.length) {
+    const ownerId = pending.includes(S.ui.currentOwner) ? S.ui.currentOwner : pending[0];
+    return {
+      disabled: false, label: '去确认：' + ownerName(ownerId),
+      title: `切到 ${ownerName(ownerId)} 的主人视角并定位确认卡；只带路，不会替主人点同意。`,
+      guideOwner: ownerId
+    };
+  }
   if (session.autoBusy) return { disabled: true, label: '豚豚正在推进…', title: '豚豚正在跑取餐、送餐、交付，到确认收货门会自动停下。' };
-  return { disabled: false, label: '一键继续到下个确认点', title: '只推进豚豚之间的消息和履约节点；到主人确认门必停。' };
+  if (st === 'NEGOTIATING') return { disabled: false, label: '让豚豚继续协商', title: '让两边豚豚交换建议条款；之后停在双方主人最终确认门。' };
+  if (st === 'ACCEPTED' && S.task.helper) return { disabled: false, label: '让' + S.task.helper.agentName + '去取餐', title: '切到 ' + S.task.helper.name + ' 的主人视角，让豚豚去取餐。' };
+  if (['PICKING_UP', 'DELIVERING', 'ARRIVED'].includes(st)) return { disabled: false, label: '继续送餐', title: '继续推进取餐、送达、交付，到收货确认门就会停下。' };
+  return { disabled: false, label: '一键继续', title: '只推进豚豚之间的消息和履约节点；到主人确认门必停。' };
 }
 
 function renderStatusbar() {
@@ -4578,7 +4599,7 @@ function renderHelpTab() {
           <dl class="persona-list">
             <div><dt>需求方同学</dt><dd>饭前说一句「谁能帮我带份饭」；核对带「来自默认设置」的字段，点「确认并广播」；到货后点确认收货并释放模拟跑腿费，再亲自评价。</dd></div>
             <div><dt>帮手同学</dt><dd>自己的豚豚先按规则筛；通过才弹确认卡，接不接自己定；条款一变旧同意失效，需要重新确认。</dd></div>
-            <div><dt>演示 / 管理员</dt><dd>「一键准备演示」重置小满场景；「一键继续到下个确认点」只推进豚豚之间消息，到主人门必停；导出证据包和小票，改品牌、规则和名单。</dd></div>
+            <div><dt>演示 / 管理员</dt><dd>「重新开始」重置小满场景；右上角绿色「去确认：某某」会切到待确认主人并定位确认卡，由主人自己点同意；「一键导出证据包」导出证据包，改品牌、规则和名单。</dd></div>
           </dl>
         </section>
         <section class="help-card paper-card" aria-labelledby="help-limit-title">
@@ -4691,7 +4712,7 @@ function renderHelpMapModal() {
           <li><strong>演示帮助</strong>：5 分钟脚本、五个差异点、边界与待确认。</li>
         </ol></div>
       </div>
-      <p class="hint">${icon('info', 15)} 顶部「一键继续到下个确认点」只推进豚豚之间的消息和履约，到任何主人确认门都会停下，绝不替主人点同意。</p>
+      <p class="hint">${icon('info', 15)} 右上角「去确认：某某」只切换主人视角并定位确认卡，由主人自己点同意；系统不会替任何人确认条款。</p>
     </div>
     <div class="modal-actions"><button type="button" class="btn primary" data-action="modal-close">开始演示</button></div>`, { wide: true });
 }
@@ -4864,7 +4885,7 @@ function performPrepareDemo() {
   S.ui.tab = 'chat'; S.ui.currentOwner = 'owner:u01'; S.ui.rosterEditId = 'owner:u02'; S.ui.tipIndex = 0;
   S.ui.validatorInput = null; S.ui.validatorOut = null; S.ui.validatorResult = null; S.ui.probeResult = null;
   S.ui.mismatchResult = null; S.ui.idemResult = null; S.ui.sessionValidatorOut = null;
-  S.ui.parseErrors = []; S.ui.composerDraft = ''; S.ui.selectedMessageId = null; S.ui.busFilter = 'ALL';
+  S.ui.parseErrors = []; S.ui.composerDraft = S.config.defaultUtterance; S.ui.selectedMessageId = null; S.ui.busFilter = 'ALL';
   sendPresenceMessages();
   logUsage('DEMO_PREPARED', '一键准备演示：回到虚拟小满场景，4 位默认豚豚在线；等待小满在小满视角发一句「谁能帮我带份饭」', { taskId: null, online: getOnlineStudents().length });
   logAudit('DEMO_PREPARED', '重置为默认虚拟小满场景（保留本机统计日志与已完成订单记录）', { actor: 'admin' });
@@ -5314,26 +5335,42 @@ function handleStartPickup() {
   showToast('豚豚已出发去取餐；接下来取餐、送餐、到达、交付会自动报告，到确认收货门必停。');
 }
 
+function guideOwnerToGate(ownerId) {
+  if (!S.task || !ownerId) return;
+  S.ui.tab = 'chat';
+  S.ui.currentOwner = ownerId;
+  S.ui.parseErrors = [];
+  saveState(); renderAll();
+  const gate = document.querySelector('.gate-card');
+  if (gate) focusRegion(gate, { scroll: true });
+  showToast('已切到 ' + ownerName(ownerId) + ' 的主人视角。请本人核对确认卡；系统不会代点同意。', 'warn');
+}
 function handleContinue() {
   if (!S.task || session.busy || session.autoBusy) return;
   const t = S.task;
   if (TERMINAL_STATES.includes(t.state)) return;
-  if (pendingOwners(t).length) {
-    showToast('已停在主人确认点：还等 ' + pendingOwners(t).map(ownerName).join('、') + ' 确认，一键继续不会替主人点头。', 'warn');
-    renderAll();
+  const pending = pendingOwners(t);
+  if (pending.length) {
+    guideOwnerToGate(pending.includes(S.ui.currentOwner) ? S.ui.currentOwner : pending[0]);
     return;
   }
   const from = t.state;
-  logUsage('CONTINUE_CLICKED', '一键继续到下个确认点：从 ' + from + ' 开始', { taskId: t.id, state: from });
-  logAudit('CONTINUE_DEMO', '一键继续（只推进豚豚间消息与履约，到主人确认门必停）', { actor: 'system' });
+  logUsage('CONTINUE_CLICKED', '引导到下一步：从 ' + from + ' 开始', { taskId: t.id, state: from });
+  logAudit('CONTINUE_DEMO', '引导到下一步（只切视角/定位确认卡，或推进豚豚间消息；不替主人点头）', { actor: 'system' });
   if (from === 'NEGOTIATING') {
     session.autoBusy = true;
     saveState(); renderAll();
     try {
       resumeAgentWork(); // 核心会把 NEGOTIATING 推进到 AWAITING_FINAL_TERMS（自动建议 3号楼东门、12:15）
-      session.autoBusy = false; saveState(); renderAll();
-      showToast('豚豚已交换建议条款；现在停在双方主人最终确认门。');
-      const stream = $('#chat-stream'); if (stream) focusRegion(stream, { scroll: true });
+      session.autoBusy = false;
+      const after = pendingOwners(S.task);
+      if (after.length) S.ui.currentOwner = after.includes(S.ui.currentOwner) ? S.ui.currentOwner : after[0];
+      saveState(); renderAll();
+      const gate = document.querySelector('.gate-card');
+      if (gate) focusRegion(gate, { scroll: true });
+      showToast(after.length
+        ? '豚豚已协商出 12:15、3号楼东门，旧票已失效；已切到 ' + ownerName(S.ui.currentOwner) + ' 的主人视角，请重新确认。'
+        : '豚豚已完成这一轮协商，请按确认卡继续。', 'warn');
     } catch (e) {
       session.autoBusy = false; saveState(); renderAll();
       showToast('继续推进时出错：' + (e.message || e) + '，可以再点一次。', 'bad');
@@ -5341,6 +5378,11 @@ function handleContinue() {
     return;
   }
   if (from === 'ACCEPTED') {
+    const helperOwner = t.helper && t.helper.ownerId;
+    if (helperOwner && S.ui.currentOwner !== helperOwner) {
+      S.ui.currentOwner = helperOwner; S.ui.tab = 'chat';
+      saveState(); renderAll();
+    }
     handleStartPickup();
     return;
   }
