@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIG #21 陶仙居鱼籽炸酱面 · 老顾客复购助手 · 展示页</title>
+<style>
+  :root{--bg:#14100c;--panel:#1d1610;--line:#3a2c20;--text:#f6ede2;--muted:#b8a48e;--accent:#e0703f;--accent2:#7fbf6a;--warn:#f5a524}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3a1f12 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#2b2410 0,transparent 55%),var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;min-height:100vh;padding:32px 20px 60px;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto}
+  nav a{color:var(--accent);text-decoration:none;font-size:14px}
+  header h1{font-size:clamp(26px,4.5vw,40px);margin:14px 0 8px}
+  header .lead{margin:0 0 12px;color:#eadfd1;font-size:15.5px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.ok{background:var(--accent2);color:#0b1220;border-color:transparent;font-weight:600}
+  .notice{margin-top:18px;padding:14px 16px;border:1px solid #4d3a14;background:#241c0b;border-radius:12px;font-size:14px;color:#efe4c9}
+  .notice code{background:#0f1829;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:13px}
+  h2{font-size:20px;margin:34px 0 12px}
+  .shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .shot{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#1a130d;text-decoration:none;color:var(--text)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot span{font-size:13px;color:var(--muted);padding:8px 10px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .cardbox{border:1px solid var(--line);border-radius:12px;background:#1a130d;padding:14px 18px}
+  .cardbox h3{margin:0 0 8px;font-size:16px}
+  .cardbox ul,.cardbox ol{margin:0;padding-left:20px;color:#eadfd1;font-size:14px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:#1a130d;color:#eadfd1}
+  td{color:#eadfd1}
+  code{font-family:ui-monospace,Consolas,Menlo,monospace}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  a.btn{display:inline-block;padding:8px 12px;border-radius:10px;font-size:14px;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  a.btn:hover{border-color:#7a5a3e}
+  a.btn.primary{background:var(--accent);border-color:transparent;color:#1a1008;font-weight:600}
+  footer{margin-top:36px;color:var(--muted);font-size:12.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="../">← SAIG 参赛作品站</a></nav>
+  <header>
+    <h1>#21 陶仙居鱼籽炸酱面 · 老顾客复购助手</h1>
+    <p class="lead">顾客点一下入会（得 100 积分）→ 到店消费 1 元记 1 分、200 分兑 ¥5 券、生日当月送 ¥8 券 → 店主按顾客同意的方式发到店提醒，<strong>没同意自动拦截并逐条留痕</strong> → 后台看清复购率。顾客点一下退订。</p>
+    <div class="tagrow">
+      <span class="tag ok">独立 QA · 100 分 · 红线未触碰</span>
+      <span class="tag">B 60 · T03 老顾客复购助手</span>
+      <span class="tag">本地 Python 服务（标准库，零第三方库）</span>
+      <span class="tag">顾客端 + 店主后台</span>
+      <span class="tag">演示数据 · 不真发短信与微信</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>本页是静态展示页。</strong> 本单是 Python 本地服务，GitHub Pages 只托管展示页。本地运行：解压 <code>SAIG21-repurchase.zip</code> → 在该目录执行 <code>powershell -NoProfile -ExecutionPolicy Bypass -File run.ps1</code> → 打开 <code>http://127.0.0.1:8021/</code>，店主后台 <code>http://127.0.0.1:8021/admin.html</code>（演示 PIN <code>8888</code>）。需要 Python 3.10+（实测 3.12），零 pip 依赖；<code>run.ps1 -Reset</code> 重置演示数据；手机与电脑同一 Wi-Fi 时用启动窗口打印的局域网地址；<code>?demo=1</code>…<code>?demo=5</code> 直达演示状态。
+  </div>
+
+  <h2>关键截图（5 张，点击看大图）</h2>
+  <div class="shotgrid">
+<a class="shot" href="screenshots/01-customer-landing.png" target="_blank" rel="noopener"><img src="screenshots/01-customer-landing.png" alt="01 · 顾客端入会" loading="lazy"><span>01 · 顾客端入会：称呼可不填，点一下加入会员（得 100 积分）；下方「我是老会员」可切换演示身份</span></a>
+<a class="shot" href="screenshots/02-customer-member.png" target="_blank" rel="noopener"><img src="screenshots/02-customer-member.png" alt="02 · 会员卡" loading="lazy"><span>02 · 会员卡：171 积分、再攒 29 分可兑 ¥5 券；我的券（生日券可用 + 积分券已使用）与到店记录</span></a>
+<a class="shot" href="screenshots/03-customer-redeem.png" target="_blank" rel="noopener"><img src="screenshots/03-customer-redeem.png" alt="03 · 兑券后" loading="lazy"><span>03 · 兑券后：我的券里出现刚兑的 ¥5 券（有效期 30 天，已过期券也标出）；下方到店提醒由顾客自己勾选</span></a>
+<a class="shot" href="screenshots/12-admin-remind.png" target="_blank" rel="noopener"><img src="screenshots/12-admin-remind.png" alt="12 · 后台「发到店提醒」" loading="lazy"><span>12 · 后台「发到店提醒」：全部 10 位会员试一次，发出 5、拦截 5，逐人写结果与原因</span></a>
+<a class="shot" href="screenshots/13-admin-messages.png" target="_blank" rel="noopener"><img src="screenshots/13-admin-messages.png" alt="13 · 发送记录" loading="lazy"><span>13 · 发送记录：发出与拦截都留痕——谁、什么时候、哪种方式、为什么没发</span></a>
+  </div>
+
+  <div class="two">
+    <div class="cardbox">
+      <h3>它做什么</h3>
+      <ul>
+        <li><strong>顾客端</strong>：称呼可不填 → 一步加入会员得 100 积分，默认不同意任何提醒；勾选站内消息 / 短信（演示）/ 微信（演示）→ 保存；点一下退订，渠道清空并记时间</li>
+        <li><strong>会员卡</strong>：大字积分与「再攒 N 分可兑 ¥5 券」，我的券（可用 / 已使用 / 已过期）、到店记录、我的消息（只显示真正发出的）</li>
+        <li><strong>到店核销</strong>：后台选会员 → 录金额（或点 ¥12/¥18/¥26/¥38）→ 选可用券 → 预览原价 / 抵券 / 实收 / 本次积分 → 确认；积分按实付 1 元 = 1 分，200 分兑 ¥5 券（30 天），生日券 ¥8 每年 1 张</li>
+        <li><strong>发到店提醒</strong>：选人群（30 天没到店 / 全部会员 / 本月生日会员 / 指定会员）→ 选方式 → 文案 ≤120 字 → 显示尝试 N · 发出 D · 拦截 B，逐人写原因</li>
+        <li><strong>发送记录</strong>：发出和被拦都留痕（谁、何时、哪种方式、为什么没发、批次号）</li>
+        <li><strong>总览 · 复购率</strong>：近 7 天 / 近 30 天 / 全部 三窗口，附代入数字的完整算式与复购会员明细</li>
+      </ul>
+    </div>
+    <div class="cardbox">
+      <h3>三步上手</h3>
+      <ol>
+        <li>执行 <code>run.ps1</code> → 打开 <code>http://127.0.0.1:8021/</code>；后台 <code>/admin.html</code>，PIN <code>8888</code></li>
+        <li>顾客端 <code>/?demo=1</code> → 一步入会 → 勾选提醒方式并保存（或选 <code>?demo=4</code> 陈阿姨）</li>
+        <li>后台「到店核销」录一笔消费 → 「发提醒」选全部会员 → 看右侧逐人结果；「发送记录」核对被拦原因</li>
+      </ol>
+      <h3 style="margin-top:14px">5 分钟演示直达（<code>?demo=</code>）</h3>
+      <table>
+        <tr><th>参数</th><th>内容</th><th>可核对</th></tr>
+        <tr><td><code>/?demo=1</code></td><td>入会页</td><td>点一下得会员号 + 100 积分，默认未同意任何提醒</td></tr>
+        <tr><td><code>/?demo=2</code></td><td>陈阿姨会员卡</td><td>171 积分；生日券 ¥8 可用；积分券已使用</td></tr>
+        <tr><td><code>/?demo=3</code></td><td>小敏积分兑券</td><td>211 分兑 ¥5 券后余 11 分，券 30 天有效</td></tr>
+        <tr><td><code>/?demo=4</code></td><td>陈阿姨提醒设置</td><td>已同意 2 种方式，可改可退订</td></tr>
+        <tr><td><code>/?demo=5</code></td><td>老周（已退订）</td><td>渠道为空、记录退订时间，再发被拦</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>实测数字（可复跑）</h2>
+  <div class="cardbox">
+    <table>
+      <tr><th>项</th><th>实测</th><th>怎么复跑</th></tr>
+      <tr><td>接口级自测</td><td><strong>80/80</strong> 通过，退出码 0（统计口径、入会/退订一步、积分券核销、生日券、提醒拦截、鉴权、持久化）</td><td><code>python tests\verify.py</code></td></tr>
+      <tr><td>真实 Chrome 端到端</td><td><strong>20/20</strong> 步骤通过，pageErrors=0</td><td><code>node tests\cdp-e2e.mjs</code></td></tr>
+      <tr><td>独立 QA 探针</td><td>主探针 <strong>23/23</strong> + 补充探针 <strong>6/6</strong>（含 8 路并发同一张券只成功 1 次、重启后积分与订单数不变、重启后旧令牌 401）</td><td><code>团队/qa-evidence/SAIG21/</code></td></tr>
+      <tr><td>红线：未经同意不发</td><td>全部 10 位会员发站内消息：尝试 10 · 发出 5 · 拦截 5，被拦者我的消息不新增；截图 12/13</td><td>后台「发提醒」→「发送记录」</td></tr>
+      <tr><td>积分与券</td><td>¥20 用 ¥8 券 → 实收 ¥12、+12 分；¥100.99 → +100 分；200 分兑 ¥5 券（30 天）；生日券每年 1 张</td><td><code>python tests\verify.py</code></td></tr>
+      <tr><td>复购率口径</td><td>窗口内到店 ≥2 次会员 ÷ ≥1 次会员；近 30 天 2/7 = <strong>28.6%</strong>，与手算一致</td><td>后台总览切窗口，对照 <code>/api/admin/export</code></td></tr>
+    </table>
+  </div>
+
+  <h2>边界与红线</h2>
+  <div class="cardbox">
+    <ul>
+      <li><strong>未经顾客同意不发任何消息</strong>：<code>agreed=false</code> 或未勾选该渠道一律拦截，尝试也留痕，被拦截者看不到消息（整单红线）。</li>
+      <li>演示数据：9 位示例会员、12 张示例订单、5 张券、3 条消息，全部是本机 <code>data.json</code> 里的自拟示例；店名逐字照抄订单，电话为占位「【待店主填写】」。</li>
+      <li>不接真实支付 / 收银机 / 微信 / 短信网关：核销由店主在后台手录金额；短信与微信是演示通道，只在本机记记录并显示在顾客「我的消息」。</li>
+      <li>不收集真实手机号；会员身份靠本机 <code>localStorage</code> 或网址 <code>?m=M1001</code> 切换演示，不是真实登录。</li>
+      <li>后台 PIN 默认 8888、令牌 12 小时，只适合店内演示；单机部署，不提供公网穿透。</li>
+      <li>无广告法极限词、无保健/治疗功效说法、无编造顾客评价；来源与许可见下。</li>
+    </ul>
+  </div>
+
+  <h2>文档</h2>
+  <div class="links">
+    <a class="btn primary" href="使用说明.html">一页使用说明</a>
+    <a class="btn" href="一页使用说明.md" download>一页使用说明.md</a>
+    <a class="btn" href="来源与许可.md">来源与许可</a>
+  </div>
+
+  <footer>
+    SAIG #21 · 陶仙居鱼籽炸酱面 · 老顾客复购助手（演示版）· 会员、订单、券、提醒均为本机模拟数据，短信与微信不真发。<br>
+    GitHub Pages 仅托管本展示页；运行请按上方方式在本地启动。
+  </footer>
+</div>
+</body>
+</html>
